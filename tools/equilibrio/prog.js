@@ -68,8 +68,8 @@ var SLOTS=["arma","casco","peto","piernas","botas","guantes","anillo1","anillo2"
 function slotTy(s){return s.indexOf("anillo")===0?"anillo":s}
 /* ---------- MASCOTAS ---------- */
 var PETS={};/* p = códigos de pasiva (a ataque, h vida, d defensa, v velocidad, c prob. crítico en puntos, t daño de veneno/sangrado); w = pesos (2026-12-01, igual que PETS del juego); g = orden de subestadísticas */
-[['lobo','a',0,'aaha'],['jabali','h',0,'hhah'],['alfa','ac',1,'aaha'],['murcielago','v',0,'aaha'],['serpiente','c',0,'aaha'],['jabali_alfa','hd',1,'hhah'],['arana','t',0,'aaha'],['oso','d',0,'hhah'],['bestia','ah',1,'aaha'],['murcielago_alfa','va',1,'aaha']].forEach(function(x){PETS[x[0]]={p:x[1],w:x[0]==='bestia'?[1,1]:x[1].length>1?[1,.5]:[1],g:x[3],b:x[2]};P.petS[x[0]]=P.petS.lobo;P.PB[x[0]]=x[2]?10:6});
-function enKey(f){var k=f.k;return f.b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":null}
+[['lobo','a',0,'aaha'],['jabali','h',0,'hhah'],['alfa','ac',1,'aaha'],['murcielago','v',0,'aaha'],['serpiente','c',0,'aaha'],['jabali_alfa','hd',1,'hhah'],['arana','t',0,'aaha'],['oso','d',0,'hhah'],['bestia','ah',1,'aaha'],['limo','h',0,'hhah'],['murcielago_alfa','va',1,'aaha']].forEach(function(x){PETS[x[0]]={p:x[1],w:x[0]==='bestia'?[1,1]:x[1].length>1?[1,.5]:[1],g:x[3],b:x[2]};P.petS[x[0]]=P.petS.lobo;P.PB[x[0]]=x[2]?10:6});
+function enKey(f){var k=f.k;return f.b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":null}
 function petStars(k,n){var s=0;P.petS[k].forEach(function(v){if(n>=v)s++});return s}
 function petPct(s,k){return s>0?(k?P.PB[k]:P.PBASE)+P.PSTEP*(s-1):0}
 function petN(o){var l=o.lv;return 1+(l>=10)+(l>=20)+(l>=30)}
