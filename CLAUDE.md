@@ -6,8 +6,8 @@ No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técn
 
 ## Ahorrar fichas (se le acaba el uso; ver `docs/ahorro_fichas.md`)
 - Leer solo lo necesario: buscar con Grep y leer el trozo exacto. NUNCA leer `src/game.js` ni un `docs/*.md` grande enteros.
-- Rastrear mucho → ayudante `lector` (Haiku). Lore: el `lector` busca en `docs/lore/indice.md`; para ESCRIBIR diálogos/historia leer yo el archivo concreto.
-- Encargos de código: darle al usuario el PROMPT listo para pegar en una sesión NUEVA de Sonnet. Si se usa el ayudante `programador`, uno nuevo por encargo.
+- NO usar ayudantes (subagentes) NUNCA: gastan muchísimo uso de golpe (orden del usuario, 2026-12-05). Trabajar siempre yo solo, con Grep y leyendo el trozo exacto. Lore: buscar en `docs/lore/indice.md`; para ESCRIBIR diálogos/historia leer el archivo concreto.
+- Encargos de código grandes: darle al usuario el PROMPT listo para pegar en una sesión NUEVA de Sonnet.
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
 
 ## Notas (`docs/`, leer SOLO la que toque)

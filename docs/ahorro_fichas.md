@@ -7,7 +7,7 @@
 4. **Las notas `docs/` son muy grandes y de líneas larguísimas:** 372 KB en total (~100.000 fichas). `arte.md` 67 KB, `progresion.md` 63 KB, `combate.md` 59 KB, `equipo.md` 57 KB. Sus líneas miden ~700 caracteres de media, así que leer «un trozo» es leer muchísimo. Además, la regla de apuntar «antes: …; cambiado el …» hace que crezcan sin parar: hay 495 fechas dentro de las notas y en `progresion.md` 35 de sus 90 líneas hablan de cómo era antes. Ese historial ya lo guarda git; no hace falta repetirlo en las notas.
 5. **`CLAUDE.md` pesa 19,5 KB (~5.500 fichas) y se manda en CADA mensaje.** Mucho de lo que dice está repetido en `docs/` y en las notas de memoria.
 6. **El simulador copia a mano los números del juego.** Cada cambio de números se hace dos veces (juego + simulador) y luego se comprueba. Pero `tools/equilibrio/juego.js` YA sabe cargar el `game.js` real: el simulador podría leer las tablas directamente del juego y desaparecería casi todo ese trabajo doble.
-7. **Ayudantes en cadena.** Cada ayudante (lector, programador) empieza de cero y vuelve a leer `CLAUDE.md` y los archivos. Para tareas pequeñas, la cadena lector → Claude → programador puede gastar MÁS que hacerlo todo en una sola sesión corta de Sonnet.
+7. **Ayudantes (subagentes).** Cada uno empieza de cero y vuelve a leer todo; lanzar 4 a la vez gastó del 12 % al 24 % del uso en un instante. DECISIÓN DEL USUARIO (2026-12-05): se eliminan los ayudantes, no se usan nunca (carpeta `.claude/agents` borrada).
 8. **Capturas de pantalla:** cada imagen cuesta bastante. Solo cuando de verdad haga falta verla.
 
 ## Plan (por orden de ahorro / riesgo)
@@ -15,7 +15,7 @@
 - [x] B. HECHO el 2026-12-05: `CLAUDE.md` de 19,5 KB a ~6 KB; el texto completo de las reglas pasó a `docs/reglas.md`.
 - [x] C. HECHO el 2026-12-05: `VERNOTES` y `TUTS` (textos de ayuda) pasaron a `src/textos.js` (una entrada por línea, cargado antes de `game.js`). Las notas de versión se añaden ahora en ese archivo.
 - [x] D. HECHO el 2026-12-05: el simulador lee tablas y números del juego real (`tools/equilibrio/datos.js`); solo se copian fórmulas. `comprobar.js` dice OK.
-- [ ] E. Reordenar `docs/`: archivos pequeños de un solo tema, líneas cortas, y quitar el historial «antes: …» (lo guarda git). Cambiar la regla de `CLAUDE.md`: apuntar solo cómo está AHORA.
+- [ ] E. (PENDIENTE, hacerlo yo solo, sin ayudantes, un archivo por sesión) Reordenar `docs/`: archivos pequeños de un solo tema, líneas cortas, y quitar el historial «antes: …» (lo guarda git). Cambiar la regla de `CLAUDE.md`: apuntar solo cómo está AHORA.
 - [ ] F. (Más adelante, más riesgo) Partir `game.js` en varios archivos por tema (combate, equipo, interfaz, datos…).
 
 ## Estado del código (resumen)
