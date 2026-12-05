@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="assets/img/icono_64.png">
 <link rel="apple-touch-icon" href="assets/img/icono_180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=365">
+<link rel="stylesheet" href="style.css?v=366">
 </head>
 <body>
 <div id="splash" aria-label="Sombra de Ángel: Réquiem"><img src="assets/img/logo_sombra_requiem.webp" alt="Sombra de Ángel: Réquiem"><p id="splt">Toca para empezar</p><div id="splm" hidden></div><button id="splv" class="splv"></button><div id="spla" hidden><div class="win"><h2>Acceso anticipado (alfa)</h2><p><b id="splvn"></b>: el juego está en pruebas y se le van añadiendo mejoras casi a diario. Algunas cosas pueden cambiar o fallar.</p><p class="dim">Tu partida se guarda en este dispositivo. Para no perderla ni perder el avance si cambias de móvil, entra con tu cuenta en Más → Partida (guardado en la nube) o copia el código de vez en cuando.</p><button class="btn" id="splok">Entendido</button></div></div></div>
@@ -59,7 +59,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <span><img class="ic" src="assets/img/ic_gold.webp" alt="" title="Oro"> <b id="gil" title="Oro"></b></span>
   <span><img class="ic" src="assets/img/ic_crystal.webp" alt="" title="Cristales"> <b id="cry" title="Cristales"></b></span>
   <span><img class="ic" src="assets/img/ic_book.webp" alt="" title="Colección"> <b id="cc" title="Colección"></b></span>
-  <span id="onl" hidden title="Juegos abiertos ahora mismo">👥 <b id="onln"></b></span>
+  <span id="onl" hidden title="Juegos abiertos ahora mismo"><img class="ic" src="assets/img/ic_online.webp" alt=""> <b id="onln"></b></span>
  </div>
  <div class="tabs" role="tablist" id="tabs">
   <button class="tab" role="tab" data-p="battle" aria-selected="true" aria-label="Batalla"><span class="ti">⚔️</span><span class="tl">Batalla</span></button>
@@ -263,7 +263,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
  <div class="log" id="log"></div>
 </div>
 <div id="chw" hidden>
- <button class="chwb" id="chwb" aria-label="Abrir el chat" data-cw="tog">💬<i id="chwu" hidden></i></button>
+ <button class="chwb" id="chwb" aria-label="Abrir el chat" data-cw="tog"><img class="ic" src="assets/img/ic_chat.webp" alt=""><i id="chwu" hidden></i></button>
  <div class="chwp" id="chwp" hidden>
   <div class="chwh"><b>💬 Chat</b><span><button class="btn" data-cw="big" aria-label="Abrir el chat grande">⤢</button> <button class="btn" data-cw="tog" aria-label="Cerrar el chat">✕</button></span></div>
   <div id="cwn" class="dim"></div>
@@ -271,8 +271,8 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <div class="sumrow" id="cwf" hidden><input id="cwi" maxlength="200" placeholder="Escribe…" autocomplete="off"><button class="btn" data-ch="sendw">Enviar</button></div>
  </div>
 </div>
-<script src="sprites.js?v=325"></script>
+<script src="sprites.js?v=326"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="game.js?v=475"></script>
+<script src="game.js?v=476"></script>
 </body>
 </html>
