@@ -5,7 +5,7 @@ Genera src/assets/img/<nombre>_i0..3.png (reposo) y <nombre>_a0..3.png (ataque),
 abajo (para que no salten) y paleta comun (no parpadean los colores). --alto = alto en pixeles de dibujo del reposo
 (cuanto menor, mas gordos se ven los pixeles). Escribe en la salida el ancho/alto del lienzo para sprites.js.
 --ancla ojo = para voladores (alinea por el ojo rojo, no por los pies); --ojos 1 = repinta los ojos rojos tras reducir (se apagan); --atk-de-reposo K=J = sustituye el dibujo K del ataque por el J del reposo.
---ancla trasera = alinea por las patas traseras (animal que se alza); --unir 1 = pega los trozos pequenos (lineas de velocidad) al dibujo mas cercano; --huecos 1 = borra el blanco encerrado (hueco entre ala y cola).
+--rellenar N = pinta de nuevo los agujeros encerrados de hasta N px (usado con ropa blanca: 40); --sin-halo 1 = NO quita el borde claro (≥170) de la silueta (ropa blanca: se comía trozos de la ropa pegados al borde); --umbral N = brillo mínimo (por defecto 225) para contar como FONDO BLANCO; con ropa blanca subirlo (245) para que el relleno no se cuele por las partes claras de la ropa; --sin-limpiar 1 = NO pasa `clean()` (ropa BLANCA: borraba las manchas claras de la ropa como si fueran motas del fondo; recluta musaäshi); --ancla trasera = alinea por las patas traseras (animal que se alza); --unir 1 = pega los trozos pequenos (lineas de velocidad) al dibujo mas cercano; --huecos 1 = borra el blanco encerrado (hueco entre ala y cola).
 --cuerpo-reposo 1 = alinea el reposo por el centro del cuerpo y no por los pies (si el cuerpo se balancea de lado a lado entre dibujos); 2 = también los de ataque.
 Revisar SIEMPRE el resultado sobre fondo azul y oscuro. Imagen cambiada = nombre nuevo (cache de moviles)."""
 import sys,os
@@ -28,8 +28,9 @@ def frames_alfa(im):
 def frames(path,minpx=300):
     im0=Image.open(path)
     if im0.mode=='RGBA' and (np.array(im0)[:,:,3]==0).mean()>.2:return frames_alfa(im0)
-    rgb=np.array(Image.open(path).convert('RGB'));a=rgb.astype(int);fg=background(rgb)
-    edge=fg&~er(fg);fg&=~(edge&(a.min(axis=2)>=170))
+    rgb=np.array(Image.open(path).convert('RGB'));a=rgb.astype(int);fg=background(rgb,UMBRAL)
+    edge=fg&~er(fg)
+    if not SINHALO:fg&=~(edge&(a.min(axis=2)>=170))
     lab,cs=comps(fg);keep=[i+1 for i,p in enumerate(cs) if len(p)>=minpx];out=[]
     if UNIR:   # --unir 1: los trozos pequenos (lineas de velocidad, chispas) se pegan al dibujo grande mas cercano en vez de contar como dibujos
         keep=[i+1 for i,p in enumerate(cs) if len(p)>=UNIR_MIN];bb={}
@@ -43,7 +44,7 @@ def frames(path,minpx=300):
             if dist(bb[n])<150:lab[q[:,0],q[:,1]]=n
     for n in keep:
         ys,xs=np.where(lab==n);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
-        r=np.dstack([rgb[y0:y1,x0:x1],((lab[y0:y1,x0:x1]==n)*255).astype(np.uint8)]);r=clean(r)
+        r=np.dstack([rgb[y0:y1,x0:x1],((lab[y0:y1,x0:x1]==n)*255).astype(np.uint8)]);r=r if SINLIMP else clean(r)
         if HUECOS:   # --huecos 1: el blanco ENCERRADO (hueco entre ala y cola) no lo quita el relleno desde fuera: se borra aqui
             w=(r[:,:,:3].min(axis=2)>=185)&(r[:,:,3]>0);l2,c2=comps(w)
             hole=np.zeros(w.shape,bool)
@@ -53,14 +54,19 @@ def frames(path,minpx=300):
             ring=~er(~hole)&~hole&(r[:,:,:3].min(axis=2)>=130)&(r[:,:,3]>0)   # borde grisaceo del hueco (pegado a el y claro)
             ring2=~er(~(hole|ring))&~(hole|ring)&(r[:,:,:3].min(axis=2)>=150)&(r[:,:,3]>0)
             r[hole|ring|ring2,3]=0
+        if RELLENAR:   # --rellenar N: agujeros ENCERRADOS de hasta N px (manchas claras de ropa blanca que el recorte comio) se vuelven a pintar
+            al=r[:,:,3]>0;lh,ch=comps(~al,conn8=False)
+            for pl in ch:
+                if len(pl)<=RELLENAR and not any((yy in(0,al.shape[0]-1) or xx in(0,al.shape[1]-1)) for yy,xx in pl):
+                    for yy,xx in pl:r[yy,xx,3]=255
         out.append((x0,r))
     return [r for _,r in sorted(out,key=lambda t:t[0])]
-UNIR=HUECOS=False;UNIR_MIN=2500
+UNIR=HUECOS=SINLIMP=False;UNIR_MIN=2500;UMBRAL=225;SINHALO=False;RELLENAR=0
 def main():
-    global UNIR,HUECOS
+    global UNIR,HUECOS,SINLIMP,UMBRAL,SINHALO,RELLENAR
     nombre,fi,fa=sys.argv[1:4];opt=dict(zip(sys.argv[4::2],sys.argv[5::2]))
     H=float(opt.get('--alto',82));flip=opt.get('--flip-ataque','0')=='1';nc=int(opt.get('--colores',32))
-    UNIR=opt.get('--unir','0')=='1';HUECOS=opt.get('--huecos','0')=='1'
+    UNIR=opt.get('--unir','0')=='1';HUECOS=opt.get('--huecos','0')=='1';SINLIMP=opt.get('--sin-limpiar','0')=='1';UMBRAL=int(opt.get('--umbral','225'));SINHALO=opt.get('--sin-halo','0')=='1';RELLENAR=int(opt.get('--rellenar','0'))
     I=frames(fi);A=frames(fa)
     if flip:A=[np.ascontiguousarray(r[:,::-1]) for r in A]
     print('reposo',len(I),'ataque',len(A),[r.shape[:2] for r in I],[r.shape[:2] for r in A])
