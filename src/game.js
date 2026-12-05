@@ -792,7 +792,7 @@ function arena(){
  if(n===3&&ids[0]===26)sl=[1,0,2]; /* el protagonista, en medio de los otros dos */
  var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:88,24:112,25:75},VL={26:1,24:25,25:4};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
  if(grp){ /* CON GRUPO de enemigos (2026-12-05): aliados casi pegados (solape <=8 % de su ancho visible) para dejar sitio a los enemigos; antes: hueco fijo GAP y sin esta regla, cambiado porque los enemigos se metían en los aliados */
-  var ww=[],tt=0,ps=8;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
+  var ww=[],tt=0,ps=6;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
   for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.9:1);
   f=Math.max(.6,Math.min(1,(R-8)/tt));
   for(k=n-1;k>=0;k--){var j=sl.indexOf(k),id=ids[j],sf=SC[k]*f,w=(VW[id]||88)*sf;
