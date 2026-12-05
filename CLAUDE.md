@@ -11,6 +11,7 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 
 ## Ahorro de fichas: ayudante lector (orden del usuario, 2026-12-05)
 - Para rastrear VARIOS archivos o leer mucho antes de tocar nada, usar POR MI CUENTA el ayudante `lector` (Haiku, solo lee; `.claude/agents/lector.md`) con la herramienta Agent, sin que el usuario lo pida. Para cambios y para leer el trozo exacto que se va a editar, leer yo directamente (Haiku puede resumir mal). LORE: para BUSCAR datos (nombres, qué zona/jefe/capítulo, quién es quién) mandar al `lector` a abrir `docs/lore/indice.md` y el archivo que toque; para ESCRIBIR diálogos, textos de jefes o historia, leer yo el archivo concreto (un resumen pierde el tono del libro). Opus/`opusplan` no hace falta: el usuario se queda con Sonnet.
+- PROGRAMAR con el ayudante `programador` (Sonnet; `.claude/agents/programador.md`, creado el 2026-12-05 por orden del usuario): cuando el diseño ya está aprobado, encargarle el código con un encargo detallado; yo diseño, reviso su informe y llevo a `main`. Pedirle pocas pruebas (2-3 etapas, sin capturas salvo que hagan falta).
 
 ## Dónde está el detalle (leer SOLO el que toque la tarea)
 Este archivo se lee en cada mensaje: mantenerlo CORTO. El detalle técnico vive en `docs/`:
