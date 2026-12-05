@@ -198,7 +198,7 @@ function trIntro(){var q=S.trSeen||(S.trSeen={}),t="",i,x,I,pv=EL.length>1&&!q.p
  o.innerHTML='<div class="win">'+(I?'<h2>'+I[0]+' '+I[1]+'</h2><p>'+I[2]+'</p><p class="dim">Cómo pararlo: '+I[3]+'</p>':'<h2>'+(ic("mark")||"📌")+' Marcar presa</h2>')+(pv?'<p>👆 Toca a un enemigo para marcarlo como <b>presa</b>: tus ataques irán a él hasta que caiga. Tócalo otra vez para quitarla.</p>':'')+'<p><button class="btn">¡Entendido!</button></p></div>';
  o.addEventListener("click",function(e){if(e.target.closest("button")){o.remove();tutPause=false;ST(trIntro,400)}});document.body.appendChild(o)}
 function TF(){return slotEl(TI)}
-var FMUL=[1,.9,.8]; /* profundidad de la diagonal: 2.º x0,9 y 3.º x0,8 */
+var FMUL=[1,.97,.94]; /* profundidad de la diagonal: 2.º x0,97 y 3.º x0,94 (antes x0,9 y x0,8: los de atrás se veían pequeñitos y feos; cambiado el 2026-12-05 a petición del usuario) */
 function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,b=W>=480?10:7,vis=[],i,p,q,w=[],o=[],T=0,R=W/2-12,g,x=[],f;
  for(i=0;i<EL.length;i++)if(i===0||EL[i].hp>0)vis.push(i);
  for(p=0;p<vis.length;p++){f=EL[vis[p]].f;q=f&&enSp(f.k,f.b);w[p]=(q?q.w*(q.m||1):100)*.135*b*FMUL[p];o[p]=p?o[p-1]+Math.max(w[p-1]*.55,w[p-1]-.65*w[p]):0;T=Math.max(T,o[p]+w[p])}
