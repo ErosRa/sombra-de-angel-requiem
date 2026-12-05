@@ -10,7 +10,7 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 - Explicar qué se ha hecho y por qué, y qué tiene que hacer él (si algo), paso a paso. Ante varias opciones, decir cuál recomiendas y qué significa cada una.
 
 ## Ahorro de fichas: ayudante lector (orden del usuario, 2026-12-05)
-- Para rastrear VARIOS archivos o leer mucho antes de tocar nada, usar POR MI CUENTA el ayudante `lector` (Haiku, solo lee; `.claude/agents/lector.md`) con la herramienta Agent, sin que el usuario lo pida. Para cambios y para leer el trozo exacto que se va a editar, leer yo directamente (Haiku puede resumir mal). Opus/`opusplan` no hace falta: el usuario se queda con Sonnet.
+- Para rastrear VARIOS archivos o leer mucho antes de tocar nada, usar POR MI CUENTA el ayudante `lector` (Haiku, solo lee; `.claude/agents/lector.md`) con la herramienta Agent, sin que el usuario lo pida. Para cambios y para leer el trozo exacto que se va a editar, leer yo directamente (Haiku puede resumir mal). LORE: para BUSCAR datos (nombres, qué zona/jefe/capítulo, quién es quién) mandar al `lector` a abrir `docs/lore/indice.md` y el archivo que toque; para ESCRIBIR diálogos, textos de jefes o historia, leer yo el archivo concreto (un resumen pierde el tono del libro). Opus/`opusplan` no hace falta: el usuario se queda con Sonnet.
 
 ## Dónde está el detalle (leer SOLO el que toque la tarea)
 Este archivo se lee en cada mensaje: mantenerlo CORTO. El detalle técnico vive en `docs/`:
