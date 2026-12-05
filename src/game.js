@@ -85,7 +85,7 @@ function enemyImg(k,bs){
 }
 var foeKey="";
 function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":null}
-function reach(){var f=$("foe"),im=f&&f.firstChild,s=im&&im.dataset&&im.dataset.sp?EN[im.dataset.sp]:null;return s&&s.r?s.r*($("arena").clientWidth>=480?10:7)/7:0}
+function reach(){var f=TF(),im=f&&f.firstChild,s=im&&im.dataset&&im.dataset.sp?EN[im.dataset.sp]:null;return s&&s.r?s.r*($("arena").clientWidth>=480?10:7)/7:0}
 function enSp(k,b){var n=enKey(k,b);return n?EN[n]:null}
 Object.keys(EN).forEach(function(n){[].concat(EN[n].i,EN[n].a).forEach(function(u){new Image().src=u})});
 var ESEQ=[0,1,2,3,2,1];
@@ -120,11 +120,14 @@ function zoneStart(z){var a=1,i;for(i=0;i<z;i++)a+=ZN[i].len;return a}
 var $=function(i){return document.getElementById(i)};
 var S,tHP,dirty=true,lastRes=[];
 /* ENEMIGOS DEL COMBATE (2026-12-05, fase A del combate con varios enemigos; ver docs/pendientes.md nº 26): cada enemigo es un objeto con su vida y sus estados (`hp`, sangrados `FB`, veneno `FP`, hielo `ICE`, defensa rota `BRK`, ulti `ult`, caídas `slam`). De momento hay UNO solo (`EL[0]`); `TE()` es «el enemigo objetivo actual». Antes eran variables sueltas: eHP, FB, FP, ICE, BRK, eUlt y eSlam. */
-function newE(f){return{f:f,hp:0,FB:[],FP:0,ICE:0,BRK:0,ult:false,slam:0}}var EL=[newE()],TI=0,DEVG=[];function TE(){return EL[TI]||EL[0]}
+function newE(f){return{f:f,tg:0,hp:0,FB:[],FP:0,ICE:0,BRK:0,ult:false,slam:0}}var EL=[newE()],TI=0,DEVG=[];function TE(){return EL[TI]||EL[0]}
 /* VARIOS ENEMIGOS (fase B, 2026-12-05): `EL` = lista de enemigos (máx. 3); el [0] es el que ataca y se dibuja en #foe, el resto en #foe1/#foe2 (`slotEl`). `TI` = índice del enemigo OBJETIVO (`TE()`): los ataques básicos lo eligen solos (`autoT`: el de menos vida) y las habilidades de un objetivo lo piden (`CQ[id].et`). Con un solo enemigo todo funciona igual que antes (`curFoe()` sigue saliendo de la etapa). `DEVG` = enemigos extra de PRUEBA (botón de Pruebas). */
 function grpOn(){return EL.length>1}
 function foeList(){return INC?[INC.f]:[foeOf(S.stage)].concat(DEVG.map(function(n){return foeOf(n)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}
+function SH(){return 1/EL.length} /* parte del premio de la etapa que da cada enemigo de un grupo (oro, experiencia y probabilidad de botín; provisional hasta la fase E: equilibrio) */
+var GRG=0;
+function foeLoot(){var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;dropItems(false);dropFx();giveXp(SH());if(!hdn()){var p=C(TF());mk("fxp","+"+fmt(rg)+" oro",{x:p.x,y:Math.max(55,p.y-60)},"#ffd86b",900)}}
 function liveE(){return EL.filter(function(e){return e.hp>0})}
 function autoT(){var best=-1,i;for(i=0;i<EL.length;i++)if(EL[i].hp>0&&(best<0||EL[i].hp<EL[best].hp))best=i;TI=best<0?0:best}
 function TF(){return slotEl(TI)}
@@ -175,7 +178,7 @@ function team(){return S.team.filter(function(i){return S.own[i]})}
 function tstats(){var a=0,h=0,rg=0;team().forEach(function(i){var s=st(i);a+=s.atk*bm(i);h+=s.hp;if(s.heal)rg+=s.hp*.02});return{atk:a,hp:h,rg:rg}}
 var VAL_ON=false; /* Valerius como enemigo/rival: desactivado (se reactivará más adelante como jefe final) */
 var INC=null; /* incursión en curso (null = juego normal); ver «INCURSIONES» más abajo */
-function curFoe(){return INC?INC.f:foeOf(S.stage)}
+function curFoe(){return INC?INC.f:(grpOn()&&TE().f)||foeOf(S.stage)} /* con varios enemigos: el de TI (objetivo en turno de aliado, atacante en turno enemigo) */
 function val(){return !INC&&VAL_ON&&S.stage%15===5}function boss(){return INC?!!INC.f.b:(bossAt(S.stage)||val())}
 /* JEFE Y PUNTO DE CONTROL DE LA ETAPA 35 (2026-12-02, idea del usuario): el Murciélago alfa. Además de los jefes de cada 10 etapas, la 35 es jefe y punto de control, para poder dejar farmeando (AFK y x2) el Acero del Clan en el Clan sin esperar al jefe 40. `bossAt(n)` = ¿hay jefe?; `cpAt(n)` = ¿la etapa da punto de control? (5, 35 y cada 10). */
 function bossAt(n){return n%10===0||n===35}
@@ -195,7 +198,7 @@ var EARLY={2:1.25,3:1.5,4:1.6,5:1.55,6:1.25,7:1.1,8:1.1}; /* 2026-12-02 (estudio
 function eAtkOf(f){return EHIT*lvM(f.lv)*(f.xa?1:EARLY[f.lv]||1)*Math.min(1,(f.lv+4)/19)*(f.v?.95:f.b?1.1*(BATKN[f.n]||1):NATK)*(1+.5*Math.min(1,Math.max(0,(f.lv-10)/20)))/3*lateK(f,MIDA,LATEA)*clanK(f)*(f.xa||1)}
 /* ORO POR VICTORIA (2026-12-01, pedido del usuario): 8 × 1,08 por etapa; los jefes dan ×8 SOLO la primera vez que se vencen (`S.stage>S.best`); repetidos dan lo normal de su etapa (así no compensa farmear jefes). Antes: 8 × 1,15 por etapa (se duplicaba cada 5 etapas) y ×8 siempre; cambiado porque a partir de la etapa 30 sobraba oro (el jefe de la 30 repetido daba >1 millón por hora) y vender materiales era calderilla. */
 function rew(){return Math.ceil(10*Math.pow(1.08,S.stage-1)*(boss()&&S.stage>S.best?8:1))}
-function spawn(){if(lose){STC(loseT);lose=0;vHide()}if(vict){STC(victT);vict=0;vHide()}TI=0;EL=foeList().map(newE);EL.forEach(function(e){e.hp=eMaxE(e)});RFL={};PROV=0;PVA=false;REVU=false;gen++;busy=false;TGE=0;tutCritEnd();team().forEach(function(id){TGA[id]=Math.random()*.35});var f=$("foe");if(f)f.style.visibility="";wandRoll();rumor();bestiaIntro()}
+function spawn(){if(lose){STC(loseT);lose=0;vHide()}if(vict){STC(victT);vict=0;vHide()}TI=0;GRG=0;EL=foeList().map(newE);EL.forEach(function(e,i){e.hp=eMaxE(e);e.tg=i?.15+Math.random()*.3:0});RFL={};PROV=0;PVA=false;REVU=false;gen++;busy=false;TGE=0;tutCritEnd();team().forEach(function(id){TGA[id]=Math.random()*.35});var f=$("foe");if(f)f.style.visibility="";wandRoll();rumor();bestiaIntro()}
 function pick(w){var r=Math.random()*w.reduce(function(a,b){return a+b},0);for(var i=0;i<w.length;i++){r-=w[i];if(r<0)return i}return 0}
 function pull(prem){
  var pool=[];CH.forEach(function(c,i){if(i!==26)pool.push(i)});
@@ -1215,12 +1218,13 @@ function allyEls(){return [].slice.call($("allies").children)}
 function elOf(id){return allyEls().filter(function(x){return +x.dataset.id===id})[0]}
 function turnTime(id){return 300/st(id).vel}
 function eTime(){return 300/foeVel()}
+function eTimeE(e){return 300/foeVelOf(grpOn()&&e.f?e.f:curFoe())}
 function hdn(){return $("p-battle").hidden}
 function initHP(){team().forEach(function(id){var m=mhp(id);if(AH[id]===undefined||AH[id]>m)AH[id]=m;if(YB[id]===undefined)YB[id]=.35;if(TGA[id]===undefined)TGA[id]=Math.random()*.35})}
 function fitTeam(){initHP()}
 var LD=[];
 function dropFx(){
- if(hdn()||!LD.length)return;var f=$("foe"),n=LD.length,p=C(f),w=$("arena").clientWidth;
+ if(hdn()||!LD.length)return;var f=TF(),n=LD.length,p=C(f),w=$("arena").clientWidth;
  LD.forEach(function(ic,i){ST(function(){var x=Math.min(Math.max(p.x+(i-(n-1)/2)*56,30),w-30);mk("drp",ic+" +1",{x:x,y:Math.max(70,p.y-30)},null,1600)},200+i*260)});
 }
 /* AVISO DISCRETO EN LA ARENA (2026-12-01, pedido del usuario): cartelito arriba, como el de «se oyen ruidos más atrás» de Orin (`.rum`), que sale unos 5 s y se va solo; si hay varios, salen uno detrás de otro. No sale con el combate oculto (AFK). */
@@ -1230,20 +1234,20 @@ function noteNext(){var n=NOTEQ.shift(),a=$("arena");if(!n||!a||hdn()){NOTEQ=[];
 function itGot(k,r){S.items[k]=(S.items[k]||0)+1;r.push(k);var o=itDay();o.g[k]=(o.g[k]||0)+1;if(o.g[k]>=ITLIM[k][0]){log("Has llegado al límite diario de botín de "+ITEMS[k].n+" ("+ITLIM[k][0]+"). Se renueva a medianoche.");arenaNote("Límite diario de «"+ITEMS[k].n+"» alcanzado: no caerá más hasta medianoche.","lim")}}
 function dropItems(first){
  var r=[],b=boss(),nm=[];LD=[];
- DROPS.forEach(function(d){if(Math.random()<d[1]*(b?3:1)&&itDropLeft(d[0])>0)itGot(d[0],r)});
+ DROPS.forEach(function(d){if(Math.random()<d[1]*(b?3:1)*SH()&&itDropLeft(d[0])>0)itGot(d[0],r)});
  if(b&&!r.length&&itDropLeft("ultra")>0)itGot("ultra",r)
  r.forEach(function(k){nm.push(ITEMS[k].n);LD.push(ITEMS[k].i)});
- matDrops(foeOf(S.stage)).forEach(function(d){if((first&&d[0]==="piedra_mejora")||Math.random()<d[1]){S.mats[d[0]]=(S.mats[d[0]]||0)+1;nm.push(MAT[d[0]][1]+" "+MAT[d[0]][0]);LD.push(MAT[d[0]][1])}});
+ matDrops(curFoe()).forEach(function(d){if((first&&d[0]==="piedra_mejora")||Math.random()<d[1]*SH()){S.mats[d[0]]=(S.mats[d[0]]||0)+1;nm.push(MAT[d[0]][1]+" "+MAT[d[0]][0]);LD.push(MAT[d[0]][1])}});
  pzDrops(b).forEach(function(id){S.bag.push(rollPiece(id,RLV[EQ[id][3]][0]));nm.push(EQ[id][2]+" "+EQ[id][0]);LD.push(EQ[id][2]);invKey=""});
  if(nm.length&&!S.unl.bag){S.unl.bag=1;S.tutBag=2;dirty=true;guide("bag")}
  return nm.join(", ");
 }
 function win(){if(vict)return;if(INC)return incWin();evt("win");fightClear();
- var rg=rew(),rc=0;S.gil+=rg;S.kills++;S.chW=(S.chW||0)+1;
+ var rg=Math.ceil(rew()*SH()),rc=0;S.gil+=rg;rg+=GRG;GRG=0; /* el cartel enseña el oro de todo el grupo */S.kills++;S.chW=(S.chW||0)+1;
  var nw=S.stage>S.best;
  if(val()){dirty=true;if(nw){log("¡Valerius derrotado! Recibes 3 cristales.");S.cry+=3;rc=3}else log("¡Valerius derrotado otra vez! Sin cristales: ya los recibiste.")}else if(boss()){if(nw){rc=2+Math.floor(S.stage/10);S.cry+=rc;log("¡Guardián derrotado! Recibes cristales.")}else log("¡Guardián derrotado otra vez! Sin cristales: ya los recibiste.")}
  S.best=Math.max(S.best,S.stage);qCount(1);petKill(1);
- var dr=dropItems(nw&&boss());dropFx();giveXp();
+ var dr=dropItems(nw&&boss());dropFx();giveXp(SH());
  var cpn=nw&&cpAt(S.stage),dur=cpn?4200:1800;
  vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);victT=ST(cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+(S.stage+1)+".");
 }
@@ -1355,9 +1359,10 @@ function step(dt){
  /* BARRAS SIN PAUSA (2026-12-01, opción elegida por el usuario): las barras de turno siguen llenándose mientras otro actúa; solo no sube la de quien está actuando (ACTOR: id del aliado o "e" = enemigo). Antes se paraban todas durante cada animación. */
  var bi=null,bv=.9999;
  ids.forEach(function(id){if(!alive(id)||(busy&&ACTOR===id))return;TGA[id]=(TGA[id]||0)+dt/turnTime(id);if(TGA[id]>bv){bv=TGA[id];bi=id}});
- if(!(busy&&ACTOR==="e"))TGE+=dt/eTime()*(EL[0].ICE>0?ICEM:1);
+ if(!(busy&&ACTOR==="e"))EL.forEach(function(e){if(e.hp>0)e.tg+=dt/eTimeE(e)*(e.ICE>0?ICEM:1)}); /* cada enemigo tiene su barra de turno y su velocidad */
  if(busy)return;
- if(TGE>bv){enemyTurn();return}
+ var ei=-1,ev=bv;EL.forEach(function(e,i){if(e.hp>0&&e.tg>ev){ev=e.tg;ei=i}});
+ if(ei>-1){enemyTurn(ei);return}
  if(bi!==null)allyTurn(bi);
 }
 function applyFoeSkill(k,base){
@@ -1366,7 +1371,7 @@ function applyFoeSkill(k,base){
  else if(k==="venom"){TE().FP=5;if(p)mk("fxp","☠ Veneno",{x:p.x,y:p.y-70},"#7be08a",1000)}
 }
 function foeDots(){
- var fo=$("foe"),p=!hdn()&&fo?C(fo):null,f=curFoe(),tot=0,v=0;
+ var fo=TF(),p=!hdn()&&fo?C(fo):null,f=curFoe(),tot=0,v=0;
  TE().FB.forEach(function(b){tot+=b.d;b.t--});TE().FB=TE().FB.filter(function(b){return b.t>0});
  var pt=1+petBonus().t;tot*=pt;
  if(TE().FP>0){v=eMax()*.03*((f.b||f.v)?.5:1)*pt;TE().FP--}
@@ -1379,7 +1384,7 @@ function foeDots(){
 function dealFoe(d){TE().hp-=d;if(TE().hp<=0&&!vict)foeDown()}
 /* Cae un enemigo: si quedan más, su dibujo se desvanece, pasa al final de la lista (el siguiente vivo se convierte en el que ataca, `EL[0]`) y se elige nuevo objetivo; si era el último, victoria. */
 function foeDown(){var d=TE();if(!liveE().some(function(e){return e!==d&&e.hp>0})){win();return}
- var el=TF();if(el&&!hdn()){var gh=el.cloneNode(true);gh.removeAttribute("id");gh.className=el.className+" ghost";gh.style.pointerEvents="none";el.parentNode.insertBefore(gh,el);A(gh,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(8px) scale(.85)"}],520,{fill:"forwards"});ST(function(){gh.remove()},560)}
+ foeLoot();var el=TF();if(el&&!hdn()){var gh=el.cloneNode(true);gh.removeAttribute("id");gh.className=el.className+" ghost";gh.style.pointerEvents="none";el.parentNode.insertBefore(gh,el);A(gh,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(8px) scale(.85)"}],520,{fill:"forwards"});ST(function(){gh.remove()},560)}
  EL.splice(EL.indexOf(d),1);EL.push(d);autoT();render()}
 function hitFoe(d,kind,col,par,main){
  var w=CR.win,crit=false;
@@ -1739,12 +1744,12 @@ function howlFx(foe,esp,g){var wi=foe.firstChild,ms=esp.howl,i;wi.dataset.atk=1;
  function mouth(){var ir=wi.getBoundingClientRect(),ar=$("arena").getBoundingClientRect(),kk=(ar.width/$("arena").offsetWidth)||1;return{x:(ir.left-ar.left+esp.hx*ir.width/esp.w)/kk,y:(ir.top-ar.top+esp.hy*ir.height/esp.h)/kk}}
  for(i=0;i<3;i++)ST(function(){if(g!==gen)return;var m=mouth();mk("ring","",m,esp.howlc||"#b27aff",640);mk("ring","",m,"#ff6a8a",460)},120+i*230);
  ST(function(){if(g!==gen)return;var c=C(foe);skAura(c.x,c.y,230,150,esp.howlc||"#b27aff",ms-100,.7);A($("arena"),[{translate:"0 0"},{translate:"-3px 1px"},{translate:"3px -1px"},{translate:"-3px 0"},{translate:"2px 1px"},{translate:"0 0"}],560,{easing:"linear"});buzz([25,25,25])},100)}
-function enemyTurn(){
- TGE=0;if(foeDots())return;
- if(TE().BRK>0)TE().BRK--;PVA=PROV>0&&alive(25)&&team().indexOf(25)>-1;if(PVA){PROV--;if(!hdn()){var pf=C($("foe"));mk("fxp","❗ ¡Provocado!",{x:pf.x,y:Math.max(55,pf.y-85)},"#ff5a4a",900)}} /* Provocar: este turno va contra Lyra */
+function enemyTurn(ei){
+ ei=ei||0;EL[ei].tg=0;TI=ei;if(foeDots())return;
+ if(TE().BRK>0)TE().BRK--;PVA=PROV>0&&alive(25)&&team().indexOf(25)>-1;if(PVA){PROV--;if(!hdn()){var pf=C(slotEl(ei));mk("fxp","❗ ¡Provocado!",{x:pf.x,y:Math.max(55,pf.y-85)},"#ff5a4a",900)}} /* Provocar: este turno va contra Lyra */
  var al=allyEls().filter(function(x){return alive(+x.dataset.id)});
  if(!al.length){wipe();return}
- TI=0;busy=true;ACTOR="e";var g=gen,foe=$("foe");spdUpd();
+ busy=true;ACTOR="e";var g=gen,foe=slotEl(ei);spdUpd();
  function done(){if(g===gen){busy=false;PVA=false;spdUpd()}}
  var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||al[Math.floor(Math.random()*al.length)],vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid));
  if(hdn()){dealAlly(vid,d,true);maybePoison(vid);rflDown();done();return}
@@ -1837,7 +1842,7 @@ function addXp(id,x,quiet){
  if(lv>=mx)o.xp=0;
 }
 function xpFor(id,Le,mult){var d=Le-(S.own[id].lv||1);return xpWin(Le)*mult*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d))}
-function giveXp(k,quiet){var f=foeOf(S.stage),m=(f.b||f.v)?3:1;team().forEach(function(id){var t=0,i;for(i=0;i<(k||1);i++)t+=xpFor(id,f.lv,m);addXp(id,Math.round(t),quiet)});petXp(f,m,k||1)}
+function giveXp(k,quiet){var f=curFoe(),m=(f.b||f.v)?3:1;team().forEach(function(id){var t=xpFor(id,f.lv,m)*(k||1);addXp(id,Math.round(t),quiet)});petXp(f,m,k||1)}
 /* TUTORIAL GUIADO DE CURAR CON UN OBJETO (2026-12-04, pedido del usuario): cuando ya se vio el tutorial de la carta Y el del crítico (y no hay ventanas abiertas), el protagonista recibe un golpe (se le deja a ~35 % de vida), se le asegura 1 poción y el combate se PARA hasta que el jugador haga todo el camino tocando: su carta → «Objeto» → Poción → él mismo (cada paso se resalta con `.tuth` y el cartel `#tutc` lo explica). Al elegir el objetivo se reanuda el combate y, cuando se gasta la poción, queda hecho (`S.tutHeal`=2). Si el protagonista cae o se gana el combate antes de usarla, se cancela y vuelve a empezar en el siguiente combate. HTUT: 0 = inactivo, 1 = guiando (no se guarda). Solo para partidas nuevas (`load()` lo da por hecho si ya hay etapa superada). Repetible desde Más → Tutoriales. */
 var HTUT=0,HTUTN=0,HTT=0,HMODE="h",HUSED=0,HID=26,HUM=0,HLK="",HUKP=0; /* HMODE: "h" = curar con poción (protagonista), "s" = lanzar la habilidad del PRIMER COMPAÑERO (HID = su id; 2026-12-04, mismo motor). HUM = invocación forzada en curso. Estados guardados: `S.tutHeal` 0/2, `S.tutCs` 0/2 (habilidad del compañero), `S.tutSk` 0/1/3 (desbloquear la de Kuro en el árbol; guía en `tapHint`) */
 function healClear(){[].forEach.call(document.querySelectorAll(".tuth.ht"),function(e){e.classList.remove("tuth","ht")})}
@@ -2106,7 +2111,7 @@ Object.keys(EQ).forEach(function(k){var e=EQ[k],r=RLV[e[3]];e[4]=!e[5]&&CRAFTED[
 var PZD={0:[[1,.003],[2,.0006]],1:[[1,.003],[2,.0006],[3,.0005]]},PZB=5,PZN=0,PZT=[["arma","Katana","🗡️","f"],["baston","Bastón","⚕️","m"],["casco","Casco","🪖","m"],["peto","Peto","🥋","m"],["piernas","Pantalones","👖","mp"],["botas","Botas","🥾","fp"],["guantes","Guantes","🧤","mp"],["anillo","Anillo","💍","m"],["colgante","Colgante","📿","m"],["pendientes","Pendientes","✨","mp"]],PZA={1:"reforzad",2:"templad"};
 [1,2,3].forEach(function(r){PZT.forEach(function(t){var g=t[3],ad=r===3?"excelente"+(g.length>1?"s":""):PZA[r]+(g==="f"?"a":g==="m"?"o":g==="fp"?"as":"os");EQ[(t[0]==="baston"?"baston_dr"+r:"dr"+r+"_"+t[0])]=[t[1]+" "+ad,t[0]==="baston"?"arma":t[0],t[2],r,RLV[r][0],2]})});
 function pzId(r){var t=PZT[Math.floor(Math.random()*PZT.length)][0];return t==="baston"?"baston_dr"+r:"dr"+r+"_"+t}
-function pzDrops(b){var o=[];if(!S.unl.eqp)return o;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){if(Math.random()<d[1]*(b?PZB:1))o.push(pzId(d[0]))});return o}
+function pzDrops(b){var o=[];if(!S.unl.eqp)return o;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){if(Math.random()<d[1]*(b?PZB:1)*SH())o.push(pzId(d[0]))});return o}
 function pzBulk(k,b){if(!S.unl.eqp)return 0;var n=0;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){var p=d[1]*(b?PZB:1),c=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)c++}else c=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));for(i=0;i<c;i++){S.bag.push(rollPiece(pzId(d[0]),RLV[d[0]][0]));n++}});PZN+=n;return n}
 /* Qué enemigo corresponde a cada mascota para mostrar su botín (solo se enseña cuando la mascota está desbloqueada). AL AÑADIR UNA MASCOTA NUEVA: añadir aquí su [tipo, k] (n = normal, b = jefe). */
 var PETDROP={lobo:["n",2],jabali:["n",6],alfa:["b",3],murcielago:["n",1],serpiente:["n",7],jabali_alfa:["b",5],bestia:["b",4],arana:["n",8],oso:["n",9],murcielago_alfa:["b",6],limo:["n",0],recluta:["n",10]};
@@ -2660,7 +2665,7 @@ function updParty(){
  allyEls().forEach(function(x){var k=!alive(+x.dataset.id),was=x._k;x._k=k;x.classList.toggle("ko",k);if(k&&was===false)koFall(x)});
  if(cmdFor!==null&&(!alive(cmdFor)||CQ[cmdFor]))closeCmd();
 if(cmdFor!==null)updStrip();
- $("etg").style.width=Math.min(100,TGE*100)+"%";
+ $("etg").style.width=Math.min(100,EL[0].tg*100)+"%";
  $("auto").innerHTML=autoOk()?"Auto habilidades: "+(S.auto?"SÍ":"NO"):LKI("Auto habilidades ");
  var bl=team().filter(function(i){return BF[i]>0}).map(function(i){return CH[i][0]+" "+BF[i]}).join(", ");bl=bl?"Bendición celestial +30% ataque (turnos: "+bl+")":"";
  var ps=team().filter(function(i){return PSN[i]}).map(function(i){return CH[i][0]}).join(", ");
