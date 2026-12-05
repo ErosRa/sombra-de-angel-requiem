@@ -12,7 +12,7 @@
 
 ## Plan (por orden de ahorro / riesgo)
 - [ ] A. Hábitos (sin tocar código): una tarea por sesión; abrir sesión nueva al cambiar de tema; Sonnet por defecto; Opus solo para diseñar cosas difíciles.
-- [ ] B. Adelgazar `CLAUDE.md` a ~6 KB (solo reglas generales; el detalle a `docs/`). Pide permiso del usuario.
+- [x] B. HECHO el 2026-12-05: `CLAUDE.md` de 19,5 KB a ~6 KB; el texto completo de las reglas pasó a `docs/reglas.md`.
 - [ ] C. Sacar de `game.js` los textos grandes (`VERNOTES`, textos de ayuda/tutoriales) a un archivo aparte (`src/textos.js`).
 - [ ] D. Que el simulador lea tablas y números del juego real en vez de copiarlos (se acaba lo de «ponerlo al día»).
 - [ ] E. Reordenar `docs/`: archivos pequeños de un solo tema, líneas cortas, y quitar el historial «antes: …» (lo guarda git). Cambiar la regla de `CLAUDE.md`: apuntar solo cómo está AHORA.
