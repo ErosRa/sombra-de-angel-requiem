@@ -16,6 +16,7 @@
 - [x] C. HECHO el 2026-12-05: `VERNOTES` y `TUTS` (textos de ayuda) pasaron a `src/textos.js` (una entrada por línea, cargado antes de `game.js`). Las notas de versión se añaden ahora en ese archivo.
 - [x] D. HECHO el 2026-12-05: el simulador lee tablas y números del juego real (`tools/equilibrio/datos.js`); solo se copian fórmulas. `comprobar.js` dice OK.
 - [x] E. HECHO el 2026-12-05: `arte`, `progresion`, `combate` y `equipo` pasaron a carpetas con un archivo por tema (`docs/combate/habilidades.md`…), líneas cortas y sin el historial «antes: …». La regla de `CLAUDE.md`/`reglas.md` ahora dice: apuntar solo cómo está AHORA.
+- [x] G. HECHO el 2026-12-05: `docs/equilibrio.md` y `docs/interfaz.md` pasaron a las carpetas `docs/equilibrio/` y `docs/interfaz/` (un archivo por tema, ninguno de más de ~15 KB, sin el historial «antes: …»); `docs/pendientes.md` sigue en un archivo con cada punto en 1-3 líneas (el detalle largo pasó a `combate/grupos.md`, `arte/enemigos_clan.md` y `progresion/social.md`). COMPROBADO con grep: ninguna referencia a `equilibrio.md`, `interfaz.md` ni a los números viejos de pendientes (nº 26/28) queda rota; rutas nuevas todas existen; `CLAUDE.md` actualizado.
 - [ ] F. (Más adelante, más riesgo) Partir `game.js` en varios archivos por tema (combate, equipo, interfaz, datos…).
 
 ## Estado del código (resumen)

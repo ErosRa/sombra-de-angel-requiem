@@ -62,7 +62,7 @@ Es un menú de ideas, no una obligación:
   Lo llevan lobo, lobo alfa, jabalí, jabalí alfa, araña y murciélago; el oso, la serpiente y la Bestia no (avanzan poco).
   Probar SIEMPRE en pantalla de móvil (420 px de ancho) con 2 aliados, además de en ancha.
 9. LO QUE NO GUSTÓ (no repetir): fundir/mezclar fotogramas (marea), balanceo lateral en reposo, preparación que dura un parpadeo (no se ve), cartel del nombre fuera de la arena, aro de crítico fuera del cuerpo.
-10. NO tocar el daño ni el equilibrio con estos efectos (son solo sensación); si se quiere más daño, simular (`docs/equilibrio.md`).
+10. NO tocar el daño ni el equilibrio con estos efectos (son solo sensación); si se quiere más daño, simular (`docs/equilibrio/simulador.md`).
 Ideas por enemigo (SOLO IDEAS, para proponérselas al usuario cuando toque, no están hechas; cada uno distinto, sin repetir la carga con temblor de la Bestia):
 Araña: salta y escupe telaraña (hilos blancos que cruzan la arena y se pegan al aliado), se descuelga o da un brinco hacia atrás antes de lanzarse.
 Oso: pisotón que levanta una onda de polvo/tierra por el suelo y hace temblar la arena, rugido de carga con el pecho hinchado.

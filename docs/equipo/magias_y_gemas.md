@@ -8,7 +8,7 @@ Léelo al tocar las magias, las gemas, sus recetas o el apartado Magias.
   si al llegar su turno el elegido ya no sirve, cura al de menos vida en proporción.
   Puede ser quien la lanza.
   Sin icono propio (💚 provisional, ver `docs/arte/iconos.md`).
-  En el simulador: ver `docs/equilibrio.md` (regla de cuándo curar).
+  En el simulador: ver `docs/equilibrio/simulador.md` (regla de cuándo curar).
 - MAGIAS Y GEMAS (primera versión; el usuario irá afinando): al picar mineral cada unidad tiene `FRP`=10 % de dar una «esquirla arcana»,
   PERO SOLO si el nivel de oficio de minería del personaje es ≥ `FRLV`=8 (decisión del usuario: el nivel de oficio ACTIVA las esquirlas, no sube el porcentaje; ≈0,8 h de picado y ~3 almacenes llenos hasta nivel 8; nivel 15 = 3,3 h);
   NO se dice en ningún tutorial ni descripción de dónde salen: solo lo insinúa Daren padre («con la suficiente maestría») (van DIRECTAS al inventario, material `esquirla`; `S.farm.ore.frag` es solo legado de la primera versión);
@@ -43,4 +43,4 @@ Léelo al tocar las magias, las gemas, sus recetas o el apartado Magias.
   Mientras está bloqueado NO se dice de dónde salen las esquirlas ni cuántas hacen falta (es un secreto).
   Clase `.glk` en `style.css`.
 - Las gemas de magia se equipan ahora en Personajes → **Magias** (pestaña propia).
-  Ver `docs/interfaz.md`.
+  Ver `docs/interfaz/pestanas.md`.

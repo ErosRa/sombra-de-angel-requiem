@@ -79,3 +79,12 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
 - Muñeco del perfil: el protagonista (id 26) no se animaba (corregido): `heroAnim` solo animaba el `#dfig` de la Mochila;
   Valerius y Lyra se animan por clase (`.vai`, `img.ly`) y por eso sí se movían.
   Ahora `frDoll` pone la clase `fh` al protagonista y `heroAnim` anima `img.fh` con `HE.idle`.
+
+## DISCORD DEL JUEGO Y ACCESO ANTICIPADO (pendiente)
+El usuario creará el servidor vacío y avisará; hasta entonces NO hacer nada. Orden de lanzamiento: primero conocidos, luego más gente. Antes de abrir del todo hay que terminar el Clan y equilibrar sus jefes.
+- (a) Montarlo con un BOT de Discord propio (no hay conector; Zapier solo sirve para avisos): el usuario crea la aplicación y el bot en discord.com/developers, lo invita con permiso de administrar canales y roles, y el token se da por `request_credential` (nunca por el chat). Claude crea categorías y salas (#anuncios solo lectura, #fallos, #sugerencias, #general), roles («Probador alfa»/«Fundador»), bienvenida y normas.
+- (b) En el juego: botón «Comunidad» en el grupo Más con el enlace (invitación SIN caducidad), aviso de una sola vez (p. ej. al superar la etapa 10, se cierra tocando fuera), línea final con el enlace en las Novedades y enlace pequeño en la pantalla de inicio. Si hay recompensa por unirse, pensar antes cómo reclamarla sin trampas.
+- (c) Textos de presentación (Reddit r/incremental_games y r/WebGames, itch.io, redes) con el Discord y capturas o un vídeo corto de combate.
+- Vigilar: informe `v_informe` (Claude propone a quién bloquear, el usuario decide) y el contador 👥 (tope ~200 conexiones del plan gratuito de Supabase; si se supera, plan de pago). Google está en producción y `market_keys` al día (hasta que haya objetos, piezas o magias nuevas).
+- Aparcado por el usuario: compartir un objeto en el chat tocándolo (la tarjeta del chat ya existe); ver habilidades y magias del amigo (añadirlas a `frSnap`, «Perfil de amigos»).
+

@@ -2,7 +2,7 @@
 
 > **ESTILO DE TUTORIALES (decisión del usuario, 2026-12-04):** los tutoriales deben llevar POCA LETRA y ser INTERACTIVOS: que el jugador aprenda tocando (iluminar lo que hay que pulsar, capa gris con hueco, cartel corto «👆 Toca aquí») y no leyendo ventanas largas. Máximo una o dos frases por paso. Los de este tipo (invocar, poción, habilidad del compañero, barra de etapas, bucle) le han gustado mucho: son el modelo. Los tutoriales antiguos que son solo texto, cuando se toquen, convertirlos a este estilo. Ver la receta al final de este archivo.
 
-Índice rápido (2026-12-04, pedido del usuario: «esto tendrías que saberlo, no comprobarlo»). El detalle técnico está en `docs/interfaz.md` (secciones «Tutoriales guiados», «ORDEN DE LOS TUTORIALES GUIADOS DEL PRINCIPIO»). Al añadir o cambiar un tutorial, actualizar ESTA lista.
+Índice rápido (2026-12-04, pedido del usuario: «esto tendrías que saberlo, no comprobarlo»). El detalle técnico está en `docs/interfaz/tutoriales_guiados.md`. Al añadir o cambiar un tutorial, actualizar ESTA lista.
 
 FORZADO = pantalla en gris (`#hfx`), combate parado y solo se puede tocar lo señalado. GUIADO = el botón del menú brilla y sale «👆 Toca aquí», pero se puede ignorar.
 
@@ -33,7 +33,7 @@ Las guías van en una cola (`S.gq`): si hay otra pendiente delante (p. ej. Habil
 - Todos se pueden repetir desde Más → Tutorial.
 
 ## CÓMO HACER BIEN UN TUTORIAL FORZADO (receta, 2026-12-04)
-Sacada de todo lo que costó acertar con la invocación forzada, la habilidad del compañero, el desbloqueo de Kuro, la barra de etapas y el bucle. Detalle del código en `docs/interfaz.md`. Sigue estos pasos y no habrá que ir a tientas:
+Sacada de todo lo que costó acertar con la invocación forzada, la habilidad del compañero, el desbloqueo de Kuro, la barra de etapas y el bucle. Detalle del código en `docs/interfaz/tutoriales_guiados.md`. Sigue estos pasos y no habrá que ir a tientas:
 
 1. **Una bandera en `S`** para el progreso (`tutHeal`, `tutCs`, `tutSk`, `tutLp`…): valor por defecto en `fresh()`, fusionada en `load()`, y en `load()` darla por hecha (2) a quien ya pasó ese punto, para que las partidas viejas no vean el tutorial.
 2. **Una función `xxOn()`** que dice «este tutorial está activo ahora» (como `fgOn`, `lpOn`, `ukOn`). Súmala a `ukOn()`: eso PARA el combate (`tutPause`) y activa la capa gris. Pon en ella TODAS las condiciones de seguridad (que no estés en una incursión, que la etapa se pueda jugar…) para que nunca se quede el juego atascado.
@@ -45,5 +45,5 @@ Sacada de todo lo que costó acertar con la invocación forzada, la habilidad de
 8. **El bucle `healTick` no se apaga nunca** (cada 250 ms): los tutoriales de después lo necesitan. Un tutorial acaba cuando su bandera pasa a 2 o cuando se completa la acción (por eso la comprobación de fin va dentro de `healTick`).
 9. **Los menús con brillo (`.gd`)** solo se dejan como «hueco» en los tutoriales que sí los usan (invocar, desbloqueo de Kuro), no en los demás.
 10. **Probar siempre en móvil**: 420 px de ancho y, si hay algo abajo, una pantalla BAJA (520 px de alto), con toques simulados (`hasTouch`, `Input.dispatchTouchEvent`), no solo clics de ratón: el ratón pasa por huecos donde el dedo no. Probar también el deslizado de la página y de la barra de etapas.
-11. **Apuntarlo**: la fila en la lista de arriba (qué sale, cuándo, forzado o guiado) y el detalle en `docs/interfaz.md`.
+11. **Apuntarlo**: la fila en la lista de arriba (qué sale, cuándo, forzado o guiado) y el detalle en `docs/interfaz/tutoriales_guiados.md`.
 

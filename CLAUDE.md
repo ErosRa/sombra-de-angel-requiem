@@ -11,11 +11,13 @@ No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técn
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
 
 ## Notas (`docs/`, leer SOLO la que toque)
-`interfaz.md` (menús, tutoriales guiados, MEDIDAS de tarjetas flotantes) · `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `equilibrio.md` (simulador) · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
+`orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
 Carpetas con un archivo por tema (leer SOLO el que toque):
 - `combate/`: `turnos` (barras, menú, x2, derrota) · `habilidades` (+ automático) · `redes` (árbol de cada personaje) · `efectos` (gestos, hielo, aro crítico) · `grupos` (varios enemigos) · `rasgos` · `jefes` (Valerius, Bestia).
 - `arte/`: `enemigos_base` (receta de enemigo) · `enemigos_selva` · `enemigos_clan` · `jefes` (Bestia, alfas) · `personajes` · `animaciones` (receta de efectos) · `recortar` · `probar_en_navegador` · `iconos` (+ pendientes) · `logo`.
 - `progresion/`: `guardado` · `nube` · `social` (amigos, chat, mercado) · `antitrampas` · `ranking` · `zonas_y_mapa` · `afk` · `farmeo` · `invocacion` · `niveles` · `mascotas`.
+- `interfaz/`: `menu` (pestañas, menús bloqueados, iconos de estado) · `pestanas` (Estadísticas, Magias, Novedades…) · `tutoriales_guiados` (motor y guías) · `tarjetas_flotantes` (MEDIDAS) · `estilo_visual` · `pantalla_inicio` · `pruebas`.
+- `equilibrio/`: `simulador` · `objetivos` · `dificultad` (números de combate) · `economia` · `magias` · `resultados` · `pendiente_equilibrio`.
 - `equipo/`: `estadisticas` · `niveles_y_piedras` · `incursiones` · `sets_y_legendarias` · `materiales_y_taller` · `mochila` · `magias_y_gemas` · `por_personaje` · `poder`.
 Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 

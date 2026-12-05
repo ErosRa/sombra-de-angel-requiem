@@ -1,6 +1,6 @@
 # Facciones: los tres reinos (propuesta y decisiones; SIN empezar a programar)
 
-Pendiente nº 19 de `docs/pendientes.md`. Lore en `docs/lore/` (`lugares/reino_musaashi.md`, `dega.md`, `reino_demonios.md`; `pueblos/musaashi.md`, `deganos.md`, `demonios.md`). Propuesto el 2026-12-04.
+Pendiente nº 18 de `docs/pendientes.md`. Lore en `docs/lore/` (`lugares/reino_musaashi.md`, `dega.md`, `reino_demonios.md`; `pueblos/musaashi.md`, `deganos.md`, `demonios.md`). Propuesto el 2026-12-04.
 
 ## Decisiones del usuario (2026-12-04)
 - TAMAÑO: «B» = pasiva de reino + emblema + REPUTACIÓN con rangos + TIENDA y EQUIPO del reino + ranking por reino. (La opción C, campañas propias de cada reino y habilidades propias, queda para más adelante; la «guerra de reinos» semanal, para cuando haya más jugadores.)
@@ -15,7 +15,7 @@ Pendiente nº 19 de `docs/pendientes.md`. Lore en `docs/lore/` (`lugares/reino_m
 - EMBLEMA junto al apodo (chat, amigos, ranking): requiere guardar el reino en `profiles` (columna nueva + SQL que pegará el usuario) y respetar los topes antitrampas.
 - ONLINE: ranking por reino reutilizando `ranking_top` con un filtro.
 - QoL: tarjetas grandes para elegir tocando (con confirmación Sí/No), barra de reputación visible, recompensas listas con brillo, pestaña «Reino» (Social o NPCs) con tienda, rango y ranking a un toque. Iconos nuevos: emoji provisional apuntado en `docs/arte/iconos.md`.
-- Mantener la dificultad pensada (ver `docs/equilibrio.md`); no romper el equilibrio con las pasivas.
+- Mantener la dificultad pensada (ver `docs/equilibrio/objetivos.md`); no romper el equilibrio con las pasivas.
 
 ## MAPA DE YUGA (2026-12-04)
 Hecho con Gemini a partir de dos dibujos del usuario (Sur de Yuga y Dega, ya borrados de la carpeta; los originales en blanco y negro los conserva el usuario por su cuenta): pixel art a color, vertical 2:3, de arriba abajo: Dega (castillo de tres torres sobre una meseta con la gran escalera en espiral), Reino Musaäshi (con Hérbert al este y Lunín al oeste), Selva de los Antiguos (centro) y el sur (Reino de las Sombras y Pantano Desolado a la izquierda, Paso de Kabur abajo, zona roja de los demonios a la derecha con Valle de los Demonios, Aldea de Valc, Puerto de Sarat y Acrópolis Demoníaca). Archivos en `Escenarios/Mapa de Yuga/` (arte original; movidos allí desde la raíz el 2026-12-04; sin colocar aún en el juego): `Yuga con rotulos.jpg` y `Yuga sin rotulos.jpg`. Plan: usar la versión SIN rótulos y escribir los nombres y las zonas táctiles desde el código (hay que seguir `docs/arte/recortar.md` y el CLAUDE.md: imagen con nombre nuevo en `src/assets/img/`, formato ligero tipo webp, referenciada con la ruta exacta para `build.ps1`). Decisiones del usuario: NO debe salir el rótulo «SUR DE YUGA» (ya es todo Yuga) ni el de «REINO DE LOS DEMONIOS» (no hace falta). Zonas táctiles de reinos: Dega, Musaäshi, demonios (zona roja de la derecha, sin cartel) y sombras. Duda abierta: hay dos nombres casi iguales, «SELVA DE LOS ANTIGUOS» (centro) y «BOSQUE DE LOS ANTIGUOS» (abajo, con flecha); si son el mismo sitio puede confundir (se puede dejar o pedir a Gemini que lo quite).

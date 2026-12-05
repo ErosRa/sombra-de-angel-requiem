@@ -123,7 +123,7 @@ function zoneIx(n){var z=0,a=0;while(z<ZN.length-1&&ZN[z].len&&n>a+ZN[z].len){a+
 function zoneStart(z){var a=1,i;for(i=0;i<z;i++)a+=ZN[i].len;return a}
 var $=function(i){return document.getElementById(i)};
 var S,tHP,dirty=true,lastRes=[];
-/* ENEMIGOS DEL COMBATE (2026-12-05, fase A del combate con varios enemigos; ver docs/pendientes.md nº 26): cada enemigo es un objeto con su vida y sus estados (`hp`, sangrados `FB`, veneno `FP`, hielo `ICE`, defensa rota `BRK`, ulti `ult`, caídas `slam`). De momento hay UNO solo (`EL[0]`); `TE()` es «el enemigo objetivo actual». Antes eran variables sueltas: eHP, FB, FP, ICE, BRK, eUlt y eSlam. */
+/* ENEMIGOS DEL COMBATE (2026-12-05, fase A del combate con varios enemigos; ver docs/combate/grupos.md): cada enemigo es un objeto con su vida y sus estados (`hp`, sangrados `FB`, veneno `FP`, hielo `ICE`, defensa rota `BRK`, ulti `ult`, caídas `slam`). De momento hay UNO solo (`EL[0]`); `TE()` es «el enemigo objetivo actual». Antes eran variables sueltas: eHP, FB, FP, ICE, BRK, eUlt y eSlam. */
 function newE(f){return{f:f,tg:0,hp:0,FB:[],FP:0,ICE:0,BRK:0,ult:false,slam:0,fury:false}}var EL=[newE()],TI=0,DEVG=[];function TE(){return EL[TI]||EL[0]}
 /* VARIOS ENEMIGOS (fase B, 2026-12-05): `EL` = lista de enemigos (máx. 3); el [0] es el que ataca y se dibuja en #foe, el resto en #foe1/#foe2 (`slotEl`). `TI` = índice del enemigo OBJETIVO (`TE()`): los ataques básicos lo eligen solos (`autoT`: el de menos vida) y las habilidades de un objetivo lo piden (`CQ[id].et`). Con un solo enemigo todo funciona igual que antes (`curFoe()` sigue saliendo de la etapa). `DEVG` = enemigos extra de PRUEBA (botón de Pruebas). */
 function grpOn(){return EL.length>1}
@@ -3713,7 +3713,7 @@ function frView(id,kind,nick){var x=frL.filter(function(y){return y.id===id})[0]
   else if(k.indexOf("s:")===0){sl=k.slice(2);var cc=((d&&d.cs)||[])[ci];o.querySelectorAll(".slot").forEach(function(x){x.classList.toggle("on",x.dataset.v==="s:"+sl)});var dt=o.querySelector("#frdt");if(cc&&dt)dt.innerHTML=frDet(cc,sl)}});
  document.body.appendChild(o);
  SB.from("profile_public").select("data").eq("user_id",id).maybeSingle().then(function(r){d=r.data&&r.data.data&&typeof r.data.data==="object"?r.data.data:null;draw()},function(){draw()})}
-/* Funciones que usa el menú de la pantalla de inicio (script de index.html): ver docs/interfaz.md. */
+/* Funciones que usa el menú de la pantalla de inicio (script de index.html): ver docs/interfaz/pantalla_inicio.md. */
 window.CCtitulo={entrar:function(p){if(!SB)return false;save();SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});return true},sesion:function(){return CU?clName():""},codigo:svCode,leer:function(c){var o=svParse(c);return o?{stage:o.stage}:null},cargar:function(c){var o=svParse(c);if(!o)return false;S=o;save();try{sessionStorage.setItem("ccSkip","1")}catch(e){}location.reload();return true},nueva:resetAll};
 function init(){
  load();S.gift=1;giftStart();clH=clHash(clStr());clT=S.t;buildShop();initNpc();initTut();aboutInit();buildFarm();initInv();$("tprev").onclick=function(){rtOff();var n=S.stage-1;

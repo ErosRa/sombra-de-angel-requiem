@@ -21,7 +21,7 @@ Léelo al tocar el limo, la Llamarada o el recluta Musaäshi.
   Para que NO se coma ropa, además, que Gemini dibuje un CONTORNO oscuro alrededor.
   El ataque trae 4 poses (espada arriba con esfuerzo → temblando → tajo torpe → doblado arrastrando la espada) y NO trae el momento del impacto: se cubrirá con el movimiento y los efectos.
   Falta: colocarlo en una etapa (tramo 31-35 propuesto) y la mascota.
-  IDEA DEL USUARIO: que salgan 3 reclutas a la vez (combate con varios enemigos, `docs/pendientes.md` nº 26).
+  IDEA DEL USUARIO: que salgan 3 reclutas a la vez (combate con varios enemigos, `docs/combate/grupos.md`, «DECISIONES Y FASES»).
 
 ## Enemigo «Llamarada» (antes «Bomba»)
 - 2026-11-30, decisión del usuario: la Bomba (una bomba con mecha) se elimina y su sitio (enemigo normal k=3, zona del Clan) pasa a ser la LLAMARADA:
@@ -30,3 +30,17 @@ Léelo al tocar el limo, la Llamarada o el recluta Musaäshi.
   antes «Pólvora 💣 (la sueltan las bombas)», ahora «Ceniza ardiente 🔥» (se mantiene el id interno `polvora` para no romper partidas guardadas ni la tienda de Orin).
 - PENDIENTE: dibujo bueno de la Llamarada con Gemini (reposo: flota y ondula las llamas, sin tocar el suelo salvo la sombra; ataque: se hincha, se pone al rojo vivo y explota/embiste).
   Pedirlo en fondo blanco, mirando a la izquierda, 2 hojas de 4 dibujos.
+
+## Enemigos nuevos del Clan Musaäshi: ideas (pendiente de decidir con el usuario)
+Hoy el Clan (31+) reutiliza enemigos viejos por tramos de 5 etapas (Limo, Murciélago, Lobo, Llamarada, Fantasma; jefes Dragón, Gólem, Kraken, más el Murciélago alfa en la 35). El usuario quiere cambiarlos por enemigos del libro. El Limo se queda entre los primeros (animado, con mascota). El PRIMERO nuevo será el ninja del clan Musaäshi, vestido de blanco. Cada uno: animación con personalidad (`animaciones.md`), mascota y simulador al día. Fuentes de lore: `docs/lore/pueblos/musaashi.md`, `lugares/reino_musaashi.md`, `glosario.md`, `historia/02`, `07`, `12`.
+- **Shinobi musaäshi** (el primero): «los hombres de blanco», astutos, atacan a traición. Traje de camuflaje; shoto y dagas. Idea: aparece de golpe, primer golpe por sorpresa, esquiva mucho; dash con estela blanca.
+- **Guerrero de la kusarigama**: cadena con bola y guadaña. Golpea desde lejos: sangrado o dejar enganchado (pierde turno) a un aliado; animación de lanzar la cadena girando.
+- **Recluta del patio de entrenamiento**: novatos del patio fangoso del senséi. Débil y torpe, de los primeros del Clan junto al Limo; espada de madera.
+- **Malhechor de Lunín**: saqueadores de la aldea de Lunín. Ladrón con capucha; roba oro o un objeto si el combate dura mucho.
+- **Asesino disfrazado**: dagas envenenadas y «cambia de aspecto» (sale como aldeano y se descubre al primer golpe).
+- **Gladiador de la coronación**: bruto de mucha vida y golpe lento y pesado; mitad del Clan.
+- **Musaäshi desaparecido (de las sombras)**: shinobi de blanco manchado de oscuridad; se hace sombra un turno (no se le puede golpear) o roba vida. Final del Clan (46-50).
+- **Oscuro del Lobo**: shinobis con pelaje de lobo del ejército de Van, vulnerables a los golpes limpios; esquivan casi todo menos los críticos. Élite o enemigo duro del final del Clan.
+- Jefes (solo apuntados): **Erik**, hijo de Ivar, armadura pesada, máscara del dios Hikiïo y lanza de dos puntas; encaja como jefe grande de la etapa 50. **Guardián de las catacumbas** (INVENTADO, no sale en el libro).
+- Botín: el recluta (etapas 36–40) sale SIN botín propio (`MD.n[10]=[]`); decidir qué suelta (¿material nuevo? ver regla de `market_keys` e iconos en `CLAUDE.md`). Siguen pendientes los demás reutilizados (lobo, Llamarada, Fantasma).
+

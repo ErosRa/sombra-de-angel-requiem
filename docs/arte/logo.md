@@ -2,7 +2,7 @@
 
 Léelo al tocar el logo o la pantalla de inicio.
 
-## LOGO DEL JUEGO (HECHO el; se muestra en la pantalla de inicio, ver `docs/interfaz.md`)
+## LOGO DEL JUEGO (HECHO el; se muestra en la pantalla de inicio, ver `docs/interfaz/pantalla_inicio.md`)
 - Nombre nuevo: «Sombra de Ángel: Réquiem».
   Ya cambiado en `src/index.html` (título y `#ttl`) y en el `index.html` de la raíz.
   La clave de guardado `crystal-chronicles` NO se toca (borraría partidas).

@@ -12,7 +12,7 @@ Léelo al tocar el AFK, el resumen al volver o el AFK con grupos.
   Suma gil, `S.kills`, progreso de misiones (`qCount(k)`), victorias de mascotas (`petKill`), experiencia (`giveXp`) y materiales (`matBulk`);
   al volver sale la ventana «Mientras estabas fuera».
   (Esta nota decía antes `S.stage<=S.best`: era un error de la nota; el código usa `cp()`, igual que la regla de puntos de control.)
-- AFK Y SIN CONEXIÓN CON GRUPOS (fase E del nº 26; cambiado porque desde la fase D hay etapas de la Selva y del Clan con 2-3 enemigos):
+- AFK Y SIN CONEXIÓN CON GRUPOS (fase E de los grupos; cambiado porque desde la fase D hay etapas de la Selva y del Clan con 2-3 enemigos):
   `grpEq(n)` (función pura junto a `grpOf`; copia en `tools/equilibrio/core.js` y `afkfn.js`) da el «enemigo equivalente» `{h,a}` = multiplicador de vida y de daño frente a `foeOf(n)`;
   `afkRate` los aplica (`eMaxOf(f)*q.h` y `eAtkOf(f)*q.a`).
   Vida `h` = suma de la vida de todos (n×`GRPH`); daño `a` = Σ daño_i × vida acumulada hasta que cae i ÷ vida total (la fórmula vida×daño×n(n+1)/2 para enemigos iguales),

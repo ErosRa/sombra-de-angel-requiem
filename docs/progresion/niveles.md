@@ -14,7 +14,7 @@ Léelo al tocar niveles, vida de enemigos, experiencia o la curación entre comb
   - Vida del enemigo `eMax()` = `eMaxOf(f)` = `HIT_REF(142, golpe del protagonista Nv1) * ehpHits(lv) * lvM(lv) * multiplicador`, con `ehpHits(L)=5+min(L,30)/4` y multiplicador: normal `NHP`=1,35;
     jefe `BHP`=2,2 × `BHPN[etapa]` (10: 0,75 · 20: 1,4 · 30: 0,65 · 40: 1,2 · 50: 1,3; el resto 1);
     desde la etapa 11 los normales llevan además `lateK`: vida +15 % (11-30) y +25 % (31+), daño +20 % y +50 %, entrando entre la 11 y la 13 (MID) y de MID a LATE entre la 31 y la 33 (`LATER`=3);
-    además desde la 31 la FUERZA DEL CLAN `clanK(f)` (vida y daño ×`CLK` por etapa y ×`CLKB` en jefes, ver `docs/equilibrio.md` «EL JUEGO EMPIEZA EN EL 30»);
+    además desde la 31 la FUERZA DEL CLAN `clanK(f)` (vida y daño ×`CLK` por etapa y ×`CLKB` en jefes, ver `docs/equilibrio/dificultad.md` «EL JUEGO EMPIEZA EN EL 30»);
     Valerius ×2.
     Daño `eAtk()*3` = `EHIT(40)*lvM(lv)*rampa` (rampa `min(1,(lv+4)/19)`, suave hasta Nv15; desde el 2026-11-30 además `EARLY`: +25/50/60/55/25/10/10 % en niveles 2-8 (6 y 7 bajados de +40/+25 el porque eran un muro con el equipo de 2 (protagonista y el aliado invocado al empezar): 62 % y 37 % a la primera), salvo en incursiones, porque el principio se ganaba sin jugar; ×`NATK`=1,6 normales, ×1,1 jefe, ×0,95 Valerius) × una subida extra del 0 al +50 % entre Nv10 y Nv30 (retoque: al usuario le parecía demasiado fácil a Nv34 vs Nv38 sin equipo; el inicio del juego no cambia).
     `ULTM=15` = multiplicador del ataque final de Valerius.

@@ -16,7 +16,7 @@ Léelo al tocar las defensas contra trampas, permisos de Supabase o el informe.
   (7) botón 🚩 en cada anuncio ajeno (`mkReport`, `market_report`, tabla `market_reports`).
   Consultas de vigilancia al final del SQL.
   NO cubre: piezas inventadas con valores válidos de un tramposo con paciencia, ni dos cuentas que se pasan oro (frenado por comisión, retención y topes).
-  Ranking: aún sin hacer (pendiente nº 28), reutilizará `exento`/`banned`.
+  Ranking (ver `docs/progresion/ranking.md`): reutiliza `exento`/`banned`.
 - PERMISOS DE FUNCIONES EN SUPABASE (hecho desde el conector de Supabase, NO está en ningún `.sql` del repo; migración `cerrar_funciones_publicas`): el aviso del panel «Public Can Execute SECURITY DEFINER Function» se cerró así:
   `profiles_guard()` y `rls_auto_enable()` (son disparadores, nadie debe llamarlas a mano) sin permiso de `execute` para `public`, `anon` y `authenticated`;
   `texto_prohibido(text,boolean)` sin permiso para `public` y `anon`, y CON permiso para `authenticated` y `service_role`, porque los filtros `chat_filtro`,
