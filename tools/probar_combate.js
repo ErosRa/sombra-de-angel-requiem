@@ -6,7 +6,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const stage=+process.argv[2]||31,out=process.argv[3]||'.';
 const src=fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8');
-const save={hero:'Kuro',stage:stage,best:stage};
+const save={hero:'Kuro',stage:stage,best:stage,trSeen:{prey:1,caza:1,coraza:1,chupa:1,veneno:1,tela:1,furia:1}}; /* trSeen: carteles de rasgos de enemigos (trIntro) ya vistos; si no, paran el combate (2026-12-05) */
 (src.match(/S\.tut[A-Za-z]*/g)||[]).forEach(k=>save[k.slice(2)]=2);
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:420,height:800}});
 p.on('pageerror',e=>console.log('ERROR',e.message));
