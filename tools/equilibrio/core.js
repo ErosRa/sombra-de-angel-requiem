@@ -18,8 +18,8 @@ P=defaults();
 var RB=[[4,30],[7,50],[12,80],[20,130],[35,220]],RF={B:[1,1],T:[.7,1.5],D:[1.35,.75],H:[.6,1.1]};
 var CH={24:["Valerius",4,"D"],25:["Lyra",4,"H"],26:["Héroe",4,"D"]};
 var CD0=150,PC0=20,VMIN=40,VMAX=200,RDEF={B:6,T:10,D:3,H:4},RVEL={B:100,T:83,D:115,H:94};
-var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
-var SELVA=[5,6,1,7,8,9],FN_N=["Limo","Murciélago","Lobo","Bomba","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
+var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5,.3],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85,1],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
+var SELVA=[5,6,1,7,8,9],FN_N=["Limo","Murciélago","Lobo","Bomba","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
 function lvM(L){return Math.pow(1.1,L-1)}
 function lvOfStage(n){return Math.min(P.FLVMAX,n<=30?n:n<=50?30+Math.ceil((n-30)/2):40+(n-50))}
 function zoneIx(n){return n<=30?0:1}
@@ -27,7 +27,7 @@ function bossAt(n){return n%10===0||n===35} // jefe cada 10 etapas y el Murciél
 function cpAt(n){return n===5||n===35||n%10===0} // etapas que dan punto de control
 function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
- else{var m=n-31;k=b?(n===35?6:(n/10-1)%3):Math.floor(m/5)%5}
+ else{var m=n-31;k=b?(n===35?6:(n/10-1)%3):[0,10,2,3,4][Math.floor(m/5)%5]}
  var lv=Math.min(P.FLVMAX,lvOfStage(n)+(b?(P.bossLvZ?P.bossLvZ[Math.min(z,P.bossLvZ.length-1)]:P.bossLv):0));
  return{b:b,k:k,lv:lv,n:n,name:b?FN_B[k]:FN_N[k]}}
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (game.js `clanK`)

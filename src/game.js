@@ -84,7 +84,7 @@ function enemyImg(k,bs){
  return '<img src="'+EC[key]+'" alt="enemigo" onerror="this.outerHTML=&quot;👾&quot;">';
 }
 var foeKey="";
-function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":null}
+function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":null}
 function reach(){var f=$("foe"),im=f&&f.firstChild,s=im&&im.dataset&&im.dataset.sp?EN[im.dataset.sp]:null;return s&&s.r?s.r*($("arena").clientWidth>=480?10:7)/7:0}
 function enSp(k,b){var n=enKey(k,b);return n?EN[n]:null}
 Object.keys(EN).forEach(function(n){[].concat(EN[n].i,EN[n].a).forEach(function(u){new Image().src=u})});
@@ -139,7 +139,7 @@ function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*
 function allyRed(id){return dred(st(id).def,curFoe().lv)}
 function foeRed(id){return dred(foeDef()*(TE().BRK>0?1-BRKD:1),S.own[id].lv||1)} /* TE().BRK>0 = defensa rota por el Golpe quebrantador: su defensa vale un 25 % (baja un 75 %) */
 /* Enemigos: coef. de defensa y de velocidad por tipo (k de foeOf; jefes aparte). Valores propios de cada bicho para darles personalidad. */
-var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
+var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5,.3],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85,1],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
 function foeDefAt(f,lv){return(f.v?1.2:f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+lv)}
 function foeVelOf(f){var b=f.v?1.1:f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1;return Math.max(VMIN,Math.min(VMAX,94*b))}
 function foeDef(){var f=curFoe();return foeDefAt(f,f.lv)}
@@ -2030,7 +2030,7 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 50 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 50 de Acero del Clan."]},
  MATK=Object.keys(MAT),
  /* Drops por enemigo (clave = k de foeOf): [material, probabilidad por victoria]. n = normales, b = jefes. */
- MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],3:[["polvora",.3]],4:[["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]]},
+ MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],3:[["polvora",.3]],4:[["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]],10:[]},
   b:{0:[["escama_dragon",.25]],1:[["nucleo_golem",.05]],2:[["tentaculo",.05]],3:[["colmillo_alfa",.05],["colmillo_lobo",.6],["piel_lobo",.5]],5:[["colmillo_jabali_alfa",.05],["colmillo_jabali",.6],["cuero_jabali",.5]],4:[["nucleo_bestia",.04],["garra_oso",.5],["cuero_jabali",.5]],6:[["ala_murcielago_alfa",.05],["ala_murcielago",.6]]}}, /* jefe 6 = Murciélago alfa (etapa 35): Ala de murciélago alfa (material propio, 5 %, como los otros alfa) + alas normales */
  /* Drops extra SOLO en la zona 2 en adelante (enemigos de nivel > 30). Con ellos se fabrican las piezas azules, moradas y legendarias (nivel de armamento > 30). */
  ZD={n:[["acero_clan",.25]],b:[["acero_clan",.25],["sello_clan",.05]]}, /* 2026-12-04 (pedido del usuario): los jefes del Clan (también los alfa) sueltan TAMBIÉN Acero del Clan, igual que los normales (antes solo Sello); Sello bajado de 15 % a 5 %, igual que el objeto propio de cada alfa */
@@ -2080,7 +2080,7 @@ function pzId(r){var t=PZT[Math.floor(Math.random()*PZT.length)][0];return t==="
 function pzDrops(b){var o=[];if(!S.unl.eqp)return o;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){if(Math.random()<d[1]*(b?PZB:1))o.push(pzId(d[0]))});return o}
 function pzBulk(k,b){if(!S.unl.eqp)return 0;var n=0;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){var p=d[1]*(b?PZB:1),c=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)c++}else c=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));for(i=0;i<c;i++){S.bag.push(rollPiece(pzId(d[0]),RLV[d[0]][0]));n++}});PZN+=n;return n}
 /* Qué enemigo corresponde a cada mascota para mostrar su botín (solo se enseña cuando la mascota está desbloqueada). AL AÑADIR UNA MASCOTA NUEVA: añadir aquí su [tipo, k] (n = normal, b = jefe). */
-var PETDROP={lobo:["n",2],jabali:["n",6],alfa:["b",3],murcielago:["n",1],serpiente:["n",7],jabali_alfa:["b",5],bestia:["b",4],arana:["n",8],oso:["n",9],murcielago_alfa:["b",6],limo:["n",0]};
+var PETDROP={lobo:["n",2],jabali:["n",6],alfa:["b",3],murcielago:["n",1],serpiente:["n",7],jabali_alfa:["b",5],bestia:["b",4],arana:["n",8],oso:["n",9],murcielago_alfa:["b",6],limo:["n",0],recluta:["n",10]};
 function petStatTxt(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",f={b:b,k:pd[1],v:false},c=b?FDEF_B[f.k]:FDEF_N[f.k],v=foeVelOf(f),lv=Math.max(1,lvOfStage(S.best||0)),lb=c>=1.2?"alta":c>=.6?"media":"baja";
  return '<div class="dim">Estadísticas del enemigo: 🛡️ defensa <b>'+lb+'</b> (a Nv '+lv+': '+fmt(foeDefAt(f,lv))+' puntos; sube con su nivel) · ⚡ velocidad <b>'+Math.round(v)+'</b> ('+(v>=104?"rápido":v<=96?"lento":"normal")+')</div>'}
 function petDropTxt(k){var pd=PETDROP[k],l=pd&&MD[pd[0]][pd[1]];if(!l||!l.length)return"";return '<div class="dim">Botín al derrotarlo: '+l.map(function(d){return MAT[d[0]][1]+' '+MAT[d[0]][0]+' <b>'+(Math.round(d[1]*1000)/10)+'%</b>'}).join(' · ')+'</div>'}
@@ -2141,7 +2141,7 @@ function renderCraft(){
    - Pasiva (% para todo el equipo, mejora con las estrellas): SOLO la de la mascota equipada (S.petEq). Una sola equipada.
    - Nivel 1-40 sube con el equipo; en los niveles 10, 20 y 30 da una subestadística más (PETS[k].g = orden fijo, sin azar). La mascota equipada sale en un recuadro arriba a la izquierda del combate (#petb).
    Para añadir una: entrada en PETS (clave = la de enKey/EN) y en PKEYS. */
-var PETS={lobo:{n:"Lobo",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali:{n:"Jabalí",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},alfa:{n:"Lobo alfa",p:"ac",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago:{n:"Murciélago",p:"v",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},serpiente:{n:"Serpiente",p:"c",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali_alfa:{n:"Jabalí alfa",p:"hd",pw:[1,.5],g:"hhah",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},arana:{n:"Araña",p:"t",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},oso:{n:"Oso",p:"d",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},bestia:{n:"Bestia invocada",p:"ah",pw:[1,1],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago_alfa:{n:"Murciélago alfa",p:"va",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},limo:{n:"Limo",p:"r",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]}},PKEYS=["lobo","jabali","alfa","murcielago","serpiente","jabali_alfa","arana","oso","bestia","limo","murcielago_alfa"],PBASE=10,PSTEP=2;
+var PETS={lobo:{n:"Lobo",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali:{n:"Jabalí",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},alfa:{n:"Lobo alfa",p:"ac",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago:{n:"Murciélago",p:"v",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},serpiente:{n:"Serpiente",p:"c",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali_alfa:{n:"Jabalí alfa",p:"hd",pw:[1,.5],g:"hhah",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},arana:{n:"Araña",p:"t",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},oso:{n:"Oso",p:"d",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},bestia:{n:"Bestia invocada",p:"ah",pw:[1,1],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago_alfa:{n:"Murciélago alfa",p:"va",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},limo:{n:"Limo",p:"r",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},recluta:{n:"Recluta",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]}},PKEYS=["lobo","jabali","alfa","murcielago","serpiente","jabali_alfa","arana","oso","bestia","limo","murcielago_alfa","recluta"],PBASE=10,PSTEP=2;
 function petStars(k,n){var s=0;PETS[k].s.forEach(function(v){if(n>=v)s++});return s}
 function petPct(s,k){return s>0?(k&&PETS[k]?PETS[k].pb:PBASE)+PSTEP*(s-1):0}
 function petEqd(){var k=S.petEq,o=k&&S.pets[k];return o&&PETS[k]&&petStars(k,o.n)>0?k:""}
@@ -3033,11 +3033,11 @@ function cmdClick(e){
  render();
 }
 
-var FN_N=["Limo","Murciélago","Lobo","Llamarada","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
-var SELVA=[5,6,1,7,8,9];
+var FN_N=["Limo","Murciélago","Lobo","Llamarada","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
+var SELVA=[5,6,1,7,8,9],CLK_N=[0,10,2,3,4];
 function foeOf(n){var v=VAL_ON&&n%15===5,b=bossAt(n)&&!v,z=zoneIx(n),k,cyc=0;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
- else{var m=n-zoneStart(z);k=b?(n===35?6:(n/10-1)%3):Math.floor(m/5)%5;cyc=(b||v)?0:Math.floor(m/25)}
+ else{var m=n-zoneStart(z);k=b?(n===35?6:(n/10-1)%3):CLK_N[Math.floor(m/5)%5];cyc=(b||v)?0:Math.floor(m/25)}
  return{v:v,b:b,k:k,cyc:cyc,n:n,lv:Math.min(FLVMAX,lvOfStage(n)+(v?3:b?BLVZ[Math.min(z,BLVZ.length-1)]:0)),name:v?"Valerius":b?FN_B[k]:FN_N[k]}}
 var mapKey="",mapCells=[],mapUser=0,mapDrag=null;
 function mapIc(i,f){return f.v?'<img src="'+VIMG.idle+'" alt="" style="height:46px">':enSp(f.k,f.b)?'<img src="'+enSp(f.k,f.b).i[0]+'" alt="" class="'+(f.b?"big":"")+'" style="width:'+(f.b?66:44)+'px;height:'+(f.b?48:32)+'px;object-fit:contain">':enemyImg(f.k,f.b).replace("<img",'<img style="height:'+(f.b?40:32)+'px;filter:hue-rotate('+f.cyc*55+'deg)"')}
