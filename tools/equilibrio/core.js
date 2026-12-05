@@ -1,24 +1,25 @@
 // Copia fiel de las fórmulas de src/game.js (2026-11-29, ya con el equilibrio nuevo) para simular sin navegador.
 'use strict';
+var K=require('./datos.js').K; // tablas y números: salen del game.js REAL (ver datos.js); aquí solo quedan las FÓRMULAS
 var P = {}; // parámetros modificables (para probar propuestas)
 function defaults(){return {
- LVMAX:40,HIT_REF:142,EHIT:40,LYK:.55,ULTM:15,SHDM:1.8,XRM:1.5,BRT:3,BRKD:.75,PRT:2,PRRED:.7,FLVMAX:50,AFK_SLOW:.5,
+ LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
  ehpHits:function(L){return 5+Math.min(L,30)/4},
  eAtkF:function(lv,b){return P.EHIT*lvM(lv)*((P.early&&P.early[lv])||1)*Math.min(1,(lv+P.eRampBase)/P.eRamp)*(b?1.1:1)*(1+.5*Math.min(1,Math.max(0,(lv-10)/20)))/3},
- bossHp:2.2,bossLv:2,SLAMK:.6,STUN:3,eRamp:19,eRampBase:4,hHp:1.1,midA:1.5,midH:1.3,lateA:1.5,lateH:1.25,lateRamp:3,valA:1,valH:1,early:{2:1.25,3:1.5,4:1.6,5:1.55,6:1.25,7:1.1,8:1.1},bossLvZ:[2,4],bossHpN:{10:.9,20:2,30:1.5,35:1.1,40:1.2,50:1.3},bossAtkN:{20:1.3,30:1.1},nHp:1.35,nAtk:1.6,itemBar:.5,dropMul:1,afkReal:true,afkPet:1,pity:true,prisaT:30,reflN:3,shT:20,SHM:.7,RLM:6,curaK:.45,iceT:12,ICEM:.5,focN:3,focP:80,focCD:100, CMDT:{24:28,25:24,26:20}, HASTE:2,HASTE_T:30,MGRARE:.15,treePlan:null,
- XLC:11.6,UPG:50,UPGB:1.127,CLK:{30:1,31:1.05,35:1.25,39:1.46,40:1.6,45:2.25,49:2.94,50:3.1},CLKB:{35:1.2,40:1.15,50:1.3},kLv:function(l){return 4.8+.4*l+(l>=30?P.XLC*(l-29)*(l-29):0)}, xpWin:function(L){return 10*L},
- petS:{lobo:[30,400,800,1400,2200,3200],jabali:[30,400,800,1400,2200,3200],alfa:[30,400,800,1400,2200,3200]},
- petU:{n:[3,10],b:[6,20]}, PBASE:10,PB:{lobo:6,jabali:6,alfa:10},PSTEP:2,
- FRP:.1,FRLV:8,GEMN:25,FCAP:100,
- DROPS:[["potion",.1],["antidote",.05],["panacea",.025],["ultra",.025],["elixir",.014],["phoenix",.01]],
+ bossHp:K('BHP'),bossLv:2,SLAMK:.6,STUN:3,eRamp:19,eRampBase:4,hHp:1.1,midA:K('MIDA'),midH:K('MIDH'),lateA:K('LATEA'),lateH:K('LATEH'),lateRamp:3,valA:1,valH:1,early:K('EARLY'),bossLvZ:K('BLVZ'),bossHpN:K('BHPN'),bossAtkN:K('BATKN'),nHp:K('NHP'),nAtk:K('NATK'),itemBar:K('IBAR'),dropMul:1,afkReal:true,afkPet:1,pity:true,prisaT:K('HASTE_T'),reflN:K('RFLN'),shT:K('SH_T'),SHM:K('SHM'),RLM:K('RLM'),curaK:K('MGCURA'),iceT:K('ICE_T'),ICEM:K('ICEM'),focN:K('FOC_N'),focP:K('FOC_P'),focCD:K('FOC_CD'), CMDT:K('CMDT'), HASTE:K('HASTE'),HASTE_T:K('HASTE_T'),MGRARE:K('MGRARE'),treePlan:null,
+ XLC:K('XLC'),UPG:50,UPGB:1.127,CLK:K('CLK'),CLKB:K('CLKB'),kLv:function(l){return 4.8+.4*l+(l>=30?P.XLC*(l-29)*(l-29):0)}, xpWin:function(L){return 10*L},
+ petS:{lobo:K('PETS').lobo.s,jabali:K('PETS').jabali.s,alfa:K('PETS').alfa.s},
+ petU:{n:[K('PETS').lobo.u,K('PETS').lobo.uh],b:[K('PETS').alfa.u,K('PETS').alfa.uh]}, PBASE:K('PBASE'),PB:{lobo:6,jabali:6,alfa:10},PSTEP:K('PSTEP'),
+ FRP:K('FRP'),FRLV:K('FRLV'),GEMN:K('GEMN'),FCAP:K('FCAP'),
+ DROPS:K('DROPS'),
  rew:function(n,b){return Math.ceil(10*Math.pow(1.08,n-1)*(b?8:1))},
  bossCry:function(n){return 2+Math.floor(n/10)},
 }}
 P=defaults();
-var RB=[[4,30],[7,50],[12,80],[20,130],[35,220]],RF={B:[1,1],T:[.7,1.5],D:[1.35,.75],H:[.6,1.1]};
+var RB=K('RB'),RF=K('RF');
 var CH={24:["Valerius",4,"D"],25:["Lyra",4,"H"],26:["Héroe",4,"D"]};
-var CD0=150,PC0=20,VMIN=40,VMAX=200,RDEF={B:6,T:10,D:3,H:4},RVEL={B:100,T:83,D:115,H:94};
-var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5,.3],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85,1],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
+var CD0=K('CD0'),PC0=K('PC0'),VMIN=K('VMIN'),VMAX=K('VMAX'),RDEF=K('RDEF'),RVEL=K('RVEL');
+var FDEF_N=K('FDEF_N'),FDEF_B=K('FDEF_B'),FVEL_N=K('FVEL_N'),FVEL_B=K('FVEL_B');
 var SELVA=[5,6,1,7,8,9],FN_N=["Limo","Murciélago","Lobo","Bomba","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
 function lvM(L){return Math.pow(1.1,L-1)}
 function lvOfStage(n){return Math.min(P.FLVMAX,n<=30?n:n<=50?30+Math.ceil((n-30)/2):40+(n-50))}
@@ -32,8 +33,8 @@ function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  return{b:b,k:k,lv:lv,n:n,name:b?FN_B[k]:FN_N[k]}}
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (game.js `clanK`)
 /* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de game.js `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
-var GRPK={28:.95,29:.8},HUNT1=.5,GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
-var TRAIT={5:"caza",2:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia"},CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,AFK_BAT=1.15,AFK_JAB=1.1,AFK_OSO=1.15,AFK_VEN=1.1;
+var GRPK=K('GRPK'),HUNT1=K('HUNT1'),GRPH=K('GRPH'),GRPA=K('GRPA'),GRPR=K('GRPR'),GRPD=K('GRPD'),GRPS=K('GRPS');
+var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN');
 function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b)return[10,10,10]}return[]}
 function velN(k){return Math.max(VMIN,Math.min(VMAX,94*(FVEL_N[k]||1)))}
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;if(m<2)return{h:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=velN(foeOf(n).k);

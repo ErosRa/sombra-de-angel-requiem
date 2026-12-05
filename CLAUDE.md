@@ -18,7 +18,7 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Nombres visibles: hablar y escribir notas con el nombre que se ve en el juego (campo `[0]` de `EQ`, `MAT`, `ITEMS`…), no el id. Sin revisar código solo para comprobarlo. La moneda se ve como «oro» (por dentro `S.gil`).
 - Notas al día: al cambiar código, corregir en el mismo momento la nota que lo describe. Si nota y código chocan, manda el código.
 - Pendientes: idea nueva → al final de `docs/pendientes.md` en el momento; hecho → borrarlo y renumerar. No recitar la lista salvo que la pida.
-- Simulador (`tools/equilibrio`): igual que el juego. Tras tocar números, tablas, habilidades, árbol o reglas, copiar el cambio y pasar `node tools/equilibrio/comprobar.js` (OK). NO ejecutar el estudio completo salvo que lo pida él (o proponérselo).
+- Simulador (`tools/equilibrio`): igual que el juego. Números y tablas los lee solo del juego (no copiarlos). Tras tocar una FÓRMULA o regla (combate, poder, árbol), copiarla y pasar `node tools/equilibrio/comprobar.js` (OK). NO ejecutar el estudio completo salvo que lo pida él (o proponérselo).
 - Dificultad: pensado para 3 personajes desde la etapa 11; desde el Clan (31+) bastante difícil (obliga a farmear y fabricar).
 - NO: mazmorras (aparcadas), mejoras globales por oro, personajes que se balancean en reposo.
 - QoL: en todo sistema nuevo, lo habitual a un toque tocando el propio elemento; Sí/No solo si se puede tocar sin querer. Incluir la QoL en la propuesta.

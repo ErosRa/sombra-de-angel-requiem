@@ -1,7 +1,7 @@
 # Simulador de equilibrio (2026-11-29)
 
-Copia de las fórmulas de `src/game.js` para jugar miles de partidas sin navegador (Node, sin dependencias).
-Si cambias una fórmula del juego, cámbiala también aquí (`core.js` = combate, `prog.js` = equipo/mascotas/misiones/farmeo, `play.js` = jugador «normal»: 4 sesiones de 20 min al día).
+Simulador para jugar miles de partidas sin navegador (Node, sin dependencias).
+DESDE 2026-12-05 YA NO HAY QUE COPIAR NÚMEROS NI TABLAS: `datos.js` (que usa `juego.js`) carga el `game.js` real y `core.js`, `prog.js` y `tree.js` leen de ahí todas las tablas y números (enemigos, botín, recetas, piezas, mascotas, misiones de Orin, redes de habilidades, constantes…). Cambiar un número del juego ya basta. Solo se copian a mano las FÓRMULAS (daño, combate, poder, construcción del árbol…): si cambias una fórmula del juego, cámbiala también aquí (`core.js` = combate, `prog.js` = equipo/mascotas/misiones/farmeo, `play.js` = jugador «normal»: 4 sesiones de 20 min al día).
 
 - Partidas completas: `node b2.js '{"pity":true}' 30 30` → (parámetros, nº de jugadores, etapa objetivo). Muestra días, horas activas, % de victoria a la primera en normales y jefes, esperas en los jefes, pociones.
 - Valor de cada sistema en un jefe: `node value.js` · gemas: `node gem.js` · pociones: `node pot.js` · AFK frente a combate real: `node afkcmp.js`.
