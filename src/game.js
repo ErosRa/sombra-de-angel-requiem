@@ -722,12 +722,12 @@ function render(){spdUpd();unlCheck();syncNav();
  var tot=Object.keys(S.own).filter(function(k){return +k!==26}).length;
  $("cc").textContent=tot+"/"+(CH.filter(Boolean).length-1);
  var t=tstats(),z=ZN[zoneIx(S.stage)].n;
- $("zone").textContent=z;
+ /* LIMPIEZA DE LA PANTALLA PRINCIPAL (2026-12-05, pedido del usuario): quitado el título de la zona (ya sale en el mapa) */
  var zi=INC?INC.zone:zoneIx(S.stage),ar=$("arena"),zb=ZN[zi].bg;
  ar.classList.toggle("incd",!!INC);if(INC)fogInit(ar); /* en una incursión: tono rojo y bruma por encima de todo (capas .hz, CSS .arena.incd) */
  if(ar.dataset.z!==""+zi){ar.dataset.z=zi;
   if(zb){ar.style.backgroundImage='url("'+zb+'")';ar.style.backgroundSize="cover";ar.style.backgroundPosition="center bottom";ar.style.backgroundRepeat="no-repeat"}
-  else{ar.style.backgroundImage=ar.style.backgroundSize=ar.style.backgroundPosition=ar.style.backgroundRepeat=""}}var pwp=teamPow(),pwr=recPow(S.stage),pwh=(val()?"Rival · ":boss()?"Guardián · ":"")+"Etapa "+S.stage+" · "+S.kills+" victorias · <span class=\"pw\" style=\"color:"+powCol(pwp,pwr)+";cursor:pointer;text-decoration:underline dotted\">💪 Poder "+fmt(pwp)+" / "+fmt(pwr)+"</span>"+(S.stage>cp()?" · 🚩 etapa "+(cp()+1):"");if(pwh!==powKey){powKey=pwh;$("stage").innerHTML=pwh}
+  else{ar.style.backgroundImage=ar.style.backgroundSize=ar.style.backgroundPosition=ar.style.backgroundRepeat=""}}var pwp=teamPow(),pwr=recPow(S.stage),pwh="<span class=\"pw\" style=\"color:"+powCol(pwp,pwr)+";cursor:pointer;text-decoration:underline dotted\">💪 Poder "+fmt(pwp)+" / "+fmt(pwr)+"</span>"+(S.stage>cp()?" · 🚩 etapa "+(cp()+1):"");if(pwh!==powKey){powKey=pwh;$("stage").innerHTML=pwh}
  setFoe();foeSlots();trUpd();buildMap();
  $("ehp").style.width=Math.max(0,TE().hp/eMax()*100)+"%";$("ehp").style.background=boss()?"var(--bad)":"var(--hp)";
  $("ehpt").textContent="PV "+fmt(Math.max(0,TE().hp))+" / "+fmt(eMax())+" · Premio "+fmt(rew())+" oro";
@@ -2800,7 +2800,7 @@ function stBlock(ic,name,d,suf,txt){suf=suf||"";
 function renderStats(){
  var pn=$("p-stats");if(pn.hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(stSel)<0)stSel=ids[0];
- var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage]);if(key===stKey)return;stKey=key;
+ var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage,S.kills]);if(key===stKey)return;stKey=key;
  var c=CH[id],B=stBreak(id),fl=foeOf(S.stage),h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+esc(c[0])+'</div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+='<div class="stp" style="--c:var(--r'+c[2]+')"><div class="stf">'+art(id,"p")+'</div><div class="sti"><div class="stn">'+esc(c[0])+'</div><div>Nivel <b>'+(o.lv||1)+'</b>'+((o.lv||1)>=lvMax()?' <small>(tope)</small>':"")+'</div><div class="dim">'+RN[c[2]]+' · '+ROLN[c[3]]+'</div><div class="dim">'+(id===26?"Protagonista":"Copias: "+(o.n||1))+'</div></div></div>';
  var xlv=o.lv||1,xmx=lvMax(o),xnd=xpNeed(xlv),xnow=Math.floor(o.xp||0);
@@ -2815,6 +2815,7 @@ function renderStats(){
  {var eqm=EQM(id),eqs=Object.keys(eqm).map(function(k){var p=eqm[k],e=p&&EQ[p.t];return e?'<div>'+e[2]+' '+e[0]+' <b>'+eqStat(p)+'</b></div>':""}).join("");h+='<h3 class="skl">Equipo puesto</h3><div class="stx">'+(eqs||'<span class="dim">Sin equipo. Fabrica piezas en el Taller.</span>')+'</div>'}
  var pk=PKEYS.filter(function(k){return S.pets[k]&&petStars(k,S.pets[k].n)>0}),pe=petEqd();
  h+='<h3 class="skl">Mascotas</h3><div class="stx">'+(pk.length?pk.map(function(k){var ss=petSubTxt(k),eqd=k===pe;return '<div class="pr">🐾 '+PETS[k].n+' <small>Nv '+(S.pets[k].lv||1)+'</small>'+(eqd?' <small>(equipada)</small>':"")+'<b>'+(ss?ss:"")+(eqd?(ss?" · ":"")+"pasiva "+petTxt(k,petStars(k,S.pets[k].n)):"")+'</b></div>'}).join(""):'<span class="dim">Aún no tienes mascotas.</span>')+'</div>';
+ h+='<h3 class="skl">General</h3><div class="stx">⚔️ Victorias: <b>'+fmt(S.kills)+'</b></div>';
  $("stbody").innerHTML=h;
 }
 function stClick(e){var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(stSel);stSel=ids[(i+(b.dataset.a==="prev"?ids.length-1:1))%ids.length];stKey="";render()}
