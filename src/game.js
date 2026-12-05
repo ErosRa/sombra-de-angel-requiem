@@ -92,20 +92,21 @@ var ESEQ=[0,1,2,3,2,1];
 function enAnim(){[0,1,2].forEach(function(i){var fo=i?$("foe"+i):$("foe"),e=EL[i],im=fo&&fo.firstChild;if(!e||!im||!im.dataset||!im.dataset.sp||im.dataset.atk)return;
  var u=EN[im.dataset.sp].i[ESEQ[Math.floor((GT()+i*170)/((EN[im.dataset.sp].ts||220)*(e.ICE>0?1/ICEM:1)))%ESEQ.length]];if(im.getAttribute("src")!==u)im.src=u})}
 function setFoe(){
- var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc(),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc,lbl=F.name+"\nNv "+F.lv;
+ var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc(),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc,lbl=fLbl(F);
  var f=$("foe");
  if(key===foeKey){var en=f.querySelector(".ename");if(en&&en.textContent!==lbl)en.textContent=lbl;return}foeKey=key;
  var im;f.dataset.v=v?"1":"";if(v){f.innerHTML='<img src="'+VIMG.idle+'" alt="Valerius">';im=f.firstChild;im.style.scale="-1 1"}else{var sp=enSp(k,b);f.innerHTML=sp?'<img src="'+sp.i[0]+'" alt="'+F.name+'" data-sp="'+enKey(k,b)+'">':enemyImg(k,b);im=f.firstChild}
  if(v){im.style.width="auto";im.style.height=(sc>=10?210:150)+"px"}else{var sp2=enSp(k,b);im.style.width=(sp2?sp2.w*.135*sc*(sp2.m||1):(b?18:14)*sc)+"px";im.style.height="auto";if(sp2&&sp2.ox)im.style.marginRight=(-sp2.ox*.135*sc*(sp2.m||1))+"px"}im.style.filter="hue-rotate("+cyc*55+"deg) "+((im.dataset.sp==="alfa"||im.dataset.sp==="jabali_alfa"||im.dataset.sp==="murcielago_alfa"||im.dataset.sp==="bestia")?"drop-shadow(0 0 9px rgba(150,70,255,.95)) drop-shadow(0 0 3px rgba(255,60,60,.7))":"drop-shadow(0 0 5px rgba(255,255,255,.6))")+" drop-shadow(0 6px 0 #0006)";if(!im.dataset.sp)bob(im,1300);if((im.dataset.sp||"").slice(-4)==="alfa"){var hb="hue-rotate("+cyc*55+"deg) ";A(im,[{filter:hb+"drop-shadow(0 0 8px rgba(150,70,255,.9)) drop-shadow(0 0 3px rgba(255,60,60,.6)) drop-shadow(0 6px 0 #0006)"},{filter:hb+"drop-shadow(0 0 17px rgba(170,90,255,1)) drop-shadow(0 0 6px rgba(255,60,60,.95)) drop-shadow(0 6px 0 #0006)"}],1500,{iterations:Infinity,direction:"alternate",easing:"ease-in-out"})} /* aura del alfa que PULSA (2026-11-30) */f.insertAdjacentHTML("beforeend",'<span class="ename">'+lbl+'</span>');if(sp2&&sp2.lx!==undefined){var en2=f.lastChild,uu=.135*sc*(sp2.m||1);en2.style.top=(sp2.h*uu-272)+"px";en2.style.left=sp2.lx*uu+"px"} /* EN[x].lx (+.h = alto del lienzo), opcionales: el cartel del nombre va arriba del todo de la arena (6 px; arena de 300 de alto, enemigo a 22 del suelo) y a lx px del borde izquierdo del lienzo; la Bestia es tan alta que el cartel normal (encima de la imagen) se salía por arriba */
 }
 /* Dibujo de los enemigos EXTRA (#foe1, #foe2) y de las barras/cartel de objetivo de todos cuando hay más de uno. Los extras de momento solo son normales (sin aura de jefe). */
+function fLbl(f){return grpOn()?f.name+" · Nv "+f.lv:f.name+"\nNv "+f.lv} /* con grupo el cartel va en UNA línea pequeña (2026-12-05; antes: dos líneas grandes) */
 function drawX(el,f,sc){var sp=enSp(f.k,f.b);el.innerHTML=sp?'<img src="'+sp.i[0]+'" alt="'+f.name+'" data-sp="'+enKey(f.k,f.b)+'">':enemyImg(f.k,f.b);var im=el.firstChild;
  im.style.width=(sp?sp.w*.135*sc*(sp.m||1):(f.b?18:14)*sc)+"px";im.style.height="auto";if(sp&&sp.ox)im.style.marginRight=(-sp.ox*.135*sc*(sp.m||1))+"px";
  im.style.filter="hue-rotate("+f.cyc*55+"deg) drop-shadow(0 0 5px rgba(255,255,255,.6)) drop-shadow(0 6px 0 #0006)";if(!im.dataset.sp)bob(im,1300);
- el.insertAdjacentHTML("beforeend",'<span class="ename">'+f.name+"\nNv "+f.lv+'</span>')}
+ el.insertAdjacentHTML("beforeend",'<span class="ename">'+fLbl(f)+'</span>')}
 function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,hb,key,sc,L,pp,en;
  if(!lead||!ar)return;
- if(n<2){lead.style.right="";lead.style.left="";lead.style.zIndex="";lead.classList.remove("tgt","iced2");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
+ if(n<2){lead.style.right="";lead.style.left="";lead.style.zIndex="";lead.classList.remove("tgt");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
  L=foeLay();
  for(i=0;i<3;i++){e=EL[i];el=i<n?slotEl(i):$("foe"+i);if(!el)continue;
   if(!e||(i>0&&(e.hp<=0||lose))){el.style.visibility="hidden";el.classList.remove("tgt");continue}
@@ -114,7 +115,17 @@ function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,hb,key,sc
   el.style.right="auto";el.style.left=L.x[pp]+"px";el.style.zIndex=5-pp;if(i>0)el.style.bottom=(22+pp*L.dy)+"px";else el.style.bottom=pp*L.dy+22+"px";
   en=el.querySelector(".ename");if(en){en.style.marginLeft="";var cx=el.offsetLeft+el.offsetWidth/2,hw=en.offsetWidth/2,sh=0;if(cx+hw>ar.clientWidth-3)sh=ar.clientWidth-3-cx-hw;else if(cx-hw<ar.clientWidth/2)sh=ar.clientWidth/2-(cx-hw);if(sh)en.style.marginLeft=Math.round(sh)+"px"} /* el cartel de nombre no pasa de la línea del 50 % ni del borde derecho */
   hb=el.querySelector(".ehm");if(!hb){el.insertAdjacentHTML("beforeend",'<span class="ehm"><i></i></span>');hb=el.querySelector(".ehm")}
-  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}}
+  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}
+ foeLift(L,ar)}
+/* ALTURA DE LOS DE ATRÁS (2026-12-05): el murciélago (k1, vuela) va 30 px más alto que el escalón normal, y cada enemigo de atrás sube de 6 en 6 px hasta enseñar al menos el 50 % de su dibujo (tapado por los de delante; área aproximada), sin que el cartel y los iconos (unos 56 px encima) se salgan de la arena por arriba. */
+function foeLift(L,ar){var p,q,i,el,r=[],AH=ar.clientHeight,b,w,h,x,cov,ox,oy,k,n;
+ for(p=0;p<L.vis.length;p++){i=L.vis[p];el=slotEl(i);w=el.offsetWidth;h=el.offsetHeight;x=L.x[p];
+  if(p&&el.firstChild&&el.firstChild.complete===false)el.firstChild.addEventListener("load",foeSlots,{once:true});
+  if(p&&w&&h){b=parseFloat(el.style.bottom)||22;if(EL[i].f.k===1)b+=30;n=0;
+   do{cov=0;for(q=0;q<p;q++){ox=Math.max(0,Math.min(r[q].x+r[q].w,x+w)-Math.max(r[q].x,x));oy=Math.max(0,Math.min(r[q].b+r[q].h,b+h)-Math.max(r[q].b,b));cov+=ox*oy}
+    if(cov<=.5*w*h||AH-b-h<56)break;b+=6}while(++n<40);
+   el.style.bottom=b+"px"}
+  r.push({x:x,w:w,h:h,b:parseFloat(el.style.bottom)||22})}}
 function vis1(L){return L.vis.length>1}
 var FOES=["👺","🦇","🐺","🔥","🐍","🦂","👻","🦏"],BOSS=["🐉","🦑","🗿","👹"];
 var ZN=[{n:"Selva de los Antiguos",len:30,bg:"assets/img/zone_selva.jpg",gnd:46,c:"#2f9e5a"},{n:"Clan Musaäshi",len:0,bg:"assets/img/zone_clan.jpg",gnd:56,c:"#c0453a"}];
@@ -167,15 +178,10 @@ function trHit(id,dd){var e=TE(),t=trOf(e.f),el,h,b=null,p;
   if(b&&b.hp<eMaxE(b)){h=Math.min(eMaxE(b)-b.hp,dd*CHUPA);b.hp+=h;if(!hdn()){p=C(slotEl(EL.indexOf(b)));mk("fxp","+"+fmt(h),{x:p.x,y:Math.max(55,p.y-60)},"#7be08a",1000);A(slotEl(EL.indexOf(b)),[{filter:"none"},{filter:"brightness(1.8) saturate(1.5) hue-rotate(60deg)"},{filter:"none"}],500)}}}
  if(t==="tela"&&alive(id)){WEB[id]=WEBN;el=elOf(id);if(el&&!hdn()){p=C(el);mk("fxp","🕸️ Enredado",{x:p.x,y:p.y-60},"#e8e8ff",1000)}log(CH[id][0]+" ha quedado enredado.")}}
 function furyChk(){EL.forEach(function(e,i){if(e.hp>0&&!e.fury&&trOf(e.f)==="furia"&&e.hp<eMaxE(e)*FURH){e.fury=true;if(!hdn()){var p=C(slotEl(i));mk("fxp","💢 ¡Furia!",{x:p.x,y:Math.max(55,p.y-85)},"#ff4a3a",1300);A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],300)}log("¡"+e.f.name+" se enfurece!")}})}
-/* ICONOS DE RASGO SOBRE LOS ENEMIGOS (2026-12-05): `trUpd()` (en `render`) pone en cada enemigo vivo un cuadradito `.etr` con el emoji de su rasgo (tocarlo = `trCard`, tarjeta flotante que se cierra pulsando fuera o con ✕, sin parar el combate), otro igual (`.etp`) en los protegidos por la Coraza y 📌 (`.etm`) en la presa; clases `fury` (tinte rojo que pulsa) y `prey` (borde rojo) en el elemento del enemigo. */
-function trUpd(){var ar=$("arena"),n=EL.length,i,e,el,t,h,c,lv;if(!ar)return;ar.classList.toggle("grp",n>1);
- for(i=0;i<3;i++){el=i<n?slotEl(i):$("foe"+i);if(!el)continue;e=EL[i];lv=!!(e&&e.hp>0&&!vict);t=lv?trOf(e.f):"";
-  h=t?'<span class="etr" data-tr="'+t+'">'+TRI[t][0]+'</span>':"";
-  if(lv&&t!=="coraza"&&cz(e)<1)h+='<span class="etr etp" data-tr="coraza">'+TRI.coraza[0]+'</span>';
-  if(lv&&e===PREY&&n>1)h+='<span class="etr etm">📌</span>';
-  c=el.querySelector(":scope>.etrs");if(!c){if(!h)continue;c=document.createElement("div");c.className="etrs";el.appendChild(c)}
-  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
-  el.classList.toggle("fury",lv&&!!e.fury);el.classList.toggle("prey",lv&&e===PREY&&n>1)}}
+/* ICONOS DE RASGO SOBRE LOS ENEMIGOS (2026-12-05): `updBadges()` (en `render`) pone en la fila ÚNICA de iconos de cada enemigo vivo (`.sbs`) primero el emoji de su rasgo (`.etr`, borde naranja; tocarlo = `trCard`, tarjeta flotante que se cierra pulsando fuera o con ✕, sin parar el combate), luego el de «protegido por la Coraza» y 📌 de la presa, y luego sus estados; `trUpd()` solo pone las clases `fury` (tinte rojo que pulsa) y `prey` (borde rojo) en el elemento del enemigo. */
+function trUpd(){var ar=$("arena"),n=EL.length,i,e,el,lv;if(!ar)return;ar.classList.toggle("grp",n>1);
+ for(i=0;i<3;i++){el=i<n?slotEl(i):$("foe"+i);if(!el)continue;e=EL[i];lv=!!(e&&e.hp>0&&!vict);
+  el.classList.toggle("fury",lv&&!!e.fury);el.classList.toggle("prey",lv&&e===PREY&&n>1)}updBadges()}
 function trCard(t,anc){var o=$("trc");if(o){o.remove();if(o.dataset.t===t)return}
  var I=TRI[t],c=document.createElement("div");c.id="trc";c.dataset.t=t;
  c.innerHTML='<button class="trx" data-a="x">✕</button><div class="trn">'+I[0]+' '+I[1]+'</div><p>'+I[2]+'</p><p class="dim">Cómo pararlo: '+I[3]+'</p>';
@@ -2746,13 +2752,21 @@ updBadges();
 }
 /* Iconos de estado (buffs/debuffs) sobre la cabeza: [icono, clase g=ventaja d=desventaja, turnos o "" si no tiene límite, texto]. Para añadir un estado nuevo, una línea en stOf (aliados) o foeSt (enemigos). */
 function stOf(id){var l=[];if(id===25&&(PROV>0||PVA))l.push([ic("st_taunt"),"g pv",PROV+(PVA?1:0),"Provocar: los próximos ataques del enemigo van contra ella y recibe un 30 % menos de daño"]);if(HT[id]>0)l.push([ic("haste"),"g",Math.ceil(HT[id]),"Prisa: la barra amarilla carga el doble de rápido"]);if(RFL[id])l.push(["🔵","g",RFL[id],"Reflejos: puedes esquivar los próximos ataques del enemigo"]);if(BF[id]>0)l.push([ic("bless"),"g",BF[id],"Bendición celestial: +30% de ataque"]);if(SHL[id]>0)l.push([ic("st_shield"),"g",Math.ceil(SHL[id]),"Escudo de luz: recibes un 30% menos de daño"]);if(FOT[id]>0&&(id===24||id===26))l.push([ic("focus"),"g",FOT[id],"Foco: "+FOC_P+"% de crítico y +"+FOC_CD+"% de daño crítico durante "+FOT[id]+" turnos de este personaje"]);if(PSN[id])l.push([ic("st_poison"),"d","",PSN[id]>1?"Veneno fuerte (serpiente): pega un 50 % más. Antídoto o Panacea lo curan":"Veneno"]);if(WEB[id]>0)l.push(["🕸️","d",WEB[id],"Enredado: su barra de turno carga a la mitad durante "+WEB[id]+" turno"+(WEB[id]>1?"s":"")+" suyo"+(WEB[id]>1?"s":"")+". La Panacea lo cura"]);if(STN[id]>0)l.push([ic("st_stun"),"d",STN[id],"Aturdido: no puede atacar durante "+STN[id]+" turno"+(STN[id]>1?"s":"")+" suyo"+(STN[id]>1?"s":"")+" (sus barras siguen cargando). La Panacea lo cura"]);return l}
-function foeSt(){var l=TE().FB.map(function(b){return [ic("st_bleed"),"d",b.t,"Sangrado: "+fmt(b.d)+" de daño por turno"]});if(TE().FP>0)l.push([ic("st_poison"),"d",TE().FP,"Veneno: 3% de la vida máxima por turno y -10% de ataque"]);if(TE().BRK>0)l.push(["💢","d",TE().BRK,"Defensa rota: la defensa del enemigo baja un 75 %"]);if(TE().ICE>0)l.push([ic("ice"),"d",Math.ceil(TE().ICE),"Hielo: el enemigo ataca el doble de lento"]);return l}
+function foeSt(e){var l=e.FB.map(function(b){return [ic("st_bleed"),"d",b.t,"Sangrado: "+fmt(b.d)+" de daño por turno"]});if(e.FP>0)l.push([ic("st_poison"),"d",e.FP,"Veneno: 3% de la vida máxima por turno y -10% de ataque"]);if(e.BRK>0)l.push(["💢","d",e.BRK,"Defensa rota: la defensa del enemigo baja un 75 %"]);if(e.ICE>0)l.push([ic("ice"),"d",Math.ceil(e.ICE),"Hielo: el enemigo ataca el doble de lento"]);return l}
+/* Fila ÚNICA de iconos de un enemigo (2026-12-05): rasgo (borde naranja, tocable), Coraza, presa y sus estados. Antes: rasgos en `.etrs` (arriba a la derecha) y estados en `.sbs` solo del objetivo. */
+function foeRow(e){var t=trOf(e.f),l=[];if(t)l.push([TRI[t][0],"etr","",TRI[t][1],t]);if(t!=="coraza"&&cz(e)<1)l.push([TRI.coraza[0],"cz","","Protegido por la Coraza",""+"coraza"]);if(e===PREY&&EL.length>1)l.push(["📌","pr","","Presa: tus ataques van a él"]);return l.concat(foeSt(e))}
 function putBadges(el,l){
- var h=l.map(function(b){return '<span class="sb '+b[1]+'" title="'+b[3]+'">'+b[0]+(b[2]!==""?'<i>'+b[2]+'</i>':"")+'</span>'}).join(""),c=el.querySelector(":scope>.sbs");
+ var h=l.map(function(b){return '<span class="sb '+b[1]+'"'+(b[4]?' data-tr="'+b[4]+'"':"")+' title="'+b[3]+'">'+b[0]+(b[2]!==""?'<i>'+b[2]+'</i>':"")+'</span>'}).join(""),c=el.querySelector(":scope>.sbs");
  if(!c){if(!h)return;c=document.createElement("div");c.className="sbs";el.appendChild(c)}
  if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
 }
-function updBadges(){allyEls().forEach(function(el){var id=+el.dataset.id;putBadges(el,alive(id)?stOf(id):[]);el.classList.toggle("shl",alive(id)&&SHL[id]>0)});var f=TF();if(f){if(grpOn())[0,1,2].forEach(function(j){var o=j?$("foe"+j):$("foe");if(o&&o!==f)putBadges(o,[])});putBadges(f,vict?[]:foeSt());f.classList.toggle("iced",TE().ICE>0&&!vict);icyEdge();var bc=f.querySelector(":scope>.sbs"),bi=f.firstChild,bs=bi&&bi.dataset&&bi.dataset.sp?EN[bi.dataset.sp]:null;if(bc){var mb=bs&&bs.by?2-bs.by*bi.offsetHeight:2;mb=Math.min(mb,f.offsetTop-bc.offsetHeight-12);bc.style.marginBottom=mb!==2?mb+"px":""}}} /* enemigos muy altos (oso, 2026-12-03): si los iconos no caben encima de la cabeza (se salían por arriba de la arena y se cortaban), bajan lo justo para quedar dentro */
+function updBadges(){allyEls().forEach(function(el){var id=+el.dataset.id;putBadges(el,alive(id)?stOf(id):[]);el.classList.toggle("shl",alive(id)&&SHL[id]>0)});var n=EL.length,i,e,el,lv,c,bi,bs,w,k,sz,base,mb,en,ra,rc,re,ar=$("arena");
+ for(i=0;i<3;i++){el=i<n?slotEl(i):$("foe"+i);if(!el)continue;e=EL[i];lv=!!(e&&e.hp>0&&!vict);putBadges(el,lv?foeRow(e):[]);el.classList.toggle("iced",lv&&e.ICE>0);
+  c=el.querySelector(":scope>.sbs");if(!c)continue;
+  k=c.children.length;w=el.offsetWidth;if(w>0&&k){sz=Math.max(16,Math.min(22,Math.floor((w-3*(k-1))/k)));c.style.setProperty("--isz",sz+"px")} /* los iconos se encogen (mín. 16 px) para no pasar del ancho del enemigo */
+  bi=el.firstChild;bs=bi&&bi.dataset&&bi.dataset.sp?EN[bi.dataset.sp]:null;base=n>1?8:2;mb=bs&&bs.by?base-bs.by*bi.offsetHeight:base;mb=Math.min(mb,el.offsetTop-c.offsetHeight-12);c.style.marginBottom=mb!==base?mb+"px":"";
+  en=el.querySelector(".ename");if(en){en.style.marginTop="";if(k){ra=ar.getBoundingClientRect();rc=c.getBoundingClientRect();re=en.getBoundingClientRect();if(re.bottom>rc.top-1)en.style.marginTop=-Math.max(0,Math.min(re.bottom-rc.top+1,re.top-ra.top-2))+"px"}}} /* el cartel de nombre sube por encima de la fila de iconos (sin salirse de la arena) */
+ icyEdge()} /* enemigos muy altos (oso, 2026-12-03): si los iconos no caben encima de la cabeza (se salían por arriba de la arena y se cortaban), bajan lo justo para quedar dentro */
 /* ---- Pestaña Estadísticas: desglose de ataque y vida de cada personaje (misma fórmula que st()) ---- */
 var stSel=26,stKey="",ROLN={B:"Equilibrado",T:"Tanque",D:"Dañador",H:"Sanador"};
 function stBreak(id){
@@ -3715,8 +3729,8 @@ function init(){
 
  $("p-inc").addEventListener("click",function(e){var b=e.target.closest("button[data-inc]");if(b&&!b.disabled)incStart(b.dataset.inc,+b.dataset.d)});$("tinca").onclick=function(){askConfirm("¿Abandonar la incursión?","Se acaba esta incursión y la entrada de hoy se pierde. Te quedas con lo ganado hasta ahora.","Abandonar",function(){if(INC)incEnd(false,true)})};
  $("arena").addEventListener("pointerdown",critTap);
- $("arena").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".etr[data-tr]");if(t){trCard(t.dataset.tr,t);return}var f=e.target.closest&&e.target.closest(".foe");if(!f||f.classList.contains("ghost"))return;var i=f.id==="foe"?0:+f.id.slice(3);if(cmdFor!==null&&cmdStep===5)pickEnemy(i);else if(EL.length>1&&!tutPause&&cmdFor===null)preyTap(i)}); /* tocar un enemigo: elegir objetivo de una habilidad o, si no, marcarlo/desmarcarlo como PRESA */
- document.addEventListener("click",function(e){var c=$("trc");if(c&&!c.contains(e.target)&&!(e.target.closest&&e.target.closest(".etr[data-tr]")))c.remove()},true); /* la tarjeta de rasgo se cierra pulsando fuera */
+ $("arena").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".sb[data-tr]");if(t){trCard(t.dataset.tr,t);return}var f=e.target.closest&&e.target.closest(".foe");if(!f||f.classList.contains("ghost"))return;var i=f.id==="foe"?0:+f.id.slice(3);if(cmdFor!==null&&cmdStep===5)pickEnemy(i);else if(EL.length>1&&!tutPause&&cmdFor===null)preyTap(i)}); /* tocar un enemigo: elegir objetivo de una habilidad o, si no, marcarlo/desmarcarlo como PRESA */
+ document.addEventListener("click",function(e){var c=$("trc");if(c&&!c.contains(e.target)&&!(e.target.closest&&e.target.closest(".sb[data-tr]")))c.remove()},true); /* la tarjeta de rasgo se cierra pulsando fuera */
  var tm=$("team");tm.addEventListener("pointerdown",partyDown);tm.addEventListener("pointermove",partyMove);tm.addEventListener("pointerup",partyUp);tm.addEventListener("pointercancel",partyUp);tm.addEventListener("contextmenu",function(e){e.preventDefault()});
  $("petl").addEventListener("click",function(e){var b=e.target.closest("[data-pe]");if(b)return petEquip(b.dataset.pe);b=e.target.closest("[data-pi]");if(b)petInfo(b.dataset.pi)});
  document.addEventListener("click",function(e){var b=e.target.closest(".ovl [data-pe]");if(b)petEquip(b.dataset.pe)}); /* botón Equipar/Quitar de la ventana de detalle (petInfo) */

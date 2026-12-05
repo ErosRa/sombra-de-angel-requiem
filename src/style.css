@@ -291,7 +291,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @keyframes tutp{from{box-shadow:0 0 6px #ffe14a55}to{box-shadow:0 0 20px #ffe14acc}}
 /* Iconos de estado sobre la cabeza (buffs/debuffs) */
 .sbs{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;gap:3px;margin-bottom:2px;pointer-events:none;z-index:30;filter:none}
-.sb{position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;font-family:system-ui,sans-serif;background:#0a1630e6;border:2px solid #7be0a0;border-radius:5px;box-shadow:0 1px 0 #000a}
+.sb{position:relative;width:var(--isz,22px);height:var(--isz,22px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:calc(var(--isz,22px)*.64);line-height:1;font-family:system-ui,sans-serif;background:#0a1630e6;border:2px solid #7be0a0;border-radius:5px;box-shadow:0 1px 0 #000a}
 .sb.g{border-color:#ffd75a}.sb.d{border-color:#b070ff}
 .sb.g.pv{border-color:#ff8a3a;box-shadow:0 0 6px #ff8a3a,0 1px 0 #000a} /* Provocar: borde naranja para no confundirlo con el Escudo de luz */
 .sb i{position:absolute;right:-5px;top:-9px;font:700 12px/1 'VT323',monospace;font-style:normal;color:#fff;background:#000c;border-radius:4px;padding:1px 3px;min-width:8px;text-align:center}
@@ -504,7 +504,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;object-fit:contain;image-rendering:auto}
 .ti img.ic{width:1.3em;height:1.3em;vertical-align:middle}
 .tn2 .ic{width:26px;height:26px;vertical-align:middle}.tn2.k .ic{width:42px;height:42px}.tn2.b .ic{width:40px;height:40px}.tn2.c .ic{width:34px;height:34px}
-.sb img.ic{width:18px;height:18px;vertical-align:middle}
+.sb img.ic{width:calc(var(--isz,22px)*.82);height:calc(var(--isz,22px)*.82);vertical-align:middle}
 .tab .ti img.ic,.crsub img.ic{filter:drop-shadow(0 0 1px #dfe8ff) drop-shadow(0 0 2px #6f8fff)}
 .hdr img.ic{width:1.3em;height:1.3em}.top img.ic{width:1.05em;height:1.05em}
 /* Red de Kuro v2: habilidades equipadas y nodos «Próximamente» (2026-12-01) */
@@ -637,9 +637,10 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 .foe.ghost{pointer-events:none}
 
 /* RASGOS DE LOS ENEMIGOS, PRESA Y FURIA (2026-12-05) */
-.foe .etrs{position:absolute;right:-6px;top:-4px;display:flex;gap:3px;pointer-events:auto;z-index:31;filter:none}
-.etr{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;font-family:system-ui,sans-serif;background:#0a1630ee;border:2px solid #ffb04a;border-radius:6px;box-shadow:0 1px 0 #000a;cursor:pointer}
-.etr.etp{border-color:#6ab0ff;opacity:.85}.etr.etm{border-color:#ff5a5a;cursor:default}
+.sb.etr{border-color:#ffb04a}.sb.cz{border-color:#6ab0ff}.sb.pr{border-color:#ff5a5a}
+.foe .sbs .sb[data-tr]{pointer-events:auto;cursor:pointer}
+.arena.grp .foe .sbs{margin-bottom:8px}
+.arena.grp .ename{top:-52px;font-size:14px;line-height:1}.arena.grp .ename::first-line{font-size:14px}
 .arena.grp .foe:not(.ghost){pointer-events:auto;cursor:pointer}
 .foe.prey{outline:2px dashed #ff5a5a;outline-offset:2px;border-radius:8px}
 .foe.fury img{animation:furyp .9s ease-in-out infinite alternate!important}
