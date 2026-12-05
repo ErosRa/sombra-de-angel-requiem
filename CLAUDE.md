@@ -9,6 +9,9 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 - Si hay que usar un término técnico (PR, rama, commit, fusionar, caché, push...), explicarlo en una frase con una comparación cotidiana la primera vez, y ayudarle a ir aprendiendo poco a poco.
 - Explicar qué se ha hecho y por qué, y qué tiene que hacer él (si algo), paso a paso. Ante varias opciones, decir cuál recomiendas y qué significa cada una.
 
+## Ahorro de fichas: ayudante lector (orden del usuario, 2026-12-05)
+- Para rastrear VARIOS archivos o leer mucho antes de tocar nada, usar POR MI CUENTA el ayudante `lector` (Haiku, solo lee; `.claude/agents/lector.md`) con la herramienta Agent, sin que el usuario lo pida. Para cambios y para leer el trozo exacto que se va a editar, leer yo directamente (Haiku puede resumir mal). Opus/`opusplan` no hace falta: el usuario se queda con Sonnet.
+
 ## Dónde está el detalle (leer SOLO el que toque la tarea)
 Este archivo se lee en cada mensaje: mantenerlo CORTO. El detalle técnico vive en `docs/`:
 - `docs/interfaz.md` (incluye MEDIDAS APROBADAS para tarjetas flotantes: usarlas en cualquier tarjeta nueva) – menú de pestañas agrupado, menús bloqueados, tutoriales guiados, pestañas Estadísticas/Partida/Tutorial/Pruebas, iconos de estado.
