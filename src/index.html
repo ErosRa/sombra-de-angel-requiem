@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="assets/img/icono_64.png">
 <link rel="apple-touch-icon" href="assets/img/icono_180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=361">
+<link rel="stylesheet" href="style.css?v=362">
 </head>
 <body>
 <div id="splash" aria-label="Sombra de Ángel: Réquiem"><img src="assets/img/logo_sombra_requiem.webp" alt="Sombra de Ángel: Réquiem"><p id="splt">Toca para empezar</p><div id="splm" hidden></div><button id="splv" class="splv"></button><div id="spla" hidden><div class="win"><h2>Acceso anticipado (alfa)</h2><p><b id="splvn"></b>: el juego está en pruebas y se le van añadiendo mejoras casi a diario. Algunas cosas pueden cambiar o fallar.</p><p class="dim">Tu partida se guarda en este dispositivo. Para no perderla ni perder el avance si cambias de móvil, entra con tu cuenta en Más → Partida (guardado en la nube) o copia el código de vez en cuando.</p><button class="btn" id="splok">Entendido</button></div></div></div>
@@ -258,7 +258,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <h2 style="font-size:16px;margin-top:8px">Oficios (farmeo)</h2>
   <div class="sumrow"><select id="tfj"><option value="wood">🪓 Talar</option><option value="ore">⛏ Minar</option></select><select id="tfl"></select><button class="btn" id="tfg">Poner este nivel al protagonista</button></div>
   <h2 style="font-size:16px;margin-top:8px">Combate</h2>
-  <div class="sumrow"><button class="btn" id="ty">Llenar barras amarillas</button><button class="btn" id="tp">Envenenar al equipo</button><button class="btn" id="tk">Derribar al primer aliado</button><button class="btn" id="tpe">Desbloquear todas las mascotas</button><button class="btn" id="tf">Llenar almacenes de farmeo</button></div>
+  <div class="sumrow"><button class="btn" id="ty">Llenar barras amarillas</button><button class="btn" id="tp">Envenenar al equipo</button><button class="btn" id="tk">Derribar al primer aliado</button><button class="btn" id="tge">Enemigos extra (0→1→2)</button><button class="btn" id="tpe">Desbloquear todas las mascotas</button><button class="btn" id="tf">Llenar almacenes de farmeo</button></div>
  </div>
  <div class="log" id="log"></div>
 </div>
@@ -273,6 +273,6 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
 </div>
 <script src="sprites.js?v=323"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="game.js?v=468"></script>
+<script src="game.js?v=469"></script>
 </body>
 </html>
