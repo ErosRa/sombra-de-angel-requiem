@@ -113,7 +113,7 @@ function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,hb,key,sc
   pp=L.vis.indexOf(i);sc=L.b*L.g*FMUL[pp];
   if(i>0){el.style.visibility="";key=e.f.k+"|"+e.f.b+"|"+e.f.cyc+"|"+sc+"|"+e.f.lv;if(el.dataset.key!==key){el.dataset.key=key;drawX(el,e.f,sc)}}
   el.style.right="auto";el.style.left=L.x[pp]+"px";el.style.zIndex=5-pp;if(i>0)el.style.bottom=(22+pp*L.dy)+"px";else el.style.bottom=pp*L.dy+22+"px";
-  en=el.querySelector(".ename");if(en){en.style.marginLeft="";var cx=el.offsetLeft+el.offsetWidth/2,hw=en.offsetWidth/2,sh=0;if(cx+hw>ar.clientWidth-3)sh=ar.clientWidth-3-cx-hw;else if(cx-hw<ar.clientWidth/2)sh=ar.clientWidth/2-(cx-hw);if(sh)en.style.marginLeft=Math.round(sh)+"px"} /* el cartel de nombre no pasa de la línea del 50 % ni del borde derecho */
+  en=el.querySelector(".ename");if(en){en.style.marginLeft="";var cx=el.offsetLeft+el.offsetWidth/2,hw=en.offsetWidth/2,sh=0;if(cx+hw>ar.clientWidth-3)sh=ar.clientWidth-3-cx-hw;else if(cx-hw<L.lx)sh=L.lx-(cx-hw);if(sh)en.style.marginLeft=Math.round(sh)+"px"} /* el cartel de nombre no pasa de la línea del 50 % ni del borde derecho */
   hb=el.querySelector(".ehm");if(!hb){el.insertAdjacentHTML("beforeend",'<span class="ehm"><i></i></span>');hb=el.querySelector(".ehm")}
   hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}
  foeLift(L,ar)}
@@ -199,11 +199,17 @@ function trIntro(){var q=S.trSeen||(S.trSeen={}),t="",i,x,I,pv=EL.length>1&&!q.p
  o.addEventListener("click",function(e){if(e.target.closest("button")){o.remove();tutPause=false;ST(trIntro,400)}});document.body.appendChild(o)}
 function TF(){return slotEl(TI)}
 var FMUL=[1,.97,.94]; /* profundidad de la diagonal: 2.º x0,97 y 3.º x0,94 (antes x0,9 y x0,8: los de atrás se veían pequeñitos y feos; cambiado el 2026-12-05 a petición del usuario) */
-function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,b=W>=480?10:7,vis=[],i,p,q,w=[],o=[],T=0,R=W/2-12,g,x=[],f;
+var ALLYR=0; /* borde derecho del aliado más adelantado (lo pone arena()) */
+function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,b=W>=480?10:7,vis=[],i,p,q,w=[],nat=[],o=[],T=0,Rr=W-12,hard=W*.38,Lx=ALLYR?Math.min(W/2,Math.max(hard,ALLYR+12)):W/2,A=Rr-Lx,c=1,g,x=[],f,x0;
  for(i=0;i<EL.length;i++)if(i===0||EL[i].hp>0)vis.push(i);
- for(p=0;p<vis.length;p++){f=EL[vis[p]].f;q=f&&enSp(f.k,f.b);w[p]=(q?q.w*(q.m||1):100)*.135*b*FMUL[p];o[p]=p?o[p-1]+Math.max(w[p-1]*.55,w[p-1]-.65*w[p]):0;T=Math.max(T,o[p]+w[p])}
- g=T?Math.max(.4,Math.min(1,R/T)):1;for(p=0;p<vis.length;p++)x[p]=Math.round(W/2+o[p]*g);
- return{vis:vis,g:g,b:b,x:x,dy:W>=480?42:34}} /* formación en diagonal (2026-12-05): ningún enemigo pasa del 50 % de la arena; antes: fila desde la derecha escalada al 66 % */
+ for(p=0;p<vis.length;p++){f=EL[vis[p]].f;q=f&&enSp(f.k,f.b);w[p]=(q?q.w*(q.m||1):100)*.135*b*FMUL[p];nat[p]=p?Math.max(w[p-1]*.55,w[p-1]-.65*w[p]):0}
+ function tot(){T=0;for(p=0;p<vis.length;p++){o[p]=p?o[p-1]+Math.max(w[p-1]*.28,c*nat[p]):0;T=Math.max(T,o[p]+w[p])}}
+ tot();while(T>A&&c>0){c=Math.max(0,c-.1);tot()} /* 1.º juntarlos (paso mínimo .28 de su ancho) */
+ g=T?Math.max(.85,Math.min(1,A/T)):1; /* 2.º encoger, con suelo .85 */
+ if(T*g>A)g=Math.max(.7,Math.min(g,(Rr-hard)/T)); /* 3.º empezar más a la izquierda (tope W*.38) y, si aún no cabe, suelo .7 */
+ x0=Math.max(hard,Math.min(W/2,Rr-T*g));if(x0+T*g>W-4)g=(W-4-x0)/T;
+ for(p=0;p<vis.length;p++)x[p]=Math.round(x0+o[p]*g);
+ return{vis:vis,g:g,b:b,x:x,lx:Math.min(Lx,x0),dy:W>=480?42:34}} /* formación en diagonal (2026-12-05): antes: todos cabían entre W/2 y W-12 y se encogían juntos hasta x0,4 (el oso de la etapa 29 quedaba al 44 %); cambiado el 2026-12-05 porque los animales grandes se veían enanos. Ahora: línea izquierda según los aliados, juntar, encoger (suelo .85), salir a la izquierda (suelo .7) */
 function gsc(){if(EL.length<2||!$("arena"))return 1;return foeLay().g}
 function slotEl(i){if(i<1)return $("foe");var a=$("arena"),e=$("foe"+i);if(!e&&a){e=document.createElement("div");e.id="foe"+i;e.className="foe foex";e.style.visibility="hidden";a.insertBefore(e,$("foe").nextSibling);}return e}
 function fresh(){return{fcap:{wood:0,ore:0},route:[],lpR:0,chW:0,scr:{wood:0,ore:0},bst:{wood:0,ore:0},itd:{},mer:{},tr:{},tq:{},trNew:0,tutIncB:0,tutMkt:0,tutHeal:0,trSeen:{},tutSk:0,tutCs:0,tutLp:0,inc:{d:"",n:0,mx:0,u:{},done:{}},tutInc:0,tutUp:0,cineB:0,gil:350,cry:3,stage:1,best:0,loop:false,npc:0,npcSeen:0,mt:0,eqq:[],gems:[],gnu:0,gs:{},q:{},kills:0,pulls:0,pity:0,own:{},team:[],items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},auto:false,fast:false,eq:{},eqc:{},bag:[],nu:0,pets:{},petEq:"",mute:{},dev:0,petNew:0,tutCrit:0,farm:{wood:{id:null,t:Date.now(),acc:0,store:0},ore:{id:null,t:Date.now(),acc:0,store:0,frag:0}},farmLv:{},mats:{wood:0,ore:0},hero:"",sk:{},tutSum:0,tutCard:0,tutEq:0,tutCp:0,tutAuto:0,au:{},tutPsn:0,tutAcero:0,tutEsq:0,tutGem:0,orinT:0,unl:{},unlM:2,gq:[],tutBag:0,tutPet:0,sumNew:0,t:Date.now()}}
@@ -791,11 +797,12 @@ function arena(){
  var n=ids.length,SC=[[1],[1,.88],[1,.9,.8]][Math.max(0,Math.min(2,n-1))],BT=[[14],[12,Math.round(gz*.65)],[12,Math.round(12+(gz-12)/2),gz]][Math.max(0,Math.min(2,n-1))],
   VW={26:89,24:88,25:75},PD={24:25},sl=ids.map(function(_,i){return i});
  if(n===3&&ids[0]===26)sl=[1,0,2]; /* el protagonista, en medio de los otros dos */
- var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[];
+ var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR;ALLYR=0;
  for(k=0;k<n;k++)need+=(VW[ids[sl.indexOf(k)]]||88)*SC[k]+(k?GAP:0);
  f=Math.max(.6,Math.min(1,(R-8)/need));R=Math.min(R,need*f+14);cur=R;
  for(k=0;k<n;k++){var j=sl.indexOf(k),id=ids[j],w=(VW[id]||88)*SC[k]*f;
-  P[j]=[Math.round(cur-w-(PD[id]||0)*SC[k]*f-4),BT[k],+(SC[k]*f).toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];cur-=w+GAP}
+  P[j]=[Math.round(cur-w-(PD[id]||0)*SC[k]*f-4),BT[k],+(SC[k]*f).toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];cur-=w+GAP;ALLYR=Math.max(ALLYR,P[j][0]+w)}
+ if(oR!==ALLYR&&EL.length>1){foeKey="";setFoe();foeSlots()} /* los enemigos en grupo se recolocan según el sitio que dejan los aliados */
  $("allies").innerHTML=ids.map(function(id,i){return '<div class="ally" data-i="'+i+'" data-id="'+id+'" style="--sc:'+P[i][2]+';--vw:'+P[i][3]+'px;--dk:'+P[i][4]+';left:'+P[i][0]+'px;bottom:'+P[i][1]+'px;z-index:'+(9-sl[i])+'">'+art(id)+(KOI[id]?'<img class="kox k'+id+'" alt="" src="'+KOI[id]+'">':'')+'</div>'}).join("");
  [].forEach.call($("allies").children,function(el,i){el.style.position="absolute";el.style.left=P[i][0]+"px";el.style.bottom=P[i][1]+"px";el.style.zIndex=9-sl[i]});
  [].forEach.call($("allies").children,function(el,i){if(ids[i]===21)el.insertAdjacentHTML("afterbegin",'<img class="wing" alt="" src="'+wingImg()+'">')});
