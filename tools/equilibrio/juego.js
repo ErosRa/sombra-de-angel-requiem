@@ -12,6 +12,7 @@ function load(file){
   console:console,setTimeout:function(){return 0},setInterval:function(){return 0},clearTimeout:function(){},clearInterval:function(){},requestAnimationFrame:function(){return 0},addEventListener:function(){},matchMedia:function(){return{matches:false,addEventListener:function(){}}},Math:Math,JSON:JSON,Date:Date,Object:Object,Array:Array,String:String,Number:Number,parseFloat:parseFloat,parseInt:parseInt,isNaN:isNaN,Promise:Promise,Set:Set,Map:Map,Error:Error,RegExp:RegExp,AudioContext:function(){return fake()},screen:{},location:{href:''},Audio:function(){return fake()}};
  ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
  var sp=path.join(__dirname,'..','..','src','sprites.js');if(fs.existsSync(sp))vm.runInContext(fs.readFileSync(sp,'utf8'),ctx,{filename:'sprites.js'});
+ var tx=path.join(__dirname,'..','..','src','textos.js');if(fs.existsSync(tx))vm.runInContext(fs.readFileSync(tx,'utf8'),ctx,{filename:'textos.js'});
  try{vm.runInContext(src,ctx,{filename:'game.js'})}catch(e){if(!ctx.__G)throw e}
  if(!ctx.__G)throw new Error('game.js no llegó al final (el DOM falso no bastó)');
  return ctx.__G}

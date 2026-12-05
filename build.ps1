@@ -10,14 +10,16 @@ function Read-Src([string]$name) { return [IO.File]::ReadAllText((Join-Path $src
 $html    = Read-Src "index.html"
 $css     = Read-Src "style.css"
 $sprites = Read-Src "sprites.js"
+$textos  = Read-Src "textos.js"
 $game    = Read-Src "game.js"
 
 # Quita el ?v=N (versión para saltarse la caché del navegador) antes de incrustar.
-$html = [regex]::Replace($html, '(style\.css|sprites\.js|game\.js)\?v=[0-9A-Za-z.]+', '$1')
+$html = [regex]::Replace($html, '(style\.css|sprites\.js|textos\.js|game\.js)\?v=[0-9A-Za-z.]+', '$1')
 
 $tags = @{
   '<link rel="stylesheet" href="style.css">' = "<style>`n$css</style>"
   '<script src="sprites.js"></script>'       = "<script>`n$sprites</script>"
+  '<script src="textos.js"></script>'        = "<script>`n$textos</script>"
   '<script src="game.js"></script>'          = "<script>`n$game</script>"
 }
 foreach ($t in $tags.Keys) {

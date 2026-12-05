@@ -29,7 +29,7 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Enemigo nuevo: proponer antes 2-3 animaciones de ataque; cada uno con personalidad y efectos (receta en `docs/arte.md`); `fit`:20 si salta/embiste; probar en móvil (420 px) con 2 aliados; meterlo también como mascota (ver `docs/reglas.md`).
 - Probar combate en el navegador: `tools/probar_combate.js`.
 - Imágenes de IA: personajes sobre BLANCO, efectos sobre NEGRO; recortar con `tools/recortar.py` / `tools/hoja_enemigo.py` leyendo antes `docs/arte.md`; decir con sinceridad si una hoja sirve.
-- Versión nueva (cuando él lo diga): subir `VER` en `index.html` y añadir arriba de `VERNOTES` los cambios en lenguaje sencillo. © 2026 ErosRa (archivo `LICENSE`).
+- Versión nueva (cuando él lo diga): subir `VER` en `index.html` y añadir arriba de `VERNOTES` (en `src/textos.js`) los cambios en lenguaje sencillo. © 2026 ErosRa (archivo `LICENSE`).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
 
 ## Código
