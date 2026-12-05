@@ -1457,10 +1457,16 @@ function foeDots(){
  return false;
 }
 function dealFoe(d){d*=cz(TE());TE().hp-=d;if(TE().hp<=0&&!vict)foeDown()}
-/* Cae un enemigo: si quedan más, su dibujo se desvanece, pasa al final de la lista (el siguiente vivo se convierte en el que ataca, `EL[0]`) y se elige nuevo objetivo; si era el último, victoria. */
-function foeDown(){var d=TE();if(!liveE().some(function(e){return e!==d&&e.hp>0})){win();return}
- if(PREY===d)PREY=null;foeLoot();var el=TF();if(el&&!hdn()){var gh=el.cloneNode(true);gh.removeAttribute("id");gh.className=el.className+" ghost";gh.style.pointerEvents="none";el.parentNode.insertBefore(gh,el);A(gh,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(8px) scale(.85)"}],520,{fill:"forwards"});ST(function(){gh.remove()},560)}
- EL.splice(EL.indexOf(d),1);EL.push(d);autoT();render()}
+/* MUERTE DE UN ENEMIGO (2026-12-05, pedido del usuario: «cuando muera un enemigo, aunque queden más vivos, que salga la animación de muerte»): `foeDeath(el,hide)` deja una COPIA del dibujo encima (z-index 30, sin barra ni cartel) que se pone blanca, tiembla y se deshace hacia arriba en 760 ms. Se usa con CADA muerte, también la del último (entonces `hide`=true: el dibujo real se oculta, `spawn()` lo vuelve a mostrar). Antes (hasta el 2026-12-05): solo si quedaban más vivos, y era un simple desvanecido de 520 ms por DEBAJO del siguiente enemigo, que ocupa el mismo sitio de golpe: apenas se notaba. */
+function foeDeath(el,hide){if(!el||hdn())return;var gh=el.cloneNode(true);gh.removeAttribute("id");gh.className=el.className+" ghost";gh.classList.remove("tgt","hurt","atk","prey");gh.style.pointerEvents="none";gh.style.animation="none";gh.style.zIndex=30;[].forEach.call(gh.querySelectorAll(".ehm,.ename,.sbs"),function(x){x.remove()});
+ el.parentNode.insertBefore(gh,el);
+ A(gh,[{opacity:1,transform:"none",filter:"none",offset:0},{opacity:1,transform:"translateX(9px)",filter:"brightness(3) saturate(0)",offset:.18},{opacity:1,transform:"translateX(-6px) scale(1.04)",filter:"brightness(2.2) saturate(0)",offset:.4},{opacity:0,transform:"translateY(-30px) scale(.5) rotate(8deg)",filter:"brightness(3) saturate(0) blur(3px)",offset:1}],760,{fill:"forwards",easing:"ease-in"});
+ if(hide)el.style.visibility="hidden";ST(function(){gh.remove()},800)}
+/* Cae un enemigo: SIEMPRE sale su animación de muerte; si quedan más, pasa al final de la lista (el siguiente vivo se convierte en el que ataca, `EL[0]`) y se elige nuevo objetivo; si era el último, victoria. */
+function foeDown(){var d=TE(),lead=TI===0;if(!liveE().some(function(e){return e!==d&&e.hp>0})){foeDeath(TF(),true);win();return}
+ if(PREY===d)PREY=null;foeLoot();foeDeath(TF());
+ EL.splice(EL.indexOf(d),1);EL.push(d);autoT();render();
+ if(lead&&!hdn()){var nl=$("foe");if(nl)A(nl,[{opacity:0,transform:"translateX(24px)"},{opacity:1,transform:"none"}],380)}}
 function hitFoe(d,kind,col,par,main){
  var w=CR.win,crit=false;d*=cz(TE()); /* Coraza de la manada */
  if(main&&w&&!w.used){if(w.tapped){crit=true;w.used=true;d*=w.m}else CR.last={w:w,d:d}}
@@ -3168,6 +3174,9 @@ function foeOf(n){var v=VAL_ON&&n%15===5,b=bossAt(n)&&!v,z=zoneIx(n),k,cyc=0;
  return{v:v,b:b,k:k,cyc:cyc,n:n,lv:Math.min(FLVMAX,lvOfStage(n)+(v?3:b?BLVZ[Math.min(z,BLVZ.length-1)]:0)),name:v?"Valerius":b?FN_B[k]:FN_N[k]}}
 var mapKey="",mapCells=[],mapUser=0,mapDrag=null;
 function mapIc(i,f){return f.v?'<img src="'+VIMG.idle+'" alt="" style="height:46px">':enSp(f.k,f.b)?'<img src="'+enSp(f.k,f.b).i[0]+'" alt="" class="'+(f.b?"big":"")+'" style="width:'+(f.b?66:44)+'px;height:'+(f.b?48:32)+'px;object-fit:contain">':enemyImg(f.k,f.b).replace("<img",'<img style="height:'+(f.b?40:32)+'px;filter:hue-rotate('+f.cyc*55+'deg)"')}
+/* MAPA CON GRUPOS (2026-12-05, pedido del usuario: «que en el mapa se vean los enemigos a los que te vas a enfrentar»): si la etapa lleva grupo (`grpOf`), la casilla enseña un dibujo pequeño de CADA enemigo (solapados, el de delante a la izquierda) y el nombre del primero con «+N». Antes: solo el enemigo base de la etapa, así que una etapa con araña, oso y murciélago parecía solo «Araña». */
+function mapGrp(i,f){var g=f.b||f.v?[]:grpOf(i);return g.length>1?g:null}
+function mapIcG(i,f,g){return'<span class="mgrp g'+g.length+'">'+g.map(function(k){return mapIc(i,Object.assign({},f,{k:k,b:false}))}).join("")+'</span>'}
 function buildMap(){
  var m=$("map"),W=m.clientWidth||360,end=LASTST,key=W+"|"+end;
  if(key!==mapKey){
@@ -3175,7 +3184,7 @@ function buildMap(){
   for(z=0;z<ZN.length;z++){
    a=zoneStart(z);e=ZN[z].len?a+ZN[z].len-1:end;if(a>end)break;e=Math.min(e,end);
    h+='<div class="mz" style="--zc:'+ZN[z].c+'"><div class="mzn"><span>'+ZN[z].n+'</span><small>etapas '+a+(ZN[z].len?'–'+(a+ZN[z].len-1):'+')+'</small></div><div class="mzr">';
-   for(i=a;i<=e;i++){f=foeOf(i);h+='<div class="mn'+(f.b?" boss":"")+(f.v?" vboss":"")+(i===a?" zst":"")+(cpAt(i)?" cpt":"")+'" data-n="'+i+'">'+(cpAt(i)?'<span class="mflag">🚩</span>':"")+'<div class="mnum">'+i+'</div><div class="mic">'+mapIc(i,f)+'</div><div class="mnm">'+f.name+'</div></div>'}
+   for(i=a;i<=e;i++){f=foeOf(i);h+='<div class="mn'+(f.b?" boss":"")+(f.v?" vboss":"")+(i===a?" zst":"")+(cpAt(i)?" cpt":"")+'" data-n="'+i+'">'+(cpAt(i)?'<span class="mflag">🚩</span>':"")+'<div class="mnum">'+i+'</div><div class="mic">'+(mapGrp(i,f)?mapIcG(i,f,mapGrp(i,f)):mapIc(i,f))+'</div><div class="mnm">'+(mapGrp(i,f)?FN_N[mapGrp(i,f)[0]]+' +'+(mapGrp(i,f).length-1):f.name)+'</div></div>'}
    h+='</div></div>';
   }
   h+='<div class="mz" style="--zc:#777"><div class="mzn"><span>Próximamente</span><small>más etapas</small></div><div class="mzr"><div class="mn" style="opacity:.6;pointer-events:none"><div class="mnum">🚧</div><div class="mic">❓</div><div class="mnm">¿Qué vendrá?</div></div></div></div>';

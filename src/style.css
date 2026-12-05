@@ -648,3 +648,10 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 #trc{position:fixed;z-index:60;width:min(340px,86vw);background:linear-gradient(180deg,var(--w1),var(--w2));border:3px solid var(--edge);border-radius:10px;box-shadow:0 0 0 2px #0a0f4a,4px 4px 0 #000;padding:10px 12px;font-size:21px;line-height:1.15}
 #trc .trn{font-size:24px;color:var(--gold,#ffd86b);margin-right:34px}#trc p{margin:6px 0 0}#trc .dim{font-size:19px}
 #trc .trx{position:absolute;right:6px;top:6px;width:30px;height:30px;padding:0;font-size:18px}
+
+/* MAPA CON GRUPOS (2026-12-05): una casilla con varios enemigos los enseña pequeños y solapados */
+.mic .mgrp{display:flex;align-items:flex-end;justify-content:center;width:100%}
+.mic .mgrp img{width:auto!important;height:30px!important;max-width:30px!important;object-fit:contain;margin-left:-9px}
+.mic .mgrp img:first-child{margin-left:0}
+.mic .mgrp.g3 img{height:26px!important;max-width:24px!important;margin-left:-8px}
+.mic .mgrp.g3 img:first-child{margin-left:0}
