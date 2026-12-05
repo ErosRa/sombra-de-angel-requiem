@@ -103,16 +103,19 @@ function drawX(el,f,sc){var sp=enSp(f.k,f.b);el.innerHTML=sp?'<img src="'+sp.i[0
  im.style.width=(sp?sp.w*.135*sc*(sp.m||1):(f.b?18:14)*sc)+"px";im.style.height="auto";if(sp&&sp.ox)im.style.marginRight=(-sp.ox*.135*sc*(sp.m||1))+"px";
  im.style.filter="hue-rotate("+f.cyc*55+"deg) drop-shadow(0 0 5px rgba(255,255,255,.6)) drop-shadow(0 6px 0 #0006)";if(!im.dataset.sp)bob(im,1300);
  el.insertAdjacentHTML("beforeend",'<span class="ename">'+f.name+"\nNv "+f.lv+'</span>')}
-function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,m,vis=[],wd,sc,pos,hb,key,rt;
+function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,hb,key,sc,L,pp,en;
  if(!lead||!ar)return;
- if(n<2){lead.style.right="";lead.classList.remove("tgt","iced2");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
- sc=(ar.clientWidth>=480?10:7)*gsc();for(i=0;i<n;i++)if(i===0||EL[i].hp>0)vis.push(i);m=vis.length;wd=function(f){var q=enSp(f.k,f.b);return Math.round((q?q.w*(q.m||1):100)*.135*sc*.8)};
+ if(n<2){lead.style.right="";lead.style.left="";lead.style.zIndex="";lead.classList.remove("tgt","iced2");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
+ L=foeLay();
  for(i=0;i<3;i++){e=EL[i];el=i<n?slotEl(i):$("foe"+i);if(!el)continue;
   if(!e||(i>0&&(e.hp<=0||lose))){el.style.visibility="hidden";el.classList.remove("tgt");continue}
+  pp=L.vis.indexOf(i);sc=L.b*L.g*FMUL[pp];
   if(i>0){el.style.visibility="";key=e.f.k+"|"+e.f.b+"|"+e.f.cyc+"|"+sc+"|"+e.f.lv;if(el.dataset.key!==key){el.dataset.key=key;drawX(el,e.f,sc)}}
-  pos=vis.indexOf(i);rt=12;vis.forEach(function(j,q){if(q>pos)rt+=wd(EL[j].f)});el.style.right=rt+"px";
+  el.style.right="auto";el.style.left=L.x[pp]+"px";el.style.zIndex=5-pp;if(i>0)el.style.bottom=(22+pp*L.dy)+"px";else el.style.bottom=pp*L.dy+22+"px";
+  en=el.querySelector(".ename");if(en){en.style.marginLeft="";var cx=el.offsetLeft+el.offsetWidth/2,hw=en.offsetWidth/2,sh=0;if(cx+hw>ar.clientWidth-3)sh=ar.clientWidth-3-cx-hw;else if(cx-hw<ar.clientWidth/2)sh=ar.clientWidth/2-(cx-hw);if(sh)en.style.marginLeft=Math.round(sh)+"px"} /* el cartel de nombre no pasa de la línea del 50 % ni del borde derecho */
   hb=el.querySelector(".ehm");if(!hb){el.insertAdjacentHTML("beforeend",'<span class="ehm"><i></i></span>');hb=el.querySelector(".ehm")}
-  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis.length>1&&!vict)}}
+  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}}
+function vis1(L){return L.vis.length>1}
 var FOES=["👺","🦇","🐺","🔥","🐍","🦂","👻","🦏"],BOSS=["🐉","🦑","🗿","👹"];
 var ZN=[{n:"Selva de los Antiguos",len:30,bg:"assets/img/zone_selva.jpg",gnd:46,c:"#2f9e5a"},{n:"Clan Musaäshi",len:0,bg:"assets/img/zone_clan.jpg",gnd:56,c:"#c0453a"}];
 function zoneIx(n){var z=0,a=0;while(z<ZN.length-1&&ZN[z].len&&n>a+ZN[z].len){a+=ZN[z].len;z++}return z}
@@ -188,7 +191,13 @@ function trIntro(){var q=S.trSeen||(S.trSeen={}),t="",i,x,I,pv=EL.length>1&&!q.p
  o.innerHTML='<div class="win">'+(I?'<h2>'+I[0]+' '+I[1]+'</h2><p>'+I[2]+'</p><p class="dim">Cómo pararlo: '+I[3]+'</p>':'<h2>📌 Marcar presa</h2>')+(pv?'<p>👆 Toca a un enemigo para marcarlo como <b>presa</b>: tus ataques irán a él hasta que caiga. Tócalo otra vez para quitarla.</p>':'')+'<p><button class="btn">¡Entendido!</button></p></div>';
  o.addEventListener("click",function(e){if(e.target.closest("button")){o.remove();tutPause=false;ST(trIntro,400)}});document.body.appendChild(o)}
 function TF(){return slotEl(TI)}
-function gsc(){var n=EL.length,ar=$("arena"),sc0=ar&&ar.clientWidth>=480?10:7,t=12,i,q;if(n<2||!ar)return 1;for(i=0;i<n;i++){q=EL[i].f&&enSp(EL[i].f.k,EL[i].f.b);t+=Math.round((q?q.w*(q.m||1):100)*.135*sc0*.8)}return Math.max(.5,Math.min(1,ar.clientWidth*.66/t))} /* escala de los enemigos cuando hay varios para que quepan (2026-12-05) */
+var FMUL=[1,.9,.8]; /* profundidad de la diagonal: 2.º x0,9 y 3.º x0,8 */
+function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,b=W>=480?10:7,vis=[],i,p,q,w=[],o=[],T=0,R=W/2-12,g,x=[],f;
+ for(i=0;i<EL.length;i++)if(i===0||EL[i].hp>0)vis.push(i);
+ for(p=0;p<vis.length;p++){f=EL[vis[p]].f;q=f&&enSp(f.k,f.b);w[p]=(q?q.w*(q.m||1):100)*.135*b*FMUL[p];o[p]=p?o[p-1]+Math.max(w[p-1]*.55,w[p-1]-.65*w[p]):0;T=Math.max(T,o[p]+w[p])}
+ g=T?Math.max(.4,Math.min(1,R/T)):1;for(p=0;p<vis.length;p++)x[p]=Math.round(W/2+o[p]*g);
+ return{vis:vis,g:g,b:b,x:x,dy:W>=480?42:34}} /* formación en diagonal (2026-12-05): ningún enemigo pasa del 50 % de la arena; antes: fila desde la derecha escalada al 66 % */
+function gsc(){if(EL.length<2||!$("arena"))return 1;return foeLay().g}
 function slotEl(i){if(i<1)return $("foe");var a=$("arena"),e=$("foe"+i);if(!e&&a){e=document.createElement("div");e.id="foe"+i;e.className="foe foex";e.style.visibility="hidden";a.insertBefore(e,$("foe").nextSibling);}return e}
 function fresh(){return{fcap:{wood:0,ore:0},route:[],lpR:0,chW:0,scr:{wood:0,ore:0},bst:{wood:0,ore:0},itd:{},mer:{},tr:{},tq:{},trNew:0,tutIncB:0,tutMkt:0,tutHeal:0,trSeen:{},tutSk:0,tutCs:0,tutLp:0,inc:{d:"",n:0,mx:0,u:{},done:{}},tutInc:0,tutUp:0,cineB:0,gil:350,cry:3,stage:1,best:0,loop:false,npc:0,npcSeen:0,mt:0,eqq:[],gems:[],gnu:0,gs:{},q:{},kills:0,pulls:0,pity:0,own:{},team:[],items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},auto:false,fast:false,eq:{},eqc:{},bag:[],nu:0,pets:{},petEq:"",mute:{},dev:0,petNew:0,tutCrit:0,farm:{wood:{id:null,t:Date.now(),acc:0,store:0},ore:{id:null,t:Date.now(),acc:0,store:0,frag:0}},farmLv:{},mats:{wood:0,ore:0},hero:"",sk:{},tutSum:0,tutCard:0,tutEq:0,tutCp:0,tutAuto:0,au:{},tutPsn:0,tutAcero:0,tutEsq:0,tutGem:0,orinT:0,unl:{},unlM:2,gq:[],tutBag:0,tutPet:0,sumNew:0,t:Date.now()}}
 function cleanOwn(){trMigrate();Object.keys(S.own).forEach(function(k){if(!CH[k])delete S.own[k];else delete S.own[k].rad}); /* Radiante eliminado (2026-12-01): se borra de las partidas guardadas */S.team=S.team.filter(function(i){return CH[i]&&S.own[i]});if(S.farm)["wood","ore"].forEach(function(j){var F=S.farm[j];if(F&&F.id!==null&&(F.id!==26||!S.own[F.id])){var o=F.id;F.id=null;if(o!==26&&S.own[o]&&S.team.indexOf(o)<0)S.team.push(o)}});fixTeam()}
