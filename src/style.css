@@ -668,3 +668,4 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 .mn::before{top:19px;height:2px}
 .mn .mnum{margin-bottom:4px}
 .mn.new{background:radial-gradient(ellipse 48% 10px at 50% 63px,rgba(255,160,60,.9),rgba(255,120,30,.4) 55%,transparent 100%)}
+.foe.air::after{display:none} /* los voladores en grupo no llevan sombra en el suelo (2026-12-05) */

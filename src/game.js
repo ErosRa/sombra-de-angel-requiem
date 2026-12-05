@@ -106,26 +106,16 @@ function drawX(el,f,sc){var sp=enSp(f.k,f.b);el.innerHTML=sp?'<img src="'+sp.i[0
  el.insertAdjacentHTML("beforeend",'<span class="ename">'+fLbl(f)+'</span>')}
 function foeSlots(){var n=EL.length,lead=$("foe"),ar=$("arena"),i,e,el,hb,key,sc,L,pp,en;
  if(!lead||!ar)return;
- if(n<2){lead.style.right="";lead.style.left="";lead.style.zIndex="";lead.classList.remove("tgt");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
+ if(n<2){lead.style.right="";lead.style.left="";lead.style.zIndex="";lead.style.bottom="";lead.classList.remove("air");lead.classList.remove("tgt");hb=lead.querySelector(".ehm");if(hb)hb.remove();for(i=1;i<3;i++){el=$("foe"+i);if(el)el.style.visibility="hidden"}return}
  L=foeLay();
  for(i=0;i<3;i++){e=EL[i];el=i<n?slotEl(i):$("foe"+i);if(!el)continue;
   if(!e||(i>0&&(e.hp<=0||lose))){el.style.visibility="hidden";el.classList.remove("tgt");continue}
-  pp=L.vis.indexOf(i);sc=L.b*L.g*FMUL[pp];
+  sc=L.b*L.m[i];
   if(i>0){el.style.visibility="";key=e.f.k+"|"+e.f.b+"|"+e.f.cyc+"|"+sc+"|"+e.f.lv;if(el.dataset.key!==key){el.dataset.key=key;drawX(el,e.f,sc)}}
-  el.style.right="auto";el.style.left=L.x[pp]+"px";el.style.zIndex=5-pp;if(i>0)el.style.bottom=(22+pp*L.dy)+"px";else el.style.bottom=pp*L.dy+22+"px";
+  el.style.right="auto";el.style.left=L.x[i]+"px";el.style.zIndex=L.z[i];el.style.bottom=L.bt[i]+"px";el.classList.toggle("air",!!L.fl[i]);
   en=el.querySelector(".ename");if(en){en.style.marginLeft="";var cx=el.offsetLeft+el.offsetWidth/2,hw=en.offsetWidth/2,sh=0;if(cx+hw>ar.clientWidth-3)sh=ar.clientWidth-3-cx-hw;else if(cx-hw<L.lx)sh=L.lx-(cx-hw);if(sh)en.style.marginLeft=Math.round(sh)+"px"} /* el cartel de nombre no pasa de la línea del 50 % ni del borde derecho */
   hb=el.querySelector(".ehm");if(!hb){el.insertAdjacentHTML("beforeend",'<span class="ehm"><i></i></span>');hb=el.querySelector(".ehm")}
-  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}
- foeLift(L,ar)}
-/* ALTURA DE LOS DE ATRÁS (2026-12-05): el murciélago (k1, vuela) va 30 px más alto que el escalón normal, y cada enemigo de atrás sube de 6 en 6 px hasta enseñar al menos el 50 % de su dibujo (tapado por los de delante; área aproximada), sin que el cartel y los iconos (unos 56 px encima) se salgan de la arena por arriba. */
-function foeLift(L,ar){var p,q,i,el,r=[],AH=ar.clientHeight,b,w,h,x,cov,ox,oy,k,n;
- for(p=0;p<L.vis.length;p++){i=L.vis[p];el=slotEl(i);w=el.offsetWidth;h=el.offsetHeight;x=L.x[p];
-  if(p&&el.firstChild&&el.firstChild.complete===false)el.firstChild.addEventListener("load",foeSlots,{once:true});
-  if(p&&w&&h){b=parseFloat(el.style.bottom)||22;if(EL[i].f.k===1)b+=30;n=0;
-   do{cov=0;for(q=0;q<p;q++){ox=Math.max(0,Math.min(r[q].x+r[q].w,x+w)-Math.max(r[q].x,x));oy=Math.max(0,Math.min(r[q].b+r[q].h,b+h)-Math.max(r[q].b,b));cov+=ox*oy}
-    if(cov<=.5*w*h||AH-b-h<56)break;b+=6}while(++n<40);
-   el.style.bottom=b+"px"}
-  r.push({x:x,w:w,h:h,b:parseFloat(el.style.bottom)||22})}}
+  hb.firstChild.style.width=Math.max(0,e.hp/eMaxE(e)*100)+"%";el.classList.toggle("tgt",i===TI&&vis1(L)&&!vict)}}
 function vis1(L){return L.vis.length>1}
 var FOES=["👺","🦇","🐺","🔥","🐍","🦂","👻","🦏"],BOSS=["🐉","🦑","🗿","👹"];
 var ZN=[{n:"Selva de los Antiguos",len:30,bg:"assets/img/zone_selva.jpg",gnd:46,c:"#2f9e5a"},{n:"Clan Musaäshi",len:0,bg:"assets/img/zone_clan.jpg",gnd:56,c:"#c0453a"}];
@@ -200,17 +190,20 @@ function trIntro(){var q=S.trSeen||(S.trSeen={}),t="",i,x,I,pv=EL.length>1&&!q.p
 function TF(){return slotEl(TI)}
 var FMUL=[1,.97,.94]; /* profundidad de la diagonal: 2.º x0,97 y 3.º x0,94 (antes x0,9 y x0,8: los de atrás se veían pequeñitos y feos; cambiado el 2026-12-05 a petición del usuario) */
 var ALLYR=0; /* borde derecho del aliado más adelantado (lo pone arena()) */
-function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,b=W>=480?10:7,vis=[],i,p,q,w=[],nat=[],o=[],T=0,Rr=W-12,hard=W*.38,Lx=ALLYR?Math.min(W/2,Math.max(hard,ALLYR+12)):W/2,A=Rr-Lx,c=1,g,x=[],f,x0;
+/* COLOCACIÓN DE ENEMIGOS EN GRUPO (2026-12-05): suelo = los que andan, el más BAJO delante (abajo-izquierda) y el más alto detrás (asoma por encima); cada uno de atrás enseña >=45 % de su ancho. Aire = los que vuelan (`fly` en EN): flotan sobre la formación y no ocupan sitio en el suelo. Hueco = de ALLYR+8 a W-6; primero se encoge g (suelo .6), luego los pasos (mín .2) y g hasta .55. Todo por índice de EL: x, bt (bottom), m (g*FMUL), z, fl. Antes: ni suelo ni aire, todos escalonados hacia arriba con foeLift, ALLYR mal medido y podían entrar hasta W*.38 (se metían en los aliados, el murciélago iba pegado al suelo y el lobo flotaba); cambiado el 2026-12-05 porque el usuario lo vio feo. */
+function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,AH=ar?ar.clientHeight:300,b=W>=480?10:7,vis=[],gr=[],ai=[],i,p,q,f,wb={},hb={},w=[],st=[],o=[],T=0,Rr=W-6,Lx=(ALLYR||W*.4)+8,A=Rr-Lx,c=1,g=1,x0,x=[],bt=[],m=[],z=[],fl=[],dy=W>=480?18:14,mh=0,nf,fi,cx,wf,hf,bb;
  for(i=0;i<EL.length;i++)if(i===0||EL[i].hp>0)vis.push(i);
- for(p=0;p<vis.length;p++){f=EL[vis[p]].f;q=f&&enSp(f.k,f.b);w[p]=(q?q.w*(q.m||1):100)*.135*b*FMUL[p];nat[p]=p?Math.max(w[p-1]*.55,w[p-1]-.65*w[p]):0}
- function tot(){T=0;for(p=0;p<vis.length;p++){o[p]=p?o[p-1]+Math.max(w[p-1]*.28,c*nat[p]):0;T=Math.max(T,o[p]+w[p])}}
- tot();while(T>A&&c>0){c=Math.max(0,c-.1);tot()} /* 1.º juntarlos (paso mínimo .28 de su ancho) */
- g=T?Math.max(.85,Math.min(1,A/T)):1; /* 2.º encoger, con suelo .85 */
- if(T*g>A)g=Math.max(.7,Math.min(g,(Rr-hard)/T)); /* 3.º empezar más a la izquierda (tope W*.38) y, si aún no cabe, suelo .7 */
- x0=Math.max(hard,Math.min(W/2,Rr-T*g));if(x0+T*g>W-4)g=(W-4-x0)/T;
- for(p=0;p<vis.length;p++)x[p]=Math.round(x0+o[p]*g);
- return{vis:vis,g:g,b:b,x:x,lx:Math.min(Lx,x0),dy:W>=480?42:34}} /* formación en diagonal (2026-12-05): antes: todos cabían entre W/2 y W-12 y se encogían juntos hasta x0,4 (el oso de la etapa 29 quedaba al 44 %); cambiado el 2026-12-05 porque los animales grandes se veían enanos. Ahora: línea izquierda según los aliados, juntar, encoger (suelo .85), salir a la izquierda (suelo .7) */
-function gsc(){if(EL.length<2||!$("arena"))return 1;return foeLay().g}
+ vis.forEach(function(i){f=EL[i].f;q=f&&enSp(f.k,f.b);wb[i]=(q?q.w*(q.m||1):100)*.135*b;hb[i]=(q?q.h*(q.m||1):80)*.135*b;if(q&&q.fly)ai.push(i);else gr.push(i)});
+ gr.sort(function(a,c2){return hb[a]-hb[c2]||a-c2});
+ function tot(){T=0;for(p=0;p<gr.length;p++){w[p]=wb[gr[p]]*FMUL[p];if(p){st[p]=Math.max(w[p-1]*.2,c*Math.max(w[p-1]*.25,w[p-1]-.55*w[p]))}o[p]=p?o[p-1]+st[p]:0;T=Math.max(T,o[p]+w[p])}}
+ tot();if(T&&A/T<.6){while(c>0&&A/T<.6){c=Math.max(0,c-.1);tot()}}
+ g=T?Math.min(1,Math.max(.55,A/T)):1;
+ x0=A>=T*g?Lx+(A-T*g)*.6:Rr-T*g;
+ for(p=0;p<gr.length;p++){i=gr[p];x[i]=Math.round(x0+o[p]*g);bt[i]=22+p*dy;m[i]=g*FMUL[p];z[i]=6-2*p;fl[i]=0;mh=Math.max(mh,hb[i]*m[i])}
+ nf=ai.length;
+ for(fi=0;fi<nf;fi++){i=ai[fi];wf=wb[i]*g;hf=hb[i]*g;cx=Lx+A*(fi+1)/(nf+1);x[i]=Math.round(Math.max(Lx,Math.min(Rr-wf,cx-wf/2)));bb=Math.max(22+60,22+mh*.55);if(nf>1&&fi%2)bb+=26;bb=Math.min(bb,AH-hf-56);bt[i]=Math.round(Math.max(22,bb));m[i]=g;z[i]=5;fl[i]=1}
+ return{vis:vis,g:g,b:b,x:x,bt:bt,m:m,z:z,fl:fl,lx:Lx,dy:dy}}
+function gsc(){if(EL.length<2||!$("arena"))return 1;return foeLay().m[0]} /* escala del enemigo [0] (g x FMUL de su sitio) */
 function slotEl(i){if(i<1)return $("foe");var a=$("arena"),e=$("foe"+i);if(!e&&a){e=document.createElement("div");e.id="foe"+i;e.className="foe foex";e.style.visibility="hidden";a.insertBefore(e,$("foe").nextSibling);}return e}
 function fresh(){return{fcap:{wood:0,ore:0},route:[],lpR:0,chW:0,scr:{wood:0,ore:0},bst:{wood:0,ore:0},itd:{},mer:{},tr:{},tq:{},trNew:0,tutIncB:0,tutMkt:0,tutHeal:0,trSeen:{},tutSk:0,tutCs:0,tutLp:0,inc:{d:"",n:0,mx:0,u:{},done:{}},tutInc:0,tutUp:0,cineB:0,gil:350,cry:3,stage:1,best:0,loop:false,npc:0,npcSeen:0,mt:0,eqq:[],gems:[],gnu:0,gs:{},q:{},kills:0,pulls:0,pity:0,own:{},team:[],items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},auto:false,fast:false,eq:{},eqc:{},bag:[],nu:0,pets:{},petEq:"",mute:{},dev:0,petNew:0,tutCrit:0,farm:{wood:{id:null,t:Date.now(),acc:0,store:0},ore:{id:null,t:Date.now(),acc:0,store:0,frag:0}},farmLv:{},mats:{wood:0,ore:0},hero:"",sk:{},tutSum:0,tutCard:0,tutEq:0,tutCp:0,tutAuto:0,au:{},tutPsn:0,tutAcero:0,tutEsq:0,tutGem:0,orinT:0,unl:{},unlM:2,gq:[],tutBag:0,tutPet:0,sumNew:0,t:Date.now()}}
 function cleanOwn(){trMigrate();Object.keys(S.own).forEach(function(k){if(!CH[k])delete S.own[k];else delete S.own[k].rad}); /* Radiante eliminado (2026-12-01): se borra de las partidas guardadas */S.team=S.team.filter(function(i){return CH[i]&&S.own[i]});if(S.farm)["wood","ore"].forEach(function(j){var F=S.farm[j];if(F&&F.id!==null&&(F.id!==26||!S.own[F.id])){var o=F.id;F.id=null;if(o!==26&&S.own[o]&&S.team.indexOf(o)<0)S.team.push(o)}});fixTeam()}
@@ -791,17 +784,24 @@ function wingImg(){
  return fin(cv);
 }
 function arena(){
- var ids=team(),Wa=$("arena").offsetWidth||560,gz=(ZN[INC?INC.zone:zoneIx(S.stage)]||ZN[0]).gnd||46,key=ids.join(",")+"|"+Wa+"|"+gz;if(key===arenaKey)return;arenaKey=key;
+ var ids=team(),Wa=$("arena").offsetWidth||560,gz=(ZN[INC?INC.zone:zoneIx(S.stage)]||ZN[0]).gnd||46,grp=EL.length>1,key=ids.join(",")+"|"+Wa+"|"+gz+"|"+(grp?1:0);if(key===arenaKey)return;arenaKey=key;
  /* Colocación: se ordenan de delante a atrás (con 3, el protagonista va en medio), juntos pero sin tocarse y
     pegados a la izquierda, lejos del enemigo. Si no caben (móvil), se encogen todos a la vez. */
  var n=ids.length,SC=[[1],[1,.88],[1,.9,.8]][Math.max(0,Math.min(2,n-1))],BT=[[14],[12,Math.round(gz*.65)],[12,Math.round(12+(gz-12)/2),gz]][Math.max(0,Math.min(2,n-1))],
   VW={26:89,24:88,25:75},PD={24:25},sl=ids.map(function(_,i){return i});
  if(n===3&&ids[0]===26)sl=[1,0,2]; /* el protagonista, en medio de los otros dos */
- var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR;ALLYR=0;
+ var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:89,24:125,25:75},VL={24:-9};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
+ if(grp){ /* CON GRUPO de enemigos (2026-12-05): aliados casi pegados (solape <=8 % de su ancho visible) para dejar sitio a los enemigos; antes: hueco fijo GAP y sin esta regla, cambiado porque los enemigos se metían en los aliados */
+  var ww=[],tt=0,ps=8;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
+  for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.92:1);
+  f=Math.max(.6,Math.min(1,(R-8)/tt));
+  for(k=n-1;k>=0;k--){var j=sl.indexOf(k),id=ids[j],sf=SC[k]*f,w=(VW[id]||88)*sf;
+   P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.92}
+ }else{
  for(k=0;k<n;k++)need+=(VW[ids[sl.indexOf(k)]]||88)*SC[k]+(k?GAP:0);
  f=Math.max(.6,Math.min(1,(R-8)/need));R=Math.min(R,need*f+14);cur=R;
  for(k=0;k<n;k++){var j=sl.indexOf(k),id=ids[j],w=(VW[id]||88)*SC[k]*f;
-  P[j]=[Math.round(cur-w-(PD[id]||0)*SC[k]*f-4),BT[k],+(SC[k]*f).toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];cur-=w+GAP;ALLYR=Math.max(ALLYR,P[j][0]+w)}
+  P[j]=[Math.round(cur-w-(PD[id]||0)*SC[k]*f-4),BT[k],+(SC[k]*f).toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];cur-=w+GAP;ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*SC[k]*f)}}
  if(oR!==ALLYR&&EL.length>1){foeKey="";setFoe();foeSlots()} /* los enemigos en grupo se recolocan según el sitio que dejan los aliados */
  $("allies").innerHTML=ids.map(function(id,i){return '<div class="ally" data-i="'+i+'" data-id="'+id+'" style="--sc:'+P[i][2]+';--vw:'+P[i][3]+'px;--dk:'+P[i][4]+';left:'+P[i][0]+'px;bottom:'+P[i][1]+'px;z-index:'+(9-sl[i])+'">'+art(id)+(KOI[id]?'<img class="kox k'+id+'" alt="" src="'+KOI[id]+'">':'')+'</div>'}).join("");
  [].forEach.call($("allies").children,function(el,i){el.style.position="absolute";el.style.left=P[i][0]+"px";el.style.bottom=P[i][1]+"px";el.style.zIndex=9-sl[i]});
@@ -1253,7 +1253,7 @@ function provoke(id,done){
  A(vp,[{transform:"none"},{transform:"translateY(-24px)",offset:.55},{transform:"translateY(0) scale(1.06,.9)",offset:.8},{transform:"none"}],420);
  ST(function(){if(!el.isConnected)return;cur=lyPose(el,vp,LY.buff);dustAt(from.x,fy,9,z*1.2);lyRing(from.x,fy,z*1.8,1);lyGlow(from.x,fy-55*z,110*z,160*z,700,.25,1);skRing(from.x,fy,2.2,col,600);
   A($("arena"),[{translate:"0 0"},{translate:"-5px 3px"},{translate:"5px -3px"},{translate:"-3px 1px"},{translate:"0 0"}],300);buzz([30,30,50])},400);
- ST(function(){var f=C($("foe"));mk("ring","",f,"#ff5a4a",560);mk("fxp","❗",{x:f.x,y:Math.max(50,f.y-80)},"#ff5a4a",800);A($("foe"),[{filter:"none"},{filter:"drop-shadow(0 0 14px #ff3a2a) brightness(1.25)"},{filter:"none"}],600)},620);
+ ST(function(){var f=C(TF());mk("ring","",f,"#ff5a4a",560);mk("fxp","❗",{x:f.x,y:Math.max(50,f.y-80)},"#ff5a4a",800);A($("foe"),[{filter:"none"},{filter:"drop-shadow(0 0 14px #ff3a2a) brightness(1.25)"},{filter:"none"}],600)},620);
  ST(function(){if(cur)cur.remove();vp.style.visibility="";lyEnd(el,vp);if(done)done()},1150)}
 /* GOLPE QUEBRANTADOR (Valerius, se desbloquea en su red; 2026-12-01, elegido por el usuario entre 4 ideas; usa el icono y la animación de «Tajo en cruz»): dos cortes violeta en X que hacen XRM veces el daño de su ataque normal y ROMPEN la defensa del enemigo: durante BRT turnos del enemigo (TE().BRK = los que quedan) su defensa BAJA un BRKD=75 % (se multiplica su defensa por 0,25 antes de calcular la reducción de daño) y TODO el equipo le hace más daño directo (no afecta a sangrado ni veneno). Gasta la barra amarilla entera. */
 var XRM=1.5,BRT=3,BRKD=.75,XRCOL="#a58bff",XRSK={n:VSK.cross.n,d:VSK.cross.d};
@@ -1447,7 +1447,7 @@ function step(dt){
  if(bi!==null)allyTurn(bi);
 }
 function applyFoeSkill(k,base){
- var fo=$("foe"),p=!hdn()&&fo?C(fo):null;
+ var fo=TF(),p=!hdn()&&fo?C(fo):null;
  if(k==="bleed"){if(TE().FB.length>=4)TE().FB.shift();TE().FB.push({t:3,d:base*.5});if(p)mk("fxp","🩸 Sangrado",{x:p.x,y:p.y-70},"#ff5470",1000)}
  else if(k==="venom"){TE().FP=5;if(p)mk("fxp","☠ Veneno",{x:p.x,y:p.y-70},"#7be08a",1000)}
 }
