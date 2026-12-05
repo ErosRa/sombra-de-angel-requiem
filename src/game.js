@@ -104,9 +104,9 @@ function zoneIx(n){var z=0,a=0;while(z<ZN.length-1&&ZN[z].len&&n>a+ZN[z].len){a+
 function zoneStart(z){var a=1,i;for(i=0;i<z;i++)a+=ZN[i].len;return a}
 var $=function(i){return document.getElementById(i)};
 var S,eHP,tHP,dirty=true,lastRes=[];
-function fresh(){return{route:[],lpR:0,chW:0,scr:{wood:0,ore:0},bst:{wood:0,ore:0},itd:{},mer:{},tr:{},tq:{},trNew:0,tutIncB:0,tutMkt:0,tutHeal:0,tutSk:0,tutCs:0,tutLp:0,inc:{d:"",n:0,mx:0,u:{},done:{}},tutInc:0,tutUp:0,cineB:0,gil:350,cry:3,stage:1,best:0,loop:false,npc:0,npcSeen:0,mt:0,eqq:[],gems:[],gnu:0,gs:{},q:{},kills:0,pulls:0,pity:0,own:{},team:[],items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},auto:false,fast:false,eq:{},eqc:{},bag:[],nu:0,pets:{},petEq:"",mute:{},dev:0,petNew:0,tutCrit:0,farm:{wood:{id:null,t:Date.now(),acc:0,store:0},ore:{id:null,t:Date.now(),acc:0,store:0,frag:0}},farmLv:{},mats:{wood:0,ore:0},hero:"",sk:{},tutSum:0,tutCard:0,tutEq:0,tutCp:0,tutAuto:0,au:{},tutPsn:0,tutAcero:0,tutEsq:0,tutGem:0,orinT:0,unl:{},unlM:2,gq:[],tutBag:0,tutPet:0,sumNew:0,t:Date.now()}}
+function fresh(){return{fcap:{wood:0,ore:0},route:[],lpR:0,chW:0,scr:{wood:0,ore:0},bst:{wood:0,ore:0},itd:{},mer:{},tr:{},tq:{},trNew:0,tutIncB:0,tutMkt:0,tutHeal:0,tutSk:0,tutCs:0,tutLp:0,inc:{d:"",n:0,mx:0,u:{},done:{}},tutInc:0,tutUp:0,cineB:0,gil:350,cry:3,stage:1,best:0,loop:false,npc:0,npcSeen:0,mt:0,eqq:[],gems:[],gnu:0,gs:{},q:{},kills:0,pulls:0,pity:0,own:{},team:[],items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},auto:false,fast:false,eq:{},eqc:{},bag:[],nu:0,pets:{},petEq:"",mute:{},dev:0,petNew:0,tutCrit:0,farm:{wood:{id:null,t:Date.now(),acc:0,store:0},ore:{id:null,t:Date.now(),acc:0,store:0,frag:0}},farmLv:{},mats:{wood:0,ore:0},hero:"",sk:{},tutSum:0,tutCard:0,tutEq:0,tutCp:0,tutAuto:0,au:{},tutPsn:0,tutAcero:0,tutEsq:0,tutGem:0,orinT:0,unl:{},unlM:2,gq:[],tutBag:0,tutPet:0,sumNew:0,t:Date.now()}}
 function cleanOwn(){trMigrate();Object.keys(S.own).forEach(function(k){if(!CH[k])delete S.own[k];else delete S.own[k].rad}); /* Radiante eliminado (2026-12-01): se borra de las partidas guardadas */S.team=S.team.filter(function(i){return CH[i]&&S.own[i]});if(S.farm)["wood","ore"].forEach(function(j){var F=S.farm[j];if(F&&F.id!==null&&(F.id!==26||!S.own[F.id])){var o=F.id;F.id=null;if(o!==26&&S.own[o]&&S.team.indexOf(o)<0)S.team.push(o)}});fixTeam()}
-function load(){try{var r=localStorage.getItem("crystal-chronicles");if(r){var sv0=JSON.parse(r);S=Object.assign(fresh(),sv0);if(sv0.tutHeal===undefined&&(sv0.best|0)>=1)S.tutHeal=2;if(sv0.tutCs===undefined&&(sv0.pulls|0)>0)S.tutCs=2; /* tutorial de curar con poción (2026-12-04): solo para partidas que aún no han superado la etapa 1 */if(sv0.unlM!==2){S.unlM=0;S.unl=Object.assign({},sv0.unl||{})}delete S.up;delete S.askill;S.items=Object.assign({potion:0,ultra:0,panacea:0,elixir:0,antidote:0,phoenix:0},S.items);var fd=fresh();S.farm=S.farm||{};["wood","ore"].forEach(function(j){S.farm[j]=Object.assign(fd.farm[j],S.farm[j])});S.farmLv=S.farmLv||{};S.eq=S.eq||{};eqMigrate();legacyQ();unlMigrate();if(S.kills>=30)S.tutCrit=1;if(typeof S.petEq!=="string")S.petEq="";if(!Array.isArray(S.route))S.route=[];S.route=S.route.filter(function(n){return n>=1&&n<=cp()});if(!S.route.length)S.lpR=0;if(!S.pets||typeof S.pets!=="object")S.pets={};S.mats=Object.assign({wood:0,ore:0},S.mats);if(typeof S.hero!=="string")S.hero="";if(!S.sk||typeof S.sk!=="object")S.sk={};if(S.sk[26]&&!HSK[S.sk[26][5]])delete S.sk[26];if(!S.best&&S.stage>1)S.best=S.stage-1;S.loop=!!S.loop;if(!S.q||typeof S.q!=="object")S.q={};cleanOwn();setHero();return}}catch(e){}S=fresh();S.verSeen=VERSION;setHero()}
+function load(){try{var r=localStorage.getItem("crystal-chronicles");if(r){var sv0=JSON.parse(r);S=Object.assign(fresh(),sv0);if(sv0.tutHeal===undefined&&(sv0.best|0)>=1)S.tutHeal=2;if(sv0.tutCs===undefined&&(sv0.pulls|0)>0)S.tutCs=2; /* tutorial de curar con poción (2026-12-04): solo para partidas que aún no han superado la etapa 1 */if(sv0.unlM!==2){S.unlM=0;S.unl=Object.assign({},sv0.unl||{})}delete S.up;delete S.askill;S.items=Object.assign({potion:0,ultra:0,panacea:0,elixir:0,antidote:0,phoenix:0},S.items);var fd=fresh();S.farm=S.farm||{};["wood","ore"].forEach(function(j){S.farm[j]=Object.assign(fd.farm[j],S.farm[j])});S.farmLv=S.farmLv||{};S.fcap=Object.assign({wood:0,ore:0},S.fcap||{});S.eq=S.eq||{};eqMigrate();legacyQ();unlMigrate();if(S.kills>=30)S.tutCrit=1;if(typeof S.petEq!=="string")S.petEq="";if(!Array.isArray(S.route))S.route=[];S.route=S.route.filter(function(n){return n>=1&&n<=cp()});if(!S.route.length)S.lpR=0;if(!S.pets||typeof S.pets!=="object")S.pets={};S.mats=Object.assign({wood:0,ore:0},S.mats);if(typeof S.hero!=="string")S.hero="";if(!S.sk||typeof S.sk!=="object")S.sk={};if(S.sk[26]&&!HSK[S.sk[26][5]])delete S.sk[26];if(!S.best&&S.stage>1)S.best=S.stage-1;S.loop=!!S.loop;if(!S.q||typeof S.q!=="object")S.q={};cleanOwn();setHero();return}}catch(e){}S=fresh();S.verSeen=VERSION;setHero()}
 var HDEF="Kuro",HMAX=14;
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cleanName(t){t=String(t||"").replace(/[<>&"`\u0000-\u001f]/g,"").replace(/\s+/g," ").trim().slice(0,HMAX).trim();return t||HDEF}
@@ -2444,11 +2444,12 @@ function initInv(){setInterval(heroAnim,60);
   invDel=0;invSel=bt.dataset.s?{k:"slot",s:bt.dataset.s}:bt.dataset.b?{k:"bag",id:+bt.dataset.b}:bt.dataset.m?{k:"mat",id:bt.dataset.m}:bt.dataset.i?{k:"it",id:bt.dataset.i}:bt.dataset.sc?{k:"sc",id:bt.dataset.sc}:bt.dataset.gm?{k:"gem",id:+bt.dataset.gm}:null;
   renderInv()})});
 }
-var JOBS={wood:{n:"Talar",mat:"Madera",ic:"🪵",tool:"🪓",base:1/12},ore:{n:"Minar",mat:"Mineral",ic:"💎",tool:"⛏",base:1/14}},JOBK=["wood","ore"],FCAP=100,FLMAX=15,fkey="",fsKey={},FA={wood:{k:"f",d:[260,280,120,160,160,300],hit:2},ore:{k:"m",d:[260,260,300,140,200,220],hit:3}};
+var JOBS={wood:{n:"Talar",mat:"Madera",ic:"🪵",tool:"🪓",base:1/12},ore:{n:"Minar",mat:"Mineral",ic:"💎",tool:"⛏",base:1/14}},JOBK=["wood","ore"],FCAP=100,FLMAX=15,FCAPS=[FCAP,200,350,550,800,1100,1500,2000,2500],FUPO=[0,300,800,2000,4500,9000,16000,28000,45000],FUPM=[0,60,120,200,320,480,700,1000,1400], /* AMPLIAR EL ALMACÉN (2026-12-05, pedido del usuario): `S.fcap[j]` = nivel (0-8); capacidad `FCAPS`, coste en oro `FUPO` y en material propio `FUPM` (se paga de la mochila y, si falta, del almacén) */fkey="",fsKey={},FA={wood:{k:"f",d:[260,280,120,160,160,300],hit:2},ore:{k:"m",d:[260,260,300,140,200,220],hit:3}};
 JOBS.wood.ic=ic("wood")||JOBS.wood.ic;JOBS.ore.ic=ic("ore")||JOBS.ore.ic;JOBS.wood.tool=ic("wood")||JOBS.wood.tool;JOBS.ore.tool=ic("ore")||JOBS.ore.tool;
 FW.imgs=FW.f.concat(FW.m).map(function(u){var i=new Image();i.src=u;return i});
 function fLv(id,j){var f=(S.farmLv[id]=S.farmLv[id]||{});return f[j]=f[j]||{lv:1,xp:0}}
 function fNeed(l){return Math.round(20*Math.pow(1.25,l-1))}
+function fcap(j){return FCAPS[Math.min(FCAPS.length-1,(S.fcap&&S.fcap[j])|0)]}
 function fRate(j){var F=S.farm[j];if(F.id===null)return 0;return JOBS[j].base*(1+.12*(fLv(F.id,j).lv-1))*(bAct(j)?SCRM:1)}
 function farmOf(id){for(var i=0;i<JOBK.length;i++)if(S.farm[JOBK[i]].id===id)return JOBK[i];return null}
 function farmXp(id,j,n){
@@ -2488,9 +2489,9 @@ function farmTick(){
   var F=S.farm[j];
   if(F.id===null||!S.own[F.id]){F.t=now;return}
   var dt=Math.max(0,(now-F.t)/1000),bs=Math.max(0,Math.min(now,S.bst[j]||0)-F.t)/1000;dt+=bs*(SCRM-1);F.t=now; /* pergamino: el tiempo con efecto cuenta doble (también si estabas fuera) */
-  if(F.store>=FCAP){F.acc=0;return}
+  if(F.store>=fcap(j)){F.acc=0;return}
   F.acc+=dt*fRate(j);var n=Math.floor(F.acc);
-  if(n>0){n=Math.min(n,FCAP-F.store);F.acc-=Math.floor(F.acc);F.store+=n;if(j==="ore"&&fLv(F.id,j).lv>=FRLV){var fi,fc=0;for(fi=0;fi<n;fi++)if(Math.random()<FRP)fc++;if(fc){S.mats.esquirla=(S.mats.esquirla||0)+fc;log("🔷 Entre el mineral encuentras "+fc+" esquirla"+(fc>1?"s":"")+" arcana"+(fc>1?"s":"")+" ("+S.mats.esquirla+"/"+GEMN+" para fusionar).");invKey="";skKey="";mgKey=""}}farmXp(F.id,j,n);fpop(j,n);dirty=true}
+  if(n>0){n=Math.min(n,fcap(j)-F.store);F.acc-=Math.floor(F.acc);F.store+=n;if(j==="ore"&&fLv(F.id,j).lv>=FRLV){var fi,fc=0;for(fi=0;fi<n;fi++)if(Math.random()<FRP)fc++;if(fc){S.mats.esquirla=(S.mats.esquirla||0)+fc;log("🔷 Entre el mineral encuentras "+fc+" esquirla"+(fc>1?"s":"")+" arcana"+(fc>1?"s":"")+" ("+S.mats.esquirla+"/"+GEMN+" para fusionar).");invKey="";skKey="";mgKey=""}}farmXp(F.id,j,n);fpop(j,n);dirty=true}
  });
 }
 function farmFree(id){if(id===26&&S.team.indexOf(id)<0&&S.own[id]){S.team.unshift(id);partyKey="";arenaKey="";initHP();log(CH[id][0]+" vuelve al equipo de combate.")}}
@@ -2518,7 +2519,7 @@ function buildFarm(){
  var L=$("farml");L.innerHTML="";
  JOBK.forEach(function(j){
   var d=document.createElement("div");d.className="fcard";d.dataset.j=j;
-  d.innerHTML='<h3>'+JOBS[j].tool+' '+JOBS[j].n+' · '+JOBS[j].mat+' <button class="btn finf" data-inf="1" aria-label="Información del oficio">ℹ</button></h3>'+
+  d.innerHTML='<h3>'+JOBS[j].tool+' '+JOBS[j].n+' · '+JOBS[j].mat+' <button class="btn fup" data-up="1" aria-label="Ampliar el almacén">⬆</button><button class="btn finf" data-inf="1" aria-label="Información del oficio">ℹ</button></h3>'+
    '<div class="fscene" id="fs-'+j+'" style="background-image:url('+fbg(j)+')"><img class="ftr" alt="" hidden><div class="fch" hidden></div><img class="fsp" alt="" hidden>'+
    '<button class="fbox" aria-label="Recoger '+JOBS[j].mat.toLowerCase()+'"><canvas class="fcr"></canvas><span class="fbl"></span><span class="fbb"><i></i></span></button>'+
    '<div class="fempty">👆 Toca para '+JOBS[j].n.toLowerCase()+'</div><div class="fask" hidden>¿Dejar de '+JOBS[j].n.toLowerCase()+'? <button class="btn" data-fa="yes">✔</button><button class="btn" data-fa="no">✖</button></div></div>'+
@@ -2530,6 +2531,7 @@ function buildFarm(){
   var card=e.target.closest(".fcard");if(!card)return;var j=card.dataset.j,F=S.farm[j],ask=card.querySelector(".fask");
   var b=e.target.closest("button");
   if(b&&b.dataset.inf){jobInfo(j);return}
+  if(b&&b.dataset.up){farmUp(j);return}
   if(b&&b.dataset.sc){useScroll(j);return}
   if(b&&b.classList.contains("fbox")){if(F.store){var n=F.store;farmCollect(j);fpop(j,n,1)}return}
   if(b&&b.dataset.fa==="yes"){ask.hidden=true;farmUnassign(j);return}
@@ -2539,6 +2541,16 @@ function buildFarm(){
   else{ask.hidden=false;clearTimeout(ask._t);ask._t=setTimeout(function(){ask.hidden=true},4000)}
  });
 }
+function farmUp(j){ /* AMPLIAR EL ALMACÉN (2026-12-05): botón ⬆ de la cabecera de cada oficio (tocar la caja sigue siendo «Recoger»). Tarjeta con capacidad actual → siguiente, coste en oro y en material propio (mochila + almacén) y Sí/No; se cierra pulsando fuera. */
+ var F=S.farm[j],lv=S.fcap[j]|0,mx=lv>=FCAPS.length-1,h='<h2>'+JOBS[j].ic+' Almacén de '+JOBS[j].mat.toLowerCase()+'</h2>';
+ var o=document.createElement("div");o.className="ovl";
+ if(mx)h+='<p>Tu almacén ya está al máximo: <b>'+fcap(j)+'</b>.</p><p style="text-align:center"><button class="btn">Entendido</button></p>';
+ else{var go=FUPO[lv+1],gm=FUPM[lv+1],have=(S.mats[j]||0)+F.store,ok=(S.gil||0)>=go&&have>=gm;
+  h+='<p>Capacidad: <b>'+fcap(j)+'</b> → <b>'+FCAPS[lv+1]+'</b> (nivel '+lv+' de '+(FCAPS.length-1)+')</p><p class="'+((S.gil||0)>=go?"":"dim")+'">💰 Oro: '+go+' (tienes '+fmt(S.gil||0)+')</p><p class="'+(have>=gm?"":"dim")+'">'+JOBS[j].ic+' '+JOBS[j].mat+': '+gm+' (tienes '+have+', contando el almacén)</p>'+(ok?'':'<p class="dim">Aún no te llega.</p>')+'<p style="text-align:center"><button class="btn" data-y="1"'+(ok?'':' disabled')+'>Ampliar</button> <button class="btn">Ahora no</button></p>'}
+ o.innerHTML='<div class="win">'+h+'</div>';
+ o.addEventListener("click",function(e){var b=e.target.closest("button");
+  if(b&&b.dataset.y&&!b.disabled){var G=FUPO[lv+1],M=FUPM[lv+1],inv=Math.min(S.mats[j]||0,M);if((S.gil||0)<G||(S.mats[j]||0)+F.store<M)return;S.gil-=G;S.mats[j]=(S.mats[j]||0)-inv;F.store-=M-inv;S.fcap[j]=lv+1;log("⬆ Almacén de "+JOBS[j].mat.toLowerCase()+" ampliado: ahora guarda "+fcap(j)+".");dirty=true;save();invKey="";o.remove();render();return}
+  if(e.target===o||b)o.remove()});document.body.appendChild(o)}
 function jobInfo(j){ /* botón ℹ del oficio (2026-12-04, pedido del usuario): tabla de producción por nivel de oficio. Se cierra con «Entendido» o pulsando fuera. La producción usa la misma fórmula que fRate (sin pergamino). */
  var F=S.farm[j],cur=F.id!==null?fLv(F.id,j).lv:0,h='<h2>'+JOBS[j].tool+' '+JOBS[j].n+': producción por nivel</h2><p class="dim">Cada nivel de oficio sube la producción un 12 % de la base. Se sube con la práctica (nivel máx. '+FLMAX+').</p><table class="jtab" style="width:100%;text-align:center"><tr><th>Nivel</th><th>'+JOBS[j].mat+' / min</th><th>Práctica para subir</th></tr>',i;
  for(i=1;i<=FLMAX;i++)h+='<tr'+(i===cur?' style="color:var(--gold)"':'')+'><td>'+i+(i===cur?' ◀':'')+'</td><td>'+(JOBS[j].base*60*(1+.12*(i-1))).toFixed(1)+'</td><td>'+(i<FLMAX?fNeed(i):"—")+'</td></tr>';
@@ -2579,8 +2591,8 @@ function updFarm(){
   d.querySelector(".fxi").style.width=(o?(o.lv>=FLMAX?100:o.xp/fNeed(o.lv)*100):0)+"%";
   d.querySelector(".fst").textContent=id===null?"Producción: —":"Producción: "+rt.toFixed(1)+"/min"+(bAct(j)?" (x"+SCRM+")":"");
   var sb=d.querySelector(".fsc"),sn=S.scr[j]||0;sb.hidden=!(sn||bAct(j));sb.querySelector(".fsb").textContent=bAct(j)?"🔥 x"+SCRM+" · "+bLeft(j):"";var sbt=sb.querySelector("button");sbt.hidden=!sn;sbt.textContent=SCR[j].ic+" "+(bAct(j)?"+30 min":"Usar pergamino")+" (×"+sn+")";
-  var bx=d.querySelector(".fbox");bx.querySelector(".fbl").innerHTML=JOBS[j].ic+" "+F.store+"/"+FCAP;bx.querySelector(".fbb i").style.width=(F.store/FCAP*100)+"%";
-  bx.classList.toggle("has",F.store>0);bx.classList.toggle("full",F.store>=FCAP);
+  var bx=d.querySelector(".fbox");bx.querySelector(".fbl").innerHTML=JOBS[j].ic+" "+F.store+"/"+fcap(j);bx.querySelector(".fbb i").style.width=(F.store/fcap(j)*100)+"%";var lv=S.fcap[j]|0,up=d.querySelector(".fup");up.classList.toggle("rd",lv<FCAPS.length-1&&(S.gil||0)>=FUPO[lv+1]&&(S.mats[j]||0)+F.store>=FUPM[lv+1]);up.classList.toggle("mx",lv>=FCAPS.length-1);
+  bx.classList.toggle("has",F.store>0);bx.classList.toggle("full",F.store>=fcap(j));
  });
  $("mats").innerHTML=JOBK.map(function(j){return JOBS[j].ic+" "+JOBS[j].mat+": "+(S.mats[j]||0)}).join("   ");
 }
@@ -3599,7 +3611,7 @@ function init(){
  $("tp").onclick=function(){team().forEach(function(id){if(alive(id))PSN[id]=true});log("Equipo envenenado (prueba).");render()};
  $("farmi").onclick=farmShow;
  $("tpe").onclick=function(){PKEYS.forEach(function(k){var o=S.pets[k]||(S.pets[k]={n:0,lv:1,xp:0});if(o.n<PETS[k].s[0])o.n=PETS[k].s[0]});if(!petEqd())S.petEq=PKEYS[0];S.petNew=1;initHP();log("🐾 Todas las mascotas desbloqueadas (prueba).");render()};
- $("tf").onclick=function(){JOBK.forEach(function(j){S.farm[j].store=FCAP});log("Almacenes de farmeo llenos (prueba).");render()};
+ $("tf").onclick=function(){JOBK.forEach(function(j){S.farm[j].store=fcap(j)});log("Almacenes de farmeo llenos (prueba).");render()};
  function tlvTxt(){return EQC.filter(function(id){return S.own[id]}).map(function(id){return shn(id)+" Nv "+(S.own[id].lv||1)}).join(" · ")}
  /* PRUEBAS · EQUIPO (2026-12-02): antes «+1 de cada pieza» llenaba la Mochila con TODO el juego; ahora sets completos por rareza (nivel mín o máx de la rareza, `RLV`) o una pieza suelta elegida. */
  var TRN=["⬜ Blanco","🟩 Verde","🟦 Azul","🟪 Morado","🟧 Legendario"];
