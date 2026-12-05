@@ -661,3 +661,6 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 .mn:nth-child(even){background:rgba(255,255,255,.06)}
 .mn .mnum{display:block;margin:0 3px 1px;padding:1px 0;border-radius:4px;background:rgba(0,0,20,.45);font-weight:bold}
 .mn.boss{background:rgba(255,90,90,.1)}
+/* La línea discontinua del mapa pasa por la fila de los NÚMEROS, por encima de los dibujos (2026-12-05, pedido del usuario; antes top:52px = cortaba los monstruos por los pies/medio) */
+.mn::before{top:9px}
+.mn .mnum{background:rgb(10,14,50)}
