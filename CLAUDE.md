@@ -38,7 +38,8 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
 
 ## Código
-- `src/game.js` (toda la lógica, un IIFE), `src/index.html`, `src/style.css`, `src/sprites.js`, `src/assets/img/`. No tocar `backup/` ni editar `dist/` a mano. Estilo ES5 compacto (`var`), todo el texto en español, táctil.
+- `src/game.js` (toda la lógica, un IIFE), `src/index.html`, `src/style.css`, `src/sprites.js`, `src/assets/img/`. No tocar `backup/` ni editar `dist/` a mano. Estilo ES5 (`var`, funciones cortas), todo el texto en español, táctil.
+- ESCRIBIR PARA LEER BARATO (orden del usuario, 2026-12-05), en todo lo nuevo o lo que se toque: líneas de código de 160 caracteres como mucho; tablas con una entrada por línea; textos largos (ayudas, notas de versión, diálogos) en `src/textos.js`, no en `game.js`; comentarios cortos y sin fechas ni historia (eso lo guarda git). Notas `docs/`: un tema por archivo, párrafos cortos y, si un archivo pasa de ~15 KB, partirlo. No reformatear de golpe el código viejo: se arregla el trozo que se toca.
 - Estado `S`: campo nuevo con valor por defecto en `fresh()` y fusionado en `load()`.
 - Combate/efectos: `ST(...)` en vez de `setTimeout`, `A(...)` para animar, `GT()` en vez de `Date.now()`. Sin `z-index`/`opacity`/`transform`/`filter` en `.fx`. `stBreak` repite la fórmula de `st()`.
 - Caché: al cambiar `style.css`, `sprites.js` o `game.js`, subir el `?v=N` de los tres en `index.html`. Imagen cambiada = nombre nuevo (sin `?v=`).
