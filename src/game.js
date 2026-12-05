@@ -123,7 +123,9 @@ var S,tHP,dirty=true,lastRes=[];
 function newE(f){return{f:f,tg:0,hp:0,FB:[],FP:0,ICE:0,BRK:0,ult:false,slam:0}}var EL=[newE()],TI=0,DEVG=[];function TE(){return EL[TI]||EL[0]}
 /* VARIOS ENEMIGOS (fase B, 2026-12-05): `EL` = lista de enemigos (máx. 3); el [0] es el que ataca y se dibuja en #foe, el resto en #foe1/#foe2 (`slotEl`). `TI` = índice del enemigo OBJETIVO (`TE()`): los ataques básicos lo eligen solos (`autoT`: el de menos vida) y las habilidades de un objetivo lo piden (`CQ[id].et`). Con un solo enemigo todo funciona igual que antes (`curFoe()` sigue saliendo de la etapa). `DEVG` = enemigos extra de PRUEBA (botón de Pruebas). */
 function grpOn(){return EL.length>1}
-function foeList(){return INC?[INC.f]:[foeOf(S.stage)].concat(DEVG.map(function(n){return foeOf(n)}))}
+/* GRUPOS POR ETAPA (fase D, 2026-12-05): `grpX(f)` = cuántos enemigos EXTRA acompañan al de la etapa. Clan, etapas 36-39: 3 reclutas (el de la etapa + 2), cada uno con `gh`/`ga` = multiplicador de vida/daño (más flojos por separado para que la etapa se pueda pasar; PROVISIONAL hasta la fase E). Solo las copias de la lista llevan `gh`/`ga`: `foeOf(n)` sigue siendo el enemigo entero (AFK y simulador de momento no conocen los grupos). */
+function grpX(f){return f.k===10&&!f.b&&!f.v&&f.n>30?2:0}
+function foeList(){if(INC)return[INC.f];var f=foeOf(S.stage),L=[f],x=grpX(f),i;if(x){f.gh=.4;f.ga=.4;for(i=0;i<x;i++)L.push(Object.assign({},f))}return L.concat(DEVG.map(function(n){return foeOf(n)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}
 function SH(){return 1/EL.length} /* parte del premio de la etapa que da cada enemigo de un grupo (oro, experiencia y probabilidad de botín; provisional hasta la fase E: equilibrio) */
 var GRG=0;
@@ -191,11 +193,11 @@ var CLK={30:1,31:1.05,35:1.25,39:1.46,40:1.6,45:2.25,49:2.94,50:3.1},CLKB={35:1.
 function clanK(f){if(!f||f.v||f.xa||f.xh||!(f.n>30))return 1;var n=f.n,ks=Object.keys(CLK).map(Number).sort(function(a,b){return a-b}),i,k=CLK[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=CLK[a]+(CLK[b]-CLK[a])*(n-a)/(b-a);break}return k*(f.b?(CLKB[n]||1):1)}
 function lateK(f,m,l){if(f.b||f.v||!(f.n>10))return 1;if(f.n>30)return m+(l-m)*Math.min(1,(f.n-30)/LATER);return 1+(m-1)*Math.min(1,(f.n-10)/3)}
 function eMax(){return eMaxE(TE())}
-function eMaxOf(f){return HIT_REF*ehpHits(f.lv)*lvM(f.lv)*(f.v?2:f.b?BHP*(BHPN[f.n]||1):NHP)*lateK(f,MIDH,LATEH)*clanK(f)*(f.xh||1)}
+function eMaxOf(f){return HIT_REF*ehpHits(f.lv)*lvM(f.lv)*(f.v?2:f.b?BHP*(BHPN[f.n]||1):NHP)*lateK(f,MIDH,LATEH)*clanK(f)*(f.xh||1)*(f.gh||1)}
 function eAtk(){return eAtkOf(curFoe())*(TE().FP>0?.9:1)}
 /* PRINCIPIO MÁS DURO (2026-11-30, estudio de equilibrio): los enemigos de nivel 2 a 8 pegan hasta un 60 % más (EARLY por nivel); no toca las incursiones (llevan `xa`) ni los jefes (nivel 12+). */
 var EARLY={2:1.25,3:1.5,4:1.6,5:1.55,6:1.25,7:1.1,8:1.1}; /* 2026-12-02 (estudio de equilibrio): 6 y 7 bajan de 1,4/1,25 a 1,25/1,1 porque eran un muro (equipo de 2: protagonista y el aliado invocado al empezar) (62 % y 37 % a la primera; ahora ~78 % y ~50 %) */
-function eAtkOf(f){return EHIT*lvM(f.lv)*(f.xa?1:EARLY[f.lv]||1)*Math.min(1,(f.lv+4)/19)*(f.v?.95:f.b?1.1*(BATKN[f.n]||1):NATK)*(1+.5*Math.min(1,Math.max(0,(f.lv-10)/20)))/3*lateK(f,MIDA,LATEA)*clanK(f)*(f.xa||1)}
+function eAtkOf(f){return EHIT*lvM(f.lv)*(f.xa?1:EARLY[f.lv]||1)*Math.min(1,(f.lv+4)/19)*(f.v?.95:f.b?1.1*(BATKN[f.n]||1):NATK)*(1+.5*Math.min(1,Math.max(0,(f.lv-10)/20)))/3*lateK(f,MIDA,LATEA)*clanK(f)*(f.xa||1)*(f.ga||1)}
 /* ORO POR VICTORIA (2026-12-01, pedido del usuario): 8 × 1,08 por etapa; los jefes dan ×8 SOLO la primera vez que se vencen (`S.stage>S.best`); repetidos dan lo normal de su etapa (así no compensa farmear jefes). Antes: 8 × 1,15 por etapa (se duplicaba cada 5 etapas) y ×8 siempre; cambiado porque a partir de la etapa 30 sobraba oro (el jefe de la 30 repetido daba >1 millón por hora) y vender materiales era calderilla. */
 function rew(){return Math.ceil(10*Math.pow(1.08,S.stage-1)*(boss()&&S.stage>S.best?8:1))}
 function spawn(){if(lose){STC(loseT);lose=0;vHide()}if(vict){STC(victT);vict=0;vHide()}TI=0;GRG=0;EL=foeList().map(newE);EL.forEach(function(e,i){e.hp=eMaxE(e);e.tg=i?.15+Math.random()*.3:0});RFL={};PROV=0;PVA=false;REVU=false;gen++;busy=false;TGE=0;tutCritEnd();team().forEach(function(id){TGA[id]=Math.random()*.35});var f=$("foe");if(f)f.style.visibility="";wandRoll();rumor();bestiaIntro()}
