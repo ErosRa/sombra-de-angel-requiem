@@ -191,7 +191,7 @@ function TF(){return slotEl(TI)}
 var FMUL=[1,.97,.94]; /* profundidad de la diagonal: 2.º x0,97 y 3.º x0,94 (antes x0,9 y x0,8: los de atrás se veían pequeñitos y feos; cambiado el 2026-12-05 a petición del usuario) */
 var ALLYR=0; /* borde derecho del aliado más adelantado (lo pone arena()) */
 /* COLOCACIÓN DE ENEMIGOS EN GRUPO (2026-12-05): suelo = los que andan, el más BAJO delante (abajo-izquierda) y el más alto detrás (asoma por encima); cada uno de atrás enseña >=45 % de su ancho. Aire = los que vuelan (`fly` en EN): flotan sobre la formación y no ocupan sitio en el suelo. Hueco = de ALLYR+8 a W-6; primero se encoge g (suelo .6), luego los pasos (mín .2) y g hasta .55. Todo por índice de EL: x, bt (bottom), m (g*FMUL), z, fl. Antes: ni suelo ni aire, todos escalonados hacia arriba con foeLift, ALLYR mal medido y podían entrar hasta W*.38 (se metían en los aliados, el murciélago iba pegado al suelo y el lobo flotaba); cambiado el 2026-12-05 porque el usuario lo vio feo. */
-function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,AH=ar?ar.clientHeight:300,b=W>=480?10:7,vis=[],gr=[],ai=[],i,p,q,f,wb={},hb={},w=[],st=[],o=[],T=0,Rr=W-6,Lx=(ALLYR||W*.4)+8,A=Rr-Lx,c=1,g=1,x0,x=[],bt=[],m=[],z=[],fl=[],dy=W>=480?18:14,mh=0,nf,fi,cx,wf,hf,bb;
+function foeLay(){var ar=$("arena"),W=ar?ar.clientWidth:600,AH=ar?ar.clientHeight:300,b=W>=480?10:7,vis=[],gr=[],ai=[],i,p,q,f,wb={},hb={},w=[],st=[],o=[],T=0,Rr=W-6,Lx=(ALLYR||W*.4)+4,A=Rr-Lx,c=1,g=1,x0,x=[],bt=[],m=[],z=[],fl=[],dy=W>=480?18:14,mh=0,nf,fi,cx,wf,hf,bb;
  for(i=0;i<EL.length;i++)if(i===0||EL[i].hp>0)vis.push(i);
  vis.forEach(function(i){f=EL[i].f;q=f&&enSp(f.k,f.b);wb[i]=(q?q.w*(q.m||1):100)*.135*b;hb[i]=(q?q.h*(q.m||1):80)*.135*b;if(q&&q.fly)ai.push(i);else gr.push(i)});
  gr.sort(function(a,c2){return hb[a]-hb[c2]||a-c2});
@@ -790,18 +790,17 @@ function arena(){
  var n=ids.length,SC=[[1],[1,.88],[1,.9,.8]][Math.max(0,Math.min(2,n-1))],BT=[[14],[12,Math.round(gz*.65)],[12,Math.round(12+(gz-12)/2),gz]][Math.max(0,Math.min(2,n-1))],
   VW={26:89,24:88,25:75},PD={24:25},sl=ids.map(function(_,i){return i});
  if(n===3&&ids[0]===26)sl=[1,0,2]; /* el protagonista, en medio de los otros dos */
- var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:88,24:112,25:75},VL={26:1,24:25,25:4};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
- if(grp){ /* CON GRUPO de enemigos (2026-12-05): aliados casi pegados (solape <=8 % de su ancho visible) para dejar sitio a los enemigos; antes: hueco fijo GAP y sin esta regla, cambiado porque los enemigos se metían en los aliados */
+ var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:88,24:112,25:75},VB={24:92},VL={26:1,24:25,25:4};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
+ { /* ESCALA (2026-12-05): con UN enemigo, la escala que antes tenían con grupo; con GRUPO, un 15 % menos (x.85); fila pegada a la izquierda y casi tocándose (solape <=8 % del ancho visible) en ambos casos; antes: con un enemigo, hueco fijo GAP y escala menor que con grupo (al revés de lo pedido); ALLYR = borde del CUERPO (VB: Valerius sin espada) */
   var ww=[],tt=0,ps=6;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
   for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.9:1);
-  f=Math.max(.6,Math.min(1,(R-8)/tt));
+  f=Math.max(.6,Math.min(1,(R-8)/tt))*(grp?.85:1);
+  var cap=1e9,fq=!grp&&EL[0]&&EL[0].f&&enSp(EL[0].f.k,EL[0].f.b);if(fq)cap=Wa-24-fq.w*.135*(Wa>=480?10:7)*(fq.m||1)+4; /* UN enemigo grande (oso): los aliados no pasan del borde izquierdo de su dibujo (minimo x.6) */
+  for(var pass=0;pass<2;pass++){ALLYR=0;ps=6;
   for(k=n-1;k>=0;k--){var j=sl.indexOf(k),id=ids[j],sf=SC[k]*f,w=(VW[id]||88)*sf;
-   P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.9}
- }else{
- for(k=0;k<n;k++)need+=(VW[ids[sl.indexOf(k)]]||88)*SC[k]+(k?GAP:0);
- f=Math.max(.6,Math.min(1,(R-8)/need));R=Math.min(R,need*f+14);cur=R;
- for(k=0;k<n;k++){var j=sl.indexOf(k),id=ids[j],w=(VW[id]||88)*SC[k]*f;
-  P[j]=[Math.round(cur-w-(PD[id]||0)*SC[k]*f-4),BT[k],+(SC[k]*f).toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];cur-=w+GAP;ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*SC[k]*f)}}
+   P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VB[id]||VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.9}
+  if(pass||ALLYR<=cap)break;f=Math.max(.6,f*(cap-6)/(ALLYR-6))}
+ }
  if(oR!==ALLYR&&EL.length>1){foeKey="";setFoe();foeSlots()} /* los enemigos en grupo se recolocan según el sitio que dejan los aliados */
  $("allies").innerHTML=ids.map(function(id,i){return '<div class="ally" data-i="'+i+'" data-id="'+id+'" style="--sc:'+P[i][2]+';--vw:'+P[i][3]+'px;--dk:'+P[i][4]+';left:'+P[i][0]+'px;bottom:'+P[i][1]+'px;z-index:'+(9-sl[i])+'">'+art(id)+(KOI[id]?'<img class="kox k'+id+'" alt="" src="'+KOI[id]+'">':'')+'</div>'}).join("");
  [].forEach.call($("allies").children,function(el,i){el.style.position="absolute";el.style.left=P[i][0]+"px";el.style.bottom=P[i][1]+"px";el.style.zIndex=9-sl[i]});
