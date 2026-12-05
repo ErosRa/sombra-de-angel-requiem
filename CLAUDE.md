@@ -11,12 +11,17 @@ No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técn
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
 
 ## Notas (`docs/`, leer SOLO la que toque)
-`interfaz.md` (menús, tutoriales guiados, MEDIDAS de tarjetas flotantes) · `combate.md` · `progresion.md` (guardado `S`, zonas, NPCs, AFK, invocación, mascotas, niveles, antitrampas) · `equipo.md` · `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `equilibrio.md` (simulador) · `arte.md` (animaciones, recortes, iconos pendientes, probar en navegador) · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
+`interfaz.md` (menús, tutoriales guiados, MEDIDAS de tarjetas flotantes) · `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `equilibrio.md` (simulador) · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
+Carpetas con un archivo por tema (leer SOLO el que toque):
+- `combate/`: `turnos` (barras, menú, x2, derrota) · `habilidades` (+ automático) · `redes` (árbol de cada personaje) · `efectos` (gestos, hielo, aro crítico) · `grupos` (varios enemigos) · `rasgos` · `jefes` (Valerius, Bestia).
+- `arte/`: `enemigos_base` (receta de enemigo) · `enemigos_selva` · `enemigos_clan` · `jefes` (Bestia, alfas) · `personajes` · `animaciones` (receta de efectos) · `recortar` · `probar_en_navegador` · `iconos` (+ pendientes) · `logo`.
+- `progresion/`: `guardado` · `nube` · `social` (amigos, chat, mercado) · `antitrampas` · `ranking` · `zonas_y_mapa` · `afk` · `farmeo` · `invocacion` · `niveles` · `mascotas`.
+- `equipo/`: `estadisticas` · `niveles_y_piedras` · `incursiones` · `sets_y_legendarias` · `materiales_y_taller` · `mochila` · `magias_y_gemas` · `por_personaje` · `poder`.
 Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 
 ## Reglas que siempre aplican (detalle en `docs/reglas.md`)
 - Nombres visibles: hablar y escribir notas con el nombre que se ve en el juego (campo `[0]` de `EQ`, `MAT`, `ITEMS`…), no el id. Sin revisar código solo para comprobarlo. La moneda se ve como «oro» (por dentro `S.gil`).
-- Notas al día: al cambiar código, corregir en el mismo momento la nota que lo describe. Si nota y código chocan, manda el código.
+- Notas al día: al cambiar código, corregir en el mismo momento la nota que lo describe, apuntando solo cómo está AHORA (sin «antes…»; el historial lo guarda git). Si nota y código chocan, manda el código.
 - Pendientes: idea nueva → al final de `docs/pendientes.md` en el momento; hecho → borrarlo y renumerar. No recitar la lista salvo que la pida.
 - Simulador (`tools/equilibrio`): igual que el juego. Números y tablas los lee solo del juego (no copiarlos). Tras tocar una FÓRMULA o regla (combate, poder, árbol), copiarla y pasar `node tools/equilibrio/comprobar.js` (OK). NO ejecutar el estudio completo salvo que lo pida él (o proponérselo).
 - Dificultad: pensado para 3 personajes desde la etapa 11; desde el Clan (31+) bastante difícil (obliga a farmear y fabricar).
@@ -24,11 +29,11 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - QoL: en todo sistema nuevo, lo habitual a un toque tocando el propio elemento; Sí/No solo si se puede tocar sin querer. Incluir la QoL en la propuesta.
 - Tarjetas flotantes nuevas: se cierran también pulsando fuera (salvo tutoriales, cinemáticas y avisos importantes).
 - Tutoriales: poca letra, muy interactivos (receta en `docs/tutoriales.md`).
-- Iconos nuevos: emoji provisional apuntado en `docs/arte.md` («ICONOS NUEVOS PENDIENTES»); al llegar a 32, avisar y darle el prompt para Gemini.
+- Iconos nuevos: emoji provisional apuntado en `docs/arte/iconos.md` («ICONOS NUEVOS PENDIENTES»); al llegar a 32, avisar y darle el prompt para Gemini.
 - Objetos/magias nuevos (o cambios en `RLV`/`NST`): `node tools/claves_mercado.js` y pedirle que pegue `docs/supabase_claves_mercado.sql` en Supabase.
-- Enemigo nuevo: proponer antes 2-3 animaciones de ataque; cada uno con personalidad y efectos (receta en `docs/arte.md`); `fit`:20 si salta/embiste; probar en móvil (420 px) con 2 aliados; meterlo también como mascota (ver `docs/reglas.md`).
+- Enemigo nuevo: proponer antes 2-3 animaciones de ataque; cada uno con personalidad y efectos (receta en `docs/arte/animaciones.md`); `fit`:20 si salta/embiste; probar en móvil (420 px) con 2 aliados; meterlo también como mascota (ver `docs/reglas.md`).
 - Probar combate en el navegador: `tools/probar_combate.js`.
-- Imágenes de IA: personajes sobre BLANCO, efectos sobre NEGRO; recortar con `tools/recortar.py` / `tools/hoja_enemigo.py` leyendo antes `docs/arte.md`; decir con sinceridad si una hoja sirve.
+- Imágenes de IA: personajes sobre BLANCO, efectos sobre NEGRO; recortar con `tools/recortar.py` / `tools/hoja_enemigo.py` leyendo antes `docs/arte/recortar.md`; decir con sinceridad si una hoja sirve.
 - Versión nueva (cuando él lo diga): subir `VER` en `index.html` y añadir arriba de `VERNOTES` (en `src/textos.js`) los cambios en lenguaje sencillo. © 2026 ErosRa (archivo `LICENSE`).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
 

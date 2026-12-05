@@ -1,0 +1,21 @@
+# Combate: etapas, Valerius rival, Bestia
+
+Léelo al tocar jefes, Valerius como enemigo, imágenes de Valerius o la Bestia invocada.
+
+- Etapas: jefe cada 10 (`boss()`).
+  Valerius como enemigo/rival (`val()`, cada 15 etapas desde la 5, daba 3 cristales) está DESACTIVADO con `VAL_ON=false`;
+  el código se conserva para reactivarlo más adelante como jefe final.
+  Valerius solo se consigue como personaje en la invocación.
+  Sus imágenes: `valerius_idle3.png` (solo la guardia, `VIMG.guard`; el reposo ahora es la animación `valerius_vk_00..05.webp`, `VIDLE`, ver `docs/arte/personajes.md`) y `valerius_portrait3.png` (retrato, recorte ajustado) salen de `Valerius/Valerius_base_nueva.jpg` (fondo blanco quitado a mano);
+  `valerius_atk.png`/`valerius_atk2.png` (los de siempre, SIN reducir) y los 3 fotogramas del tajo `VX` (`valerius_fx_*`, dibujados más grandes que el reposo: en `valSlash` su altura se multiplica por 0,86; el camino `flip` del Valerius enemigo, hoy desactivado, sigue con 1,6 sin tocar).
+  AJUSTE DEL TAMAÑO (4 intentos porque se medía a ojo): al comparar la CARA al mismo zoom, `atk`/`atk2` salen casi iguales al reposo (+3 %) y los `fx` hacían falta ×0,86 (a 0,78 quedaban ~10 % pequeños)
+  Para comparar: pintar cada fotograma a su tamaño real del juego con los pies alineados y mirar la altura del pelo y el tamaño de la cara,
+  no la caja de la imagen (las piernas abiertas y la espada alzada engañan) salen de la hoja vieja `Valerius/Gemini_...jpg` (todas con el mismo lienzo de 378×380 y pies abajo para que no salte al cambiar de pose) y `valerius_fx_*` (golpes).
+  El ATAQUE FINAL usa la hoja nueva de 8 poses `valerius_ul_00..07.webp` (todas en un lienzo de 760×404 con los pies en el mismo punto: así `pose()` en `ult()` las coloca con los pies a la altura del aliado; `UH`=125.7 para todas) (secuencia en `ult()`: carga y se agacha, se ELEVA EN VERTICAL (con polvo, onda en el suelo `groundFx`, círculo de luz `hglow` bajo él y motas que suben `motes`) y flota un instante, se lanza RECTO y rápido con impulso (bocanadas `puffs`, líneas de velocidad `streak`, estela `ghostSp`, estirón del sprite) y la espada como pinchazo; 1.er impacto a ~1700 ms = choque (30 % del daño, anillo, chispas `sparks`, efecto mediano, retroceso del enemigo `foeKnock`, destello, temblor y vibración `buzz`); luego aterriza, 2 poses de preparación y 2.º impacto fuerte (70 %, efecto grande, 2 anillos, más chispas, destello y temblor grandes). El 1.er impacto nunca mata (deja 1 PV) y `win()` se llama 800 ms DESPUÉS del 2.º impacto para que el cartel de victoria no tape el efecto) y el efecto del tajo `valerius_ef_0..2.webp` (media luna con estrella sobre FONDO NEGRO, dibujada con `mix-blend-mode:screen` en `ultFx()`: los efectos de luz se piden siempre sobre negro, no sobre blanco).
+  Zonas en `ZN`, enemigos normales/jefes en pixel art generado (`NORMALS`, `BOSSES`).
+- SEGUNDO ATAQUE DE LA BESTIA «Caída del cielo»: `slamGo()` y `eSlam` en game.js; ataque en ÁREA al 50 % y al 25 % de vida.
+  Detalle en `docs/arte/jefes.md` (BESTIA INVOCADA).
+  Provisional, sin simular.
+- INTRODUCCIÓN DE LA BESTIA INVOCADA: `bestiaIntro()` (al final de `spawn()`), `roarFx(big)` y `orinCine(cb)` en game.js: cinemática de Orin la primera vez que se va a la etapa 30, rugido largo con globo de texto la primera vez y rugido corto después;
+  estados en `S.cineB`.
+  Detalle en `docs/orin.md` («CINEMÁTICA DE ORIN ANTES DE LA BESTIA»).

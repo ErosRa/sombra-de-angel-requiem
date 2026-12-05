@@ -1,7 +1,7 @@
 -- PALABRAS PROHIBIDAS (2026-12-04). Pegar ENTERO en Supabase > SQL Editor > Create a new snippet > Run.
 -- Necesita que ya existan `profiles` (supabase_amigos.sql) y `chat` (supabase_chat.sql). Se puede ejecutar más de una vez.
 -- Filtra los MENSAJES DEL CHAT y los APODOS en el servidor (no se puede saltar desde el juego).
--- Para añadir o quitar palabras después: Supabase > Table Editor > banned_words (ver docs/progresion.md, «Palabras prohibidas»).
+-- Para añadir o quitar palabras después: Supabase > Table Editor > banned_words (ver docs/progresion/social.md, «Palabras prohibidas»).
 
 create table if not exists public.banned_words (
   word text primary key check (word ~ '^[a-z]+$'),            -- minúsculas, sin tildes, sin espacios ni números

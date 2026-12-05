@@ -1,0 +1,69 @@
+# Combate: habilidades, magias de personaje y modo automático
+
+Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su animación o el automático.
+
+- HABILIDADES Y PESTAÑA «Habilidades» (`p-sk`, `renderSk`, `skClick`): `SKT[id]` = árbol (de momento solo el protagonista 26, nivel 5, elegir entre `bleed` y `venom` de `HSK`);
+  `S.sk[id][nivel]` = elección; `skl(id)` = habilidad activa del personaje (para el 26 sale de `S.sk`, para los demás de `SKL`). ◀ ▶ cambian de personaje (Valerius y Lyra solo tienen su habilidad base; lo demás sale como «Pronto»).
+  «Restablecer habilidades» = GRATIS por ahora (el usuario lo decidió; quizá penalización más adelante).
+  Al llegar al Nv 5 sin elegir sale un aviso (`skCheck`) y la pestaña brilla.
+  La habilidad usa la animación del ataque normal (`basicAttack(26,done,hsk)`) con otro color y aplica el estado al enemigo (`applyFoeSkill`).
+  Estados del ENEMIGO: `FB` = sangrados (cada uno {t turnos, d daño}; dura 3, daño 0,5× golpe, se acumula hasta 4) y `FP` = turnos de veneno (5; 3% de la vida máxima por turno, mitad en jefes/Valerius; ataque enemigo −10% en `eAtk`).
+  Se aplican al empezar cada turno del enemigo (`foeDots`), se reinician en `spawn()` y se guardan en `fightSave`.
+  Números de equilibrio sin afinar con simulaciones.
+- SOMBRAS (Kuro, 3 puntos): daño ×`SHDM`=1,8 (ARREGLO: antes la constante se llamaba `SHM`, igual que el Escudo de luz (`SHM`=.7); como la del escudo se ejecuta después, Sombras hacía ×0,7 en vez de ×1,8; lo destapó `tools/equilibrio/comprobar.js`) del ataque que IGNORA la defensa del enemigo (no pasa por `foeRed`), gasta la barra amarilla entera (2 segmentos).
+  Animación solo con código (`shadowGo`): Kuro se esfuma en humo oscuro (opacidad a 0 de 200 a 900 ms), un rastro de sombra cruza hasta el enemigo, dos tajos cruzados y Kuro reaparece en su sitio.
+  Números sin simular.
+- ANIMACIÓN DE LAS HABILIDADES DEL PROTAGONISTA: `leonRun(...,o)` con `o={pre,col,hue,k}`: antes de correr se queda `pre`=620 ms CARGANDO en la pose de espada en alto (`atkF(2)`) con temblor,
+  aura de color (`skAura`), anillos que se cierran en los pies (`skRing`) y motas/burbujas (`skDrops`);
+  luego corre con estela de color (`ghost(el,col)`), y en los fotogramas 3-4 se superpone una copia del sprite con `hue-rotate` recortada (`clip-path`) para teñir SOLO el arco azul del tajo (no la cara).
+  Impactos propios en `skHit` (llamado desde `impact` con kind `skb`/`skv`): sangrado = dos tajos cruzados + gotas que caen; veneno = tajos finos + burbujas + nube.
+  Sin destello plano rojo (al usuario no le gustaba).
+  No hay golpe crítico en habilidades.
+- REVIVIR (Lyra, pedido del usuario): `LSK.rev`, en la red de Lyra ocupa el hueco que era «Próximamente 4» (`"6_7"`, vuelta 7, junto a los nodos de barra; coste 6 puntos).
+  Gasta 3 SEGMENTOS (1,5 barras, `skCost`).
+  NO SE PUEDE DESBLOQUEAR hasta tener algún nodo de barra amarilla (`trNeed` en `trCan`; la tarjeta del nodo dice qué falta; el botón del combate sigue bloqueado como red de seguridad si se reinicia el árbol; pedido del usuario).
+  SOLO UNA VEZ POR COMBATE (`REVU`; se limpia en `spawn()` y al borrar la partida; se guarda con la pelea en `rv`).
+  Devuelve a la vida a TODOS los caídos con la vida COMPLETA (`revive()`, animación dorada con el pose de bendición de Lyra); a los vivos no les hace nada.
+  `revCan`: Lyra viva, no usada y alguien caído.
+  Si estaba en cola y al llegar su turno ya no se puede, no gasta barra y hace el ataque normal.
+  Automático «Inteligente»: la usa antes que nada si alguien ha caído y la barra ya tiene 3 segmentos; en «Mis prioridades» sale en la lista de habilidades.
+  Sin simular (el simulador solo tiene el hueco en `tree.js`).
+- BENDICIÓN DE LYRA: turnos INDIVIDUALES.
+  `BF[id]` = turnos que le quedan a cada personaje (baja 1 al terminar el turno de ESE personaje), `BUFT=3`, `bless()` la aplica a todos los vivos (Lyra +1 porque su propio turno de lanzarla ya descuenta uno), `bm(id)` = multiplicador ×1.3.
+- PROVOCAR (Lyra; pedido del usuario): durante `PRT`=2 turnos del enemigo sus ataques van contra Lyra y ella recibe un 30 % menos de daño (`PRRED`=.7, valor intermedio ajustable; el usuario rechazó un 40 % porque ya tiene mucha más vida).
+  COSTE: 1 segmento (media barra, `skCost`); se eligió abaratarla (y no alargarla) para poder usarla más a menudo y a la vez la Bendición;
+  duración sigue en 2 turnos (si aún se queda corta, subir `PRT` a 3).
+  Se desbloquea en la red de Lyra (ver `docs/combate/redes.md`) y no sustituye a la Bendición: en el menú de combate se elige dentro de «Habilidades» (`CQ.s="prov"`).
+  `PROV` = turnos que quedan (se guarda en `fightSave` como `pv`), `PVA` = turno enemigo provocado;
+  los ataques en área (Caída del cielo, ataque final de Valerius) siguen dando a todos, pero Lyra recibe menos.
+  Se quita al caer Lyra o al cambiar de enemigo.
+  El automático la usa según el modo elegido (ver «MODO AUTOMÁTICO»).
+  Efecto: salto, pose de apuntar, onda dorada y polvo, el enemigo se tiñe de rojo con «❗», y mientras dura sale como un estado bueno más: cuadradito 🛡️ de borde naranja con los turnos que quedan, en la fila de estados.
+  Números sin simular.
+- GOLPE QUEBRANTADOR (Valerius; elegido por el usuario entre 4 ideas que le propuse: Tajo en cruz, Guardia de acero, Golpe quebrantador y Grito de guerra):
+  dos cortes violeta en X (`crossCut`, `xCut`; el icono es el de «Tajo en cruz», `ic("cross")`, y esa fue la condición del usuario: usar ese icono y esa animación) que hacen `XRM`=1,5 veces el daño de su ataque normal (mitad y mitad) y ROMPEN la defensa del enemigo:
+  `BRK` = turnos del enemigo que quedan (`BRT`=3, baja 1 al empezar cada turno enemigo, se reinicia en `spawn`, se guarda en el combate guardado como `bk`);
+  mientras `BRK>0`, `foeRed` calcula la reducción con la defensa del enemigo × `1-BRKD` (BRKD=0,75: su defensa BAJA un 75 %, p. ej. un jefe del 17 % queda en ≈5 %), y TODO el equipo hace más daño directo (no afecta a sangrado ni veneno).
+  Un PORCENTAJE alto (75 %, o 65 %) para que hoy sea una ayuda pequeña (la defensa enemiga actual es baja: ≈5 % normales, ≈17 % jefes) y en el futuro, con jefes de mucha más defensa, sea una ayuda grande.
+  COSTE: solo 1 segmento (media barra, `IBAR`) en vez de la entera (`skCost(id,s)`; lo usan `qReady`, el reparto de turno, el automático —que solo lanza si llega al coste— y el menú, que muestra 1 segmento).
+  CARGA PREVIA (pedida por el usuario, como las habilidades de Kuro): `P`=560 ms quieto con aura violeta, anillos hacia dentro, brasas, temblor y brillo (`skCharge`, que ahora admite el nombre de la habilidad) ANTES de ir hacia el enemigo;
+  el resto de tiempos van +`P`.
+  Se desbloquea en la red de Valerius.
+  No sale si el enemigo muere con el primer corte (no hay nada que romper).
+  El automático «Inteligente» de Valerius sigue lanzando solo el Ataque final;
+  el Golpe quebrantador solo lo usa el automático en «Mis prioridades» (`auCan(id,"cross")` exige `BRK<=0`) o a mano.
+  Estado visible en el enemigo: 💢 con los turnos (emoji provisional).
+  Números a ojo, sin simulador.
+- ETIQUETAS DE SEGMENTOS (pedido del usuario): cada habilidad, magia y objeto muestra SU coste en segmentos de barra amarilla (`segTag(n)`, ahora dibuja de 1 a 4 casillas; habrá habilidades de 3 y 4 segmentos cuando la barra crezca).
+  Los botones de grupo «Habilidades» y «Magia» del menú de combate YA NO llevan etiqueta; «Objeto» sí lleva 1, porque todos los objetos cuestan siempre 1.
+  El coste de una habilidad es `skCost(id,s)*2` segmentos (`skCost` va en unidades de barra: 1 = barra entera = 2 segmentos).
+- SUBMENÚ «HABILIDADES» (pedido del usuario; `cmdStep===4` en `renderCmd`): el menú de combate tiene Habilidades / Objeto / Magia.
+  Dentro de Habilidades hay SIEMPRE dos huecos: la primera (Kuro antes del Nv 5 o sin elegir: candado con la explicación) y la segunda (Lyra: Provocar, o «🔒 Provocar · Nivel 10»; Kuro y Valerius: sus habilidades equipadas de la red, o «🔒 Equipa/Desbloquea una habilidad»).
+  Al diseñar una habilidad nueva, rellenar su hueco.
+- MODO AUTOMÁTICO POR PERSONAJE (pedido del usuario; `S.au[id]={m,r}`, `auPick`): en Personajes → Habilidades, apartado «🤖 Automático» (`autoBlock`).
+  «Inteligente» (por defecto): Lyra provoca si un compañero baja de media vida y ella está por encima, y si no, bendice cuando a alguien le queda 1 turno o menos;
+  los demás lanzan su habilidad al llenarse la barra.
+  «Mis prioridades»: hasta `AUMAX`=3 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
+  se miran de arriba abajo y manda la primera que se cumple y se puede usar;
+  si ninguna, guarda la barra.
+  En el menú de combate hay una línea «🤖 Automático: …  ⚙️» que lleva a ese apartado (solo si la pestaña Habilidades está abierta).

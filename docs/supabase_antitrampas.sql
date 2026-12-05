@@ -1,7 +1,7 @@
 -- ANTITRAMPAS (2026-12-04, pendiente nº 23). Pegar ENTERO en Supabase > SQL Editor > Create a new snippet > Run. Se puede ejecutar más de una vez.
 -- Necesita haber ejecutado antes: supabase_amigos, supabase_chat, supabase_palabras, supabase_social y supabase_mercado.
 -- (Si vuelves a ejecutar este archivo, ejecuta DESPUÉS supabase_ranking.sql: redefine profiles_guard.)
--- Qué hace (detalle en docs/progresion.md, «Antitrampas»):
+-- Qué hace (detalle en docs/progresion/antitrampas.md, «Antitrampas»):
 --   1) Cuentas: columnas created_at, exento y banned en profiles. Las cuentas que YA existen quedan «exentas» (se saltan la espera de 24 h y las retenciones de oro);
 --      las que se creen desde ahora, no. Solo tú puedes cambiar exento/banned (desde el panel o este editor): el juego no puede.
 --   2) Bloqueo: update public.profiles set banned = true where nick = 'ApodoDelTramposo';  -> no puede usar mercado, chat ni susurros.
@@ -60,7 +60,7 @@ begin
   return new;
 end $$;
 
--- 3) LISTA DE LO QUE EXISTE (sacada del juego). Si añades piezas, materiales, objetos o magias nuevas al juego, hay que volver a generarla (ver docs/progresion.md, «Antitrampas»).
+-- 3) LISTA DE LO QUE EXISTE (sacada del juego). Si añades piezas, materiales, objetos o magias nuevas al juego, hay que volver a generarla (ver docs/progresion/antitrampas.md, «Antitrampas»).
 create table if not exists public.market_keys (
   kind text not null check (kind in ('item','mat','eq','gem')),
   key text not null,
