@@ -40,7 +40,7 @@ var RLV=[[1,10],[11,20],[21,30],[31,40],[41,50]],CRAFTED={};
 var PZD={0:[[1,.003],[2,.0006]],1:[[1,.003],[2,.0006],[3,.0005]]},PZB=5,PZTY=['arma','baston','casco','peto','piernas','botas','guantes','anillo','colgante','pendientes'];
 [1,2,3].forEach(function(r){PZTY.forEach(function(t){EQ[t==='baston'?'baston_dr'+r:'dr'+r+'_'+t]=[t,r,RLV[r][0],1]})});
 function pzId(r){var t=PZTY[Math.floor(Math.random()*PZTY.length)];return t==='baston'?'baston_dr'+r:'dr'+r+'_'+t}
-function pzDrop(G,f,k){if(G.best<8||f.v)return;(PZD[C.zoneIx(f.n)]||[]).forEach(function(d){var p=d[1]*(f.b?PZB:1),c=k===1?(Math.random()<p?1:0):binom(k,p),i;for(i=0;i<c;i++)G.bag.push(rollPiece(pzId(d[0])))})}
+function pzDrop(G,f,k,mul){if(G.best<8||f.v)return;(PZD[C.zoneIx(f.n)]||[]).forEach(function(d){var p=d[1]*(f.b?PZB:1)*(mul||1),c=k===1?(Math.random()<p?1:0):binom(k,p),i;for(i=0;i<c;i++)G.bag.push(rollPiece(pzId(d[0])))})}
 RCP.forEach(function(r){CRAFTED[r[0]]=1});
 Object.keys(EQ).forEach(function(k){var e=EQ[k],r=RLV[e[1]],q=e[3];e[2]=!q&&CRAFTED[k]?r[0]:Math.min(r[1],Math.max(r[0],e[2]))});
 var MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],3:[["polvora",.3]],4:[["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]],10:[]},
@@ -84,7 +84,8 @@ function xpNeed(l){return Math.round(P.kLv(l)*P.xpWin(l))}
 function xpFor(lv,Le,m){var d=Le-lv;return P.xpWin(Le)*m*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d))}
 function addXp(G,id,x){var o=G.own[id],mx=lvMax(G);if(o.lv>=mx){o.xp=0;return}o.xp+=x;while(o.lv<mx&&o.xp>=xpNeed(o.lv)){o.xp-=xpNeed(o.lv);o.lv++}if(o.lv>=mx)o.xp=0}
 function fightTeam(G){return G.team.filter(function(i){return !(i===26&&G.farm.job)})}
-function giveXp(G,f,k,tm){var m=f.b?3:1;(tm||fightTeam(G)).forEach(function(id){var t=0;for(var i=0;i<k&&i<50;i++)t+=xpFor(G.own[id].lv,f.lv,m);if(k>50)t*=k/50;addXp(G,id,Math.round(t))});petXp(G,f,m,k)}
+function giveXp(G,f,k,tm){var m=f.b?3:1;(tm||fightTeam(G)).forEach(function(id){var t=xpFor(G.own[id].lv,f.lv,m)*k;addXp(G,id,Math.round(t))}); // k puede ser decimal (premio de grupo ×1,25/×1,5)
+ petXp(G,f,m,k)}
 function petXp(G,f,m,k){var key=G.petEq,o=G.pets[key];if(!o||!petStars(key,o.n))return;if(o.lv>=P.LVMAX)return;
  var d=f.lv-o.lv,t=P.xpWin(f.lv)*m*k*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d));o.xp+=Math.round(t);while(o.lv<P.LVMAX&&o.xp>=xpNeed(o.lv)){o.xp-=xpNeed(o.lv);o.lv++}}
 function petKill(G,f,n,afk){var key=enKey(f);if(!key)return;if(afk)n=Math.floor(n*P.afkPet);var o=G.pets[key]||(G.pets[key]={n:0,lv:1,xp:0});o.n+=n;petRecalc(G)}
@@ -103,9 +104,10 @@ function itDay(G){var d=Math.floor(G.clock/86400);if(!G.itd||G.itd.d!==d)G.itd={
 function itDropLeft(G,k){return Math.max(0,ITLIM[k][0]-(itDay(G).g[k]||0))}
 function itBuyLeft(G,k){return Math.max(0,ITLIM[k][1]-(itDay(G).b[k]||0))}
 function itGot(G,k){G.items[k]++;var o=itDay(G);o.g[k]=(o.g[k]||0)+1}
-function dropWin(G,f,first){if(first)addMat(G,"piedra_mejora",1); // 1ª victoria contra un jefe: piedra segura
- P.DROPS.forEach(function(d){if(Math.random()<d[1]*P.dropMul*(f.b?3:1)&&itDropLeft(G,d[0])>0){itGot(G,d[0]);f._got=1}});if(f.b&&!f._got&&itDropLeft(G,"ultra")>0)itGot(G,"ultra");
- matDrops(f).forEach(function(d){if(Math.random()<d[1])addMat(G,d[0],1)});pzDrop(G,f,1)}
+function dropWin(G,f,first,sh,sd){sh=sh||1;sd=sd||1; // sh/sd (2026-12-05): parte del premio de cada enemigo de un grupo (`SH()` = GRPR/n) y probabilidad de sus materiales (`SD()` = GRPD)
+ if(first)addMat(G,"piedra_mejora",1); // 1ª victoria contra un jefe: piedra segura
+ P.DROPS.forEach(function(d){if(Math.random()<d[1]*P.dropMul*(f.b?3:1)*sh&&itDropLeft(G,d[0])>0){itGot(G,d[0]);f._got=1}});if(f.b&&!f._got&&itDropLeft(G,"ultra")>0)itGot(G,"ultra");
+ matDrops(f).forEach(function(d){if(Math.random()<d[1]*sd)addMat(G,d[0],1)});pzDrop(G,f,1,sh)}
 function binom(k,p){if(k<=60){var n=0;for(var i=0;i<k;i++)if(Math.random()<p)n++;return n}var g=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());return Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*g))}
 /* ---------- MISIONES DE ORIN ---------- */
 var QS=[{id:"err1",at:5,dv:8,goal:8,cry:0,tier:0,pcs:2},{id:"err2",at:8,dv:12,goal:15,cry:0,tier:1,pcs:2},{id:"err3",at:12,dv:16,goal:25,cry:1,tier:2,pcs:2},{id:"err4",at:16,dv:20,goal:40,cry:2,tier:3,pcs:2},{id:"err5",at:20,dv:25,goal:60,cry:2,tier:4,pcs:2},{id:"err6",at:25,dv:30,goal:90,cry:3,tier:5,pcs:3}];
@@ -169,7 +171,8 @@ function farmPlan(G){var w=wantRecipes(G).filter(function(rc){return !(EQ[rc[0]]
  for(var i=0;i<w.length;i++){var c=w[i][1],miss=[];Object.keys(c).forEach(function(m){if(m==="ore"||m==="wood")return;var have=G.mats[m]||0,need=c[m];if(m==="acero_clan")need+=Math.max(0,(c.sello_clan||0)-(G.mats.sello_clan||0))*SFUSE;if(m==="sello_clan")return;if(have<need)miss.push(m)});
   if(!c.acero_clan&&c.sello_clan&&(G.mats.sello_clan||0)<c.sello_clan&&(G.mats.acero_clan||0)<SFUSE)miss.push("acero_clan");
   for(var j=0;j<miss.length;j++){var n=farmStage(G,miss[j]);if(n)return{m:miss[j],n:n,r:w[i][0]}}}return null}
-function farmStage(G,m){var best=0,bp=0;for(var n=1;n<=G.best;n++){var f=C.foeStats(n),p=0;matDrops(f).forEach(function(d){if(d[0]===m)p+=d[1]});if(p<=0)continue;if(n>=best){best=n;bp=p}}return best||null}
+function farmStage(G,m){var best=0,bp=0;for(var n=1;n<=G.best;n++){var f=C.foeStats(n),p=0,gl=C.grpOf(n),gd=gl.length>1?C.GR.GRPD[gl.length-1]:1;(gl.length?gl:[f.k]).forEach(function(kk){matDrops(Object.assign({},f,{k:kk})).forEach(function(d){if(d[0]===m)p+=d[1]*gd})}); // con grupo (2026-12-05): suma de cada enemigo ×GRPD
+ if(p<=0)continue;if(n>=best){best=n;bp=p}}return best||null}
 function crafting0(G){var did=true,n=0;while(did&&n<20){did=false;n++;var w=wantRecipes(G);for(var i=0;i<w.length;i++){fuseFor(G,w[i][1]);if(canCraft(G,w[i][1])){Object.keys(w[i][1]).forEach(function(m){G.mats[m]-=w[i][1][m]});G.bag.push(rollPiece(w[i][0]));if(w[i][0]==="katana_colmillo"&&G.q.tut1&&G.q.tut1.st===1)G.q.tut1.st=2;note(G,"fabrica "+w[i][0]);equipBest(G);did=true;break}}}
  if(G.q.tut1&&G.q.tut1.st===2){G.q.tut1.st=3;G.gil+=1000;ac(G,"gilQuest",1000);G.cry+=3;G.bag.push(rollPiece(Math.random()<.5?"anillo_plata":"pend_jade"));equipBest(G)}}
 function crafting(G){if(!G.npc)return;crafting0(G);craftStaff(G)} // el Taller se abre en el Clan (tras la 30, al conocer a Daren): antes el jugador simulado fabricaba ya en la Selva (corregido 2026-12-04)

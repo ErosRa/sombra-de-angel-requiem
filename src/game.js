@@ -126,6 +126,16 @@ function grpOn(){return EL.length>1}
 /* GRUPOS POR ETAPA (2026-12-05; docs/combate.md «RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»). `GRPS` = tabla de etapas de la Selva con grupo: lista de k (tipo de enemigo) de cada uno; `grpOf(n)` (PURA: AFK y simulador la usarán) devuelve esa lista (el jabalí k6 siempre el PRIMERO, delante) o [] si la etapa va con UN enemigo. Clan 36-39: 3 reclutas. Números por enemigo según el tamaño del grupo (índice = nº de enemigos-1): `GRPH` vida, `GRPA` daño, `GRPR` premio TOTAL del grupo (oro y experiencia, cada uno da 1/n de eso), `GRPD` probabilidad del botín de materiales de cada uno. Antes (fase D, hasta el 2026-12-05): `grpX(f)` solo hacía 3 reclutas en el Clan con `gh`/`ga`=.4 y cada enemigo daba 1/n del premio y de la probabilidad de botín. */
 var GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
 function grpOf(n){var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b&&!f.v)return[10,10,10]}return[]}
+/* AFK Y SIN CONEXIÓN CON GRUPOS (2026-12-05, fase E; copia en tools/equilibrio/afkfn.js): `grpEq(n)` (PURA) = «enemigo equivalente» del grupo de la etapa n frente a `foeOf(n)`: `h` = multiplicador de vida (suma de la vida de todos) y `a` = multiplicador de daño. El daño que recibe el equipo mientras mata el grupo es la suma, para cada enemigo i (en el orden en que se mata: Murciélago, Jabalí, resto), de su daño × la vida acumulada hasta que cae (la fórmula «vida×daño×n(n+1)/2» para enemigos iguales); `a` = esa suma / vida total, con el daño de cada uno ajustado por su velocidad frente a la del enemigo base de la etapa. Rasgos como extras simples (constantes con nombre, solo en grupos): Murciélago presente → vida ×AFK_BAT (se cura); Jabalí con compañeros → vida ×AFK_JAB (Coraza: los demás reciben 30 % menos mientras vive, aprox.); Oso → daño ×AFK_OSO (Furia); Serpiente o Araña → daño ×AFK_VEN (veneno fuerte / telaraña). Los demás rasgos (Cazador) no cuentan en AFK. */
+var AFK_BAT=1.15,AFK_JAB=1.1,AFK_OSO=1.15,AFK_VEN=1.1;
+function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;if(m<2)return{h:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=foeVelOf(foeOf(n));
+ o=g.map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var p=function(k){return TRAIT[k]==="chupa"?2:TRAIT[k]==="coraza"?1:0};return p(y.k)-p(x.k)||x.i-y.i});
+ o.forEach(function(e){cum+=hh;sum+=aa*foeVelOf({k:e.k})/vb*cum});
+ h=m*hh;a=sum/h;
+ if(g.some(function(k){return TRAIT[k]==="chupa"}))h*=AFK_BAT;if(g.some(function(k){return TRAIT[k]==="coraza"}))h*=AFK_JAB;
+ if(g.some(function(k){return TRAIT[k]==="furia"}))a*=AFK_OSO;if(g.some(function(k){return TRAIT[k]==="veneno"||TRAIT[k]==="tela"}))a*=AFK_VEN;
+ return{h:h,a:a}}
+function grpR(n){var m=grpOf(n).length;return m?GRPR[m-1]:1} /* premio de oro/experiencia por victoria de la etapa n (×GRPR si hay grupo); AFK */
 function foeList(){if(INC)return[INC.f];var f=foeOf(S.stage),g=grpOf(S.stage),n=g.length,L=g.length?g.map(function(k){return Object.assign({},f,{k:k,name:FN_N[k],gh:GRPH[n-1],ga:GRPA[n-1]})}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}
 function SH(){var n=EL.length;return(GRPR[n-1]||GRPR[2])/n} /* parte del premio de la etapa que da cada enemigo de un grupo (oro, experiencia y objetos): pareja 1,25/2, trío 1,5/3 (antes 1/n). Materiales: `SD()` */
@@ -540,11 +550,11 @@ function initNpc(){
 var AFK_SLOW=.5;
 /* AFK (equilibrio 2026-11-29, copia en tools/equilibrio/afkfn.js): estima la duración REAL de un combate (turnos, animaciones y defensa del enemigo; el ×1,35 +3 s lo ajusta al combate de verdad) y la divide por AFK_SLOW (= la mitad de rápido que jugando).
  w = 0..1 = si tu equipo aguanta: vida del equipo frente al daño que recibe mientras mata al enemigo (con la cura de la sanadora). Por debajo de 0,6 no hay victorias; desde 1,2, todas. Antes contaba victorias contra jefes que de verdad se ganaban el 4 % de las veces. */
-function afkRate(){var f=foeOf(S.stage),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
+function afkRate(){var f=foeOf(S.stage),q=grpEq(S.stage),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
  tm.forEach(function(id){var s=st(id),turn=300/s.vel;hp+=s.hp;red+=dred(s.def,f.lv)/tm.length;
   if(s.heal){var tot=0;tm.forEach(function(j){tot+=s.atk*LYK*(1+s.sa/100)});heal+=tot*hmul()/(turn+2.35)}
   else dps+=s.atk*3*(1-dred(fd,S.own[id].lv||1))/(turn+(id===26?1.33:.76))+(id===24?s.atk*ULTM/CMDT[24]:0)});
- var T=eMaxOf(f)/Math.max(1e-9,dps)+4,ed=eAtkOf(f)*3*(1-red)/(300/foeVelOf(f)+.56),sv=ed<=heal?99:hp/((ed-heal)*(T-4));
+ var T=eMaxOf(f)*q.h/Math.max(1e-9,dps)+4,ed=eAtkOf(f)*q.a*3*(1-red)/(300/foeVelOf(f)+.56),sv=ed<=heal?99:hp/((ed-heal)*(T-4));
  return{t:(T*1.35+3)/AFK_SLOW,w:Math.max(0,Math.min(1,(sv-.6)/.6))}}
 /* Resumen al volver del AFK: foto del estado antes y después; si cambió algo sale una ventana con oro, victorias, experiencia, materiales, misiones… */
 function afkSnap(){var o={pets:JSON.parse(JSON.stringify(S.pets||{})),bag:S.bag.length,gil:S.gil,kills:S.kills,cry:S.cry,mats:JSON.parse(JSON.stringify(S.mats)),lv:{},xp:{},fm:{},q:{},qn:{},items:JSON.parse(JSON.stringify(S.items))};
@@ -582,7 +592,7 @@ function afkRoute(away){
  var st0=S.stage,T=0,w=1,g=0,k=0,mt={};S.route.forEach(function(n){S.stage=n;var r=afkRate();T+=r.t;w=Math.min(w,r.w)});
  if(w<=0){S.stage=st0;var m2="Tu equipo no pudo con alguna etapa de tu trayecto: sin conexión no consiguió victorias. Antes de salir, quita del bucle las etapas que le cuesten.";log(m2);return m2}
  var kc=away/T*w,b=Math.floor(kc),rm=kc-b;
- S.route.forEach(function(n){var ki=b+(Math.random()<rm?1:0);if(ki<1)return;S.stage=n;g+=ki*rew();k+=ki;S.kills+=ki;qCount(ki);petKill(ki);giveXp(ki,true);var o=matBulk(ki);Object.keys(o).forEach(function(m){mt[m]=(mt[m]||0)+o[m]})});
+ S.route.forEach(function(n){var ki=b+(Math.random()<rm?1:0);if(ki<1)return;S.stage=n;g+=Math.ceil(ki*rew()*grpR(n));k+=ki;S.kills+=ki;qCount(ki);petKillG(ki);giveXp(ki*grpR(n),true);var o=matBulk(ki);Object.keys(o).forEach(function(m){mt[m]=(mt[m]||0)+o[m]})});
  S.stage=st0;if(k<1)return "";S.gil+=g;
  log("Mientras no estabas (bucle de "+S.route.length+" etapas): +"+fmt(g)+" oro y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":""));return ""
 }
@@ -593,7 +603,7 @@ function afkCore(away){
  var r=afkRate(),k=Math.floor(away/r.t*r.w);
  if(r.w<=0){var m2="Tu equipo no pudo con esta etapa: sin conexión no consiguió victorias. Antes de salir, déjalo en una etapa que gane con soltura.";log(m2);return m2}
  if(k<1)return "";
- var g=k*rew();S.gil+=g;S.kills+=k;qCount(k);petKill(k);giveXp(k,true);
+ var g=Math.ceil(k*rew()*grpR(S.stage));S.gil+=g;S.kills+=k;qCount(k);petKillG(k);giveXp(k*grpR(S.stage),true);
  PZN=0;var mt=matBulk(k),pz=PZN;log("Mientras no estabas: +"+fmt(g)+" oro y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":"")+(pz?" Piezas de equipo: "+pz+".":""));
 }
 function cp(){return S.best>=35&&S.best<40?35:S.best>=10?Math.floor(S.best/10)*10:S.best>=5?5:0}
@@ -2162,7 +2172,7 @@ var PZD={0:[[1,.003],[2,.0006]],1:[[1,.003],[2,.0006],[3,.0005]]},PZB=5,PZN=0,PZ
 [1,2,3].forEach(function(r){PZT.forEach(function(t){var g=t[3],ad=r===3?"excelente"+(g.length>1?"s":""):PZA[r]+(g==="f"?"a":g==="m"?"o":g==="fp"?"as":"os");EQ[(t[0]==="baston"?"baston_dr"+r:"dr"+r+"_"+t[0])]=[t[1]+" "+ad,t[0]==="baston"?"arma":t[0],t[2],r,RLV[r][0],2]})});
 function pzId(r){var t=PZT[Math.floor(Math.random()*PZT.length)][0];return t==="baston"?"baston_dr"+r:"dr"+r+"_"+t}
 function pzDrops(b){var o=[];if(!S.unl.eqp)return o;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){if(Math.random()<d[1]*(b?PZB:1)*SH())o.push(pzId(d[0]))});return o}
-function pzBulk(k,b){if(!S.unl.eqp)return 0;var n=0;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){var p=d[1]*(b?PZB:1),c=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)c++}else c=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));for(i=0;i<c;i++){S.bag.push(rollPiece(pzId(d[0]),RLV[d[0]][0]));n++}});PZN+=n;return n}
+function pzBulk(k,b,mul){if(!S.unl.eqp)return 0;var n=0;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){var p=d[1]*(b?PZB:1)*(mul||1),c=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)c++}else c=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));for(i=0;i<c;i++){S.bag.push(rollPiece(pzId(d[0]),RLV[d[0]][0]));n++}});PZN+=n;return n}
 /* Qué enemigo corresponde a cada mascota para mostrar su botín (solo se enseña cuando la mascota está desbloqueada). AL AÑADIR UNA MASCOTA NUEVA: añadir aquí su [tipo, k] (n = normal, b = jefe). */
 var PETDROP={lobo:["n",2],jabali:["n",6],alfa:["b",3],murcielago:["n",1],serpiente:["n",7],jabali_alfa:["b",5],bestia:["b",4],arana:["n",8],oso:["n",9],murcielago_alfa:["b",6],limo:["n",0],recluta:["n",10]};
 function petStatTxt(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",f={b:b,k:pd[1],v:false},c=b?FDEF_B[f.k]:FDEF_N[f.k],v=foeVelOf(f),lv=Math.max(1,lvOfStage(S.best||0)),lb=c>=1.2?"alta":c>=.6?"media":"baja";
@@ -2171,7 +2181,10 @@ function petDropTxt(k){var pd=PETDROP[k],l=pd&&MD[pd[0]][pd[1]];if(!l||!l.length
 function matDrops(f){if(f.v)return[];var l=(f.b?MD.b:MD.n)[f.k]||[];return zoneIx(S.stage)>=1?l.concat(f.b?ZD.b:ZD.n):l}
 function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random())}
 /* Drops de k victorias seguidas (para el AFK): binomial exacta si son pocas, aproximación normal si son muchas */
-function matBulk(k){var o={};pzBulk(k,foeOf(S.stage).b);matDrops(foeOf(S.stage)).forEach(function(d){var n=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<d[1])n++}else n=Math.max(0,Math.round(k*d[1]+Math.sqrt(k*d[1]*(1-d[1]))*gauss()));if(n>0){S.mats[d[0]]=(S.mats[d[0]]||0)+n;o[d[0]]=n}});return o}
+function matBulk(k){var o={},g=grpOf(S.stage),f=foeOf(S.stage),m=g.length,pm=m?GRPD[m-1]:1; /* con grupo (2026-12-05): se tira el botín de CADA enemigo del grupo (su tipo) con probabilidad ×GRPD, y las piezas sueltas ×GRPR; antes solo el del tipo de la etapa */
+ pzBulk(k,f.b,m?GRPR[m-1]:1);(m?g:[f.k]).forEach(function(kk){matDrops(m?Object.assign({},f,{k:kk}):f).forEach(function(d){var n=0,i,p=d[1]*pm;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)n++}else n=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));if(n>0){S.mats[d[0]]=(S.mats[d[0]]||0)+n;o[d[0]]=(o[d[0]]||0)+n}})});return o}
+/* Mascotas en AFK con grupo: una victoria por cada enemigo de su tipo (2026-12-05) */
+function petKillG(k){var g=grpOf(S.stage),c={};if(!g.length)return petKill(k);g.forEach(function(kk){c[kk]=(c[kk]||0)+1});Object.keys(c).forEach(function(kk){petKill(k*c[kk],Object.assign({},foeOf(S.stage),{k:+kk}))})}
 function matTxt(o){return Object.keys(o).map(function(k){return MAT[k][0]+" ×"+o[k]}).join(", ")}
 function canCraft(c){return Object.keys(c).every(function(m){return (S.mats[m]||0)>=c[m]})}
 function craft(id){var rc=RCP.filter(function(x){return x[0]===id})[0];if(!rc||!canCraft(rc[1]))return;
