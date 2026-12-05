@@ -26,7 +26,7 @@ function offline(G,away){
  G.clock+=away}
 function sessionStart(G){R.collect(G);G.farm.job=null;if(!G.inStretch)G.hp=null;R.petRecalc(G);R.summon(G);R.treeAll(G);R.equipBest(G);R.crafting(G);R.destroySpare(G);R.sellSurplus(G);R.upgrade(G);
  if(G.best>=30&&!G.npc){G.npc=true;G.q.tut1={st:1}}
- if(G.npc){var pr=function(k,b){return Math.ceil(b*Math.pow(1.08,Math.max(G.stage,G.best)-1))}; /* precio por la etapa más lejana (game.js `price`); compra con límite diario a Daren (ITLIM[1]) */
+ if(G.npc){var pr=function(k,b){return Math.ceil(b*Math.pow(1.08,Math.max(G.stage,G.best)-1))}; /* precio por la etapa más lejana (src/js/ `price`); compra con límite diario a Daren (ITLIM[1]) */
   var buy=function(k,b){R.itDay(G).b[k]=(R.itDay(G).b[k]||0)+1;G.gil-=pr(k,b);R.ac(G,"gilShop",pr(k,b));G.items[k]++};
   while(G.items.potion<5&&G.gil>=pr('potion',50)&&R.itBuyLeft(G,'potion')>0)buy('potion',50);if(G.items.phoenix<1&&G.gil>=pr('ph',1500)&&R.itBuyLeft(G,'phoenix')>0)buy('phoenix',1500)}
  G.sw=0;G.grind=false;G.fp=PL.farm?R.farmPlan(G):null;

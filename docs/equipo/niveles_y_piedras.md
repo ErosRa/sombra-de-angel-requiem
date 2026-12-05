@@ -3,7 +3,7 @@
 Léelo al tocar el nivel de las piezas, las piedras de mejora o la subida de nivel.
 
 - NIVEL MÁXIMO POR RAREZA (orden del usuario).
-  `RLV[rareza]=[mín,máx]` en game.js (tras `F30`): blanca 1-10, verde 11-20, azul 21-30, morada 31-40, legendaria 41-50.
+  `RLV[rareza]=[mín,máx]` en src/js/ (tras `F30`): blanca 1-10, verde 11-20, azul 21-30, morada 31-40, legendaria 41-50.
   Las piezas FABRICABLES o de recompensa fija (`CRAFTED`: las de `RCP` y las `rw` de misiones) nacen en el MÍNIMO de su rareza (azul = Nv 21, morada = 31, legendaria = 41; el nivel de la plantilla `EQ[id][4]` se corrige solo al arrancar);
   las demás, incluidas las del Errante (Orin), se quedan dentro del rango (los escalones de Orin de Nv 25 y 30, que eran VERDES, pasaron a ser AZULES el por orden del usuario: Orin tiene que acabar dando lo más cercano al nivel 30, y la azul de Nv 30 es el máximo de su rareza, no se puede subir a 31+).
   Las piezas ya guardadas se llevan al rango en `eqMigrate`: se baja o sube `p.l` y las stats PLANAS al azar (a/h/d) se reescalan por `lvF(nuevo)/lvF(viejo)` (las % no dependen del nivel; la stat fija sale sola de `fixedVal`).
@@ -21,7 +21,7 @@ Léelo al tocar el nivel de las piezas, las piedras de mejora o la subida de niv
 - PIEDRAS DE MEJORA Y SUBIDA DE NIVEL — HECHO .
   Material `piedra_mejora` («Piedra de Ascensión» 🌠, nombre provisional del usuario-épico, rareza azul, precio 0 = no se vende; grupo «Mejora» de la Mochila).
   La sueltan TODOS los monstruos: normales `PDM_N`=12 % por victoria, jefes `PDM_B`=20 %, y 1 segura solo la primera vez que se vence a cada jefe;
-  se añaden a `MD` justo tras `RCP` en game.js, así que también salen en el AFK (`matBulk`) y en la ficha de botín de las mascotas.
+  se añaden a `MD` justo tras `RCP` en src/js/, así que también salen en el AFK (`matBulk`) y en la ficha de botín de las mascotas.
   SUBIR DE NIVEL (solo piezas EQUIPADAS: Mochila → tocar la pieza en el muñeco → «Subir de nivel»): `upBlock` (panel con coste, stats que quedarían y botón), `eqUp`,
   `upCost(p)` = {piedras `stoneL(nivel)` = `round(1+0,1·nivel+8·(nivel/50)^6)` (2 en el 10, 3 en el 20, 4 en el 30, 7 en el 40, 14 en el 49; una pieza de punta a punta de su rareza: blanca 14, verde 23, azul 32, morada 50, legendaria 90), oro `round(50·1,127^nivel)` (verde ~3.000, azul ~9.500, morada ~31.000, legendaria ~102.000 por pieza; bajado a la mitad desde `100·1,127^nivel` porque en el Clan el oro era lo que más frenaba)}.
   HISTORIA: piedras `1+floor(nivel/10)` → triplicado el 2026-11-30 (escalones 6/9/12/15) → `round(3+0,2·nivel+30·(nivel/50)^6)` el 2026-12-02 → bajado a ~1/3 ese mismo día tras el estudio de equilibrio,

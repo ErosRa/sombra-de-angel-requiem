@@ -3,7 +3,7 @@
 Léelo al tocar el ranking y sus recortes en el informe.
 
 - RANKING (HECHO y SQL ejecutado (comprobado el); SQL en `docs/supabase_ranking.sql`, ejecutarlo DESPUÉS de antitrampas porque redefine `profiles_guard`).
-  Pestaña «Ranking» (🏆 provisional) en el grupo Social (`rk*` en game.js, panel `#p-rank`): 🏔️ Etapa más alta (`profiles.best`) y 💪 Poder (`profiles.power` = `teamPow()`, que sube `frPush` junto a `best`),
+  Pestaña «Ranking» (🏆 provisional) en el grupo Social (`rk*` en src/js/, panel `#p-rank`): 🏔️ Etapa más alta (`profiles.best`) y 💪 Poder (`profiles.power` = `teamPow()`, que sube `frPush` junto a `best`),
   top 50 + tu puesto, filtro «Solo mis amigos», 🔄 Actualizar y interruptor «Ocultarme del ranking» (`profiles.oculto`).
   Servidor: `ranking_top(p_kind, p_amigos)` y `ranking_mi(p_kind)`; `ranking_visible()` excluye bloqueados, ocultos y cuentas no exentas de menos de 24 h.
   Tope de subida en `profiles_guard` (versión 2): cada hora se fija una referencia (`best_ref`/`power_ref` + `best_at`/`power_at`);

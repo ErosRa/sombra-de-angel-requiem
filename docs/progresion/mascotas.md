@@ -2,7 +2,7 @@
 
 Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
 
-- Mascotas (`PETS` en game.js): pasiva de la 1.ª ★ por mascota (`pb`): lobo y jabalí 6 %, lobo alfa y jabalí alfa 10 % (+`PSTEP`=2 por ★, `petPct(s,k)`).
+- Mascotas (`PETS` en src/js/): pasiva de la 1.ª ★ por mascota (`pb`): lobo y jabalí 6 %, lobo alfa y jabalí alfa 10 % (+`PSTEP`=2 por ★, `petPct(s,k)`).
   TODAS piden las mismas victorias por estrella (30/400/800/1400/2200/3200), también el lobo alfa: decisión del usuario: el alfa es mejor y quien quiera subirlo repite su etapa (la 10).
   La primera mascota que desbloqueas se equipa sola.
   Nivel de mascota hasta `LVMAX`; cada mascota da una subestadística al desbloquearla y otra en los niveles 10, 20 y 30 (`petN`, máx. 4).
@@ -27,7 +27,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   El simulador `tools/equilibrio` no conoce estas pasivas nuevas (pendiente cuando se reajusten las mascotas).
 - PASIVA DEL LIMO: CURACIÓN RECIBIDA (idea del usuario; propuse una regeneración tras cada victoria y la rechazó por complicada): código `r` en `PCODE`;
   la pasiva SUBE un % toda curación que reciben los aliados: 6 % con la 1.ª ★ y +2 por ★ (16 % con 6★), como las demás comunes.
-  `hmul()` (game.js) = 1 + `petBonus().r` y se aplica en `healNow` (cura de Lyra, ataque y habilidad), pociones y superpociones (`applyItem`), magia Cura (`MGCURA`) y en `afkRate` (la cura de Lyra del AFK).
+  `hmul()` (src/js/) = 1 + `petBonus().r` y se aplica en `healNow` (cura de Lyra, ataque y habilidad), pociones y superpociones (`applyItem`), magia Cura (`MGCURA`) y en `afkRate` (la cura de Lyra del AFK).
   LO NUEVO QUE CURE DEBE MULTIPLICAR POR `hmul()` (decisión del usuario: se potenciará con el Limo).
   NO la afectan: el elixir (llena todo), el Fénix (revive al 30 %), el +25 % de vida al pasar de etapa y la vida que se recupera tras una incursión (no son curaciones activas; si el usuario las quiere, tocar también `afkRate`).
   En el poder (`petPow`) cuenta como crítico y veneno (`PETPQ`).

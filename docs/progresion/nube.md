@@ -4,7 +4,7 @@ Léelo al tocar la nube, el inicio de sesión, la privacidad o el contador de ju
 
 - GUARDADO EN LA NUBE (pedido del usuario; el código de copiar y pegar se mantiene como alternativa): proyecto Supabase `pmobltfpdbayvwvrmuhg` (plan gratuito, región Europa).
   Librería `supabase-js@2.45.4` por CDN en `index.html`.
-  Código en `game.js` (bloque «GUARDADO EN LA NUBE», funciones `cl*`, antes de `CCtitulo`); interfaz en `#cloud` de la pestaña Partida.
+  Código en `src/js/` (bloque «GUARDADO EN LA NUBE», funciones `cl*`, antes de `CCtitulo`); interfaz en `#cloud` de la pestaña Partida.
   Entrada con Discord y con Google (botones `data-cl="in:discord"` / `"in:google"` en `clUI0`; Google añadido, app de Google Cloud «sombra-de-angel» publicada en producción con `erosra.github.io` como dominio autorizado y las páginas de privacidad/condiciones; si se añade otro proveedor: activarlo en Supabase y añadir su botón).
   Tabla `saves` (`user_id` pk, `data` jsonb, `stage`, `updated_at`) con RLS: cada jugador solo lee/escribe su fila.
   Claves en el código = públicas (publishable); la `secret`/`service_role` NUNCA en el repositorio.
@@ -32,7 +32,7 @@ Léelo al tocar la nube, el inicio de sesión, la privacidad o el contador de ju
   Se pregunta solo si aquí se jugó más de 1 minuto sin subir.
 - INICIO DE SESIÓN DESDE LA PANTALLA DE INICIO (pedido del usuario): el menú del título (script de `index.html`) tiene el botón «Iniciar sesión (nube)» → vista `login` con «Entrar con Discord» / «Entrar con Google» y enlaces de privacidad/condiciones;
   si ya hay sesión, en su lugar sale «☁ Conectado como …».
-  Usa `CCtitulo.entrar(proveedor)` y `CCtitulo.sesion()` (en `game.js`).
+  Usa `CCtitulo.entrar(proveedor)` y `CCtitulo.sesion()` (en `src/js/`).
   Al volver del inicio de sesión se salta la pantalla de inicio (el script detecta `access_token`/`code` en la URL) y `clStart` decide si baja la nube o pregunta qué partida conservar.
 - PRIVACIDAD Y CONDICIONES (pedido del usuario porque ya se guardan nombres/correos de quien entra con Discord): páginas `src/privacidad.html` y `src/condiciones.html` (estáticas, sin script).
   Contacto público: «kenshiin» en Discord (decisión del usuario, no hay correo publicado).

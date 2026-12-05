@@ -1,6 +1,6 @@
-// Copia fiel de las fórmulas de src/game.js (2026-11-29, ya con el equilibrio nuevo) para simular sin navegador.
+// Copia fiel de las fórmulas de src/js/*.js (2026-11-29, ya con el equilibrio nuevo) para simular sin navegador.
 'use strict';
-var K=require('./datos.js').K; // tablas y números: salen del game.js REAL (ver datos.js); aquí solo quedan las FÓRMULAS
+var K=require('./datos.js').K; // tablas y números: salen del src/js/ REAL (ver datos.js); aquí solo quedan las FÓRMULAS
 var P = {}; // parámetros modificables (para probar propuestas)
 function defaults(){return {
  LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
@@ -24,15 +24,15 @@ var SELVA=[5,6,1,7,8,9],FN_N=["Limo","Murciélago","Lobo","Bomba","Fantasma","Lo
 function lvM(L){return Math.pow(1.1,L-1)}
 function lvOfStage(n){return Math.min(P.FLVMAX,n<=30?n:n<=50?30+Math.ceil((n-30)/2):40+(n-50))}
 function zoneIx(n){return n<=30?0:1}
-function bossAt(n){return n%10===0||n===35} // jefe cada 10 etapas y el Murciélago alfa en la 35 (game.js `bossAt`)
+function bossAt(n){return n%10===0||n===35} // jefe cada 10 etapas y el Murciélago alfa en la 35 (src/js/ `bossAt`)
 function cpAt(n){return n===5||n===35||n%10===0} // etapas que dan punto de control
 function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
  else{var m=n-31;k=b?(n===35?6:(n/10-1)%3):[0,10,2,3,4][Math.floor(m/5)%5]}
  var lv=Math.min(P.FLVMAX,lvOfStage(n)+(b?(P.bossLvZ?P.bossLvZ[Math.min(z,P.bossLvZ.length-1)]:P.bossLv):0));
  return{b:b,k:k,lv:lv,n:n,name:b?FN_B[k]:FN_N[k]}}
-function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (game.js `clanK`)
-/* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de game.js `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
+function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (src/js/ `clanK`)
+/* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de src/js/ `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
 var GRPK=K('GRPK'),HUNT1=K('HUNT1'),GRPH=K('GRPH'),GRPA=K('GRPA'),GRPR=K('GRPR'),GRPD=K('GRPD'),GRPS=K('GRPS');
 var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN');
 function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b)return[10,10,10]}return[]}
@@ -53,9 +53,9 @@ function foeStats(n){var f=foeOf(n);
  f.def=(f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+f.lv);
  f.vel=Math.max(VMIN,Math.min(VMAX,94*(f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1)));
  f.poison=(!f.b&&(f.k===4||f.k===7))||(f.b&&(f.k===2||f.k===4)); // 2026-12-05: en la Selva solo envenena la serpiente (k7) (antes también murciélago k1 y araña k8); copia de `poisoners()`
- f.tr=f.b?'':(TRAIT[f.k]||''); // rasgo del enemigo normal (game.js `trOf`)
+ f.tr=f.b?'':(TRAIT[f.k]||''); // rasgo del enemigo normal (src/js/ `trOf`)
  return f}
-function foeGroup(n){var f=foeStats(n),g=grpOf(n),m=g.length; // lista de enemigos del combate (1 si va solo), cada uno con sus números (game.js `foeList` + `eMaxOf`/`eAtkOf` con gh/ga)
+function foeGroup(n){var f=foeStats(n),g=grpOf(n),m=g.length; // lista de enemigos del combate (1 si va solo), cada uno con sus números (src/js/ `foeList` + `eMaxOf`/`eAtkOf` con gh/ga)
  if(!m)return[f];return g.map(function(k){var e=Object.assign({},f,{k:k,name:FN_N[k]});e.max=f.max*GRPH[m-1]*(GRPK[n]||1);e.hit=f.hit*GRPA[m-1]*(GRPK[n]||1);e.def=FDEF_N[k]*(6+f.lv);e.vel=velN(k);e.poison=k===4||k===7;e.tr=TRAIT[k]||'';return e})}
 function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*L))}
 // G = estado de progreso: own{id:{lv}}, eq bonus, pets
@@ -70,9 +70,9 @@ function st(G,id){var o=G.own[id],c=CH[id],m=lvM(o.lv),f=RF[c[2]],b=RB[c[1]];
  opt: {skill:'bleed'|'venom'|null, pc: acierto de críticos (0-1), pd: acierto de esquivas, items:{...} (se gastan), magic:{id:[...]},
   hp:{id:fracción inicial}, yb:{id}, spd:1|2, potAt: umbral para usar poción}
  Devuelve {win, t (s reales), hp:{id:frac}, yb, used:{}} */
-function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: curación recibida (copia de hmul() de game.js) */
+function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: curación recibida (copia de hmul() de src/js/) */
  var fl=foeGroup(n),f=fl[0],team=G.team.slice(),A={},t=0,used={},busy=0,ACT=null,PV=0,spd=opt.spd||1,limit=900,
-  E=fl.map(function(q,i){return{f:q,hp:q.max,max:q.max,tg:-.3*i,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:q.tr||''}}); // un objeto por enemigo (game.js `newE`); barras de turno escalonadas: el 2.º -.3 y el 3.º -.6
+  E=fl.map(function(q,i){return{f:q,hp:q.max,max:q.max,tg:-.3*i,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:q.tr||''}}); // un objeto por enemigo (src/js/ `newE`); barras de turno escalonadas: el 2.º -.3 y el 3.º -.6
  team.forEach(function(id){var s=st(G,id);A[id]={id:id,s:s,hp:s.hp*((opt.hp&&opt.hp[id]!==undefined)?opt.hp[id]:1),TGA:Math.random()*.35,YB:(opt.yb&&opt.yb[id]!==undefined)?opt.yb[id]:.35,BF:0,HT:0,PSN:false,WEB:0,RFL:0,red:dred(s.def,f.lv),ym:1+.5*((G.trB&&G.trB[id])||TR0).seg}});
  var items=opt.items||{};
  function alive(a){return a.hp>0}
@@ -83,7 +83,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  function done(){return !liveE().length||!al().length}
  function cz(e){return e.tr!=='coraza'&&E.some(function(o){return o!==e&&o.hp>0&&o.tr==='coraza'})?CORAZA:1} // Coraza de la manada
  function dmg(e,x){e.hp-=x*cz(e)}
- function tgt(){var best=null,pr=function(e){return e.tr==='chupa'?2:e.tr==='coraza'?1:0}; // objetivo automático (game.js `autoT`): murciélago > jabalí > el de menos vida (empate: el primero)
+ function tgt(){var best=null,pr=function(e){return e.tr==='chupa'?2:e.tr==='coraza'?1:0}; // objetivo automático (src/js/ `autoT`): murciélago > jabalí > el de menos vida (empate: el primero)
   E.forEach(function(e){if(e.hp>0&&(!best||pr(e)>pr(best)||(pr(e)===pr(best)&&e.hp<best.hp)))best=e});return best||E[0]}
  function fr(a,e){return dred(e.f.def*(e.BRK>0?1-P.BRKD:1),G.own[a.id].lv)} // defensa del enemigo (rota por el Golpe quebrantador: baja un 75 %)
  function eq(id){if(G.tq&&G.tq[id])return G.tq[id];return id===26?(opt.skill?[opt.skill]:[]):id===24?['ult']:id===25?(G.own[25].lv>=10?['bless','prov']:['bless']):[]} // habilidades EQUIPADAS (máx. 4); sin G.tq (scripts sueltos como magias.js) = lo que traía el juego antes del árbol

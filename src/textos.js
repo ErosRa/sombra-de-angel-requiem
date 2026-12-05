@@ -1,4 +1,4 @@
-/* Textos grandes del juego (sacados de game.js el 2026-12-05). Se carga ANTES de game.js. */
+/* Textos grandes del juego (sacados del juego el 2026-12-05). Se carga ANTES de src/js/. */
 var TUTS=[
 {ic:"🔨",t:"Taller y materiales",d:"Fabricar equipo",h:"<p>Al ganar combates los enemigos <b>sueltan materiales al azar</b>: colmillos, pieles, escamas... Los jefes sueltan los raros (los jefes especiales). También caen mientras estás ausente (AFK).</p><ul><li><b>Taller:</b> ahí fabricas armas y armaduras gastando materiales. Es instantáneo. La pieza va a tu <b>Mochila</b>, donde la equipas.</li><li><b>Armas:</b> hay un hueco nuevo de arma. Dan mucho ataque; las mejores piden materiales de jefe.</li><li><b>Vender:</b> a los comerciantes (<b>Daren</b> en NPCs → Tienda, y <b>Orin</b> cuando lo encuentres) eliges cuántos materiales vender y pulsas «Vender». Ojo: cada comerciante tiene un oro máximo para pagarte y tarda en recuperarlo.</li><li>Cuanto más raro es el material, menos cae: repite la etapa del jefe (o déjala en AFK) hasta conseguirlo.</li></ul>"},
 {ic:"⬆️",t:"Mejorar el equipo",d:"Piedras de mejora y niveles de las piezas",h:"<p>Cada pieza tiene un <b>nivel</b> y un <b>nivel máximo</b> según su rareza: blanca 10, verde 20, azul 30, morada 40 y legendaria 50.</p><ul><li>En la <b>Mochila</b>, toca la pieza que llevas puesta (en el muñeco) y pulsa <b>«Subir de nivel»</b>.</li><li>Cada subida cuesta <b>🌠 piedras de mejora</b> y <b>oro</b>. Cuanto más alto el nivel, más cuesta.</li><li>Las piedras las sueltan <b>todos los monstruos</b>, pero pocas. Los jefes sueltan una segura.</li><li>Las piezas que fabricas nacen en el nivel mínimo de su rareza: hay que subirlas.</li></ul>"},
@@ -15,7 +15,7 @@ var TUTS=[
 {ic:"🎒",t:"Mochila",d:"Equipo, materiales, objetos y gemas",h:"<p>La <b>Mochila</b> tiene arriba el muñeco del protagonista con sus huecos (casco, peto, piernas, botas, guantes, anillos, colgante, pendientes y arma) y abajo todo lo que llevas, en apartados:</p><ul><li><b>⚔️ Equipo:</b> las piezas que no llevas puestas. Toca una y pulsa «Equipar». Con los iconos puedes filtrar por hueco.</li><li><b>🧱 Materiales:</b> separados por tipo.</li><li><b>🧪 Objetos:</b> pociones y demás, que se usan en combate.</li><li><b>💠 Gemas:</b> tus gemas de magia.</li></ul>"}
 ];
 
-/* Notas de cada versión (ver «ACERCA DEL JUEGO» en game.js): arriba la más nueva. */
+/* Notas de cada versión (ver «ACERCA DEL JUEGO» en src/js/): arriba la más nueva. */
 var VERNOTES=[
 {"v":"Alfa 0.4","d":"4 de diciembre de 2026","n":[
  {"h":"🚪 Acceso anticipado"},

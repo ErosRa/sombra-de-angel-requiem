@@ -9,7 +9,7 @@ Léelo al tocar grupos de enemigos, formación en la arena, objetivos, escala de
   cuando haya varios enemigos `TE()` será el objetivo y habrá que recorrer `EL`.
 
 ## VARIOS ENEMIGOS A LA VEZ (fase B)
-FORMACIÓN EN DIAGONAL, REHECHA: `foeLay()` (game.js) separa a los vivos en SUELO y AIRE y devuelve por índice de `EL`: `x`, `bt` (bottom), `m` (escala g×`FMUL`), `z`, `fl` (vuela).
+FORMACIÓN EN DIAGONAL, REHECHA: `foeLay()` (src/js/) separa a los vivos en SUELO y AIRE y devuelve por índice de `EL`: `x`, `bt` (bottom), `m` (escala g×`FMUL`), `z`, `fl` (vuela).
 SUELO: el más BAJO (alto del dibujo) delante, abajo-izquierda, y el más alto detrás (asoma);
 `bottom`=22+pos×`dy` (14 móvil / 18 ancho), cada uno de atrás a la derecha del anterior con paso max(.25·ancho, ancho−.55·ancho siguiente) (enseña ≥45 %);
 `FMUL`=[1,.97,.94] por posición en el suelo.
@@ -35,7 +35,7 @@ Fase C: `enemyTurn(ei)` hace `TI=ei` y usa `slotEl(ei)` como atacante; cada enem
 `curFoe()` en grupo devuelve `TE().f`.
 Recompensas por enemigo: `foeLoot()` (al caer uno que no es el último) y `win()` (el último), con `SH()=1/EL.length`.
 Diseño aprobado por el usuario (ver «Diseño de rasgos y grupos de la Selva» al final).
-Código en `game.js`, junto a `autoT`/`foeList`.
+Código en `src/js/`, junto a `autoT`/`foeList`.
 - GRUPOS: tabla `GRPS` (etapa → lista de tipos `k`) y función PURA `grpOf(n)` (devuelve la lista, con el Jabalí SIEMPRE el primero/delante, o `[]` si la etapa va con un solo enemigo; AFK y simulador la usarán).
   Selva: 8-9 Jabalí+Lobo · 12-13 Murciélago+Lobo · 14 Murciélago+Jabalí · 15 2 Murciélagos+Lobo · 17 Serpiente+Murciélago · 18 Serpiente+Jabalí · 19 Serpiente+Lobo+Murciélago · 22 Araña+Lobo · 23 Araña+Serpiente · 24 2 Arañas · 25 Araña+Jabalí+Murciélago · 27 Oso+Murciélago · 28 Oso+Araña · 29 Oso+Lobo+Serpiente.
   Clan 36-39: 3 Reclutas.
@@ -58,7 +58,7 @@ Código en `game.js`, junto a `autoT`/`foeList`.
 - `GRPK={28:.95,29:.8}`: multiplicador extra de vida y daño de cada enemigo de las etapas 28 y 29, aplicado en `foeList` (junto a `gh`/`ga`) y en `grpEq` (AFK);
   copia en `tools/equilibrio/core.js`.
   Ver `docs/equilibrio/resultados.md`.
-- MUERTE DE ENEMIGOS (pedido del usuario): `foeDeath(el,hide)` en `game.js` (usado por `foeDown`) pone una copia del dibujo encima que se pone blanca, tiembla y se deshace hacia arriba (760 ms).
+- MUERTE DE ENEMIGOS (pedido del usuario): `foeDeath(el,hide)` en `src/js/` (usado por `foeDown`) pone una copia del dibujo encima que se pone blanca, tiembla y se deshace hacia arriba (760 ms).
   Sale con CADA muerte, también la del último enemigo (entonces se oculta el dibujo real hasta `spawn()`).
   Si cae el que va delante, el siguiente entra deslizándose (380 ms).
 - TAMAÑO DE LOS DE ATRÁS EN GRUPO (pedido del usuario: «el lobo se ve pequeñito y feo detrás»): `FMUL`=[1,.97,.94].

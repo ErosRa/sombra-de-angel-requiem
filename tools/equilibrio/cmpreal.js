@@ -1,4 +1,4 @@
-// Compara combate REAL (game.js) contra el simulador (core.js) con el MISMO estado (jugadores simulados en la etapa n).
+// Compara combate REAL (src/js/) contra el simulador (core.js) con el MISMO estado (jugadores simulados en la etapa n).
 // Uso: node cmpreal.js [etapa] [peleas] [visible 0/1]
 'use strict';
 var C=require('./core.js'),R=require('./prog.js'),PY=require('./play.js'),RF=require('./real.js')();

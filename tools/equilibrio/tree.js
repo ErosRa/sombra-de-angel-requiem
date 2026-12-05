@@ -1,5 +1,5 @@
-// Redes de habilidades (las TABLAS salen del game.js real; aquí solo se copian las fórmulas «ÁRBOL DE HABILIDADES»: trBuild, trAvail, trPath, trBonus, ybMax).
-// 2026-12-02: antes el simulador NO tenía el árbol. Si cambias la FORMA de construir la red en game.js (trBuild…), cámbiala aquí; los números y la configuración se leen solos del juego.
+// Redes de habilidades (las TABLAS salen del src/js/ real; aquí solo se copian las fórmulas «ÁRBOL DE HABILIDADES»: trBuild, trAvail, trPath, trBonus, ybMax).
+// 2026-12-02: antes el simulador NO tenía el árbol. Si cambias la FORMA de construir la red en src/js/ (trBuild…), cámbiala aquí; los números y la configuración se leen solos del juego.
 'use strict';
 var K=require('./datos.js').K,TRDF=K('TRDF'),TRDV=K('TRDV'),TRSTAT=(function(t,o){Object.keys(t).forEach(function(k){o[k]=t[k][2]});return o})(K('TRSTAT'),{}),TREQ=K('TREQ'),TRPL=K('TRPL'),TRCS=K('TRCS'),TRCB=K('TRCB'),
  REAL={26:["bleed","venom","shadow"],24:["ult","cross"],25:["bless","prov","rev"]}, // habilidades REALES de cada red (el resto son «Próximamente», grises y no se pueden desbloquear)

@@ -16,7 +16,7 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
   Ahora la preparación dura ~0,8 s (anticipación, como pide «Cómo le gustan las animaciones»).
   Con `hit` el cuerpo se queda quieto mientras se prepara y solo avanza (`dx`) 300 ms antes del golpe (los enemigos sin `hit` avanzan como siempre, a los 0,4 de la animación).
   El aro azul de Esquiva perfecta (`dodgeArm`) usaba un 250 fijo: ahora se cierra en `EN[x].hit` de ese enemigo;
-  son campos OPCIONALES de `EN` que se leen en el ataque del enemigo (`go()` en game.js; por defecto 450/250/110).
+  son campos OPCIONALES de `EN` que se leen en el ataque del enemigo (`go()` en src/js/; por defecto 450/250/110).
   Resplandor violeta/rojo como el alfa (`setFoe`).
   Pequeños defectos: en la pose del salto el ala lejana queda con un sombreado «granulado» (es el dibujo original);
   en la tarjeta de Mascotas se ve más pequeña que las demás (el lienzo es ancho).
@@ -33,7 +33,7 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
   AJUSTE 2026-11-30 (el usuario pidió otra vez «un poco más grande» y más a la derecha): `m` 1.45→1.6 y `ox` 70→85 (en el móvil el arena mide 362 px de ancho y `sc`=7, NO 560 y `sc`=10; la colocación se midió con `getBoundingClientRect`).
   Con m=1.6 la imagen (alto 161×1,35×1,6) es más alta que la arena (300) y el cartel del nombre, que normalmente va encima de la imagen, se salía por arriba y se cortaba: campos opcionales `lx` y `h` de `EN` (en `setFoe`):
   el cartel va arriba del todo de la arena (`top = h·u − 272`, con `u`=.135·sc·m; 272 = 300 de arena − 22 de suelo − 6 de margen) y centrado a `lx` px del borde izquierdo del lienzo (98 para que, al avanzar la Bestia 60 px en el ataque, siga visible).
-  CENTRO DEL CUERPO (`cx`:172, `cy`:95, opcionales en `EN`, px del lienzo; el usuario dijo que el aro del golpe crítico salía «en un sitio donde no se siente bien», demasiado a la izquierda): `C(el)` (game.js) devuelve el centro de la caja del elemento;
+  CENTRO DEL CUERPO (`cx`:172, `cy`:95, opcionales en `EN`, px del lienzo; el usuario dijo que el aro del golpe crítico salía «en un sitio donde no se siente bien», demasiado a la izquierda): `C(el)` (src/js/) devuelve el centro de la caja del elemento;
   para el enemigo con `cx`/`cy` devuelve el centro de su CUERPO.
   Lo usan el aro de crítico (`crcue`), los números de daño y los efectos de golpe sobre el enemigo.
   Los demás enemigos siguen usando el centro de la imagen.
@@ -42,14 +42,14 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
   QUITADO del todo (código `enSrc` y campos `fade`/`fadeA`); NO volver a intentar el fundido entre fotogramas.
   Lo que SÍ se mantiene: se quitó a los enemigos con fotogramas el brinco CSS `bob` de 3 px con `steps(2)` cada 0,65 s (`.foe img[data-sp]{animation:none}`; las notas decían que no lo llevaban pero la regla CSS sí se lo aplicaba).
   Si se quiere más fluidez de verdad: pedir a Gemini poses intermedias (más dibujos), sin mezclar imágenes.
-  CARGA Y POTENCIA (petición del usuario: «antes de atacar que se quede agachado como cargando, con un temblor, y que luego ataque con más potencia»; y «el reposo más despacio»): campos opcionales de `EN` leídos en el ataque del enemigo (`go()` en game.js):
+  CARGA Y POTENCIA (petición del usuario: «antes de atacar que se quede agachado como cargando, con un temblor, y que luego ataque con más potencia»; y «el reposo más despacio»): campos opcionales de `EN` leídos en el ataque del enemigo (`go()` en src/js/):
   `chg` = ms que se queda en la 1.ª pose (agachado) TEMBLANDO (la imagen vibra con `A` ±1→±4 px cada ~45 ms, cada vez más fuerte; el cuerpo del enemigo no avanza hasta 300 ms antes del golpe);
   `pow` = el golpe es más potente: sacudida FUERTE de la arena (±9 px), anillo y destello rojos sobre el aliado y vibración del móvil;
   NO cambia el daño (no se ha tocado el equilibrio ni el simulador; si se quiere que además pegue más, hay que simular).
   `ts` = ms por dibujo del vaivén de reposo (`enAnim`).
   Ataque total: ~0,75 s agachada cargando + 0,25 alas + 0,25 cola atrás + 0,15 salto + 0,25 lanza (golpe a 1,39 s) + 0,27 recuperar.
   PENDIENTE (idea del usuario): los dos dibujos «de espaldas» de la hoja de diseño podrían servir para una entrada especial (aparece de espaldas y se gira).
-- SEGUNDO ATAQUE DE LA BESTIA «CAÍDA DEL CIELO» (hecho; `slamGo(cb)` en game.js, antes de `enemyTurn`; CSS `.slsh`/`.slmk` al final de style.css): ataque ESPECIAL EN ÁREA.
+- SEGUNDO ATAQUE DE LA BESTIA «CAÍDA DEL CIELO» (hecho; `slamGo(cb)` en src/js/, antes de `enemyTurn`; CSS `.slsh`/`.slmk` al final de style.css): ataque ESPECIAL EN ÁREA.
   Se usa la 1.ª vez al bajar al 50 % de vida y la 2.ª al 25 % (`eSlam` 0/1/2, se reinicia en `spawn`; si salta de >50 % a <25 % de golpe, usa primero la 1.ª y luego la 2.ª; no se usa con la pestaña oculta).
   Pasos (3 s en total): agachado temblando 0,64 s (a0) → alas abiertas (a1) y SALE volando por arriba de la arena (translateY −720, ya recortado por `overflow:hidden`; salto a3) → aviso en el suelo:
   cartel «⚠ ¡Cuidado!», sombra negra que CRECE bajo el equipo y marcas rojas pulsantes bajo cada aliado (~1 s) → cae (a4, lanza) a los 2,16 s: daño a TODOS los vivos = golpe normal × `SLAMK` (.6),

@@ -6,7 +6,7 @@ Léelo al tocar el farmeo, el almacén, el cofre, los pergaminos o los fondos.
   Tiene sprites propios al talar (`FW.f`) y minar (`FW.m`), y pose quieta de combate animada (`HE.combat`, clase `.hcb`, actualizada por `heroAnim`; `LN.iax`/`LN.iw` colocan la carrera respecto a ella);
   config en `FA` (duraciones por fotograma y fotograma de golpe), `farmAnim()`.
 - TRAER AL PROTAGONISTA DEL FARMEO (pedido del usuario): la carta «Farmeando» de la Batalla (`.pc.away`) es pulsable y dice «👆 Toca para traerlo»;
-  al tocarla sale «¿Traer a X?» Sí/No (`farmBring` en game.js, llamada desde `partyClick`) y con Sí se llama a `farmUnassign` (deja de farmear y vuelve al equipo, el almacén no se pierde).
+  al tocarla sale «¿Traer a X?» Sí/No (`farmBring` en src/js/, llamada desde `partyClick`) y con Sí se llama a `farmUnassign` (deja de farmear y vuelve al equipo, el almacén no se pierde).
   Usa el nombre actual del protagonista.
 - MENÚ DE FARMEO TÁCTIL (pedido del usuario, propuesta aprobada): se controla TOCANDO el dibujo (`buildFarm`, un solo `click` delegado en `#farml`):
   escena vacía → tocar el árbol/mina asigna al protagonista (`farmAssign(j,26)`; el cartel parpadeante `.fempty` dice «👆 Toca para talar/minar»);
@@ -15,7 +15,7 @@ Léelo al tocar el farmeo, el almacén, el cofre, los pergaminos o los fondos.
   parpadea cuando está lleno.
   Cada oficio muestra solo nivel/experiencia y producción por minuto.
   La explicación larga va en el botón ℹ️ (`#farmi` → `farmShow`).
-- EVENTO DEL COFRE Y PERGAMINOS (pedido del usuario; `chestEvent`, `useScroll`, `SCR`, `EVP`, `SCRM`, `SCRT` en game.js junto a `farmTick`): en `travel()`,
+- EVENTO DEL COFRE Y PERGAMINOS (pedido del usuario; `chestEvent`, `useScroll`, `SCR`, `EVP`, `SCRM`, `SCRT` en src/js/ junto a `farmTick`): en `travel()`,
   si se cruza de zona (Selva 1-30 <-> Clan 31+) y `S.best` ya llegó al Clan (así NUNCA sale la primera vez; la primera ida al Clan es por victoria, no por `travel`),
   la probabilidad depende de las VICTORIAS desde el último cruce (`S.chW`, sube en `win()`; AFK y x2 cuentan): `chestP()` = 2 % (`EVP`) por victoria, tope 50 % (`EVMAX`);
   el contador vuelve a 0 en CADA cruce (salga cofre o no), así cruzar sin parar casi nunca da cofre y farmear un buen rato antes de volver sí.

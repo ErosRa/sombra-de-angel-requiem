@@ -24,7 +24,7 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   Para poder cambiar a mitad de un ataque, `ST` es un temporizador propio reprogramable (`TM`, `setSpd`); cancelar con `STC`, nunca `clearTimeout`.
   Las ventanas de crítico/esquiva/tutorial se desplazan igual.
 - BARRAS SIN PAUSA (el usuario eligió esta opción para un combate más rápido): las barras de turno (`TGA`, `TGE`) siguen llenándose mientras otro actúa;
-  solo no sube la de quien está actuando (`ACTOR` en game.js: id del aliado o `"e"`).
+  solo no sube la de quien está actuando (`ACTOR` en src/js/: id del aliado o `"e"`).
   Con varios en cola actúa primero la barra más pasada.
   Efectos a vigilar: a ojo es un 30-40 % más rápido; en rondas con muchas animaciones la velocidad de cada uno pesa menos, y la barra amarilla (va por tiempo) carga algo menos por turno.
   Sin simular.

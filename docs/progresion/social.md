@@ -3,7 +3,7 @@
 Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de palabras.
 
 - AMIGOS (pedido del usuario; 1.ª fase de lo online: después irán chat y buzón de regalos entre amigos, y el ranking; ver «ANTITRAMPAS» más abajo):
-  pestaña «Amigos» en el grupo «Social» (`p-fri`, panel `#frb`; funciones `fr*` en `game.js`, justo antes de `CCtitulo`).
+  pestaña «Amigos» en el grupo «Social» (`p-fri`, panel `#frb`; funciones `fr*` en `src/js/`, justo antes de `CCtitulo`).
   Necesita cuenta.
   SQL para crear las tablas en `docs/supabase_amigos.sql` (se pega UNA vez en Supabase > SQL Editor; sin eso la pestaña da error al guardar el apodo).
   Tablas: `profiles` (user_id, `nick` único sin distinguir mayúsculas, 3–16 letras/números/espacios/_, `stage`) y `friends` (a pide, b acepta, `status` pending/ok), las dos con RLS: los perfiles los lee cualquier jugador con cuenta y solo el dueño los cambia;
@@ -21,7 +21,7 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
   En la pantalla inicial de nombre del protagonista se avisa de que «será también tu apodo en línea».
   El apodo NO sigue al nombre si luego se cambia el del protagonista.
   Pendiente: filtro de apodos ofensivos y poder bloquear/borrar a alguien desde el panel de Supabase.
-- CHAT GENERAL (pedido del usuario; 2.ª fase de lo online): pestaña «Chat» en el grupo «Social» (`p-chat`; funciones `ch*` en `game.js`, tras las de amigos).
+- CHAT GENERAL (pedido del usuario; 2.ª fase de lo online): pestaña «Chat» en el grupo «Social» (`p-chat`; funciones `ch*` en `src/js/`, tras las de amigos).
   SQL en `docs/supabase_chat.sql` (se pega UNA vez en Supabase; crea la tabla `chat`, las reglas, el antispam de 1 mensaje cada 2 s y activa el tiempo real).
   Hace falta cuenta y apodo (si no, avisa y lleva a Amigos).
   Últimos 50 mensajes, llegan en directo y se recargan cada 10 s con la pestaña abierta; máximo 200 letras (el texto se muestra siempre escapado, no hay HTML).
@@ -30,7 +30,7 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
   Moderación: quien administra puede borrar mensajes o bloquear cuentas desde el panel de Supabase (Table Editor > `chat`; `delete from public.chat where created_at < now() - interval '7 days'` limpia los viejos).
   Pendiente: filtro de palabras ofensivas, botón de denunciar, limpieza automática de mensajes viejos.
   Privacidad actualizada.
-  CHAT FLOTANTE EN BATALLA (pedido del usuario): además de la pestaña, `#chw` (index.html, `chw*` en game.js) muestra el chat pequeño en la pantalla principal (solo en la pestaña Batalla y con cuenta): cerrado = botón 💬 con globito rojo de mensajes nuevos;
+  CHAT FLOTANTE EN BATALLA (pedido del usuario): además de la pestaña, `#chw` (index.html, `chw*` en src/js/) muestra el chat pequeño en la pantalla principal (solo en la pestaña Batalla y con cuenta): cerrado = botón 💬 con globito rojo de mensajes nuevos;
   abierto = panelito con ✕ y ⤢ (abre la pestaña Chat grande).
   En pantalla ancha (≥1100 px) empieza abierto y en móvil cerrado; se recuerda lo que elija el jugador (`cc-chw`).
   En móvil, pulsar fuera lo cierra; en ancha no, para que siga visible.
@@ -45,7 +45,7 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
   NO revisa los apodos que ya existían.
   ETIQUETA DE DESARROLLADOR: tabla `staff` (`docs/supabase_staff.sql`; los jugadores solo la leen, solo se edita desde el panel):
   quien esté ahí sale con «🛠️ Desarrollador» en el chat y en la lista de amigos (`chSt`, `chTag`), igual en móvil y PC porque va ligada a la cuenta.
-- MERCADO (pedido del usuario; ver `docs/mercado.md`): grupo propio «Mercado» (🏪 provisional), pestaña `mkt`, panel `#mkb`, funciones `mk*` en `game.js`.
+- MERCADO (pedido del usuario; ver `docs/mercado.md`): grupo propio «Mercado» (🏪 provisional), pestaña `mkt`, panel `#mkb`, funciones `mk*` en `src/js/`.
   Tres vistas: «Comprar» (anuncios activos, filtros por tipo y buscador por nombre; tocar un anuncio abre tarjeta con «Comprar por N»),
   «Vender» (es la Mochila dentro del mercado: Equipo/Materiales/Objetos/Gemas; las piezas y gemas EQUIPADAS no salen; tocar → tarjeta con cantidad, precio TOTAL libre, quién puede comprarlo (todos o solo un amigo; precio 0 solo a un amigo = regalo) y vista previa de lo que cobrarás) y «Mis anuncios» (retirar a un toque).
   SQL en `docs/supabase_mercado.sql` (tablas `market_listings`, `market_wallet`, `market_log` y funciones `market_list/buy/cancel/collect`; los jugadores no escriben en las tablas, solo leen).

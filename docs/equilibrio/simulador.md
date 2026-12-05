@@ -4,14 +4,14 @@ Instrucciones de uso: `tools/equilibrio/LEEME.md`. Otras notas del tema: `objeti
 
 ## Qué es
 - Copia en Node de las FÓRMULAS del juego: `core.js` (combate), `prog.js` (equipo, mascotas, misiones, farmeo), `tree.js` (las 3 redes de habilidades), `play.js` (jugador «normal»: 4 sesiones de 20 min al día, 60 % de críticos), `afkfn.js` (= `afkRate`).
-- NO se copian números ni tablas: `core.js`, `prog.js` y `tree.js` los leen del `game.js` real (vía `datos.js` + `juego.js`). Cambiar solo un número o una tabla del juego no obliga a tocar el simulador.
+- NO se copian números ni tablas: `core.js`, `prog.js` y `tree.js` los leen del `src/js/` real (vía `datos.js` + `juego.js`). Cambiar solo un número o una tabla del juego no obliga a tocar el simulador.
 - Cambiar una FÓRMULA o regla: copiarla al simulador en el mismo momento y pasar `node tools/equilibrio/comprobar.js` (debe decir OK).
 - El estudio completo (muchas partidas, informe, propuestas) se hace SOLO si lo pide el usuario o acepta la propuesta. Cambios sin números (dibujos, animaciones, textos, menús) no necesitan simulador.
 - Sin Node (PC del usuario): se puede ejecutar en el navegador juntando `tools/equilibrio/*.js` en un Web Worker temporal dentro de `src/_sim/` (borrar al terminar).
 
 ## Herramientas
-- `comprobar.js`: carga el `game.js` REAL (`juego.js`, DOM falso) y compara más de 2.800 cosas (números, enemigos de las etapas 1-60, estadísticas con y sin árbol, tablas de botín/recetas/piezas/mascotas/Orin, precios, límites, oro, redes, grupos, `grpOf`, `grpEq`, `grpR`, rasgos de cada enemigo de grupo, `JB`). Dice OK o lista cada diferencia.
-- `estudio.js` (informe por tramos; p. ej. `estudio.js 40 30` = 40 jugadores hasta la 30), `real.js` + `cmpreal.js` (el `game.js` real peleando con reloj virtual, sin críticos ni objetos), `manual.js` (cuánto pesa jugar a mano), `economia.js` (coste de subir equipo frente a lo que se gana al día).
+- `comprobar.js`: carga el `src/js/` REAL (`juego.js`, DOM falso) y compara más de 2.800 cosas (números, enemigos de las etapas 1-60, estadísticas con y sin árbol, tablas de botín/recetas/piezas/mascotas/Orin, precios, límites, oro, redes, grupos, `grpOf`, `grpEq`, `grpR`, rasgos de cada enemigo de grupo, `JB`). Dice OK o lista cada diferencia.
+- `estudio.js` (informe por tramos; p. ej. `estudio.js 40 30` = 40 jugadores hasta la 30), `real.js` + `cmpreal.js` (el `src/js/` real peleando con reloj virtual, sin críticos ni objetos), `manual.js` (cuánto pesa jugar a mano), `economia.js` (coste de subir equipo frente a lo que se gana al día).
 - `escenario.js` (equipo completo de una rareza y nivel para los tres, niveles fijos, árbol gastado: mide etapas sueltas y tramos), `orin30.js` (jefe 30 con las piezas de Orin), `calib.js` (calibrado del poder recomendado), `recal.js` (recalibrar `PWREC`), `porjefe.js` (un jefe suelto), `magias.js` (ver `magias.md`), `b2.js`.
 - Parámetros de prueba en `core.js`: `early`, `hHp` (vida del curandero; 1.1 = juego), `midA`/`midH`, `lateA`/`lateH` (1 = juego), `P.noGrp:true` (apaga los grupos), `P.UPG`/`P.UPGB` (precios de subir piezas), `opt.idle` (sin habilidades), `opt.vCross`, `opt.curaAt`, `opt.lyraAuto`.
 - El combate del simulador es fiel: con los mismos personajes, el juego real y el simulador difieren 0-7 puntos en la etapa 41 (el real algo más duro). `cmpreal.js`: etapa 23 45 % real / 50 % sim; etapas 13 y 29 0 % en los dos.

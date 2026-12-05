@@ -2,7 +2,7 @@
 
 Léelo al tocar niveles, vida de enemigos, experiencia o la curación entre combates.
 
-- Niveles y equilibrio (ajustado con simulaciones; constantes sueltas junto a `lvM` en game.js):
+- Niveles y equilibrio (ajustado con simulaciones; constantes sueltas junto a `lvM` en src/js/):
   - Nivel máximo de personajes: `LVMAX=40`, igual para todos.
     Las estrellas (copias de invocación) NO dan nivel ni stats; de momento solo se cuentan (futuro: pasivas).
   - Stats por nivel: `lvM(L)=1.1^(L-1)` (misma curva para personajes y enemigos).

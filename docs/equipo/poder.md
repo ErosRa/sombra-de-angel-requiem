@@ -4,7 +4,7 @@ Léelo al tocar el poder, el poder recomendado, el árbol o las mascotas como po
 
 - PODER DE EQUIPO (idea del usuario): pieza = nivel × `PWR`[rareza] (1 / 1,5 / 2,2 / 3,2 / 4,5);
   personaje = suma de sus piezas; EQUIPO = media de los personajes del equipo (decisión del usuario).
-  Recomendado por etapa `recPow` (tabla `PWREC` en `game.js`: el simulador la lee de allí; tras la 50 sigue +4 %/etapa).
+  Recomendado por etapa `recPow` (tabla `PWREC` en `src/js/`: el simulador la lee de allí; tras la 50 sigue +4 %/etapa).
   Se ve en Batalla, en la línea de la etapa («💪 Poder X / Y»; colores en `powCol`, abajo);
   al tocarlo sale `powShow` con el poder de cada personaje y cómo subirlo (botón «Ir allí» a la Mochila).
   Copiado en el simulador (`prog.js`) y en el comprobador.

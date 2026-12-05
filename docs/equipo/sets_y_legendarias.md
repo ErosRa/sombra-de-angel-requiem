@@ -3,7 +3,7 @@
 Léelo al tocar el set del Clan, legendarias, mejora de rareza o recetas legendarias.
 
 - SET DE NIVEL 30 Y ARMADURA DEL CLAN.
-  `F30` (en game.js, tras `RCP`) = 9 piezas verdes de nivel 30 «…de la Selva» fabricables con materiales de la Selva (una por hueco; ids `f30_<hueco>`).
+  `F30` (en src/js/, tras `RCP`) = 9 piezas verdes de nivel 30 «…de la Selva» fabricables con materiales de la Selva (una por hueco; ids `f30_<hueco>`).
   NUEVAS piezas de crafteo de más de nivel 30 que faltaban en ropa (piden acero/sello del Clan, así que salen de la etapa 31): Grebas del Clan,
   Botas del Clan y Guantes del Clan (azules, nivel 32) y Peto del Jabalí alfa y Yelmo del Jabalí alfa (moradas, nivel 36; usan `colmillo_jabali_alfa`, 2 y 1 unidades).
   Con esto hay pieza fabricable de más de nivel 30 en todos los huecos.

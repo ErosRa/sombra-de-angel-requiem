@@ -42,7 +42,7 @@ La carpeta `Iconos/` guarda los ORIGINALES de iconos (no los carga el juego).
 Pasados al automático (`EMI`): 💢 🧰 🕊 💚 🧛 🎣 🪨 ☣ 😡 📌 💪 🏪; los ambiguos (🤝 💬 ⬆ 👥 🔨 de Taller) se ponen con `ic("id")` en su sitio (menú `ICGR`/`ICTAB`, cabecera `#onl`, botón del chat, Destruir, `fup`).
 El icono de Reflejos ahora sí se usa (magia, estado de la arena y texto flotante).
 HECHO: las 3 hojas de Gemini (108 iconos) están recortadas en `src/assets/img/ic_<id>.webp` (128×128, lossless; se cortaron en `tools`-style con `cutlib` por casillas 6×6 y se quitó el blanco encerrado dentro de los huecos, ver abajo) y tabla `IC` en `sprites.js`.
-Función `ic(id)` en game.js (devuelve `<img class="ic">`, o "" si no hay icono → se usa el emoji provisional).
+Función `ic(id)` en src/js/ (devuelve `<img class="ic">`, o "" si no hay icono → se usa el emoji provisional).
 Puestos: menú de grupos y subpestañas (`ICGR`/`ICTAB`), cabecera (oro, cristales, colección), materiales (`MAT[k][1]`), objetos (`ITEMS[k].i`), magias (`MG[k].ic`, salvo Reflejos), habilidades (`HSK`),
 equipo por tipo (`EQ[k][2]`, huecos `SLOTS`, categorías del Taller `CRC`), oficios (`JOBS`), estadísticas y red de habilidades (`TRSTAT`, centro, nodos de barra), estados/insignias (`stOf`/`foeSt`), menú de combate, huecos de gema.
 `mk(...)` acepta HTML con `<img>`.
@@ -56,7 +56,7 @@ FALTAN por poner (siguen con emoji): candado 🔒 en textos, bandera 🚩, ❗/�
 trofeo… (existen como `IC.lock`, `flag`, `quest`, `reward`, `shop`, `map`, `trophy`, `boss`, `fast`, `warn`, `ok`, `close`, `swap`, `star`, `save`, `exp`, `turn`, `skillpt`, `ybar`, `gem`, `upgrade`, `sell`, `gem_empty`).
 
 ### EMOJI → ICONO AUTOMÁTICO
-`emoStart()` (game.js, tras la precarga `ICIM`): un `MutationObserver` convierte en la imagen de `IC` los emojis SIN ambigüedad de CUALQUIER texto del juego (menús, popups, log, tutoriales, fx),
+`emoStart()` (src/js/, tras la precarga `ICIM`): un `MutationObserver` convierte en la imagen de `IC` los emojis SIN ambigüedad de CUALQUIER texto del juego (menús, popups, log, tutoriales, fx),
 según la tabla `EMI` (🔒→lock, 🚩→flag, 🔷→shard, 🌠→ascstone, 📜→quest, 🌟→skills, 💠→gem, 🐾→pet, 🩸→st_bleed, ☠→st_poison, 💫→st_stun, ⚔→battle, 🗡→atk, ❤→hp, 🛡→def, 🎯→crit, 💥→critdmg… y ⛏️→farm / ⛏→ore).
 NO convierte los ambiguos (⚡ 🧪 🔥 🔵 ✨ ★ ☆ 👆 ➕ ↺ flechas…), que se quedan como emoji hasta que haya icono propio (o son glifos de texto).
 No toca `<option>`, `<textarea>`, `<script>`, `<style>` ni atributos (`title`, `aria-label`).

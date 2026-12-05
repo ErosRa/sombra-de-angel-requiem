@@ -2,7 +2,7 @@
 
 Léelo al tocar el reposo, la caída, la escala o la sombra de Kuro, Lyra o Valerius.
 
-- Animación idle de Valerius: `VIDLE` (6 fotogramas `valerius_vk_NN.webp`) en `sprites.js`, secuencia ida y vuelta `VSEQ` y `valAnim()` en `game.js`;
+- Animación idle de Valerius: `VIDLE` (6 fotogramas `valerius_vk_NN.webp`) en `sprites.js`, secuencia ida y vuelta `VSEQ` y `valAnim()` en `src/js/`;
   solo anima las imágenes con clase `vai` cuya ruta es un fotograma de `VIDLE` (el ataque y la guardia cambian el `src`, y al volver a `VIMG.idle` se reanuda).
 - CON GRUPO DE ENEMIGOS: `arena()` coloca a los aliados casi pegados según su borde visible real (tablas `VR`/`VL` de píxeles opacos en reposo: 26→1..88, 24→25..112, 25→4..75, solape ~10 %; al añadir un personaje, medirlo en el navegador) y guarda `ALLYR` (borde derecho del más adelantado) para `foeLay()`
   Con un solo enemigo, igual que abajo.
@@ -14,7 +14,7 @@ Léelo al tocar el reposo, la caída, la escala o la sombra de Kuro, Lyra o Vale
   Probar siempre con viewport de móvil (420) y de PC (1000).
 - Animaciones y tamaño: las poses de correr/golpear/curar/ultimate (`leonRun`, `lyMake`, `valSlash`, `ult`) se escalan con `zf(el)` (= altura real del aliado / altura con la que se dibujó su animación: 140 protagonista, 114 Lyra, 130 Valerius) para medir lo mismo que el personaje quieto en su hueco.
   Al añadir un personaje con poses propias, multiplicar por `zf(el)`.
-- Reposo de Lyra: 4 fotogramas `lyra_idl_0..3.png` (`LY.f` en `sprites.js`, `lyAnim()` en `game.js`, 280 ms por dibujo) y retrato `lyra_idl_p.png`;
+- Reposo de Lyra: 4 fotogramas `lyra_idl_0..3.png` (`LY.f` en `sprites.js`, `lyAnim()` en `src/js/`, 280 ms por dibujo) y retrato `lyra_idl_p.png`;
   salen de `Lyra/lyra idl.jpg` (piernas del primer dibujo en los 4 para que no se muevan los pies).
   Imagen base para nuevas poses: `Lyra/Lyra basica.jpg`.
   En el PC no hay Python: ese recorte se hizo con un programa temporal en C# desde PowerShell.
@@ -32,7 +32,7 @@ Léelo al tocar el reposo, la caída, la escala o la sombra de Kuro, Lyra o Vale
   `arena()` añade a cada aliado un `<img class="kox k<id>">` oculto;
   con `.ally.ko` se muestra (en gris, `brightness` con `--dk`) y se oculta el `.vp` de pie (`visibility:hidden`, así los animadores de `src` —`valAnim`, `lyAnim`, `heroAnim`— no chocan).
   Alturas en `style.css` (`.kox.k26` 92 px, `.k24` 100, `.k25` 102 con `bottom` negativo porque su bastón queda en el suelo por delante de las botas), × `--sc`.
-  Animación `koFall(x)` (en `game.js`, con `A()`): baja ~30 px con un golpe contra el suelo (~0,5 s);
+  Animación `koFall(x)` (en `src/js/`, con `A()`): baja ~30 px con un golpe contra el suelo (~0,5 s);
   solo se lanza si el aliado estaba en pie al pintar (`x._k===false`), no al reconstruir la arena con alguien ya caído.
   AL AÑADIR UN PERSONAJE NUEVO: hacerle su dibujo agachado y apuntarlo en `KOI` y `.kox.k<id>`, o desaparecerá al caer.
   Celebración de victoria (`vShow`): los aliados saltan SOLO si están vivos; los caídos se quedan de rodillas.

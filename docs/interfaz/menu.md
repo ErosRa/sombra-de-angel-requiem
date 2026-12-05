@@ -3,7 +3,7 @@
 Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `estilo_visual.md`, `pantalla_inicio.md`, `pruebas.md`.
 
 ## Menú agrupado
-- Abajo (móvil) o a la izquierda (PC) hay 6-7 botones de GRUPO (`GROUPS`, `syncNav` en game.js): ⚔️ Batalla · 👥 Personajes (Estadísticas, Habilidades, Magias, Mascotas) · 🔨 Fabricar (Farmeo, Taller) · 🎒 Mochila (equipo, materiales, objetos y gemas en una pantalla) · 🔮 Obtener (Colección, Invocar) · 🧙 NPCs (oculto hasta la zona 2 o hasta conocer a Orin) · ⚙️ Más (Partida, Tutoriales, Novedades, Pruebas).
+- Abajo (móvil) o a la izquierda (PC) hay 6-7 botones de GRUPO (`GROUPS`, `syncNav` en src/js/): ⚔️ Batalla · 👥 Personajes (Estadísticas, Habilidades, Magias, Mascotas) · 🔨 Fabricar (Farmeo, Taller) · 🎒 Mochila (equipo, materiales, objetos y gemas en una pantalla) · 🔮 Obtener (Colección, Invocar) · 🧙 NPCs (oculto hasta la zona 2 o hasta conocer a Orin) · ⚙️ Más (Partida, Tutoriales, Novedades, Pruebas).
 - Pruebas (oculta) se muestra solo en localhost o con una cuenta de la tabla `staff` (`devOk()`).
 - Al abrir un grupo con varias pantallas salen sus pestañas en una fila arriba (`#subtabs`); cada grupo recuerda la última visitada.
 - Los `.tab` ORIGINALES siguen en `#tabs` (oculto con CSS) y son los que mandan (mostrar/ocultar paneles, brillo `glow`, `hidden`): los botones de grupo y subpestañas solo les reenvían el clic.

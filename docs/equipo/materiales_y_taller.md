@@ -18,7 +18,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   elementos AÚN NO.
   PRÓXIMAS FASES: mejoras +1..+5 de las armas, ramas de evolución (más adelante elementos, jefes ocultos y mazmorras aparcadas).
   Los iconos de los materiales son emoji provisionales.
-- MADERA EN LAS RECETAS (pedido del usuario, tabla aprobada por él): `WOODC` (game.js, tras `F30`) añade `wood` a las recetas: katana de la Selva 12;
+- MADERA EN LAS RECETAS (pedido del usuario, tabla aprobada por él): `WOODC` (src/js/, tras `F30`) añade `wood` a las recetas: katana de la Selva 12;
   casco, peto, grebas, botas y guantes de la Selva 6 cada uno;
   katana de colmillo 15, katana del alfa 25, Rompecráneos (id interno `filo_bestia`) 40;
   peto y yelmo del Jabalí alfa, grebas, botas y guantes del Clan 10 cada uno.
@@ -28,7 +28,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   Copiado en `tools/equilibrio/prog.js` (SIN ejecutar el simulador).
   Las piezas ya fabricadas no cambian.
   Idea para más adelante: usar madera también en las mejoras +I…+V de las legendarias.
-- ACERO DEL CLAN TAMBIÉN DE LOS JEFES (pedido del usuario): `ZD` (game.js y copia en `tools/equilibrio/prog.js`) = botín extra de la zona 2 en adelante: normales `[acero_clan .25]`;
+- ACERO DEL CLAN TAMBIÉN DE LOS JEFES (pedido del usuario): `ZD` (src/js/ y copia en `tools/equilibrio/prog.js`) = botín extra de la zona 2 en adelante: normales `[acero_clan .25]`;
   jefes `[acero_clan .25, sello_clan .05]` (Sello bajado de 15 % a 5 % el mismo día, pedido del usuario: igualarlo al objeto propio de cada alfa, Colmillo alfa, Colmillo de jabalí alfa y Ala de murciélago alfa 5 %, Núcleo de la Bestia 4 %).
   Todos los enemigos normales del Clan sueltan Acero (`matDrops` suma `ZD.n` a cualquiera, tenga o no botín propio) y ahora los jefes también, alfa incluidos (Lobo alfa, Jabalí alfa, Murciélago alfa…).
   Probabilidad del jefe puesta igual a la del normal (25 %) por sencillez; si se quiere más, cambiarla ahí.

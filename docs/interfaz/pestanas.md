@@ -19,7 +19,7 @@ Otras notas: `menu.md`, `pruebas.md`, `tutoriales_guiados.md`.
 - Aviso de versión nueva: `S.verSeen` guarda la última versión vista. Si `S.verSeen!==VERSION`, la pestaña `about` lleva la clase `glow` (y el grupo «Más» por herencia, ver `syncNav`); al abrir `p-about` se guarda y se apaga. Las partidas nuevas empiezan con `verSeen=VERSION`; las antiguas brillan la primera vez. Al subir `VER` vuelve a brillar sin tocar código.
 
 ## Tutoriales (`p-tut`, ❓)
-- Lista `TUTS` en game.js (icono, título, descripción corta, HTML). Añadir uno = una entrada nueva en `TUTS`. No hay texto de ayuda largo bajo el combate.
+- Lista `TUTS` en src/js/ (icono, título, descripción corta, HTML). Añadir uno = una entrada nueva en `TUTS`. No hay texto de ayuda largo bajo el combate.
 
 ## Partida
 - Exportar/importar la partida como código de texto `CCI1:` + base64 del JSON de `S` (`svExport`, `svImport`, `svCode()`). Al importar se sustituye `S`, se guarda y se recarga la página para que `load()` migre los campos.

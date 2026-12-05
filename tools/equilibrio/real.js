@@ -1,4 +1,4 @@
-// COMBATE REAL (2026-12-02): carga el game.js de verdad con un RELOJ VIRTUAL (setTimeout/Date/performance falsos) y un DOM falso,
+// COMBATE REAL (2026-12-02): carga el juego de verdad (src/js/*.js) con un RELOJ VIRTUAL (setTimeout/Date/performance falsos) y un DOM falso,
 // y hace pelear al juego en modo VISIBLE (con sus animaciones y tiempos) o OCULTO, en AUTOMÁTICO (sin críticos ni esquivas, sin objetos).
 // Sirve para comprobar que el combate del simulador (core.js fight) da lo mismo que el del juego con el mismo equipo/árbol/mascotas.
 // Uso: var RF=require('./real.js')(); RF.fight(g,n,{visible:true}) con g = R.gOf(G) del simulador → {win,t}
@@ -14,14 +14,13 @@ module.exports=function(){
  function sT(f,ms){var id=++QN;Q.push({id:id,at:VT+(+ms||0),f:f});return id}
  function cT(id){Q=Q.filter(function(x){return x.id!==id})}
  var RD=Date;function VD(){if(arguments.length)return new (Function.prototype.bind.apply(RD,[null].concat([].slice.call(arguments))))();return new RD(VT)}VD.now=function(){return VT};VD.prototype=RD.prototype;VD.UTC=RD.UTC;VD.parse=RD.parse;
- var src=fs.readFileSync(path.join(__dirname,'..','..','src','game.js'),'utf8'),marker="\ninit();\n})();",i=src.indexOf(marker);
- src=src.slice(0,i)+"\nglobalThis.__G=function(n){return eval(n)};\n})();"+src.slice(i+marker.length);
+ var ps=require('../archivos_juego.js');ps=ps.sinInit(ps.partes(),'globalThis.__G=function(n){return eval(n)};');
  var ctx={document:doc,navigator:{userAgent:'node',vibrate:function(){}},localStorage:{getItem:function(){return null},setItem:function(){},removeItem:function(){}},Image:function(){return fake()},performance:{now:function(){return VT}},
   console:{log:function(){},error:function(e){if(process.env.RDEBUG)console.error(e)},warn:function(){}},setTimeout:sT,setInterval:function(){return 0},clearTimeout:cT,clearInterval:function(){},requestAnimationFrame:function(){return 0},addEventListener:function(){},matchMedia:function(){return{matches:false,addEventListener:function(){}}},
   Math:Math,JSON:JSON,Date:VD,Object:Object,Array:Array,String:String,Number:Number,parseFloat:parseFloat,parseInt:parseInt,isNaN:isNaN,Promise:Promise,Set:Set,Map:Map,Error:Error,RegExp:RegExp,AudioContext:function(){return fake()},screen:{},location:{href:''},Audio:function(){return fake()}};
  ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','..','src','sprites.js'),'utf8'),ctx);
- try{vm.runInContext(src,ctx,{filename:'game.js'})}catch(e){if(!ctx.__G)throw e}
+ ps.forEach(function(p){vm.runInContext(p.texto,ctx,{filename:p.nombre})});
  var E=ctx.__G;
  function run(ms){var end=VT+ms;while(true){Q.sort(function(a,b){return a.at-b.at||a.id-b.id});if(!Q.length||Q[0].at>end)break;var x=Q.shift();VT=Math.max(VT,x.at);try{x.f()}catch(e){if(process.env.RDEBUG)console.error(e)}}VT=end}
  // g = estado del simulador (R.gOf): own, team, eqb (Kuro), eqbs (Valerius/Lyra), petB, petSub, trB, tq

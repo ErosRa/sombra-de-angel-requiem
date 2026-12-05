@@ -5,7 +5,7 @@ Léelo antes de probar un enemigo con Playwright (pantallas que bloquean).
 ## PROBAR UN ENEMIGO EN EL NAVEGADOR SIN QUE TE BLOQUEEN PANTALLAS (orden del usuario: «siempre pones que te bloquea alguna pantalla, déjalo escrito»)
 Al probar con Playwright se atraviesan, por este orden: (1) «Toca para empezar» (clic en el centro), (2) menú Comenzar/Continuar (con partida guardada sale «Continuar» y debajo «Nueva partida» y «Cargar partida»),
 (3) la ventana «¿Cómo se llama tu protagonista?» si falta `hero`, y (4) los tutoriales forzados (carta del protagonista, esquiva perfecta con tiempo ralentizado, etc.), que tapan la arena.
-NO ir descubriéndolos uno a uno: usar `tools/probar_combate.js <etapa> [carpeta]`, que ya mete una partida con `hero:"Kuro"` y TODAS las banderas `S.tutXxx` a 2 (las saca de `game.js`, así que sigue valiendo si se crean tutoriales nuevos),
+NO ir descubriéndolos uno a uno: usar `tools/probar_combate.js <etapa> [carpeta]`, que ya mete una partida con `hero:"Kuro"` y TODAS las banderas `S.tutXxx` a 2 (las saca de `src/js/`, así que sigue valiendo si se crean tutoriales nuevos),
 pulsa los dos clics y apunta cada pose y posición del enemigo mientras ataca (más capturas `h0..h13.png` de la arena a 420 px).
 Servidor: `python3 -m http.server 8080 -d src &`; ejecutar con `NODE_PATH=$(npm root -g) node tools/probar_combate.js 31 /ruta/scratchpad`.
 El protagonista pierde casi siempre (nivel bajo): da igual, el enemigo sigue atacando y se ve la animación.

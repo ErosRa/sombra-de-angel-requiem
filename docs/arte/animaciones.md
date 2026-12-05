@@ -58,7 +58,7 @@ Es un menú de ideas, no una obligación:
   para un enemigo hay que adaptarlo (copiar la imagen `foe` en su posición con su `data-sp`, ver `ghostSp(sp)`), y poner la capa por detrás del enemigo.
 8. QUE NO SE PASE DEL ALIADO (arreglo del, hay que aplicarlo SIEMPRE en enemigos con salto, embestida o picado): en el móvil la arena es más estrecha (~366 px frente a 560) y los enemigos grandes empiezan más a la izquierda;
   con un avance `dx` fijo el lobo alfa se pasaba de largo y se salía por el borde izquierdo, quedando «cortado» por la pared.
-  Solución: poner `fit`:20 en el `EN` del enemigo (`fitDx()` en game.js): el avance se limita a llegar como mucho al centro del aliado menos `fit` px (mínimo 30), calculado en el momento del ataque.
+  Solución: poner `fit`:20 en el `EN` del enemigo (`fitDx()` en src/js/): el avance se limita a llegar como mucho al centro del aliado menos `fit` px (mínimo 30), calculado en el momento del ataque.
   Lo llevan lobo, lobo alfa, jabalí, jabalí alfa, araña y murciélago; el oso, la serpiente y la Bestia no (avanzan poco).
   Probar SIEMPRE en pantalla de móvil (420 px de ancho) con 2 aliados, además de en ancha.
 9. LO QUE NO GUSTÓ (no repetir): fundir/mezclar fotogramas (marea), balanceo lateral en reposo, preparación que dura un parpadeo (no se ve), cartel del nombre fuera de la arena, aro de crítico fuera del cuerpo.

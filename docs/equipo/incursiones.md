@@ -6,7 +6,7 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     TUTORIAL: al derrotar al Lobo alfa (`S.best>=10`, también a quien ya lo había hecho) la pestaña Incursiones se ilumina (`guide("inc")`),
     al entrar sale `incShow` y después se señala el botón «Normal» con «👆 Empieza aquí» (`S.tutIncB`: 1 señalando, 2 hecho al empezar la primera incursión; `tapHint` + clase `gd`).
     El usuario eligió el formato «B» (varios combates seguidos + jefe final; las otras eran A jefe único y C torre sin fin).
-    Código en game.js, bloque «INCURSIONES» justo antes de `wipe()`: `INC` (incursión en curso, null en el juego normal), `curFoe()` (el enemigo actual: `INC.f` o `foeOf(S.stage)`; sustituye a `foeOf(S.stage)` en el combate),
+    Código en src/js/, bloque «INCURSIONES» justo antes de `wipe()`: `INC` (incursión en curso, null en el juego normal), `curFoe()` (el enemigo actual: `INC.f` o `foeOf(S.stage)`; sustituye a `foeOf(S.stage)` en el combate),
     `win()`/`wipe()` se desvían a `incWin()`/`incWipe()`, `incStart`, `incNext`, `incEnd`, `renderInc` (pestaña Batalla → «Incursiones», `p-inc`, visible con `S.best>=10`),
     botón «Abandonar incursión» (`#tinca`), tutorial `guide("inc")`/`incShow` y entrada en Tutoriales.
     `eMaxOf`/`eAtkOf` multiplican por `f.xh`/`f.xa` (dificultad).
@@ -34,7 +34,7 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     FONDO (provisional; rehecho el): en una incursión toda la arena queda en tono rojo y con bruma POR ENCIMA de personajes y enemigo, sobre el fondo de la Selva (`zone_selva.jpg`).
     Capas (final de style.css, clase `.arena.incd`; nunca en `.fx`): `::before` = bruma por detrás;
     `.hzt` = tinte rojo en `multiply` + viñeta; `.hzm` y `.hzn` = jirones y bruma baja por delante, moviéndose en sentidos contrarios (`.hz*` son divs entre `#foe` y `#fx`, con `z-index:9`, el máximo de los aliados).
-    Las texturas de niebla las dibuja `fogInit` en game.js con ruido sin costuras (sin imágenes).
+    Las texturas de niebla las dibuja `fogInit` en src/js/ con ruido sin costuras (sin imágenes).
     Nombre del enemigo, números de daño y aro de crítico van por encima (`z-index:12`).
     Intensidad: opacidades de `.hzm` (0,3) y `.hzn` (0,46) y colores de `.hzt`.
     PENDIENTE: un fondo propio por incursión (idea: claro de noche con luna y cielo rojizo; se guarda con nombre nuevo y se indica en `INCS`; hoy `INC.zone` solo elige la zona).

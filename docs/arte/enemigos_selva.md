@@ -63,17 +63,17 @@ Orden: lobo (hecho) → jabalí (hecho) → murciélago (hecho) → serpiente (h
 - LOBO HECHO: ataque = ZARPAZO CON ARRANCADA, solo código (los 4 dibujos de ataque ya servían: agachado / salto / salto con la boca abierta / aterrizaje).
   `EN.lobo` (sprites.js): `hop`:45 + `bk`:18 (retrocede y se agacha, luego salta en arco; mismo mecanismo que la Araña), `t` 0/450/640/1000,
   `hit` 900, `dur` 1300, `dx` 150, `ts` 300 (reposo más lento; el cuerpo ya no se balanceaba), `cx`/`cy`/`h` (centro del cuerpo).
-  Campos NUEVOS opcionales de `EN` (game.js, `go()`): `dust0` (polvo también al ARRANCAR el salto; al caer ya lo había),
+  Campos NUEVOS opcionales de `EN` (src/js/, `go()`): `dust0` (polvo también al ARRANCAR el salto; al caer ya lo había),
   `trl` (color de la ESTELA: copias teñidas del enemigo que se quedan atrás durante el salto; `ghost`/`trail` ahora aceptan enemigos —selector `img[data-sp]`— y un parámetro `dr` con el sentido en que se desliza la copia, +12 para los que van a la izquierda) y `claw` (color de tres ZARPAZOS paralelos sobre el aliado, `clawFx`, `.claw` en style.css).
   Golpe: `pow` .45 con `powc` gris claro.
   Mismas campos reutilizables para el jabalí (`dust0`, `trl`) y otros.
 - LOBO ALFA HECHO (antes aparcado): AULLIDO + salto más fuerte, solo código.
-  Campo nuevo `howl` (ms) en `EN` (`howlFx()` en game.js, justo antes de `enemyTurn`; el aro de esquiva espera `howl` ms más): antes de atacar el alfa se queda erguido 0,9 s con el pecho hinchado,
+  Campo nuevo `howl` (ms) en `EN` (`howlFx()` en src/js/, justo antes de `enemyTurn`; el aro de esquiva espera `howl` ms más): antes de atacar el alfa se queda erguido 0,9 s con el pecho hinchado,
   saltan 3 pares de ANILLOS violeta y rojo desde la boca (`hx`/`hy` = boca en px del lienzo, `howlc` color), un AURA violeta y un temblor suave de la arena.
   Luego, igual que el lobo pero más fuerte: `hop`:55, `dx`:170, estela violeta `trl`, polvo `dust0`, zarpazos rojos `claw`, `pow`:1 con `powc` violeta.
   Además el AURA del alfa ahora PULSA (animación infinita de `filter` en la imagen, en `setFoe`, solo para `alfa`).
   No cambia el daño.
-  CORREGIDO el mismo día: en el móvil el alfa se pasaba de largo y se salía por el borde izquierdo (quedaba «cortado» por la pared de la arena; el salto era fijo, `dx`:170, y la arena del móvil es más estrecha: ~366 px vs 560) → campo nuevo `fit` (px de solape; `fitDx()` en game.js, lo usan lobo, alfa, jabalí, araña y murciélago):
+  CORREGIDO el mismo día: en el móvil el alfa se pasaba de largo y se salía por el borde izquierdo (quedaba «cortado» por la pared de la arena; el salto era fijo, `dx`:170, y la arena del móvil es más estrecha: ~366 px vs 560) → campo nuevo `fit` (px de solape; `fitDx()` en src/js/, lo usan lobo, alfa, jabalí, araña y murciélago):
   el avance se limita a llegar como mucho al centro del aliado menos `fit` (mínimo 30 px), así que cae SOBRE el aliado, no más allá.
 - JABALÍ HECHO: ataque = EMBESTIDA CON CABEZAZO, solo código (dibujos: a0 cabeza baja, a1 y a2 carrera, a3 frenada).
   `EN.jabali`: `scr`:600 (ESCARBA el suelo 0,6 s en la pose de cabeza baja: la imagen da golpecitos y salta tierra y polvo delante de las patas), luego avanza `dx`:140 en línea recta los últimos 300 ms antes del golpe (`hit`:950, `dur`:1450, `t` 0/650/800/1100),

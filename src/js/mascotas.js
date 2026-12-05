@@ -1,0 +1,73 @@
+// Mascotas. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
+/* MASCOTAS: enemigos coleccionables. Matar N veces a un enemigo con dibujo propio lo desbloquea; más victorias dan estrellas.
+   - Subestadística (sa/sh = ataque/vida PLANOS por personaje): se suma la de TODAS las mascotas desbloqueadas.
+   - Pasiva (% para todo el equipo, mejora con las estrellas): SOLO la de la mascota equipada (S.petEq). Una sola equipada.
+   - Nivel 1-40 sube con el equipo; en los niveles 10, 20 y 30 da una subestadística más (PETS[k].g = orden fijo, sin azar). La mascota equipada sale en un recuadro arriba a la izquierda del combate (#petb).
+   Para añadir una: entrada en PETS (clave = la de enKey/EN) y en PKEYS. */
+var PETS={lobo:{n:"Lobo",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali:{n:"Jabalí",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},alfa:{n:"Lobo alfa",p:"ac",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago:{n:"Murciélago",p:"v",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},serpiente:{n:"Serpiente",p:"c",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali_alfa:{n:"Jabalí alfa",p:"hd",pw:[1,.5],g:"hhah",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},arana:{n:"Araña",p:"t",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},oso:{n:"Oso",p:"d",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},bestia:{n:"Bestia invocada",p:"ah",pw:[1,1],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago_alfa:{n:"Murciélago alfa",p:"va",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},limo:{n:"Limo",p:"r",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},recluta:{n:"Recluta",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]}},PKEYS=["lobo","jabali","alfa","murcielago","serpiente","jabali_alfa","arana","oso","bestia","limo","murcielago_alfa","recluta"],PBASE=10,PSTEP=2;
+function petStars(k,n){var s=0;PETS[k].s.forEach(function(v){if(n>=v)s++});return s}
+function petPct(s,k){return s>0?(k&&PETS[k]?PETS[k].pb:PBASE)+PSTEP*(s-1):0}
+function petEqd(){var k=S.petEq,o=k&&S.pets[k];return o&&PETS[k]&&petStars(k,o.n)>0?k:""}
+/* Pasivas (2026-12-01): P.p = códigos de la pasiva (a ataque, h vida, d defensa, v velocidad, c prob. de crítico en PUNTOS, t daño de veneno/sangrado); P.pw = peso de cada código sobre petPct (por defecto 1). */
+var PCODE={a:["ataque","ATQ"],h:["vida (PV)","PV"],d:["defensa","DEF"],v:["velocidad","VEL"],c:["probabilidad de crítico","CRÍT"],t:["daño de veneno y sangrado","VENENO"],r:["curación recibida","CURA"]};
+function hmul(){return 1+petBonus().r} /* pasiva del Limo (2026-12-05): multiplica TODA curación que reciben los aliados (cura de Lyra, pociones, magia Cura…); lo nuevo que cure debe pasar por aquí */
+function petVal(k,s,i){var P=PETS[k];return Math.round(petPct(s,k)*(P.pw?P.pw[i]:1)*10)/10}
+function petTxt(k,s,sh){var P=PETS[k];return P.p.split("").map(function(c,i){return"+"+petVal(k,s,i)+"% "+(sh?PCODE[c][1]:"de "+PCODE[c][0])}).join(sh?" · ":" y ")}
+function petBonus(){var k=petEqd(),o={a:0,h:0,d:0,v:0,c:0,t:0,r:0};if(k){var s=petStars(k,S.pets[k].n);PETS[k].p.split("").forEach(function(c,i){o[c]+=petVal(k,s,i)/100})}return o}
+function petN(o){var l=o.lv||1;return 1+(l>=10)+(l>=20)+(l>=30)}
+function petOne(k){var o=S.pets[k],a=0,h=0;if(o&&petStars(k,o.n)>0){var P=PETS[k],i,n=petN(o);for(i=0;i<n;i++){if(P.g[i]==="a")a+=P.u;else h+=P.uh}}return{a:a,h:h}}
+function petSub(){var a=0,h=0;PKEYS.forEach(function(k){var s=petOne(k);a+=s.a;h+=s.h});return{a:a,h:h}}
+function petSubTxt(k){var s=petOne(k),t=[];if(s.a)t.push("+"+s.a+" ataque");if(s.h)t.push("+"+s.h+" vida");return t.join(" y ")}
+function petKill(n,f0){
+ var f=f0||foeOf(S.stage);if(f.v)return;var key=enKey(f.k,f.b),P=key&&PETS[key];if(!P)return;
+ var o=S.pets[key]||(S.pets[key]={n:0,lv:1,xp:0}),s0=petStars(key,o.n);o.n+=n;var s1=petStars(key,o.n);
+ if(s1>s0){S.petNew=1;dirty=true;
+  if(!s0&&!petEqd()){S.petEq=key;log("🐾 ¡Nueva mascota: "+P.n+"! La equipo para que no estés sin ninguna. Subestadística: "+petSubTxt(key)+". Pasiva: "+petTxt(key,1)+" al equipo.")}
+  else log(s0?"🐾 ¡"+P.n+" sube a "+s1+" ★! Su pasiva da ahora "+petTxt(key,s1)+"."+(petEqd()===key?"":" (No está equipada.)"):"🐾 ¡Nueva mascota desbloqueada: "+P.n+"! Subestadística: "+petSubTxt(key)+". Equípala en Mascotas para usar su pasiva.");
+  initHP()}
+}
+function petXp(f,m,k){
+ PKEYS.forEach(function(key){var o=S.pets[key];if(!o||!petStars(key,o.n)||key!==petEqd())return; /* solo la mascota equipada gana experiencia */
+  var lv=o.lv||1;if(lv>=LVMAX){o.xp=0;return}
+  var d=f.lv-lv,t=xpWin(f.lv)*m*k*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d));
+  o.xp=(o.xp||0)+Math.round(t);
+  while(lv<LVMAX&&o.xp>=xpNeed(lv)){o.xp-=xpNeed(lv);o.lv=++lv;dirty=true;if(lv===10||lv===20||lv===30){log("🐾 ¡"+PETS[key].n+" llega al nivel "+lv+"! Nueva subestadística: "+(PETS[key].g[petN(o)-1]==="a"?"+"+PETS[key].u+" ataque":"+"+PETS[key].uh+" vida")+" (a cada personaje).");initHP()}}
+  if(lv>=LVMAX)o.xp=0})
+}
+var petKeyR="",petbR="";
+function petEquip(k){var o=S.pets[k];if(!o||!petStars(k,o.n))return;S.petEq=S.petEq===k?"":k;initHP();log(S.petEq?"🐾 Equipas a "+PETS[k].n+".":"🐾 Quitas a "+PETS[k].n+": ninguna mascota equipada.");render()}
+/* CARTEL DE LA MASCOTA SIN TAPAR NOMBRES (2026-12-02, pedido del usuario: tapaba el nombre de la Bestia invocada): va arriba a la izquierda de la arena; si choca con el nombre de un enemigo (`.ename`) se pasa arriba a la derecha (clase `r`). Se mira cada 0,4 s. */
+var petbT=0;
+function petbSide(pb){if(!pb||pb.hidden)return;var n=performance.now();if(n-petbT<400)return;petbT=n;
+ var ns=[].slice.call(document.querySelectorAll("#arena .ename")).map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width>0});
+ function hit(){var b=pb.getBoundingClientRect();return ns.some(function(r){return r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top})}
+ var r0=pb.classList.contains("r");if(!hit())return;pb.classList.toggle("r",!r0);if(hit())pb.classList.toggle("r",r0)}
+function renderPets(){
+ var eq=petEqd(),pb=$("petb"),bk=eq+"|"+(eq?petStars(eq,S.pets[eq].n):0);
+ if(pb&&bk!==petbR){petbR=bk;
+  if(!eq)pb.hidden=true;else{var P=PETS[eq],s=petStars(eq,S.pets[eq].n);pb.hidden=false;pb.innerHTML='<img src="'+EN[eq].i[0]+'" alt=""><span><b>'+P.n+' ★'+s+'</b><small>'+petTxt(eq,s,1)+'</small></span>'}}
+ petbSide(pb);
+ var el=$("petl");if(!el||$("p-pet").hidden)return;
+ var key=eq+"|"+PKEYS.map(function(k){var o=S.pets[k]||{};return(o.n||0)+"."+(o.lv||1)+"."+Math.floor((o.xp||0)/5)}).join("|");if(key===petKeyR)return;petKeyR=key;
+ var sb=petSub();$("pets").innerHTML="Subestadísticas de todas tus mascotas: <b>+"+sb.a+" ataque</b> · <b>+"+sb.h+" vida</b> (a cada personaje)";
+ /* LISTA COMPACTA (2026-12-02, idea de un amigo del usuario: «tardo media hora en bajar»): cada mascota es UNA FILA (dibujo, nombre, ★ y lo que da); la equipada va primero. Tocar el DIBUJO equipa/quita; ℹ️ (o tocar el nombre) abre `petInfo` con todo el detalle. Antes: cada mascota mostraba en la lista sus dos recuadros (victorias/pasiva y nivel/subestadísticas), stats y botín. */
+ el.innerHTML=PKEYS.slice().sort(function(a,b){return(b===eq)-(a===eq)}).map(function(k){
+  var P=PETS[k],o=S.pets[k]||{n:0,lv:1,xp:0},s=petStars(k,o.n),un=s>0,sp=EN[k],st="",i;
+  for(i=0;i<P.s.length;i++)st+=i<s?"★":"☆";
+  return '<div class="pet row'+(un?"":" lock")+(eq===k?" eqd":"")+'"><div class="pimg"'+(un?' data-pe="'+k+'" role="button" aria-label="'+(eq===k?"Quitar":"Equipar")+' '+P.n+'"':'')+'><img src="'+sp.i[0]+'" alt=""></div>' /* sin escala `sp.m` en la lista (2026-12-04): el Murciélago alfa (×1,55) y el Oso (×1,35) se salían por arriba de su rectángulo; la imagen ya se ajusta al recuadro */
+   +'<div class="pinf" data-pi="'+k+'"><b>'+(un?P.n:"???")+'</b>'+(un?' <span class="pst">'+st+'</span>':'')+(eq===k?' <span class="peq">EQUIPADA</span>':'')
+   +'<div class="pps">'+(un?petTxt(k,s,1)+' <span class="dim">· Nv '+(o.lv||1)+' · '+petSubTxt(k)+'</span>':'<span class="dim">⚔️ '+fmt(o.n)+' / '+P.s[0]+' victorias</span>')+'</div></div>'
+   +'<button class="btn pinb" data-pi="'+k+'" aria-label="Detalle">ℹ️</button></div>'}).join("");
+}
+function petInfo(k){var eq=petEqd();
+  var P=PETS[k],o=S.pets[k]||{n:0,lv:1,xp:0},s=petStars(k,o.n),un=s>0,nx=P.s[s],pv=s?P.s[s-1]:0,st="",i,sp=EN[k];
+  for(i=0;i<P.s.length;i++)st+=i<s?"★":"☆";
+  var pr=nx?Math.min(100,(o.n-pv)/(nx-pv)*100):100,lv=o.lv||1,xn=xpNeed(lv),xr=lv>=LVMAX?100:Math.min(100,(o.xp||0)/xn*100),nl=lv<10?10:lv<20?20:lv<30?30:0;
+  /* Dos recuadros causa → efecto: VICTORIAS suben ★ y mejoran la PASIVA; el NIVEL (experiencia) da SUBESTADÍSTICAS (debajo de la pasiva) */
+  var bs='<div class="pbx pbs"><div class="pbh"><span class="pst">'+st+'</span> suben con <b>victorias</b></div><div class="dim">⚔️ Victorias: '+fmt(o.n)+(nx?" / "+nx+" para ★"+(s+1):" (máximo de estrellas)")+'</div><div class="bar thin"><i style="width:'+pr+'%"></i></div>'
+   +'<div class="pps">'+(un?'Pasiva (solo equipada): <b>'+petTxt(k,s)+'</b> al equipo'+(nx?' <span class="dim">(con ★'+(s+1)+': '+petTxt(k,s+1,1)+')</span>':''):'Pasiva: <b>???</b> <span class="dim">(por descubrir)</span>')+'</div></div>';
+  var bl='<div class="pbx pbl"><div class="pbh">'+(un?'<b>Nivel '+lv+'</b> sube con <b>experiencia</b>':'<b>Nivel</b>')+'</div>'
+   +(un?'<div class="dim">'+(lv>=LVMAX?"Nivel máximo":"✨ Experiencia: "+Math.floor(o.xp||0)+" / "+xn+" (solo equipada)")+'</div><div class="bar thin"><i style="width:'+xr+'%"></i></div>'
+    +'<div class="psb">Subestadísticas (siempre activas): <b>'+petSubTxt(k)+'</b> · '+petN(o)+'/4'+(nl?' <span class="dim">(otra al nivel '+nl+')</span>':'')+'</div>'
+    :'<div class="psb">Subestadísticas: <b>???</b> <span class="dim">(por descubrir)</span></div>')+'</div>';
+  var P2=PETS[k];popup('<h2>'+(un?'🐾 '+P2.n+' ★'+s:'🐾 ???')+'</h2>'+(eq===k?'<p><span class="peq">EQUIPADA</span></p>':'')+bs+bl+(un?petStatTxt(k)+petDropTxt(k):'')+(un?'<p style="text-align:center"><button class="btn" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button></p>':''))}

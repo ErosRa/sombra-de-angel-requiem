@@ -2,7 +2,7 @@
 
 Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última etapa.
 
-- Zonas: tabla `ZN` en game.js (nombre, nº de etapas `len` — 0 = sin fin —, fondo).
+- Zonas: tabla `ZN` en src/js/ (nombre, nº de etapas `len` — 0 = sin fin —, fondo).
   1) Selva de los Antiguos, etapas 1-30 (`zone_selva.jpg`; enemigos en `SELVA`; jefes de la 10 y de la 20 = Lobo alfa, jefe final de la 30 = Bestia invocada, ambos en pixel art provisional),
   2) Clan Musaäshi desde la 31 (`zone_clan.jpg`; de momento reutiliza los enemigos viejos).
   `foeOf(n)` decide qué enemigo toca en cada etapa; `zoneIx(n)` en qué zona estás.
@@ -54,7 +54,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
 
 ## ÚLTIMA ETAPA = 60 (orden del usuario)
 El juego termina en la etapa 60 hasta que el usuario diga lo contrario.
-`LASTST=60` en `game.js`: `nextStage()` no pasa de 60 (al ganar la 60 se repite con un aviso «próximamente»), `canGo`/`travel`/pruebas (`goStage`, botón Valerius) y `load()` lo respetan, y el mapa acaba en la 60 con una casilla «Próximamente».
+`LASTST=60` en `src/js/`: `nextStage()` no pasa de 60 (al ganar la 60 se repite con un aviso «próximamente»), `canGo`/`travel`/pruebas (`goStage`, botón Valerius) y `load()` lo respetan, y el mapa acaba en la 60 con una casilla «Próximamente».
 Para ampliar: subir `LASTST` y revisar los jefes y el ciclo del Clan (`CLK_N`).
 - PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de oro y experiencia de la etapa repartidos entre los enemigos);
   el botín de materiales de cada enemigo (`matDrops` de SU tipo) sale con `SD()` = `GRPD` (×.6 pareja, ×.5 trío).

@@ -1,4 +1,4 @@
-// COMPROBADOR SIMULADOR ↔ JUEGO (2026-12-02): carga el game.js REAL (juego.js, sin navegador) y compara con las copias del simulador:
+// COMPROBADOR SIMULADOR ↔ JUEGO (2026-12-02): carga el src/js/ REAL (juego.js, sin navegador) y compara con las copias del simulador:
 // números sueltos, enemigos (vida/ataque/defensa/velocidad de las etapas 1-60), estadísticas de los personajes (con árbol), tablas de botín/recetas/piezas,
 // mascotas, misiones de Orin, precios, límites diarios, oro por victoria, costes de subir piezas y las redes de habilidades.
 // Uso: `node comprobar.js`. Si dice DIFERENCIAS, el simulador está desfasado: cópialo del juego (o corrige el juego si el error es suyo).
@@ -61,7 +61,7 @@ eq('estrellas de mascota (PBASE+PSTEP)',[G('petPct(3,"lobo")'),G('petPct(1,"alfa
 /* 5. ORO, PRECIOS Y PUNTOS DE CONTROL */
 [[1,0,0],[30,29,0],[30,30,0],[31,30,1],[40,39,1],[50,49,1]].forEach(function(x){G('S=fresh();S.stage='+x[0]+';S.best='+x[1]);var gv=G('rew()'),f=C.foeOf(x[0]);eq('oro etapa '+x[0]+' (best '+x[1]+')',gv,P.rew(x[0],f.b&&x[0]>x[1]))});
 [[1,0],[30,29],[45,44]].forEach(function(x){G('S=fresh();S.stage='+x[0]+';S.best='+x[1]);eq('precio poción etapa '+x[0],G('price("potion")'),Math.ceil(50*Math.pow(1.08,Math.max(x[0],x[1])-1)))});
-/* 6. REDES DE HABILIDADES (nodos, costes, conexiones): idénticas al game.js; ver también tree.js */
+/* 6. REDES DE HABILIDADES (nodos, costes, conexiones): idénticas al src/js/; ver también tree.js */
 var gT=G('TRG');[26,24,25].forEach(function(id){var a=gT[id],b=T.TRG[id];
  eq('red '+id+' aristas',a.E.slice().sort(),b.E.slice().sort());
  eq('red '+id+' nodos (id:tipo:coste:estadística/habilidad)',Object.keys(a.N).map(function(k){var q=a.N[k];return k+':'+q.kind+':'+q.cost+':'+(q.st||q.sk||'')}).sort(),Object.keys(b.N).map(function(k){var q=b.N[k];return k+':'+q.kind+':'+q.cost+':'+(q.st||q.sk||'')}).sort())});

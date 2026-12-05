@@ -1,6 +1,6 @@
 # Dificultad de combate: números vigentes y su porqué
 
-Los números están en `game.js` (el simulador los lee de ahí). Aquí, el motivo de cada uno. Objetivos: `objetivos.md`.
+Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motivo de cada uno. Objetivos: `objetivos.md`.
 
 ## Enemigos normales y jefes
 - Normales: `NHP`=1,35 de vida, `NATK`=1,6 de ataque.
@@ -25,12 +25,12 @@ Los números están en `game.js` (el simulador los lee de ahí). Aquí, el motiv
 - El equipo da poco en estadísticas planas (arma azul Nv 30 = +45 ataque sobre ~1.000): la diferencia total es un 10-20 % de ataque, así que no se puede hacer un muro más estricto sin subir lo que da el equipo.
 
 ## Jefe y punto de control en la 35
-- Murciélago alfa: `bossAt`/`cpAt` en game.js y simulador; jefe `k`=6 (defensa 1, velocidad 1,15 como el Lobo alfa), nivel +4 (Clan), `BHPN[35]`=1,1 (con 1,0: 44 % a la 1.ª / 83 % preparado; con 1,25: 22 % / 79 %; elegido 1,1 ≈ 33 % / 81 %).
+- Murciélago alfa: `bossAt`/`cpAt` en src/js/ y simulador; jefe `k`=6 (defensa 1, velocidad 1,15 como el Lobo alfa), nivel +4 (Clan), `BHPN[35]`=1,1 (con 1,0: 44 % a la 1.ª / 83 % preparado; con 1,25: 22 % / 79 %; elegido 1,1 ≈ 33 % / 81 %).
 - Botín: alas de murciélago (60 %) y sello (ZD.b 15 %). Mascota «Murciélago alfa» (`murcielago_alfa`, pasiva velocidad+ataque `va`, `pw` [1,.5], `g` aaha, 10 % de base como los jefes).
 - AFK en la 33-34: ~85-95 de acero cada 8 h con equipo verde/azul.
 
 ## Grupos y rasgos
-- Números de grupo (`game.js` línea de `GRPK`): `GRPH`=[1,.6,.45] (vida), `GRPA`=[1,.72,.55] (ataque), `GRPR`=[1,1.25,1.5] (premio), `GRPD`=[1,.6,.5] (materiales).
+- Números de grupo (`src/js/` línea de `GRPK`): `GRPH`=[1,.6,.45] (vida), `GRPA`=[1,.72,.55] (ataque), `GRPR`=[1,1.25,1.5] (premio), `GRPD`=[1,.6,.5] (materiales).
 - `HUNT1`=.5: el Cazador SOLO va a por el aliado con menos vida el 50 % de las veces (en grupo, 100 %).
 - `GRPK`={28:.95, 29:.8}: vida y daño de cada enemigo de las etapas 28-29 (eran muros). Valores interpolados, no medidos tal cual.
 - AFK con grupos: extras `AFK_BAT`=1,15, `AFK_JAB`=1,1, `AFK_OSO`=1,15, `AFK_VEN`=1,1 (a ojo; ver `docs/progresion/afk.md`).

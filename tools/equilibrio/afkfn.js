@@ -1,4 +1,4 @@
-// (2026-12-05) con grupos: `C.grpEq(n)` = enemigo equivalente (vida ×h, daño ×a), copia de `grpEq` de game.js.
+// (2026-12-05) con grupos: `C.grpEq(n)` = enemigo equivalente (vida ×h, daño ×a), copia de `grpEq` de src/js/.
 // Propuesta de cálculo AFK "realista": tiempo de combate estimado con animaciones y defensa; 0 victorias si el equipo no aguanta.
 var C=require('./core.js'),P=C.P;
 var ANIM={26:1.33,24:.76,25:0};

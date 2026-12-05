@@ -5,7 +5,7 @@ Juego idle/RPG por turnos para navegador (y móvil), en español. Por dentro se 
 No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técnico (rama, commit, caché…), explicarlo en una frase con una comparación cotidiana. Decir qué se hizo, por qué y qué tiene que hacer él. Ante opciones, recomendar una.
 
 ## Ahorrar fichas (se le acaba el uso; ver `docs/ahorro_fichas.md`)
-- Leer solo lo necesario: buscar con Grep y leer el trozo exacto. NUNCA leer `src/game.js` ni un `docs/*.md` grande enteros.
+- Leer solo lo necesario: buscar con Grep y leer el trozo exacto. NUNCA leer un `src/js/*.js` grande ni un `docs/*.md` grande enteros.
 - NO usar ayudantes (subagentes) NUNCA: gastan muchísimo uso de golpe (orden del usuario, 2026-12-05). Trabajar siempre yo solo, con Grep y leyendo el trozo exacto. Lore: buscar en `docs/lore/indice.md`; para ESCRIBIR diálogos/historia leer el archivo concreto.
 - Encargos de código grandes: darle al usuario el PROMPT listo para pegar en una sesión NUEVA de Sonnet.
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
@@ -40,12 +40,12 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
 
 ## Código
-- `src/game.js` (toda la lógica, un IIFE), `src/index.html`, `src/style.css`, `src/sprites.js`, `src/assets/img/`. No tocar `backup/` ni editar `dist/` a mano. Estilo ES5 (`var`, funciones cortas), todo el texto en español, táctil.
+- `src/js/*.js` (la lógica, 25 archivos por tema; mapa en `docs/ahorro_fichas.md` punto F; se cargan en el orden de `index.html`, sin IIFE: todo es global), `src/index.html`, `src/style.css`, `src/sprites.js`, `src/assets/img/`. No tocar `backup/` ni editar `dist/` a mano. Estilo ES5 (`var`, funciones cortas), todo el texto en español, táctil.
 - ESCRIBIR PARA LEER BARATO (orden del usuario, 2026-12-05), en todo lo nuevo o lo que se toque: líneas de código de 160 caracteres como mucho; tablas con una entrada por línea; textos largos (ayudas, notas de versión, diálogos) en `src/textos.js`, no en `game.js`; comentarios cortos y sin fechas ni historia (eso lo guarda git). Notas `docs/`: un tema por archivo, párrafos cortos y, si un archivo pasa de ~15 KB, partirlo. No reformatear de golpe el código viejo: se arregla el trozo que se toca.
-- REPARTIR EN ARCHIVOS (orden del usuario, 2026-12-05): no seguir engordando `game.js`. Tablas de datos y textos NUEVOS van ya en archivos aparte cargados antes de `game.js` (como `src/textos.js`). Cuando `game.js` esté partido (punto F de `docs/ahorro_fichas.md`): cada sistema nuevo en su propio archivo de `src/js/`, y si un archivo pasa de ~60 KB, partirlo.
+- REPARTIR EN ARCHIVOS (orden del usuario, 2026-12-05): cada sistema nuevo en su propio archivo de `src/js/` (añadir su `<script>` en `index.html` antes de `arranque.js`); tablas de datos y textos nuevos en archivos aparte (como `src/textos.js`). Si un archivo pasa de ~60 KB, partirlo. Lo que se ejecuta al cargar va en `arranque.js` o llama solo a funciones de su archivo o de uno anterior.
 - Estado `S`: campo nuevo con valor por defecto en `fresh()` y fusionado en `load()`.
 - Combate/efectos: `ST(...)` en vez de `setTimeout`, `A(...)` para animar, `GT()` en vez de `Date.now()`. Sin `z-index`/`opacity`/`transform`/`filter` en `.fx`. `stBreak` repite la fórmula de `st()`.
-- Caché: al cambiar `style.css`, `sprites.js` o `game.js`, subir el `?v=N` de los tres en `index.html`. Imagen cambiada = nombre nuevo (sin `?v=`).
+- Caché: al cambiar `style.css`, `sprites.js` o un `src/js/*.js`, subir el `?v=N` en `index.html` (el mismo para todos los `js/`). Imagen cambiada = nombre nuevo (sin `?v=`).
 
 ## Nube, git y pruebas
 - Probar: `python3 -m http.server 8080 -d src` (en PC: `serve.ps1`). No hace falta `build.ps1` salvo que pida el archivo único.

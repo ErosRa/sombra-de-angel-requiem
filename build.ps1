@@ -11,21 +11,25 @@ $html    = Read-Src "index.html"
 $css     = Read-Src "style.css"
 $sprites = Read-Src "sprites.js"
 $textos  = Read-Src "textos.js"
-$game    = Read-Src "game.js"
 
 # Quita el ?v=N (versión para saltarse la caché del navegador) antes de incrustar.
-$html = [regex]::Replace($html, '(style\.css|sprites\.js|textos\.js|game\.js)\?v=[0-9A-Za-z.]+', '$1')
+$html = [regex]::Replace($html, '(style\.css|sprites\.js|textos\.js|js/[A-Za-z0-9_]+\.js)\?v=[0-9A-Za-z.]+', '$1')
 
 $tags = @{
   '<link rel="stylesheet" href="style.css">' = "<style>`n$css</style>"
   '<script src="sprites.js"></script>'       = "<script>`n$sprites</script>"
   '<script src="textos.js"></script>'        = "<script>`n$textos</script>"
-  '<script src="game.js"></script>'          = "<script>`n$game</script>"
 }
 foreach ($t in $tags.Keys) {
   if (-not $html.Contains($t)) { throw "No encuentro en index.html: $t" }
   $html = $html.Replace($t, $tags[$t])
 }
+
+# Los archivos de src/js/ (el juego) se incrustan UNO A UNO, en el mismo orden en que los carga index.html.
+$html = [regex]::Replace($html, '<script src="(js/[A-Za-z0-9_]+\.js)"></script>', [System.Text.RegularExpressions.MatchEvaluator]{
+  param($m)
+  return "<script>`n" + (Read-Src ($m.Groups[1].Value -replace '/', '\')) + "</script>"
+})
 
 $mime = @{ png = "image/png"; jpg = "image/jpeg"; jpeg = "image/jpeg"; webp = "image/webp"; gif = "image/gif" }
 $cache = @{}
