@@ -29,7 +29,7 @@ module.exports=function(){
   E('(function(g,n,vis,o_best){S=fresh();AH={};YB={};TGA={};PSN={};STN={};CQ={};TGE=0;BF={};HT={};SHL={};FOT={};ICE=0;PROV=0;BRK=0;PVA=false;busy=false;gen++;cmdFor=null;vict=0;lose=0;INC=null;tutPause=false;TCW=null;BSPD=1;SPD=1;'+
    'S.hero="Kuro";["tutCard","tutPsn","tutAuto","tutCrit","tutCp","cineB","tutInc","tutUp"].forEach(function(k){S[k]=1});S.own={};Object.keys(g.own).forEach(function(i){if(g.team.indexOf(+i)>-1)S.own[i]={lv:g.own[i].lv,xp:0}});S.team=g.team.slice();S.stage=n;S.best=Math.max(n,o_best);S.auto=true;S.tq=JSON.parse(JSON.stringify(g.tq||{}));'+
    'eqSk=function(id){return (S.tq[id]||[]).slice(0,4)};eqBonus=function(id){var q=id===26?g.eqb:(g.eqbs&&g.eqbs[id]);return q?Object.assign({a:0,h:0,fa:0,fh:0,d:0,v:0,c:0,pc:0,sa:0},q):{a:0,h:0,fa:0,fh:0,d:0,v:0,c:0,pc:0,sa:0}};'+
-   'petBonus=function(){return Object.assign({a:0,h:0,d:0,v:0,c:0,t:0},g.petB||{})};petSub=function(){return g.petSub||{a:0,h:0}};var T0={a:0,h:0,d:0,v:0,c:0,pc:0,seg:0};trBonus=function(id){return Object.assign({},T0,(g.trB&&g.trB[id])||{})};'+
+   'petBonus=function(){return Object.assign({a:0,h:0,d:0,v:0,c:0,t:0,r:0},g.petB||{})};petSub=function(){return g.petSub||{a:0,h:0}};var T0={a:0,h:0,d:0,v:0,c:0,pc:0,seg:0};trBonus=function(id){return Object.assign({},T0,(g.trB&&g.trB[id])||{})};'+
    'gemsOf=function(){return []};render=function(){};imgSet=function(){};hdn=function(){return !vis};spawn();initHP();})')(o.g||g,n,!!o.visible,o.best||n);
   var t=0,lim=(o.limit||900)*1000;
   while(t<lim){run(100);t+=100;var vv=E('vict'),ll=E('lose');if(vv||ll)return{win:!!vv,t:t/1000};try{E('tick(.1)')}catch(e){if(process.env.RDEBUG)console.error(e)}

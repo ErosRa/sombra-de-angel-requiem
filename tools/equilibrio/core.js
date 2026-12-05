@@ -53,7 +53,7 @@ function st(G,id){var o=G.own[id],c=CH[id],m=lvM(o.lv),f=RF[c[2]],b=RB[c[1]];
  opt: {skill:'bleed'|'venom'|null, pc: acierto de críticos (0-1), pd: acierto de esquivas, items:{...} (se gastan), magic:{id:[...]},
   hp:{id:fracción inicial}, yb:{id}, spd:1|2, potAt: umbral para usar poción}
  Devuelve {win, t (s reales), hp:{id:frac}, yb, used:{}} */
-function fight(G,n,opt){
+function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: curación recibida (copia de hmul() de game.js) */
  var f=foeStats(n),team=G.team.slice(),A={},t=0,TGE=0,ICE=0,FB=[],FP=0,eHP=f.max,used={},busy=0,ACT=null,PV=0,BRK=0,eSlam=0,spd=opt.spd||1,ev=0,limit=900;
  team.forEach(function(id){var s=st(G,id);A[id]={id:id,s:s,hp:s.hp*((opt.hp&&opt.hp[id]!==undefined)?opt.hp[id]:1),TGA:Math.random()*.35,YB:(opt.yb&&opt.yb[id]!==undefined)?opt.yb[id]:.35,BF:0,HT:0,PSN:false,RFL:0,red:dred(s.def,f.lv),ym:1+.5*((G.trB&&G.trB[id])||TR0).seg}});
  var items=opt.items||{};
@@ -121,10 +121,10 @@ function fight(G,n,opt){
   var dur=0;
   if(act==='phoenix'){items.phoenix--;used.phoenix=(used.phoenix||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);var dd=dead[0];dd.hp=Math.ceil(dd.s.hp*.3);dd.TGA=0;dur=1}
   else if(act==='heal'){var k=h.m<.15&&items.ultra>0?'ultra':items.potion>0?'potion':items.ultra>0?'ultra':'elixir';items[k]--;used[k]=(used[k]||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);var w=h.w;
-   if(k==='potion')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.35);else if(k==='ultra')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.8);else{w.hp=w.s.hp;w.YB=w.ym}dur=1}
+   if(k==='potion')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.35*hmul);else if(k==='ultra')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.8*hmul);else{w.hp=w.s.hp;w.YB=w.ym}dur=1}
   else if(act==='cure'){var k2=items.antidote>0?'antidote':'panacea';items[k2]--;used[k2]=(used[k2]||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);a.PSN=false;dur=1}
   else if(act==='magic'){var m=pk;a.YB=Math.max(0,a.YB-((m==='prisa'||m==='reflejos')?1:P.itemBar)); // comunes = media barra, raras = entera (resta, no pone a 0: con segmentos extra sobra barra)
-   if(m==='cura'){var w2=h.w;if(w2)w2.hp=Math.min(w2.s.hp,w2.hp+w2.s.hp*P.curaK)}
+   if(m==='cura'){var w2=h.w;if(w2)w2.hp=Math.min(w2.s.hp,w2.hp+w2.s.hp*P.curaK*hmul)}
    if(m==='escudo')al().forEach(function(x){x.SH=P.shT});
    if(m==='relampago')eHP-=a.s.atk*bm(a)*P.RLM; // ignora la defensa del enemigo
    if(m==='hielo')ICE=P.iceT;
@@ -144,7 +144,7 @@ function fight(G,n,opt){
    else if(pk==='bless'){al().forEach(function(x){x.BF=3+(x.id===25?1:0)});dur=2.25}
    else if(pk==='prov'){PV=P.PRT;dur=1.15}}
   else { // ataque normal
-   var solo=a.id===25&&al().length===1;if(a.id===25){if(solo){dur=0}else if(h.m<.97){al().forEach(function(x){x.hp=Math.min(x.s.hp,x.hp+a.s.atk*P.LYK*(1+(a.s.sa||0)/100))});dur=2.35}else{a.TGA=.55;dur=0}}
+   var solo=a.id===25&&al().length===1;if(a.id===25){if(solo){dur=0}else if(h.m<.97){al().forEach(function(x){x.hp=Math.min(x.s.hp,x.hp+a.s.atk*P.LYK*(1+(a.s.sa||0)/100)*hmul)});dur=2.35}else{a.TGA=.55;dur=0}}
    else{var raw2=a.s.atk*3*bm(a),b2=raw2*(1-fr(a)),pre=0;
     var fo=a.FT>0;if(Math.random()*100<(fo?Math.max(P.focP,a.s.cr):a.s.cr)){pre=.43;if(Math.random()<(opt.pc||0))b2+=b2*.55*((a.s.cd+(fo?P.focCD:0))/100)}
     eHP-=b2;dur=(a.id===26?1.33:.76)+pre}

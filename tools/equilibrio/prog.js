@@ -68,7 +68,7 @@ var SLOTS=["arma","casco","peto","piernas","botas","guantes","anillo1","anillo2"
 function slotTy(s){return s.indexOf("anillo")===0?"anillo":s}
 /* ---------- MASCOTAS ---------- */
 var PETS={};/* p = códigos de pasiva (a ataque, h vida, d defensa, v velocidad, c prob. crítico en puntos, t daño de veneno/sangrado); w = pesos (2026-12-01, igual que PETS del juego); g = orden de subestadísticas */
-[['lobo','a',0,'aaha'],['jabali','h',0,'hhah'],['alfa','ac',1,'aaha'],['murcielago','v',0,'aaha'],['serpiente','c',0,'aaha'],['jabali_alfa','hd',1,'hhah'],['arana','t',0,'aaha'],['oso','d',0,'hhah'],['bestia','ah',1,'aaha'],['limo','h',0,'hhah'],['murcielago_alfa','va',1,'aaha']].forEach(function(x){PETS[x[0]]={p:x[1],w:x[0]==='bestia'?[1,1]:x[1].length>1?[1,.5]:[1],g:x[3],b:x[2]};P.petS[x[0]]=P.petS.lobo;P.PB[x[0]]=x[2]?10:6});
+[['lobo','a',0,'aaha'],['jabali','h',0,'hhah'],['alfa','ac',1,'aaha'],['murcielago','v',0,'aaha'],['serpiente','c',0,'aaha'],['jabali_alfa','hd',1,'hhah'],['arana','t',0,'aaha'],['oso','d',0,'hhah'],['bestia','ah',1,'aaha'],['limo','r',0,'hhah'],['murcielago_alfa','va',1,'aaha']].forEach(function(x){PETS[x[0]]={p:x[1],w:x[0]==='bestia'?[1,1]:x[1].length>1?[1,.5]:[1],g:x[3],b:x[2]};P.petS[x[0]]=P.petS.lobo;P.PB[x[0]]=x[2]?10:6});
 function enKey(f){var k=f.k;return f.b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":null}
 function petStars(k,n){var s=0;P.petS[k].forEach(function(v){if(n>=v)s++});return s}
 function petPct(s,k){return s>0?(k?P.PB[k]:P.PBASE)+P.PSTEP*(s-1):0}
@@ -91,7 +91,7 @@ function petKill(G,f,n,afk){var key=enKey(f);if(!key)return;if(afk)n=Math.floor(
 function petRecalc(G){var best="",bv=-1;Object.keys(G.pets).forEach(function(k){var s=petStars(k,G.pets[k].n);if(!s)return;var v=petPct(s,k)+(PETS[k].p.indexOf("a")>-1?.5:0);if(v>bv){bv=v;best=k}});
  if(best&&best!==G.petEq){G.petEq=best}
  var a=0,h=0;Object.keys(G.pets).forEach(function(k){var o=G.pets[k];if(!petStars(k,o.n))return;var u=PETS[k].b?P.petU.b:P.petU.n;for(var i=0;i<petN(o);i++){if(PETS[k].g[i]==="a")a+=u[0];else h+=u[1]}});
- G.petSub={a:a,h:h};var pb={a:0,h:0,d:0,v:0,c:0,t:0};if(G.petEq){var v=petPct(petStars(G.petEq,G.pets[G.petEq].n),G.petEq)/100;PETS[G.petEq].p.split("").forEach(function(c,i){pb[c]+=Math.round(v*PETS[G.petEq].w[i]*1000)/1000})}G.petB=pb}
+ G.petSub={a:a,h:h};var pb={a:0,h:0,d:0,v:0,c:0,t:0,r:0};if(G.petEq){var v=petPct(petStars(G.petEq,G.pets[G.petEq].n),G.petEq)/100;PETS[G.petEq].p.split("").forEach(function(c,i){pb[c]+=Math.round(v*PETS[G.petEq].w[i]*1000)/1000})}G.petB=pb}
 /* ---------- BOTÍN ---------- */
 function matDrops(f){var l=(f.b?MD.b:MD.n)[f.k]||[];return C.zoneIx(f.n)>=1?l.concat(f.b?ZD.b:ZD.n):l}
 function addMat(G,k,n){G.mats[k]=(G.mats[k]||0)+n;if(k==="piedra_mejora")ac(G,"stGot",n)}
@@ -160,7 +160,7 @@ function lvPow(G,id){return G.own[id]?LVPW*(G.own[id].lv||1):0}
 function pPow(p){return Math.round((p.l||1)*PWR[p.r])}
 function eqPow(G,id){var m=id===26?G.eq:(G.eqs[id]||{}),t=0;SLOTS.forEach(function(s){if(m[s])t+=pPow(m[s])});return t}
 var PETPW=.5,PETPQ=.25; /* copia de game.js `petPow` (2026-12-05) */
-function petPow(G,id){if(!G.own[id])return 0;var pb=Object.assign({a:0,h:0,d:0,v:0,c:0,t:0},G.petB||{}),ps=G.petSub||{a:0,h:0},s=C.st(G,id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(G,id)+trPow(G,id)+lvPow(G,id))*w)}
+function petPow(G,id){if(!G.own[id])return 0;var pb=Object.assign({a:0,h:0,d:0,v:0,c:0,t:0,r:0},G.petB||{}),ps=G.petSub||{a:0,h:0},s=C.st(G,id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t+pb.r)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(G,id)+trPow(G,id)+lvPow(G,id))*w)}
 function chPow(G,id){return eqPow(G,id)+trPow(G,id)+lvPow(G,id)+petPow(G,id)}
 function teamPow(G){var ids=G.team.filter(function(i){return G.own[i]});return ids.length?Math.round(ids.reduce(function(a,i){return a+chPow(G,i)},0)/ids.length):0}
 function recPow(n){return Math.round(n>50?PWREC[50]+1555*(Math.pow(1.04,n-50)-1):ipol(PWREC,n))}

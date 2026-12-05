@@ -466,7 +466,7 @@ var AFK_SLOW=.5;
  w = 0..1 = si tu equipo aguanta: vida del equipo frente al daño que recibe mientras mata al enemigo (con la cura de la sanadora). Por debajo de 0,6 no hay victorias; desde 1,2, todas. Antes contaba victorias contra jefes que de verdad se ganaban el 4 % de las veces. */
 function afkRate(){var f=foeOf(S.stage),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
  tm.forEach(function(id){var s=st(id),turn=300/s.vel;hp+=s.hp;red+=dred(s.def,f.lv)/tm.length;
-  if(s.heal){var tot=0;tm.forEach(function(j){tot+=s.atk*LYK*(1+s.sa/100)});heal+=tot/(turn+2.35)}
+  if(s.heal){var tot=0;tm.forEach(function(j){tot+=s.atk*LYK*(1+s.sa/100)});heal+=tot*hmul()/(turn+2.35)}
   else dps+=s.atk*3*(1-dred(fd,S.own[id].lv||1))/(turn+(id===26?1.33:.76))+(id===24?s.atk*ULTM/CMDT[24]:0)});
  var T=eMaxOf(f)/Math.max(1e-9,dps)+4,ed=eAtkOf(f)*3*(1-red)/(300/foeVelOf(f)+.56),sv=ed<=heal?99:hp/((ed-heal)*(T-4));
  return{t:(T*1.35+3)/AFK_SLOW,w:Math.max(0,Math.min(1,(sv-.6)/.6))}}
@@ -1362,7 +1362,7 @@ function dealAlly(id,d,hid){
  if(AH[id]<=0){if(id===25){PROV=0;PVA=false}delete CQ[id];delete PSN[id];delete STN[id];log(CH[id][0]+" ha caído.");if(!team().some(alive))wipe()}
  render();
 }
-function healNow(id,h){var b=AH[id]||0;AH[id]=Math.min(mhp(id),b+h);return AH[id]-b}
+function healNow(id,h){var b=AH[id]||0;AH[id]=Math.min(mhp(id),b+h*hmul());return AH[id]-b}
 function anyHurt(){return team().some(function(i){return alive(i)&&AH[i]<mhp(i)*.97})}
 function poisoners(){var f=curFoe();return !f.v&&((!f.b&&(f.k===1||f.k===4||f.k===7||f.k===8))||(f.b&&(f.k===2||f.k===4)))}
 /* TUTORIAL DE ESTADOS NEGATIVOS: la primera vez que envenenan a alguien el combate se pausa (tutPause) hasta cerrar la ventana. */
@@ -1489,8 +1489,8 @@ function pickTarget(k){
 function validT(k,t){return k==="phoenix"?(S.own[t]&&!alive(t)):(S.own[t]&&alive(t))}
 function applyItem(k,t){
  var m=mhp(t),b=AH[t]||0;
- if(k==="potion")AH[t]=Math.min(m,b+m*.35);
- else if(k==="ultra")AH[t]=Math.min(m,b+m*.8);
+ if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul());
+ else if(k==="ultra")AH[t]=Math.min(m,b+m*.8*hmul());
  else if(k==="elixir"){AH[t]=m;YB[t]=ybMax(t)}
  else if(k==="antidote"||k==="panacea"){delete PSN[t];if(k==="panacea")delete STN[t]}
  else if(k==="phoenix"){AH[t]=Math.ceil(m*.3);TGA[t]=0}
@@ -1604,7 +1604,7 @@ function iceFx(){
 function castMagicFx(id,m,done,tg){
  var el=elOf(id);
  if(m==="cura"){ /* CURA (2026-12-04): magia normal (1 segmento); cura MGCURA de la vida máxima al aliado ELEGIDO (como las pociones; si ya no sirve, el vivo con menos vida en proporción; puede ser el propio lanzador) */
-  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*MGCURA)-AH[ct]);
+  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*MGCURA*hmul())-AH[ct]);
   AH[ct]+=cg;log(CH[id][0]+" lanza Cura sobre "+CH[ct][0]+": +"+fmt(cg)+" de vida.");
   var cte=elOf(ct);if(hdn()||!el||!cte){done();return}
   actFx(el,900);var cc=C(el),ctp=C(cte);mk("skill","💚 Cura",{x:Math.max(70,cc.x),y:cc.y-85},"#7be0a0",1400);
@@ -2131,15 +2131,16 @@ function renderCraft(){
    - Pasiva (% para todo el equipo, mejora con las estrellas): SOLO la de la mascota equipada (S.petEq). Una sola equipada.
    - Nivel 1-40 sube con el equipo; en los niveles 10, 20 y 30 da una subestadística más (PETS[k].g = orden fijo, sin azar). La mascota equipada sale en un recuadro arriba a la izquierda del combate (#petb).
    Para añadir una: entrada en PETS (clave = la de enKey/EN) y en PKEYS. */
-var PETS={lobo:{n:"Lobo",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali:{n:"Jabalí",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},alfa:{n:"Lobo alfa",p:"ac",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago:{n:"Murciélago",p:"v",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},serpiente:{n:"Serpiente",p:"c",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali_alfa:{n:"Jabalí alfa",p:"hd",pw:[1,.5],g:"hhah",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},arana:{n:"Araña",p:"t",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},oso:{n:"Oso",p:"d",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},bestia:{n:"Bestia invocada",p:"ah",pw:[1,1],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago_alfa:{n:"Murciélago alfa",p:"va",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},limo:{n:"Limo",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]}},PKEYS=["lobo","jabali","alfa","murcielago","serpiente","jabali_alfa","arana","oso","bestia","limo","murcielago_alfa"],PBASE=10,PSTEP=2;
+var PETS={lobo:{n:"Lobo",p:"a",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali:{n:"Jabalí",p:"h",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},alfa:{n:"Lobo alfa",p:"ac",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago:{n:"Murciélago",p:"v",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},serpiente:{n:"Serpiente",p:"c",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},jabali_alfa:{n:"Jabalí alfa",p:"hd",pw:[1,.5],g:"hhah",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},arana:{n:"Araña",p:"t",g:"aaha",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},oso:{n:"Oso",p:"d",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]},bestia:{n:"Bestia invocada",p:"ah",pw:[1,1],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},murcielago_alfa:{n:"Murciélago alfa",p:"va",pw:[1,.5],g:"aaha",pb:10,u:6,uh:20,s:[30,400,800,1400,2200,3200]},limo:{n:"Limo",p:"r",g:"hhah",pb:6,u:3,uh:10,s:[30,400,800,1400,2200,3200]}},PKEYS=["lobo","jabali","alfa","murcielago","serpiente","jabali_alfa","arana","oso","bestia","limo","murcielago_alfa"],PBASE=10,PSTEP=2;
 function petStars(k,n){var s=0;PETS[k].s.forEach(function(v){if(n>=v)s++});return s}
 function petPct(s,k){return s>0?(k&&PETS[k]?PETS[k].pb:PBASE)+PSTEP*(s-1):0}
 function petEqd(){var k=S.petEq,o=k&&S.pets[k];return o&&PETS[k]&&petStars(k,o.n)>0?k:""}
 /* Pasivas (2026-12-01): P.p = códigos de la pasiva (a ataque, h vida, d defensa, v velocidad, c prob. de crítico en PUNTOS, t daño de veneno/sangrado); P.pw = peso de cada código sobre petPct (por defecto 1). */
-var PCODE={a:["ataque","ATQ"],h:["vida (PV)","PV"],d:["defensa","DEF"],v:["velocidad","VEL"],c:["probabilidad de crítico","CRÍT"],t:["daño de veneno y sangrado","VENENO"]};
+var PCODE={a:["ataque","ATQ"],h:["vida (PV)","PV"],d:["defensa","DEF"],v:["velocidad","VEL"],c:["probabilidad de crítico","CRÍT"],t:["daño de veneno y sangrado","VENENO"],r:["curación recibida","CURA"]};
+function hmul(){return 1+petBonus().r} /* pasiva del Limo (2026-12-05): multiplica TODA curación que reciben los aliados (cura de Lyra, pociones, magia Cura…); lo nuevo que cure debe pasar por aquí */
 function petVal(k,s,i){var P=PETS[k];return Math.round(petPct(s,k)*(P.pw?P.pw[i]:1)*10)/10}
 function petTxt(k,s,sh){var P=PETS[k];return P.p.split("").map(function(c,i){return"+"+petVal(k,s,i)+"% "+(sh?PCODE[c][1]:"de "+PCODE[c][0])}).join(sh?" · ":" y ")}
-function petBonus(){var k=petEqd(),o={a:0,h:0,d:0,v:0,c:0,t:0};if(k){var s=petStars(k,S.pets[k].n);PETS[k].p.split("").forEach(function(c,i){o[c]+=petVal(k,s,i)/100})}return o}
+function petBonus(){var k=petEqd(),o={a:0,h:0,d:0,v:0,c:0,t:0,r:0};if(k){var s=petStars(k,S.pets[k].n);PETS[k].p.split("").forEach(function(c,i){o[c]+=petVal(k,s,i)/100})}return o}
 function petN(o){var l=o.lv||1;return 1+(l>=10)+(l>=20)+(l>=30)}
 function petOne(k){var o=S.pets[k],a=0,h=0;if(o&&petStars(k,o.n)>0){var P=PETS[k],i,n=petN(o);for(i=0;i<n;i++){if(P.g[i]==="a")a+=P.u;else h+=P.uh}}return{a:a,h:h}}
 function petSub(){var a=0,h=0;PKEYS.forEach(function(k){var s=petOne(k);a+=s.a;h+=s.h});return{a:a,h:h}}
@@ -2309,7 +2310,7 @@ function lvPow(id){return S.own[id]?LVPW*(S.own[id].lv||1):0}
 function eqPow(id){var m=EQM(id),t=0;Object.keys(m).forEach(function(k){if(m[k]&&EQ[m[k].t])t+=pPow(m[k])});return t}
 function pPow(p){return Math.round((p.l||1)*PWR[EQ[p.t][3]])}
 var PETPW=.5,PETPQ=.25; /* MASCOTAS EN EL PODER (2026-12-05, pedido del usuario; antes no contaban): cada 1 % de pasiva de la mascota EQUIPADA en ataque, vida, defensa o velocidad suma PETPW (0,5 %) del poder del personaje; crítico (puntos) y veneno/sangrado, PETPQ (0,25 %); las subestadísticas planas (+ataque y +vida de TODAS las mascotas) valen PETPW por su % sobre el ataque/vida del personaje sin ellas. El RECOMENDADO (PWREC) se subió un 8 % desde la etapa 10 a ojo, sin recalibrar. */
-function petPow(id){if(!S.own[id])return 0;var pb=petBonus(),ps=petSub(),s=st(id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(id)+trPow(id)+lvPow(id))*w)}
+function petPow(id){if(!S.own[id])return 0;var pb=petBonus(),ps=petSub(),s=st(id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t+pb.r)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(id)+trPow(id)+lvPow(id))*w)}
 function chPow(id){return eqPow(id)+trPow(id)+lvPow(id)+petPow(id)}
 function teamPow(){var ids=team();if(!ids.length)return 0;return Math.round(ids.reduce(function(a,i){return a+chPow(i)},0)/ids.length)}
 function recPow(n){return Math.round(n>50?PWREC[50]+1555*(Math.pow(1.04,n-50)-1):ipol(PWREC,n))}
