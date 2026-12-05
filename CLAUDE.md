@@ -30,6 +30,7 @@ Este archivo se lee en cada mensaje: mantenerlo CORTO. El detalle técnico vive 
 - `docs/lore.md` – resumen corto del lore + el texto original de la Selva de los Antiguos (la zona 1 del juego).
 - `docs/facciones.md` – facciones (los 3 reinos): decisiones del usuario y lo que falta por diseñar (campaña principal).
 - `docs/mercado.md` – propuesta del mercado entre jugadores (sin empezar; decisiones pendientes del usuario).
+- `docs/ahorro_fichas.md` – por qué se gastan tantas fichas y plan para gastar menos (2026-12-05).
 - `docs/arte.md` – enemigos animados, recortar personajes, colocación y tamaño en la arena, Lyra/Valerius, y cómo le gustan las animaciones al usuario.
 REGLA: al añadir o cambiar un sistema, apuntar el detalle en el `docs/*.md` que toque (o crear uno nuevo y listarlo aquí), NO en este archivo. Aquí solo van reglas generales y decisiones del usuario que afecten a todo.
 
