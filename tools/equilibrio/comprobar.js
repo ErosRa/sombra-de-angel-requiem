@@ -20,6 +20,7 @@ eq('kLv(10)',G('kLv(10)'),P.kLv(10));eq('kLv(35)',G('kLv(35)'),P.kLv(35));eq('XL
 /* MASCOTAS EN EL PODER (2026-12-05): chPow del juego con mascotas = el del simulador con los mismos bonus (petB/petSub tomados del juego) */
 [[10,'lobo'],[25,'alfa'],[40,'bestia']].forEach(function(c){var js='S=fresh();S.own={26:{lv:'+c[0]+'},24:{lv:'+c[0]+'}};S.tq={};S.tr={};S.pets={lobo:{n:800,lv:12,xp:0},alfa:{n:400,lv:25,xp:0},bestia:{n:30,lv:1,xp:0}};S.petEq="'+c[1]+'";[chPow(26),chPow(24),petBonus(),petSub()]',v=G(js),g2={own:{26:{lv:c[0]},24:{lv:c[0]}},team:[26,24],eq:{},eqs:{24:{}},tr:{},eqb:C.eqZero(),eqbs:{24:C.eqZero(),25:C.eqZero()},petB:Object.assign({a:0,h:0,d:0,v:0,c:0,t:0},v[2]),petSub:v[3],trB:{}};eq('poder con mascotas Nv'+c[0]+' '+c[1]+' (Kuro, Valerius)',[v[0],v[1]],[R.chPow(g2,26),R.chPow(g2,24)])});eq('xpWin(20)',G('xpWin(20)'),P.xpWin(20));eq('ehpHits(12)/(40)',[G('ehpHits(12)'),G('ehpHits(40)')],[P.ehpHits(12),P.ehpHits(40)]);
 eq('lvM(20)',G('lvM(20)'),C.lvM(20));
+eq('farmeo: ritmo base (JOBS.base) madera y mineral',[G('JOBS.wood.base'),G('JOBS.ore.base')],[R.JB.wood,R.JB.ore]);eq('farmeo: tope base FCAP y nivel de oficio máx.',[G('FCAP'),G('FLMAX')],[P.FCAP,15]);
 for(var s=1;s<=70;s++)if(G('lvOfStage('+s+')')!==C.lvOfStage(s))eq('lvOfStage('+s+')',G('lvOfStage('+s+')'),C.lvOfStage(s));
 /* 2. ENEMIGOS: etapas 1-60 (vida, golpe, defensa, velocidad, nivel, veneno) */
 for(var e=1;e<=60;e++){var gf=G('foeOf('+e+')'),sf=C.foeStats(e);
