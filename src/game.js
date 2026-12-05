@@ -795,11 +795,11 @@ function arena(){
   var ww=[],tt=0,ps=6;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
   for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.9:1);
   f=Math.max(.6,Math.min(1,(R-8)/tt))*(grp?.85:1);
-  var cap=1e9,fq=!grp&&EL[0]&&EL[0].f&&enSp(EL[0].f.k,EL[0].f.b);if(fq)cap=Wa-24-fq.w*.135*(Wa>=480?10:7)*(fq.m||1)+4; /* UN enemigo grande (oso): los aliados no pasan del borde izquierdo de su dibujo (minimo x.6) */
+  var f0=f,cap=1e9,fq=!grp&&EL[0]&&EL[0].f&&enSp(EL[0].f.k,EL[0].f.b);if(fq)cap=Wa-24-fq.w*.135*(Wa>=480?10:7)*(fq.m||1)+4; /* UN enemigo grande (oso): los aliados no pasan del borde izquierdo de su dibujo (minimo x.6) */
   for(var pass=0;pass<2;pass++){ALLYR=0;ps=6;
   for(k=n-1;k>=0;k--){var j=sl.indexOf(k),id=ids[j],sf=SC[k]*f,w=(VW[id]||88)*sf;
    P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VB[id]||VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.9}
-  if(pass||ALLYR<=cap)break;f=Math.max(.6,f*(cap-6)/(ALLYR-6))}
+  if(pass||ALLYR<=cap)break;f=Math.max(.6,f0*.92,f*(cap-6)/(ALLYR-6))} /* suelo f0*.92: con UN enemigo nunca más pequeños que con grupo (f0*.85); 2026-12-05 el usuario los veía más pequeños con 1 enemigo porque este tope los encogía hasta x0,6 */
  }
  if(oR!==ALLYR&&EL.length>1){foeKey="";setFoe();foeSlots()} /* los enemigos en grupo se recolocan según el sitio que dejan los aliados */
  $("allies").innerHTML=ids.map(function(id,i){return '<div class="ally" data-i="'+i+'" data-id="'+id+'" style="--sc:'+P[i][2]+';--vw:'+P[i][3]+'px;--dk:'+P[i][4]+';left:'+P[i][0]+'px;bottom:'+P[i][1]+'px;z-index:'+(9-sl[i])+'">'+art(id)+(KOI[id]?'<img class="kox k'+id+'" alt="" src="'+KOI[id]+'">':'')+'</div>'}).join("");
