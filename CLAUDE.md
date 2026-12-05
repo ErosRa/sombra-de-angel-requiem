@@ -14,6 +14,7 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 - PROGRAMAR con el ayudante `programador` (Sonnet; `.claude/agents/programador.md`, creado el 2026-12-05 por orden del usuario): cuando el diseño ya está aprobado, encargarle el código con un encargo detallado; yo diseño, reviso su informe y llevo a `main`. Pedirle pocas pruebas (2-3 etapas, sin capturas salvo que hagan falta). CADENA (orden del usuario, 2026-12-05): primero el `lector` (Haiku) localiza qué funciones y líneas hay que tocar; yo le paso ese mapa al `programador` en el encargo, para que solo lea esas líneas; él me devuelve el informe y yo reviso.
 
 - OPTIMIZAR EL USO DE FICHAS SIEMPRE (orden del usuario, 2026-12-05; se le acaba el uso): pruebas MÍNIMAS (pocas etapas, una sola tanda de capturas, como mucho un retoque), no repetir lecturas, encargos al `programador` cortos y concretos, y no investigar yo lo que puede rastrear el `lector`.
+- ENCARGOS DE CÓDIGO (orden del usuario, 2026-12-05): en vez de lanzar yo al `programador`, PRIMERO darle al usuario el PROMPT listo para copiar, y él abre una conversación NUEVA con Sonnet y se lo pega (empieza ligera y gasta mucho menos que una sesión larga). Si alguna vez se usa un ayudante, lanzar uno NUEVO por encargo, nunca retomar uno con mucho trabajo acumulado (arrastra todo lo anterior y gasta muchísimo).
 
 ## Dónde está el detalle (leer SOLO el que toque la tarea)
 Este archivo se lee en cada mensaje: mantenerlo CORTO. El detalle técnico vive en `docs/`:
