@@ -32,14 +32,14 @@ function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  return{b:b,k:k,lv:lv,n:n,name:b?FN_B[k]:FN_N[k]}}
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (game.js `clanK`)
 /* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de game.js `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
-var GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
+var GRPK={28:.95,29:.8},HUNT1=.5,GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
 var TRAIT={5:"caza",2:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia"},CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,AFK_BAT=1.15,AFK_JAB=1.1,AFK_OSO=1.15,AFK_VEN=1.1;
 function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b)return[10,10,10]}return[]}
 function velN(k){return Math.max(VMIN,Math.min(VMAX,94*(FVEL_N[k]||1)))}
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;if(m<2)return{h:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=velN(foeOf(n).k);
  o=g.map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var p=function(k){return TRAIT[k]==="chupa"?2:TRAIT[k]==="coraza"?1:0};return p(y.k)-p(x.k)||x.i-y.i});
  o.forEach(function(e){cum+=hh;sum+=aa*velN(e.k)/vb*cum});
- h=m*hh;a=sum/h;
+ h=m*hh;a=sum/h;h*=GRPK[n]||1;a*=GRPK[n]||1;
  if(g.some(function(k){return TRAIT[k]==="chupa"}))h*=AFK_BAT;if(g.some(function(k){return TRAIT[k]==="coraza"}))h*=AFK_JAB;
  if(g.some(function(k){return TRAIT[k]==="furia"}))a*=AFK_OSO;if(g.some(function(k){return TRAIT[k]==="veneno"||TRAIT[k]==="tela"}))a*=AFK_VEN;
  return{h:h,a:a}}
@@ -55,7 +55,7 @@ function foeStats(n){var f=foeOf(n);
  f.tr=f.b?'':(TRAIT[f.k]||''); // rasgo del enemigo normal (game.js `trOf`)
  return f}
 function foeGroup(n){var f=foeStats(n),g=grpOf(n),m=g.length; // lista de enemigos del combate (1 si va solo), cada uno con sus números (game.js `foeList` + `eMaxOf`/`eAtkOf` con gh/ga)
- if(!m)return[f];return g.map(function(k){var e=Object.assign({},f,{k:k,name:FN_N[k]});e.max=f.max*GRPH[m-1];e.hit=f.hit*GRPA[m-1];e.def=FDEF_N[k]*(6+f.lv);e.vel=velN(k);e.poison=k===4||k===7;e.tr=TRAIT[k]||'';return e})}
+ if(!m)return[f];return g.map(function(k){var e=Object.assign({},f,{k:k,name:FN_N[k]});e.max=f.max*GRPH[m-1]*(GRPK[n]||1);e.hit=f.hit*GRPA[m-1]*(GRPK[n]||1);e.def=FDEF_N[k]*(6+f.lv);e.vel=velN(k);e.poison=k===4||k===7;e.tr=TRAIT[k]||'';return e})}
 function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*L))}
 // G = estado de progreso: own{id:{lv}}, eq bonus, pets
 var TR0={a:0,h:0,d:0,v:0,c:0,pc:0,seg:0}; // bonificación del árbol de habilidades (tree.js); G.trB[id]
@@ -123,7 +123,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    dmg(e,tot);if(e.hp<=0)continue;
    if(e.BRK>0)e.BRK--;var pva=PV>0&&A[25]&&alive(A[25]);if(pva)PV--; // Provocar (Lyra, si la lleva equipada): el enemigo va a por ella y recibe un 30 % menos (PRRED)
    if(E.length===1&&ef.b&&ef.k===4){var rr=e.hp/e.max,nd=e.slam<1&&rr<=.5?1:e.slam<2&&rr<=.25?(e.slam?2:1):0;if(nd){e.slam=nd;al().forEach(function(x){x.hp=Math.max(0,x.hp-ef.hit*(e.FP>0?.9:1)*(1-x.red)*(x.SH>0?P.SHM:1)*(pva&&x.id===25?P.PRRED:1)*P.SLAMK)});var vv=al();if(vv.length)vv[Math.floor(Math.random()*vv.length)].STN=P.STUN;busy=3;continue}} // Caída del cielo + aturdido
-   var L=al();var v=pva?A[25]:e.tr==='caza'?L.slice().sort(function(a,b){return a.hp/a.s.hp-b.hp/b.s.hp})[0]:L[Math.floor(Math.random()*L.length)]; // Cazador (lobo): muerde al de menos vida; Provocar manda
+   var L=al();var v=pva?A[25]:e.tr==='caza'&&(E.length>1||Math.random()<HUNT1)?L.slice().sort(function(a,b){return a.hp/a.s.hp-b.hp/b.s.hp})[0]:L[Math.floor(Math.random()*L.length)]; // Cazador (lobo): muerde al de menos vida; Provocar manda
    var d=ef.hit*(e.FP>0?.9:1)*(e.fury?FURA:1)*(1-v.red)*(v.SH>0?P.SHM:1)*(pva&&v.id===25?P.PRRED:1),dg=v.RFL>0;
    if(dg&&Math.random()<(opt.pd||0)){}else{var h0=v.hp;v.hp=Math.max(0,v.hp-d);var dd=h0-v.hp,vf=e.tr==='veneno';
     if(v.hp>0&&ef.poison&&(!v.PSN||(vf&&v.PSN<VENF))&&(vf||Math.random()<.4))v.PSN=vf?VENF:true; // Veneno fuerte (serpiente): siempre y pega ×1,5; el resto 40 %
@@ -192,4 +192,4 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  return{win:win,t:t,hp:hp,yb:yb,used:used,poisoned:team.filter(function(i){return A[i].PSN})}
 }
 module.exports={P:P,defaults:defaults,setP:function(o){Object.assign(P,o)},resetP:function(){var d=defaults();Object.keys(P).forEach(function(k){delete P[k]});Object.assign(P,d)},
- lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};
+ lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};

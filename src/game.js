@@ -138,19 +138,20 @@ function newE(f){return{f:f,tg:0,hp:0,FB:[],FP:0,ICE:0,BRK:0,ult:false,slam:0,fu
 /* VARIOS ENEMIGOS (fase B, 2026-12-05): `EL` = lista de enemigos (máx. 3); el [0] es el que ataca y se dibuja en #foe, el resto en #foe1/#foe2 (`slotEl`). `TI` = índice del enemigo OBJETIVO (`TE()`): los ataques básicos lo eligen solos (`autoT`: el de menos vida) y las habilidades de un objetivo lo piden (`CQ[id].et`). Con un solo enemigo todo funciona igual que antes (`curFoe()` sigue saliendo de la etapa). `DEVG` = enemigos extra de PRUEBA (botón de Pruebas). */
 function grpOn(){return EL.length>1}
 /* GRUPOS POR ETAPA (2026-12-05; docs/combate.md «RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»). `GRPS` = tabla de etapas de la Selva con grupo: lista de k (tipo de enemigo) de cada uno; `grpOf(n)` (PURA: AFK y simulador la usarán) devuelve esa lista (el jabalí k6 siempre el PRIMERO, delante) o [] si la etapa va con UN enemigo. Clan 36-39: 3 reclutas. Números por enemigo según el tamaño del grupo (índice = nº de enemigos-1): `GRPH` vida, `GRPA` daño, `GRPR` premio TOTAL del grupo (oro y experiencia, cada uno da 1/n de eso), `GRPD` probabilidad del botín de materiales de cada uno. Antes (fase D, hasta el 2026-12-05): `grpX(f)` solo hacía 3 reclutas en el Clan con `gh`/`ga`=.4 y cada enemigo daba 1/n del premio y de la probabilidad de botín. */
-var GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
+/* GRPK (2026-12-05): multiplicador extra de vida y daño de cada enemigo de las etapas 28 y 29 (muros del estudio); HUNT1 = probabilidad de que el Cazador (lobo) SOLO vaya a por el aliado con menos vida (en grupo, 1). */
+var GRPK={28:.95,29:.8},HUNT1=.5,GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1.5],GRPD=[1,.6,.5],GRPS={8:[6,5],9:[6,5],12:[1,5],13:[1,5],14:[1,6],15:[1,1,5],17:[7,1],18:[7,6],19:[7,5,1],22:[8,5],23:[8,7],24:[8,8],25:[8,6,1],27:[9,1],28:[9,8],29:[9,5,7]};
 function grpOf(n){var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b&&!f.v)return[10,10,10]}return[]}
 /* AFK Y SIN CONEXIÓN CON GRUPOS (2026-12-05, fase E; copia en tools/equilibrio/afkfn.js): `grpEq(n)` (PURA) = «enemigo equivalente» del grupo de la etapa n frente a `foeOf(n)`: `h` = multiplicador de vida (suma de la vida de todos) y `a` = multiplicador de daño. El daño que recibe el equipo mientras mata el grupo es la suma, para cada enemigo i (en el orden en que se mata: Murciélago, Jabalí, resto), de su daño × la vida acumulada hasta que cae (la fórmula «vida×daño×n(n+1)/2» para enemigos iguales); `a` = esa suma / vida total, con el daño de cada uno ajustado por su velocidad frente a la del enemigo base de la etapa. Rasgos como extras simples (constantes con nombre, solo en grupos): Murciélago presente → vida ×AFK_BAT (se cura); Jabalí con compañeros → vida ×AFK_JAB (Coraza: los demás reciben 30 % menos mientras vive, aprox.); Oso → daño ×AFK_OSO (Furia); Serpiente o Araña → daño ×AFK_VEN (veneno fuerte / telaraña). Los demás rasgos (Cazador) no cuentan en AFK. */
 var AFK_BAT=1.15,AFK_JAB=1.1,AFK_OSO=1.15,AFK_VEN=1.1;
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;if(m<2)return{h:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=foeVelOf(foeOf(n));
  o=g.map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var p=function(k){return TRAIT[k]==="chupa"?2:TRAIT[k]==="coraza"?1:0};return p(y.k)-p(x.k)||x.i-y.i});
  o.forEach(function(e){cum+=hh;sum+=aa*foeVelOf({k:e.k})/vb*cum});
- h=m*hh;a=sum/h;
+ h=m*hh;a=sum/h;h*=GRPK[n]||1;a*=GRPK[n]||1;
  if(g.some(function(k){return TRAIT[k]==="chupa"}))h*=AFK_BAT;if(g.some(function(k){return TRAIT[k]==="coraza"}))h*=AFK_JAB;
  if(g.some(function(k){return TRAIT[k]==="furia"}))a*=AFK_OSO;if(g.some(function(k){return TRAIT[k]==="veneno"||TRAIT[k]==="tela"}))a*=AFK_VEN;
  return{h:h,a:a}}
 function grpR(n){var m=grpOf(n).length;return m?GRPR[m-1]:1} /* premio de oro/experiencia por victoria de la etapa n (×GRPR si hay grupo); AFK */
-function foeList(){if(INC)return[INC.f];var f=foeOf(S.stage),g=grpOf(S.stage),n=g.length,L=g.length?g.map(function(k){return Object.assign({},f,{k:k,name:FN_N[k],gh:GRPH[n-1],ga:GRPA[n-1]})}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
+function foeList(){if(INC)return[INC.f];var f=foeOf(S.stage),g=grpOf(S.stage),n=g.length,L=g.length?g.map(function(k){return Object.assign({},f,{k:k,name:FN_N[k],gh:GRPH[n-1]*(GRPK[S.stage]||1),ga:GRPA[n-1]*(GRPK[S.stage]||1)})}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}
 function SH(){var n=EL.length;return(GRPR[n-1]||GRPR[2])/n} /* parte del premio de la etapa que da cada enemigo de un grupo (oro, experiencia y objetos): pareja 1,25/2, trío 1,5/3 (antes 1/n). Materiales: `SD()` */
 function SD(){return GRPD[EL.length-1]||GRPD[2]}
@@ -159,7 +160,7 @@ function foeLoot(){var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;petKill(1,TE()
 function liveE(){return EL.filter(function(e){return e.hp>0})}
 /* RASGOS DE LOS ENEMIGOS NORMALES (2026-12-05; docs/combate.md «RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»): `TRAIT[k]` = rasgo del enemigo normal de tipo k (no jefes, no Valerius, no incursiones); `TRI[rasgo]` = [emoji PROVISIONAL (apuntado en docs/arte.md), nombre, qué hace, cómo pararlo]. */
 var TRAIT={5:"caza",2:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia"},CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
-var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde siempre al aliado con menos vida (en proporción).","Provocar de Lyra manda sobre él. Cura al que esté más flojo o derrótalo antes."],
+var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde al aliado con menos vida (en proporción); si va solo, solo la mitad de las veces.","Provocar de Lyra manda sobre él. Cura al que esté más flojo o derrótalo antes."],
  coraza:[ic("t_armor")||"🪨","Coraza de la manada","Mientras viva, los DEMÁS enemigos reciben un 30 % menos de daño.","Derrótalo el primero (o márcalo como presa): sus compañeros pierden la protección."],
  chupa:[ic("t_leech")||"🧛","Chupasangre","Al morder cura al enemigo con menos vida un 50 % del daño que hace.","Derrótalo el primero: sin él no hay curas."],
  veneno:[ic("t_venom")||"☣️","Veneno fuerte","Siempre envenena al morder y su veneno pega un 50 % más.","Antídoto o Panacea lo curan."],
@@ -1826,7 +1827,7 @@ function enemyTurn(ei){
  if(!al.length){wipe();return}
  busy=true;ACTOR="e";var g=gen,foe=slotEl(ei);spdUpd();
  function done(){if(g===gen){busy=false;PVA=false;spdUpd()}}
- var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid)); /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
+ var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'&&(EL.length>1||Math.random()<HUNT1)?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid)); /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
  if(hdn()){var b1=AH[vid]||0;dealAlly(vid,d,true);maybePoison(vid);trHit(vid,b1-(AH[vid]||0));rflDown();done();return}
  if(foe.dataset.v&&!TE().ult&&TE().hp/eMax()<=.3){eUltGo(done);return}
  var bw=foe.firstChild&&foe.firstChild.dataset&&foe.firstChild.dataset.sp==="bestia"&&!foe.dataset.v;

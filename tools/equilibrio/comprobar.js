@@ -28,9 +28,9 @@ for(var e=1;e<=60;e++){var gf=G('foeOf('+e+')'),sf=C.foeStats(e);
  near('etapa '+e+' defensa',G('foeDefAt(foeOf('+e+'),foeOf('+e+').lv)'),sf.def);near('etapa '+e+' velocidad',G('foeVelOf(foeOf('+e+'))'),sf.vel);
  eq('etapa '+e+' jefe',!!gf.b,sf.b);eq('etapa '+e+' veneno',G('(function(){S.stage='+e+';return poisoners()})()'),sf.poison)}
 /* 2b. GRUPOS Y RASGOS (2026-12-05, fase E): tablas, grpOf, enemigo equivalente del AFK (grpEq) y premio por grupo (grpR) de las etapas 1-60 */
-['GRPH','GRPA','GRPR','GRPD','GRPS','TRAIT','CORAZA','CHUPA','VENF','WEBN','FURH','FURA','FURV','AFK_BAT','AFK_JAB','AFK_OSO','AFK_VEN'].forEach(function(k){eq('grupos/rasgos: '+k,G(k),C.GR[k])});
+['GRPK','HUNT1','GRPH','GRPA','GRPR','GRPD','GRPS','TRAIT','CORAZA','CHUPA','VENF','WEBN','FURH','FURA','FURV','AFK_BAT','AFK_JAB','AFK_OSO','AFK_VEN'].forEach(function(k){eq('grupos/rasgos: '+k,G(k),C.GR[k])});
 for(var e2=1;e2<=60;e2++){eq('grpOf('+e2+')',G('grpOf('+e2+')'),C.grpOf(e2));var ge2=G('grpEq('+e2+')'),se2=C.grpEq(e2);near('grpEq('+e2+').h',ge2.h,se2.h);near('grpEq('+e2+').a',ge2.a,se2.a);near('grpR('+e2+')',G('grpR('+e2+')'),C.grpR(e2));
- var gf2=G('grpOf('+e2+').map(function(k){var q=Object.assign({},foeOf('+e2+'),{k:k,gh:GRPH[grpOf('+e2+').length-1],ga:GRPA[grpOf('+e2+').length-1]});return[k,eMaxOf(q),eAtkOf(q)*3,foeDefAt(q,q.lv),foeVelOf(q)]})'),sf2=C.foeGroup(e2);
+ var gf2=G('grpOf('+e2+').map(function(k){var q=Object.assign({},foeOf('+e2+'),{k:k,gh:GRPH[grpOf('+e2+').length-1]*(GRPK['+e2+']||1),ga:GRPA[grpOf('+e2+').length-1]*(GRPK['+e2+']||1)});return[k,eMaxOf(q),eAtkOf(q)*3,foeDefAt(q,q.lv),foeVelOf(q)]})'),sf2=C.foeGroup(e2);
  if(gf2.length)gf2.forEach(function(q,i){var s2=sf2[i];near('etapa '+e2+' grupo #'+i+' tipo',q[0],s2.k);near('etapa '+e2+' grupo #'+i+' vida',q[1],s2.max);near('etapa '+e2+' grupo #'+i+' golpe',q[2],s2.hit);near('etapa '+e2+' grupo #'+i+' defensa',q[3],s2.def);near('etapa '+e2+' grupo #'+i+' velocidad',q[4],s2.vel);
   eq('etapa '+e2+' grupo #'+i+' rasgo y veneno',G('(function(){var f=Object.assign({},foeOf('+e2+'),{k:'+q[0]+'});S.stage='+e2+';return[trOf(f),(!f.b&&(f.k===4||f.k===7))||(f.b&&(f.k===2||f.k===4))]})()'),[s2.tr,s2.poison])});
  else eq('etapa '+e2+' sin grupo (simulador)',sf2.length,1)}
