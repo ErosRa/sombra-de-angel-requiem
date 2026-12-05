@@ -790,13 +790,13 @@ function arena(){
  var n=ids.length,SC=[[1],[1,.88],[1,.9,.8]][Math.max(0,Math.min(2,n-1))],BT=[[14],[12,Math.round(gz*.65)],[12,Math.round(12+(gz-12)/2),gz]][Math.max(0,Math.min(2,n-1))],
   VW={26:89,24:88,25:75},PD={24:25},sl=ids.map(function(_,i){return i});
  if(n===3&&ids[0]===26)sl=[1,0,2]; /* el protagonista, en medio de los otros dos */
- var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:89,24:125,25:75},VL={24:-9};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
+ var GAP=4,R=Wa-24-120-14,need=0,k,f,cur,P=[],oR=ALLYR,VR={26:88,24:112,25:75},VL={26:1,24:25,25:4};ALLYR=0; /* VR/VL: borde derecho/izquierdo VISIBLE de la imagen en reposo (px a escala 1 desde el left del aliado; medidos en el navegador 2026-12-05); antes ALLYR se calculaba con VW y quedaba ~50 px corto con Valerius */
  if(grp){ /* CON GRUPO de enemigos (2026-12-05): aliados casi pegados (solape <=8 % de su ancho visible) para dejar sitio a los enemigos; antes: hueco fijo GAP y sin esta regla, cambiado porque los enemigos se metían en los aliados */
   var ww=[],tt=0,ps=8;for(k=0;k<n;k++){id=ids[sl.indexOf(k)];ww[k]=((VR[id]||VW[id]||88)-(VL[id]||0))*SC[k]}
-  for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.92:1);
+  for(k=n-1;k>=0;k--)tt+=ww[k]*(k<n-1?.9:1);
   f=Math.max(.6,Math.min(1,(R-8)/tt));
   for(k=n-1;k>=0;k--){var j=sl.indexOf(k),id=ids[j],sf=SC[k]*f,w=(VW[id]||88)*sf;
-   P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.92}
+   P[j]=[Math.round(ps-(VL[id]||0)*sf),BT[k],+sf.toFixed(3),Math.round(w*1.25),[1,.93,.86][k]];ALLYR=Math.max(ALLYR,P[j][0]+(VR[id]||VW[id]||88)*sf);ps+=ww[k]*f*.9}
  }else{
  for(k=0;k<n;k++)need+=(VW[ids[sl.indexOf(k)]]||88)*SC[k]+(k?GAP:0);
  f=Math.max(.6,Math.min(1,(R-8)/need));R=Math.min(R,need*f+14);cur=R;
