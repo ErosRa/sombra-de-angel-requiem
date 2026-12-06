@@ -89,6 +89,7 @@ function clStart(){
   if(!c){clUp("ins",true);return}
   if(clSync&&clSync.u===CU.id&&clSync.at===c.updated_at&&((clSync.h!=null&&clSync.h===clH)||(clSync.lt!=null&&clT-clSync.lt<60000))){clMsg("✓ Sincronizado con la nube.");return} /* 2026-12-04: «sincronizado» SOLO si este dispositivo tampoco cambió desde la última subida; antes bastaba que la nube no hubiera cambiado, y una partida NUEVA hecha sin sesión se subía encima de la de la nube */
   if(clSync&&clSync.u===CU.id&&clOk(c.data)&&((clSync.h!=null&&clSync.h===clH)||(clSync.lt!=null&&clT-clSync.lt<60000))){clTake(c);return} /* este dispositivo no ha cambiado desde la última sincronización y la nube es más nueva: se baja sola */
+  if(clSync&&clSync.u===CU.id&&clSync.at===c.updated_at&&(S.stage|0)>=(c.stage|0)&&(S.hero||S.kills)){clUp("upd",true);return} /* la nube no cambió desde mi última subida y este dispositivo avanzó: se sube sola, sin preguntar */
   if(!S.hero&&S.stage<=1&&!S.kills&&clOk(c.data)){clTake(c);return}
   clAsk(c)},function(){clStarted="";clMsg("Sin conexión con la nube.")});
 }
