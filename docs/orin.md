@@ -18,3 +18,6 @@ Error: cuando Orin se asoma de paso en etapas con un enemigo GRANDE (araña, oso
 
 ## ERROR: ORIN NO DABA LA MISIÓN (arreglado 2026-12-04)
 - Síntoma: en la etapa 5 (y en las demás de `APP`) Orin salía, pero no ofrecía el encargo. Causa: en `wandShow` la variable interior `ex` (posición X en pantalla) pisaba al parámetro `ex` («visita de paso»), así que `wandTalk` siempre recibía un número (verdadero) y TODA aparición se trataba como visita de paso; en esas solo da misión si `S.best>=at` (`S.best` = etapa más alta SUPERADA), y en la etapa 5 aún no la has superado. Arreglo: la variable interior se llama `wx`. Antes: `ex`; cambiado porque ocultaba el parámetro. Subido `?v=` a 439.
+
+## Cuenta de las misiones de matar
+Cada enemigo muerto cuenta 1 (también los de un grupo: `foeLoot` en `enemigos.js` llama a `qCount(1)`, y `win()` cuenta el último; los Limitos de la División, con `rw`<1, no cuentan). Objetivos de la cadena de la Selva: 5, 10, 15, 25, 35, 50.
