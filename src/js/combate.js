@@ -241,6 +241,7 @@ function maybePoison(id){var vf=trOf(curFoe())==="veneno"||isSerpF(curFoe()); /*
 function allyTurn(id){
  TGA[id]=0;busy=true;ACTOR=id;var g=gen,sk=skl(id);if(WEB[id]>0)WEB[id]--; /* Telaraña: cada turno suyo baja 1 */
  function done(){if(g===gen){busy=false;if(BF[id]>0)BF[id]--;if(FOT[id]>0)FOT[id]--}}
+ if(dthTick(id)){ST(function(){if(g===gen)busy=false;render()},500);return} /* Muerte (Erik): cuenta atrás de sus turnos */
  if(PSN[id]){var pd=Math.max(1,Math.floor(mhp(id)*.07*(PSN[id]>1?PSN[id]:1))),pe=elOf(id);AH[id]=Math.max(1,AH[id]-pd);if(pe&&!hdn()){var pp=C(pe);mk("dmg r","☠ -"+fmt(pd),{x:pp.x,y:pp.y-40},"#c070ff",800);A(pe,[{filter:"none"},{filter:"hue-rotate(80deg) brightness(1.3)"},{filter:"none"}],500)}}
  if(STN[id]>0){STN[id]--;var se=elOf(id); /* ATURDIDO: pierde su turno (se gasta 1 de sus turnos de aturdimiento); sus barras siguen cargando y se conservan */
   if(se&&!hdn()){var sp=C(se);mk("fxp","💫 Aturdido",{x:sp.x,y:sp.y-70},"#ffe27a",900);A(se,[{translate:"0 0"},{translate:"-4px 0"},{translate:"4px 0"},{translate:"-3px 0"},{translate:"0 0"}],420)}
@@ -326,12 +327,12 @@ function useSkill(id,done,pk){
 }
 function pickTarget(k){
  var ids=team();
- if(k==="phoenix"){ids=ids.filter(function(i){return !alive(i)});return ids.length?ids[0]:null}
+ if(k==="phoenix"){ids=ids.filter(function(i){return !alive(i)&&!DTX[i]});return ids.length?ids[0]:null}
  ids=ids.filter(alive);if(!ids.length)return null;
  if(k==="antidote"||k==="panacea"){var p=ids.filter(function(i){return PSN[i]||(k==="panacea"&&(STN[i]>0||WEB[i]>0))});if(p.length)return p[0]}
  ids.sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)});return ids[0];
 }
-function validT(k,t){return k==="phoenix"?(S.own[t]&&!alive(t)):(S.own[t]&&alive(t))}
+function validT(k,t){return k==="phoenix"?(S.own[t]&&!alive(t)&&!DTX[t]):(S.own[t]&&alive(t))}
 function applyItem(k,t){
  var m=mhp(t),b=AH[t]||0;
  if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul());

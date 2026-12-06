@@ -124,9 +124,9 @@ function trInit24(){ /* Valerius (2026-12-01): al tener red propia, sus habilida
 var REVU=false; /* REVIVIR (Lyra, 2026-12-04): REVU = ya se usó en este combate (una vez por combate; se guarda con la pelea y se limpia en `spawn`) */
 var PRT=2,PRRED=.7,PROV=0,PVA=false,PRSK={n:LSK.prov.n,d:LSK.prov.d};
 function provOk(id){return id===25&&!!S.own[25]&&lSk().indexOf("prov")>-1}
-function revCan(id){return id===25&&alive(25)&&!REVU&&team().some(function(i){return !alive(i)})}
+function revCan(id){return id===25&&alive(25)&&!REVU&&team().some(function(i){return !alive(i)&&!DTX[i]})}
 function revive(id,done){
- var dead=team().filter(function(i){return !alive(i)}),g=gen,el=elOf(id);REVU=true;
+ var dead=team().filter(function(i){return !alive(i)&&!DTX[i]}),g=gen,el=elOf(id);REVU=true;
  function apply(){dead.forEach(function(i){AH[i]=mhp(i);TGA[i]=0;delete CQ[i]});render()}
  log(CH[id][0]+" usa Revivir: "+dead.map(function(i){return CH[i][0].split(" ")[0]}).join(" y ")+" vuelve"+(dead.length>1?"n":"")+" a la vida con la vida completa.");
  if(hdn()||!el){apply();done();return}

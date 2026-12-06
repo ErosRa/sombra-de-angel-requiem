@@ -34,7 +34,7 @@ function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (src/js/ `clanK`)
 /* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de src/js/ `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
 var GRPK=K('GRPK'),HUNT1=K('HUNT1'),GRPH=K('GRPH'),GRPA=K('GRPA'),GRPR=K('GRPR'),GRPD=K('GRPD'),GRPS=K('GRPS');
-var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN'),AFK_DIV=K('AFK_DIV'),AFK_CMP=K('AFK_CMP'),DIVH=K('DIVH'),DIVSZ=K('DIVSZ'),CMPA=K('CMPA'),CAMA=K('CAMA'),CAMN=K('CAMN'),CADP=K('CADP'),CADT=K('CADT'),CARP=K('CARP'),CART=K('CART'),CARM=K('CARM'),MUDH=K('MUDH'),MUDR=K('MUDR'),CONM=K('CONM'),CONT=K('CONT'),ERKR=K('ERKR'),ERKH=K('ERKH'),ERKV=K('ERKV'),ERKL=K('ERKL'),ERKM=K('ERKM'),ERKT=K('ERKT'); // ERK*: jefe Erik (erik.js); // CAD*: rasgo Cadena; CAR*: jefe Carnicero (carnicero.js)
+var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN'),AFK_DIV=K('AFK_DIV'),AFK_CMP=K('AFK_CMP'),DIVH=K('DIVH'),DIVSZ=K('DIVSZ'),CMPA=K('CMPA'),CAMA=K('CAMA'),CAMN=K('CAMN'),CADP=K('CADP'),CADT=K('CADT'),CARP=K('CARP'),CART=K('CART'),CARM=K('CARM'),MUDH=K('MUDH'),MUDR=K('MUDR'),CONM=K('CONM'),CONT=K('CONT'),ERKR=K('ERKR'),ERKH=K('ERKH'),ERKV=K('ERKV'),ERKL=K('ERKL'),ERKM=K('ERKM'),ERKT=K('ERKT'),ERKD=K('ERKD'); // ERK*: jefe Erik (erik.js); // CAD*: rasgo Cadena; CAR*: jefe Carnicero (carnicero.js)
 function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30&&CLN[n]&&CLN[n].length>1&&!foeOf(n).b)return CLN[n].slice();return[]}
 function velN(k){return Math.max(VMIN,Math.min(VMAX,94*(FVEL_N[k]||1)))}
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o,f0=foeOf(n);if(m<2)return{h:!f0.b&&!f0.v&&TRAIT[f0.k]==='div'?AFK_DIV:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=velN(foeOf(n).k);
@@ -83,7 +83,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  function hurtFrac(){var m=1,w=null;al().forEach(function(a){var r=a.hp/a.s.hp;if(r<m){m=r;w=a}});return{m:m,w:w}}
  function done(){return !liveE().length||!al().length}
  function cz(e){return e.tr!=='coraza'&&E.some(function(o){return o!==e&&o.hp>0&&o.tr==='coraza'})?CORAZA:1} // Coraza de la manada
- function dmg(e,x,dot){if(!dot&&e.cam>0){e.cam--;return}e.hp-=x*cz(e)*(e.msk?ERKR:1);if(e.hp<=0)fall(e);else if(e.msk&&e.hp<=e.max*ERKH)e.msk=false; /* Máscara de Erik: -40 % de daño hasta el 50 % (sin contar críticos) */ if(e.hp<=0);else if(e.f.b&&e.f.k===1&&!e.mu&&e.hp<=e.max*MUDH){e.mu=1;e.hp=Math.min(e.max,e.hp+e.max*MUDR);e.ICE=0;e.FB=[];e.FP=0;e.BRK=0}} /* Muda de la Serpiente alfa (jefe 45) */ // golpe (el 1.º contra el camuflaje falla) o sangrado/veneno (dot)
+ function dmg(e,x,dot){if(!dot&&e.cam>0){e.cam--;return}e.hp-=x*cz(e)*(e.msk?ERKR:1);if(e.hp<=0)fall(e);else if(e.msk&&e.hp<=e.max*ERKH){e.msk=false;e.dk=1} /* Máscara de Erik: -40 % de daño hasta el 50 % (sin contar críticos) */ if(e.hp<=0);else if(e.f.b&&e.f.k===1&&!e.mu&&e.hp<=e.max*MUDH){e.mu=1;e.hp=Math.min(e.max,e.hp+e.max*MUDR);e.ICE=0;e.FB=[];e.FP=0;e.BRK=0}} /* Muda de la Serpiente alfa (jefe 45) */ // golpe (el 1.º contra el camuflaje falla) o sangrado/veneno (dot)
  function fall(e){if(e.dead)return;e.dead=1;if(e.tr==='compa')CMPN++;if(e.tr==='div'&&!e.lm){var o=E.filter(function(q){return q!==e&&q.hp>0}).length,n=Math.max(1,Math.min(2,3-o)),i,q; // División (src/js/ `splitFoe`)
   for(i=0;i<n;i++){q=Object.assign({},e.f,{max:e.f.max*DIVH});E.push({f:q,hp:q.max,max:q.max,tg:0,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:'',lm:1})}}}
  function tgt(){var best=null,pr=function(e){return e.tr==='chupa'?2:e.tr==='coraza'?1:0}; // objetivo automático (src/js/ `autoT`): murciélago > jabalí > el de menos vida (empate: el primero)
@@ -130,6 +130,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    if(E.length===1&&ef.b&&ef.k===4){var rr=e.hp/e.max,nd=e.slam<1&&rr<=.5?1:e.slam<2&&rr<=.25?(e.slam?2:1):0;if(nd){e.slam=nd;al().forEach(function(x){x.hp=Math.max(0,x.hp-ef.hit*(e.FP>0?.9:1)*(1-x.red)*(x.SH>0?P.SHM:1)*(pva&&x.id===25?P.PRRED:1)*P.SLAMK)});var vv=al();if(vv.length)vv[Math.floor(Math.random()*vv.length)].STN=P.STUN;busy=3;continue}} // Caída del cielo + aturdido
    var L=al();var v=pva?A[25]:e.tr==='caza'&&(E.length>1||Math.random()<HUNT1)?L.slice().sort(function(a,b){return a.hp/a.s.hp-b.hp/b.s.hp})[0]:L[Math.floor(Math.random()*L.length)]; // Cazador (lobo): muerde al de menos vida; Provocar manda
    var d=ef.hit*(e.FP>0?.9:1)*(e.fury?FURA:1)*(e.tr==='compa'?1+CMPA*CMPN:1)*(e.sur?CAMA:1)*(1-v.red)*(v.SH>0?P.SHM:1)*(pva&&v.id===25?P.PRRED:1),dg=v.RFL>0;
+   if(e.dk){e.dk=0;al().forEach(function(x){x.DT=ERKD});busy=1.2;continue} // El poder de la oscuridad: cada aliado vivo muere en ERKD turnos suyos
    var erk=ef.b&&ef.k===2,tajo=erk&&++e.ek%ERKM===0; /* Erik: Tajo en X (×1,5 al de más vida, envenena) cada ERKM; si no, Lanza (ERKL al objetivo y al de al lado) */
    if(tajo&&!pva){v=L.slice().sort(function(a,b){return b.hp-a.hp})[0];d=ef.hit*ERKT*(1-v.red)*(v.SH>0?P.SHM:1)}else if(erk)d*=ERKL;
    var cs=ef.b&&ef.k===1&&++e.cn%CONM===0; // Constricción de la Serpiente alfa: cada CONM-ésimo ataque aturde si acierta
@@ -146,12 +147,12 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    e.sur=false;team.forEach(function(i){if(A[i].RFL>0)A[i].RFL--});
    busy=.56+(dg?.7:0);continue}
   if(!bi)continue;
-  var a=bi;a.TGA=0;ACT=a.id;if(a.WEB>0)a.WEB--; // Telaraña: cada turno suyo baja 1
+  var a=bi;a.TGA=0;ACT=a.id;if(a.DT>0&&--a.DT===0){a.hp=0;a.PSN=false;a.WEB=0;a.DX=1;if(a.id===25)PV=0;busy=.42;continue} if(a.WEB>0)a.WEB--; // Telaraña: cada turno suyo baja 1
   var T=tgt();
   var stunned=a.STN>0;
   if(a.PSN){a.hp=Math.max(1,a.hp-Math.max(1,Math.floor(a.s.hp*.07*(a.PSN>1?a.PSN:1))))}
   if(stunned){a.STN--;if(a.STN>0&&items.panacea>0&&a.YB>=P.itemBar){items.panacea--;used.panacea=(used.panacea||0)+1;a.YB-=P.itemBar;a.STN=0}busy=.42;continue}
-  var act='atk',pk=null,ib=a.YB>=P.itemBar,h=hurtFrac(),dead=team.map(function(i){return A[i]}).filter(function(x){return x.hp<=0}),wb=null;
+  var act='atk',pk=null,ib=a.YB>=P.itemBar,h=hurtFrac(),dead=team.map(function(i){return A[i]}).filter(function(x){return x.hp<=0&&!x.DX}),wb=null;
   al().forEach(function(x){if(!wb&&x.WEB>0)wb=x});
   // decisión del jugador (primero objetos y magias comunes, luego la barra entera: magia rara o habilidad automática)
   if(ib&&dead.length&&items.phoenix>0)act='phoenix';
@@ -205,4 +206,4 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  return{win:win,t:t,hp:hp,yb:yb,used:used,poisoned:team.filter(function(i){return A[i].PSN})}
 }
 module.exports={P:P,defaults:defaults,setP:function(o){Object.assign(P,o)},resetP:function(){var d=defaults();Object.keys(P).forEach(function(k){delete P[k]});Object.assign(P,d)},
- lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,CLN:CLN,CLJ:CLJ,FN_N:FN_N,FN_B:FN_B,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN,AFK_DIV:AFK_DIV,AFK_CMP:AFK_CMP,DIVH:DIVH,DIVSZ:DIVSZ,CMPA:CMPA,CAMA:CAMA,CAMN:CAMN,CADP:CADP,CADT:CADT,CARP:CARP,CART:CART,CARM:CARM,MUDH:MUDH,MUDR:MUDR,CONM:CONM,CONT:CONT,ERKR:ERKR,ERKH:ERKH,ERKV:ERKV,ERKL:ERKL,ERKM:ERKM,ERKT:ERKT},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};
+ lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,CLN:CLN,CLJ:CLJ,FN_N:FN_N,FN_B:FN_B,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN,AFK_DIV:AFK_DIV,AFK_CMP:AFK_CMP,DIVH:DIVH,DIVSZ:DIVSZ,CMPA:CMPA,CAMA:CAMA,CAMN:CAMN,CADP:CADP,CADT:CADT,CARP:CARP,CART:CART,CARM:CARM,MUDH:MUDH,MUDR:MUDR,CONM:CONM,CONT:CONT,ERKR:ERKR,ERKH:ERKH,ERKV:ERKV,ERKL:ERKL,ERKM:ERKM,ERKT:ERKT,ERKD:ERKD},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};

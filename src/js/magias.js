@@ -191,6 +191,7 @@ function enemyTurn(ei){
  busy=true;ACTOR="e";var g=gen,foe=slotEl(ei);spdUpd();
  function done(){if(g===gen){busy=false;PVA=false;spdUpd()}}
  if(carTurn(ei,done))return; /* Disfraz del Carnicero: aún no ataca */
+ if(erkDark(ei,done))return; /* Erik: El poder de la oscuridad (1 vez, tras romperse la máscara) */
  serpCons(); /* Constricción de la Serpiente alfa: cada 4.º ataque deja Aturdido al aliado */
  var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'&&(EL.length>1||Math.random()<HUNT1)?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid));if(TE().sur){TE().sur=false;if(!hdn()){var sq=C(slotEl(ei));mk("fxp","🗡️ ¡Por sorpresa!",{x:sq.x,y:Math.max(55,sq.y-85)},"#ffd0a0",1000)}} /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
  var ek=erkPlan(vic,al);if(ek.vic){vic=ek.vic;vid=+vic.dataset.id;d=eAtk()*3*(1-allyRed(vid))}d*=ek.m; /* Erik: Lanza / Tajo en X */
