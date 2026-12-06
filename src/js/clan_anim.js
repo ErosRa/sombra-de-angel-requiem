@@ -5,12 +5,8 @@ function emoT(){var k=emoKind();if(k==="kus")return[760,430,0,[0,150,330,520]];i
 function emoBar(x,y,ang,w,h,bg,ms,d){ST(function(){var r="rotate("+ang+"deg)",e=fxEl("silk",x-w/2,y,"width:"+w+"px;height:"+h+"px;transform-origin:50% 50%;background:"+bg);
  fxGo(e,[{transform:r+" scaleX(0)",opacity:1},{transform:r+" scaleX(1)",opacity:1,offset:.35},{transform:r+" scaleX(1)",opacity:0}],ms)},d||0)}
 function emoAtk(foe,vic,g,dur){var k=emoKind(),e=TE(),H,p0,p1,gdx,hit;if(!k)return false;hit=emoT()[1];H=hit/dur;p0=C(foe);p1=C(vic);gdx=Math.max(50,Math.min(300,p0.x-p1.x-40));
- if(k==="kus"){ /* se queda en su sitio: gira la cadena (anillos), corta con la guadaña (arco) y la cadena envuelve al aliado */
+ if(k==="kus"){ /* se queda en su sitio: todo lo hacen los dibujos (gira, lanza, guadaña); el juego solo pone el arco del corte al impactar */
   A(foe,[{transform:"none"},{transform:"translate(6px,0)",offset:.25},{transform:"translate(-12px,0)",offset:H},{transform:"translate(-8px,0)",offset:H+.12},{transform:"none"}],dur);
-  ST(function(){if(g!==gen)return;var a=C(foe),b=C(vic),dx=b.x-a.x,dy=b.y-a.y,r="rotate("+Math.atan2(dy,dx)*180/Math.PI+"deg)",
-   ch=fxEl("silk",a.x,a.y-10,"width:"+Math.hypot(dx,dy)+"px;height:6px;background:repeating-linear-gradient(90deg,#d5dbe6 0 7px,#566274 7px 11px)");
-   fxGo(ch,[{transform:r+" scaleX(0)",opacity:1},{transform:r+" scaleX(1)",opacity:1,offset:.3},{transform:r+" scaleX(1)",opacity:1,offset:.75},{transform:r+" scaleX(1)",opacity:0}],520);
-   mk("ring","",{x:b.x,y:b.y},"#8d99ab",560);mk("burst","⛓️",{x:b.x,y:b.y-10},"#cfd8e6",700)},hit);
   ST(function(){if(g!==gen)return;var q=C(vic);mk("slash","",{x:q.x,y:q.y-6},"#cfd8e6",400);buzz([20,15,20])},hit+90);
   return true}
  var x2=e.x2;e.x2=0;

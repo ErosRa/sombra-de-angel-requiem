@@ -24,7 +24,7 @@ Léelo al tocar el limo o el recluta Musaäshi. Lista de etapas y enemigos del C
   IDEA DEL USUARIO: que salgan 3 reclutas a la vez (combate con varios enemigos, `docs/combate/grupos.md`, «DECISIONES Y FASES»).
 - GUERRERO DE LA KUSARIGAMA (hecho; Clan, k=4, clave `kusarigama`, `kusarigama_i0..3` / `_a0..3`, lienzo 140×112): ninja gris oscuro con venda roja, cadena y guadaña. Dos hojas de Gemini que miraban a la DERECHA (reposo girado con Pillow, ataque con `--flip-ataque 1`):
   `python3 tools/hoja_enemigo.py kusarigama reposo_girado.png ataque.jpg --flip-ataque 1 --alto 90 --unir 1 --colores 48 --huecos 1` (`--huecos 1` borra el blanco encerrado por la cadena).
-  Ataque (opción C «guadaña y cadena», `clan_anim.js`): gira la cadena (a0-a1), lanza la bola (a2) y corta con la guadaña (a3); no se mueve (solo 12 px). Mascota `kusarigama`.
+  Ataque (`clan_anim.js`): gira la cadena (a0-a1), lanza la bola (a2) y corta con la guadaña (a3); no se mueve (solo 12 px); solo el arco del corte es efecto del juego. Mascota `kusarigama`.
 - EL CARNICERO DE LUNÍN (hecho; jefe 40, k=0 de `FN_B`, clave `carnicero`, `carnicero_i0..3` / `_a0..3`, lienzo 70×103) y su disfraz `aldeano` (`aldeano_i0..3`, 53×100, no ataca): tres hojas de Gemini que miraban a la DERECHA (`--alto 100 --unir 1 --colores 48 --huecos 1`; el aldeano se procesó con su propia hoja como «ataque» y se borraron sus `_a`).
   La hoja de ataque del asesino traía una estela blanca que partía el dibujo 3: se BORRÓ el 3.er dibujo y el 4.º se repite (`carnicero_a3` = copia de `a2`). Si se quiere el tajo dibujado, repetir esa hoja SIN estela.
   `enKey(0,true)`=`carnicero`; mientras `e.mask` se pinta `EN.aldeano` (`setFoe`). Tiempos de las poses y del ataque en `emoT()` (`clan_anim.js`), no en `EN`.
