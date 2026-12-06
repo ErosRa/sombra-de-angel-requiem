@@ -2,9 +2,9 @@
 
 Léelo al tocar el poder, el poder recomendado, el árbol o las mascotas como poder.
 
-- PODER DE EQUIPO (idea del usuario): pieza = nivel × `PWR`[rareza] (1 / 1,5 / 2,2 / 3,2 / 4,5);
+- PODER DE EQUIPO (idea del usuario): pieza = `PWP`[rareza] (30/50/75/111/162) × `lvF(nivel)` (lo que dan sus estadísticas; antes nivel × rareza lineal);
   personaje = suma de sus piezas; EQUIPO = media de los personajes del equipo (decisión del usuario).
-  Recomendado por etapa `recPow` (tabla `PWREC` en `src/js/`: el simulador la lee de allí; tras la 50 sigue +4 %/etapa).
+  Recomendado por etapa `recPow` (tabla `PWREC` en `src/js/`: el simulador la lee de allí; tras la 50 sigue ×1,04 por etapa). De la 31 a la 50 = poder del equipo objetivo de cada etapa (`docs/equilibrio/escalera_equipo.md`; con él se gana ~75 %, no es el mínimo); hasta la 30 son los valores antiguos medidos con `recal.js`.
   Se ve en Batalla, en la línea de la etapa («💪 Poder X / Y»; colores en `powCol`, abajo);
   al tocarlo sale `powShow` con el poder de cada personaje y cómo subirlo (botón «Ir allí» a la Mochila).
   Copiado en el simulador (`prog.js`) y en el comprobador.

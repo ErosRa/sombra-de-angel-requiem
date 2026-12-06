@@ -13,6 +13,8 @@ Notas del tema: `simulador.md`, `dificultad.md`, `economia.md`, `resultados.md`,
 - Piedras de mejora (equipo de los 3): verde ~5 días, azul ~7, morado ~11, legendario ~15-19.
 - Pasar la etapa 50: ~25 días de un jugador normal es la medida actual; sin confirmar con el usuario (ver `pendiente_equilibrio.md`).
 
+- ESCALERA DEL CLAN (orden del usuario 2026-12-06): progresiva, sin saltos; la 40 pide morado, la 49 NO se pasa con morado y el jefe 50 pide los 3 con equipo dorado de nivel 1 (Nv 48+). Tabla y cuentas en `escalera_equipo.md`.
+
 ## Decisiones del usuario (no deshacer)
 - El automático NO lanza habilidades en etapas nuevas.
 - NO hay ayuda para atascos (ni «ánimo» tras caer ni tope de nivel más alto: probado +2/+3 sobre la etapa y todo se vuelve demasiado fácil). De un muro se sale con equipo, pociones y jugando mejor.

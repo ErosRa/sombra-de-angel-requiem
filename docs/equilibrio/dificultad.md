@@ -16,9 +16,9 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 
 ## Etapas 11-50
 - `MIDA`=1,5 / `MIDH`=1,3 (normales 11-30, ataque/vida); `LATEA`=1,5 / `LATEH`=1,25 (31+); `LATER`=3: el extra del Clan entra poco a poco entre la 31 y la 33.
-- FUERZA DEL CLAN `clanK` (vida y daño ×`CLK`): 31 1,05 · 35 1,25 · 39 1,46 · 40 1,6 · 45 2,25 · 49 2,94 · 50+ 3,1. Jefes ×`CLKB`: 35 1,2 · 40 1,15 · 50 1,3. Los jefes se suavizaron porque el jugador intenta el jefe con el 80 % del poder recomendado.
+- FUERZA DEL CLAN `clanK` (vida y daño): UN VALOR POR ETAPA (`CLK` en `base_combate.js`, 31 1,06 · 35J 1,93 · 40J 2,69 · 45J 1,93 · 49 3,84 · 50J 3,52), medido para que el equipo objetivo de cada etapa gane (`escalera_equipo.md`). `CLKB` vacío: el jefe ya lleva su valor.
 - Curva de niveles `XLC`=11,6 (`kLv`; ver `docs/progresion/niveles.md`).
-- Poder recomendado `recPow`/`PWREC` (ver `docs/equipo/poder.md`). Calibrado con `calib.js`: multiplicador con el que el equipo recomendado gana ~80 % (normales) o ~60 % (jefes): 31 1,05 · 35J 1,74 · 39 1,46 · 40J 2,09 · 45 2,25 · 49 2,94 · 50J 4,58; con una rareza menos se ganaba 0-15 %.
+- Poder recomendado `recPow`/`PWREC` (ver `docs/equipo/poder.md` y `escalera_equipo.md`).
 
 ## Jefe 30 = equipo de Orin
 - Medido con `orin30.js` (13 piezas de Orin repartidas entre los 3, Nv 26, árbol gastado, mascotas, críticos 85 %, 250 pruebas), jefe 30 a la 1.ª: 13 piezas a Nv 20 de media ≈ 67 % · 5 misiones ≈ 43 % · 3 misiones ≈ 19 % · sin Orin ≈ 14 %.

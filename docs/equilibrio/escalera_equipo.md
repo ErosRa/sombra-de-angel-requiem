@@ -1,0 +1,39 @@
+# Escalera de equipo del Clan (31-50) y poder recomendado
+
+Notas del tema: `dificultad.md`, `objetivos.md`, `simulador.md`, `docs/equipo/poder.md`. Herramienta: `tools/equilibrio/escalera.js`; la tabla está en `tools/equilibrio/objetivo_equipo.js`.
+
+## Idea
+Para cada etapa hay un EQUIPO OBJETIVO: lo que llevan los 3 personajes (todos los huecos) para ganar ~75 % de los combates normales y ~60 % de los jefes. Con el equipo de 4 etapas antes se gana 0-25 %. El poder recomendado `PWREC` es el poder de ese equipo; la fuerza del Clan `CLK` se ha ajustado para que se cumpla.
+Personajes al tope de nivel de la etapa (`lvOfStage(n-1)`, máx. 40), árbol gastado, mascotas como un jugador normal (dos subidas de nivel), sin gemas, críticos 65 %, esquivas 50 %. Cada combate empieza con la vida que queda del anterior (+25 %), como en el juego.
+
+## Equipo objetivo (rareza · nivel de pieza · poder del equipo)
+| etapa | equipo en los 3 | poder |
+|---|---|---|
+| 31 | verde Nv17, 85 % de huecos | 620 |
+| 32 | verde Nv19 completo | 715 |
+| 33-34 | verde Nv20 + 25-60 % azul (Nv21) | 780-860 |
+| 35 (jefe) | azul Nv24 completo | 1025 |
+| 36-39 | azul Nv25-29 | 1070-1185 |
+| 40 (jefe) | morado Nv33 completo | 2000 |
+| 41-44 | morado Nv34-38 | 2155-2975 |
+| 45 (jefe) | morado Nv40 completo | 3510 |
+| 46-48 | morado Nv40 + 30/55/85 % legendario (Nv41) | 4035-5090 |
+| 49 | dorado Nv44 completo | 7000 |
+| 50 (jefe) | dorado Nv48 completo (Nv50: ~90 %) | 10045 |
+Etapa 30 (Bestia): equipo de Orin, ver `dificultad.md`.
+Comprobado: la etapa 49 con todo morado Nv40 se gana 0 %; el jefe 50 con dorado Nv44 6 %, Nv46 15 %, Nv48 68 %, Nv50 91 %.
+
+## Poder
+- Poder de pieza = `PWP[rareza]` × `lvF(nivel)` (`PWP`=[30,50,75,111,162]); sigue lo que dan sus estadísticas (la fórmula vieja nivel × rareza lineal valía de más lo morado y regalaba Nv bajos: el recomendado de la 50 era ~1.570 y el equipo dorado ya lo pasaba de sobra sin poder ganar).
+- Árbol (3 por punto), nivel (5 por nivel) y mascotas como antes. `recPow` tras la 50: ×1,04 por etapa.
+- Hasta la 30 el recomendado no se ha tocado (las piezas azules Nv25-30 suman ~14 % más que antes).
+
+## Coste de llegar (cuentas, jugador normal ~1.160 victorias/día)
+- Subir los 30 huecos: verde 690 piedras · azul 960 · morado 1.500 · dorado (41→50) 2.700; ~139 piedras/día.
+- Morado = ~20 Acero + 1 Sello (50 Acero) por pieza ≈ 2.100 Acero para los 3; dorado ≈ 60 Acero + 2-3 Sellos por pieza + Escamas de dragón (Carnicero, 25 %) ≈ 4.800 Acero; Acero 25 % de cada normal del Clan ≈ 290 al día.
+- Estimación: unos 35-45 días hasta el jefe 50 de un jugador normal (la medida vieja era ~25). Sin confirmar con el usuario.
+
+## Cómo repetir la medida
+- `node escalera.js '{"lad":1,"n":150,"pc":0.65,"pd":0.5,"cfg":[[1,15]]}'`: gana con el equipo de la etapa, el de 4 antes y el de 4 después.
+- `{"cal":1,"n":250,...,"from":31,"to":50}`: busca el `CLK` de cada etapa que da 75 % / 60 % (hacer 2 pasadas: cada etapa depende de la anterior). Tras cambiar el equipo objetivo, repetir y copiar a `CLK` (`base_combate.js`).
+- `{"pow":1,...}`: poder del equipo objetivo → `PWREC` (`equipo.js`).
