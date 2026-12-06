@@ -3,14 +3,14 @@ var CR={lock:0,win:null,last:null},curAtk=26,drag=null,dragEnd=0;
 function xpNeed(l){return Math.round(kLv(l)*xpWin(l))}
 function addXp(id,x,quiet){
  var o=S.own[id];if(!o)return;var lv=o.lv||1,mx=lvMax(o);
- if(lv>=mx){o.xp=0;return}
+ if(lv>=mx){o.xp=Math.min(xpNeed(lv)-1,(o.xp||0)+x);return}
  o.xp=(o.xp||0)+x;
  while(lv<mx&&o.xp>=xpNeed(lv)){
   o.xp-=xpNeed(lv);var old=mhp(id);o.lv=++lv;var nw=mhp(id);if(alive(id))AH[id]=(AH[id]||0)+(nw-old);
   if(!quiet)log(CH[id][0]+" sube a nivel "+lv+".");dirty=true;if(id===26&&lv>=5)ST(skCheck,600);
   var el=!quiet&&!hdn()&&elOf(id);if(el){var p=C(el);mk("fxp","¡Nivel "+lv+"!",{x:p.x,y:p.y-80},"#b49aff",1400)}
  }
- if(lv>=mx)o.xp=0;
+ if(lv>=mx)o.xp=Math.min(o.xp,xpNeed(lv)-1);
 }
 function xpFor(id,Le,mult){var d=Le-(S.own[id].lv||1);return xpWin(Le)*mult*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d))}
 function giveXp(k,quiet){var f=curFoe(),m=(f.b||f.v)?3:1;team().forEach(function(id){var t=xpFor(id,f.lv,m)*(k||1);addXp(id,Math.round(t),quiet)});petXp(f,m,k||1)}

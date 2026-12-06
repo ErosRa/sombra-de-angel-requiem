@@ -9,7 +9,7 @@ Léelo al tocar niveles, vida de enemigos, experiencia o la curación entre comb
     (El Radiante ×2 se eliminó el .)
   - Nivel de enemigo: `foeOf(n).lv` = `lvOfStage(n)` (jefes `BLVZ`=[2,4]: +2 en la Selva y +4 en el Clan; Valerius +3): Selva etapa n → Nv n;
     Clan 31-50 → Nv 31-40 (1 nivel cada 2 etapas); después +1 por etapa hasta el tope de enemigos `FLVMAX=50` (etapa 60; jefes también topados a 50).
-    Tope de nivel del jugador: `lvMax()` = `min(LVMAX, lvOfStage(S.best))` (nivel de la última etapa superada; la exp sobrante en el tope se pierde).
+    Tope de nivel del jugador: `lvMax()` = `min(LVMAX, lvOfStage(S.best))` (nivel de la última etapa superada; en el tope la exp sigue llenando la barra pero se queda justo por debajo del siguiente nivel (al subir el tope, sube de nivel con la siguiente victoria; sin reinicio)).
     Pasado el 40 el jugador se compensa con equipo/stats, no con nivel (decisión del usuario).
   - Vida del enemigo `eMax()` = `eMaxOf(f)` = `HIT_REF(142, golpe del protagonista Nv1) * ehpHits(lv) * lvM(lv) * multiplicador`, con `ehpHits(L)=5+min(L,30)/4` y multiplicador: normal `NHP`=1,35;
     jefe `BHP`=2,2 × `BHPN[etapa]` (10: 0,75 · 20: 1,4 · 30: 0,65 · 40: 1,2 · 50: 1,3; el resto 1);
