@@ -5,11 +5,10 @@ Regla: al terminar una fase, BORRAR su bloque de aquí (y marcarla HECHO en `cla
 Cada fase en una sesión NUEVA de Sonnet; en cada enemigo, proponer antes 2-3 animaciones y esperar a que el usuario elija.
 
 ## Orden
-1. F6 La noche roja (56-60): Oscuro, Lobo de la noche roja y Nika.
-2. F7 Equilibrio hasta la 60 (Sonnet; si los números no cuadran al primer intento, Opus).
+1. F7 Equilibrio hasta la 60 (Sonnet; si los números no cuadran al primer intento, Opus).
 Además, cuando el usuario traiga las hojas de Gemini: repetir la hoja de ataque del Carnicero sin estela (hoy 3 poses) y las del Shinobi.
 
-## F6 La noche roja
+## APARTADO: F6 La noche roja (no hacer salvo que el usuario lo retome; ahora las etapas 56-59 usan enemigos existentes y el jefe 60 es Erik con escolta)
 ```
 Lee CLAUDE.md y docs/progresion/clan_31_60.md (capítulo 6, enemigo «Oscuro del Lobo», «Lobo de la noche roja», jefe 60 Nika,
 «Estado del código»). Haz la FASE F6 (etapas 56-60):

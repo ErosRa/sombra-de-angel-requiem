@@ -11,7 +11,7 @@ function doFight(G,n,spd){
  var tm=R.fightTeam(G),g=R.gOf(G,tm);
  var r=C.fight(g,n,optFor(G,n,spd));G.clock+=r.t;G.active+=r.t;
  var f=C.foeOf(n);
- var gl=C.grpOf(n),gm=gl.length||1,gsh=C.grpR(n)/gm,gsd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(k){return Object.assign({},f,{k:k})};
+ var gl=C.grpOf(n),gm=gl.length||1,gsh=C.grpR(n)/gm,gsd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(k){return k>=100?Object.assign({},f,{k:k-100}):Object.assign({},f,{b:false,k:k})};
  if(r.win){G.kills++;var gw=P.rew(n,f.b&&n>G.best);if(gm>1)gw=gm*Math.ceil(gw*gsh);G.gil+=gw;R.ac(G,"gilFight",gw);var nw=n>G.best;if(f.b&&nw){G.cry+=P.bossCry(n)}if(nw){G.best=n;if(PL.onBest)PL.onBest(G,n)}if(f.b&&nw){R.summon(G);tm=R.fightTeam(G);g.team=tm}R.qCount(G,n,1);(gl.length?gl:[f.k]).forEach(function(k,i){R.petKill(G,fk(k),1);R.dropWin(G,fk(k),nw&&f.b&&i===0,gsh,gsd)});R.giveXp(G,f,C.grpR(n),tm);
   G.hp={};G.yb=r.yb;var libre=n<=R.cp(G);tm.forEach(function(id){var x=r.hp[id];G.hp[id]=libre||x===undefined?1:x<=0?.3:Math.min(1,x+.25)})}
  else{G.hp=null;G.yb=r.yb}
@@ -21,7 +21,7 @@ function offline(G,away){
  var tm=R.fightTeam(G);
  if(G.stage<=R.cp(G)&&tm.length){var f=C.foeStats(G.stage),a=0;tm.forEach(function(id){a+=C.st(G,id).atk});
   var k;if(P.afkReal){var e=EST(R.gOf(G,tm),G.stage),wp=Math.max(0,Math.min(1,(e.surv-.6)/.6));k=Math.floor(Math.min(away,8*3600)/((e.T*1.35+3)/P.AFK_SLOW)*wp)}else k=Math.floor(Math.min(away,8*3600)/(f.max/(a*3/2.6)+2.5)*P.AFK_SLOW);
-  if(k>0){var gl=C.grpOf(G.stage),gm=gl.length||1,gR=C.grpR(G.stage),gd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(kk){return Object.assign({},f,{k:kk})}; // AFK con grupos (2026-12-05): premio ×GRPR, mascotas y materiales de CADA enemigo del grupo
+  if(k>0){var gl=C.grpOf(G.stage),gm=gl.length||1,gR=C.grpR(G.stage),gd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(kk){return kk>=100?Object.assign({},f,{k:kk-100}):Object.assign({},f,{b:false,k:kk})}; // AFK con grupos (2026-12-05): premio ×GRPR, mascotas y materiales de CADA enemigo del grupo
   var og=k*P.rew(G.stage,false)*gR;G.gil+=og;R.ac(G,"gilAfk",og);G.kills+=k;R.qCount(G,G.stage,k);(gl.length?gl:[f.k]).forEach(function(kk){R.petKill(G,fk(kk),k,1);R.matDrops(fk(kk)).forEach(function(d){R.addMat(G,d[0],R.binom(k,d[1]*gd))})});R.giveXp(G,f,k*gR,tm);R.pzDrop(G,f,k,gR);G.afkK=(G.afkK||0)+k}}
  G.clock+=away}
 function sessionStart(G){R.collect(G);G.farm.job=null;if(!G.inStretch)G.hp=null;R.petRecalc(G);R.summon(G);R.treeAll(G);R.equipBest(G);R.crafting(G);R.destroySpare(G);R.sellSurplus(G);R.upgrade(G);
