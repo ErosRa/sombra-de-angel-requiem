@@ -8,6 +8,11 @@ No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técn
 - Leer solo lo necesario: buscar con Grep y leer el trozo exacto. NUNCA leer un `src/js/*.js` grande ni un `docs/*.md` grande enteros.
 - NO usar ayudantes (subagentes) NUNCA: gastan muchísimo uso de golpe (orden del usuario, 2026-12-05). Trabajar siempre yo solo, con Grep y leyendo el trozo exacto. Lore: buscar en `docs/lore/indice.md`; para ESCRIBIR diálogos/historia leer el archivo concreto.
 - Encargos de código grandes: darle al usuario el PROMPT listo para pegar en una sesión NUEVA de Sonnet.
+- ELEGIR MODELO (orden del usuario, 2026-12-06; él trabaja con Sonnet): decidirlo NADA MÁS leer el encargo, ANTES de leer archivos. Si ya se ha leído para la tarea, terminarla aquí (cambiar de modelo obligaría a leer todo otra vez).
+  - Haiku: cambiar un número o un texto, tachar/apuntar pendientes, consultas sobre notas, subir versión con notas dadas. Si el encargo es solo eso → decirle «esto lo puede hacer Haiku gastando menos» y darle el prompt.
+  - Sonnet: lo normal (sistemas, enemigos, animaciones, arreglos con causa clara, cambios en varios archivos).
+  - Opus: diseñar un sistema grande o complicado, un fallo que Sonnet no ha arreglado al primer intento, una reorganización grande del código → decirle «mejor abre una sesión con Opus» y darle el prompt.
+  - El prompt: corto, con qué hacer, qué archivos tocar y lo ya averiguado. Si yo soy Haiku y el encargo me supera, decirlo y dar el prompt para Sonnet.
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
 
 ## Notas (`docs/`, leer SOLO la que toque)
