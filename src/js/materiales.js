@@ -65,14 +65,14 @@ RCP.push(["casco_clan",{ore:12,cuero_jabali:5,ala_murcielago:3,acero_clan:10}],[
  ["baston_roble",{wood:20,ore:8}],["baston_colmillo",{ore:20,wood:15,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["baston_bestia",{ala_murcielago_alfa:2,ala_murcielago:30,nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}]);
 /* MADERA EN LAS RECETAS (2026-12-01, pedido del usuario; antes la madera solo se vendía): mangos de las armas y armazón de la ropa. Las joyas (anillos, colgantes, pendientes) no llevan. */
 /* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Joya del Carnicero (jefe 40, 5 %), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
-EQ.yelmo_dragon=["Yelmo de escamas de Drackan","casco","🪖",4,40];
-EQ.coraza_dragon=["Coraza de Drackan","peto","🛡️",4,40];
-EQ.grebas_dragon=["Grebas de Drackan","piernas","🦿",4,40];
-EQ.botas_ala=["Botas del Ala Negra","botas","👢",4,40];
-EQ.guanteletes_dragon=["Guanteletes de Drackan","guantes","🧤",4,40];
-EQ.anillo_caido=["Anillo del Ángel Caído","anillo","💍",4,40];
-EQ.colgante_requiem=["Colgante del Réquiem","colgante","📿",4,40];
-EQ.pend_sombra=["Pendientes de Sombra","pendientes","✨",4,40];
+EQ.yelmo_dragon=["Casco de Eoloa","casco","🪖",4,40];
+EQ.coraza_dragon=["Coraza de camuflaje","peto","🛡️",4,40];
+EQ.grebas_dragon=["Grebas del viento blanco","piernas","🦿",4,40];
+EQ.botas_ala=["Botas del shinobi","botas","👢",4,40];
+EQ.guanteletes_dragon=["Puños del senséi","guantes","🧤",4,40];
+EQ.anillo_caido=["Anillo del juramento","anillo","💍",4,40];
+EQ.colgante_requiem=["Colgante del juramento","colgante","📿",4,40];
+EQ.pend_sombra=["Pendiente de juramento","pendientes","✨",4,40];
 RCP.push.apply(RCP,[["yelmo_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,cuero_jabali:40,ore:120,acero_clan:60,sello_clan:2}],["coraza_dragon",{escama_dragon:3,colmillo_jabali_alfa:2,cuero_jabali:50,ore:150,acero_clan:60,sello_clan:3}],["grebas_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,piel_lobo:40,ore:120,acero_clan:60,sello_clan:2}],["botas_ala",{escama_dragon:2,ala_murcielago_alfa:2,ala_murcielago:50,ore:105,acero_clan:60,sello_clan:2}],["guanteletes_dragon",{escama_dragon:2,colmillo_alfa:2,piel_lobo:40,ore:105,acero_clan:60,sello_clan:2}],["anillo_caido",{escama_dragon:1,colmillo_alfa:2,seda_arana:30,ore:75,acero_clan:60,sello_clan:2}],["colgante_requiem",{escama_dragon:1,nucleo_bestia:1,ala_murcielago_alfa:1,gel_limo:40,ore:75,acero_clan:60,sello_clan:2}],["pend_sombra",{escama_dragon:1,ala_murcielago_alfa:1,garra_oso:30,ore:75,acero_clan:60,sello_clan:2}]]);
 var WOODC={f30_arma:12,f30_casco:6,f30_peto:6,f30_piernas:6,f30_botas:6,f30_guantes:6,katana_colmillo:15,katana_alfa:25,filo_bestia:120,baston_bestia:120,yelmo_dragon:45,coraza_dragon:60,grebas_dragon:45,botas_ala:45,guanteletes_dragon:45,peto_jabali_alfa:10,yelmo_jabali_alfa:10,grebas_clan:10,botas_clan:10,guantes_clan:10,casco_clan:10,peto_clan:10,grebas_jabali_alfa:10,botas_lobo_alfa:10,guantes_lobo_alfa:10};
 RCP.forEach(function(r){if(WOODC[r[0]])r[1].wood=WOODC[r[0]]});
