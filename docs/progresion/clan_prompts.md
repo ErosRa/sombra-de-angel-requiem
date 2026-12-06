@@ -5,25 +5,9 @@ Regla: al terminar una fase, BORRAR su bloque de aquí (y marcarla HECHO en `cla
 Cada fase en una sesión NUEVA de Sonnet; en cada enemigo, proponer antes 2-3 animaciones y esperar a que el usuario elija.
 
 ## Orden
-1. F4 Erik (jefe 50).
-2. F6 La noche roja (56-60): Oscuro, Lobo de la noche roja y Nika.
-3. F7 Equilibrio hasta la 60 (Sonnet; si los números no cuadran al primer intento, Opus).
+1. F6 La noche roja (56-60): Oscuro, Lobo de la noche roja y Nika.
+2. F7 Equilibrio hasta la 60 (Sonnet; si los números no cuadran al primer intento, Opus).
 Además, cuando el usuario traiga las hojas de Gemini: repetir la hoja de ataque del Carnicero sin estela (hoy 3 poses) y las del Shinobi.
-
-## F4 Erik
-```
-Lee CLAUDE.md y docs/progresion/clan_31_60.md (jefe 50 Erik, «Estado del código»). Haz la FASE F4 (jefe 50, Erik, hijo de Ivar):
-1. Mecánicas: «Máscara de Hikiïo» 🎭 (−40 % de daño recibido hasta que se rompe: al recibir 3 críticos o al bajar del 50 %;
-   cartel «¡Se rompe la máscara!»; sin máscara +30 % de velocidad), «Lanza de dos puntas» (cada golpe da al objetivo y al aliado
-   de al lado, 70 % cada uno) y «Tajo en X» (cada 4 turnos, golpe fuerte al aliado con más vida que lo deja envenenado).
-   Que la máscara se vea en su fila de iconos y en su tarjeta.
-2. Arte: ANTES, proponme 2-3 animaciones de ataque y espera a que elija. Dame el prompt para Gemini (fondo blanco, sin estelas
-   blancas; armadura pesada, máscara ceremonial, coleta larguísima, lanza de dos puntas) y recórtalo con tools/hoja_enemigo.py.
-   Si hace falta, un segundo reposo SIN máscara (con la cicatriz) para cuando se rompa.
-3. Frase de entrada corta en src/textos.js, en globo (globo.js). No es mascota. Botín de jefe (Sello del Clan).
-4. Copia en tools/equilibrio, comprobar.js OK, prueba en móvil (420 px) con 2 aliados, notas al día, marca F4 como HECHO
-   y borra su bloque de docs/progresion/clan_prompts.md.
-```
 
 ## F6 La noche roja
 ```

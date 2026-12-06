@@ -34,7 +34,7 @@ function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (src/js/ `clanK`)
 /* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de src/js/ `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
 var GRPK=K('GRPK'),HUNT1=K('HUNT1'),GRPH=K('GRPH'),GRPA=K('GRPA'),GRPR=K('GRPR'),GRPD=K('GRPD'),GRPS=K('GRPS');
-var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN'),AFK_DIV=K('AFK_DIV'),AFK_CMP=K('AFK_CMP'),DIVH=K('DIVH'),DIVSZ=K('DIVSZ'),CMPA=K('CMPA'),CAMA=K('CAMA'),CAMN=K('CAMN'),CADP=K('CADP'),CADT=K('CADT'),CARP=K('CARP'),CART=K('CART'),CARM=K('CARM'),MUDH=K('MUDH'),MUDR=K('MUDR'),CONM=K('CONM'),CONT=K('CONT'); // CAD*: rasgo Cadena; CAR*: jefe Carnicero (carnicero.js)
+var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN'),AFK_DIV=K('AFK_DIV'),AFK_CMP=K('AFK_CMP'),DIVH=K('DIVH'),DIVSZ=K('DIVSZ'),CMPA=K('CMPA'),CAMA=K('CAMA'),CAMN=K('CAMN'),CADP=K('CADP'),CADT=K('CADT'),CARP=K('CARP'),CART=K('CART'),CARM=K('CARM'),MUDH=K('MUDH'),MUDR=K('MUDR'),CONM=K('CONM'),CONT=K('CONT'),ERKR=K('ERKR'),ERKH=K('ERKH'),ERKV=K('ERKV'),ERKL=K('ERKL'),ERKM=K('ERKM'),ERKT=K('ERKT'); // ERK*: jefe Erik (erik.js); // CAD*: rasgo Cadena; CAR*: jefe Carnicero (carnicero.js)
 function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30&&CLN[n]&&CLN[n].length>1&&!foeOf(n).b)return CLN[n].slice();return[]}
 function velN(k){return Math.max(VMIN,Math.min(VMAX,94*(FVEL_N[k]||1)))}
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o,f0=foeOf(n);if(m<2)return{h:!f0.b&&!f0.v&&TRAIT[f0.k]==='div'?AFK_DIV:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=velN(foeOf(n).k);
@@ -73,7 +73,7 @@ function st(G,id){var o=G.own[id],c=CH[id],m=lvM(o.lv),f=RF[c[2]],b=RB[c[1]];
  Devuelve {win, t (s reales), hp:{id:frac}, yb, used:{}} */
 function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: curación recibida (copia de hmul() de src/js/) */
  var fl=foeGroup(n),f=fl[0],team=G.team.slice(),A={},t=0,used={},busy=0,ACT=null,PV=0,spd=opt.spd||1,limit=900,
-  E=fl.map(function(q,i){return{f:q,hp:q.max,max:q.max,tg:-.3*i,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:q.tr||'',cam:q.tr==='cam'?CAMN:0,sur:q.tr==='cam',dis:!!(q.b&&q.k===0),dt:0,mc:0,mu:0,cn:0}}),CMPN=0; // un objeto por enemigo (src/js/ `newE`); barras de turno escalonadas: el 2.º -.3 y el 3.º -.6
+  E=fl.map(function(q,i){return{f:q,hp:q.max,max:q.max,tg:-.3*i,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:q.tr||'',cam:q.tr==='cam'?CAMN:0,sur:q.tr==='cam',dis:!!(q.b&&q.k===0),dt:0,mc:0,mu:0,cn:0,msk:!!(q.b&&q.k===2),ek:0}}),CMPN=0; // un objeto por enemigo (src/js/ `newE`); barras de turno escalonadas: el 2.º -.3 y el 3.º -.6
  team.forEach(function(id){var s=st(G,id);A[id]={id:id,s:s,hp:s.hp*((opt.hp&&opt.hp[id]!==undefined)?opt.hp[id]:1),TGA:Math.random()*.35,YB:(opt.yb&&opt.yb[id]!==undefined)?opt.yb[id]:.35,BF:0,HT:0,PSN:false,WEB:0,RFL:0,red:dred(s.def,f.lv),ym:1+.5*((G.trB&&G.trB[id])||TR0).seg}});
  var items=opt.items||{};
  function alive(a){return a.hp>0}
@@ -83,7 +83,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  function hurtFrac(){var m=1,w=null;al().forEach(function(a){var r=a.hp/a.s.hp;if(r<m){m=r;w=a}});return{m:m,w:w}}
  function done(){return !liveE().length||!al().length}
  function cz(e){return e.tr!=='coraza'&&E.some(function(o){return o!==e&&o.hp>0&&o.tr==='coraza'})?CORAZA:1} // Coraza de la manada
- function dmg(e,x,dot){if(!dot&&e.cam>0){e.cam--;return}e.hp-=x*cz(e);if(e.hp<=0)fall(e);else if(e.f.b&&e.f.k===1&&!e.mu&&e.hp<=e.max*MUDH){e.mu=1;e.hp=Math.min(e.max,e.hp+e.max*MUDR);e.ICE=0;e.FB=[];e.FP=0;e.BRK=0}} /* Muda de la Serpiente alfa (jefe 45) */ // golpe (el 1.º contra el camuflaje falla) o sangrado/veneno (dot)
+ function dmg(e,x,dot){if(!dot&&e.cam>0){e.cam--;return}e.hp-=x*cz(e)*(e.msk?ERKR:1);if(e.hp<=0)fall(e);else if(e.msk&&e.hp<=e.max*ERKH)e.msk=false; /* Máscara de Erik: -40 % de daño hasta el 50 % (sin contar críticos) */ if(e.hp<=0);else if(e.f.b&&e.f.k===1&&!e.mu&&e.hp<=e.max*MUDH){e.mu=1;e.hp=Math.min(e.max,e.hp+e.max*MUDR);e.ICE=0;e.FB=[];e.FP=0;e.BRK=0}} /* Muda de la Serpiente alfa (jefe 45) */ // golpe (el 1.º contra el camuflaje falla) o sangrado/veneno (dot)
  function fall(e){if(e.dead)return;e.dead=1;if(e.tr==='compa')CMPN++;if(e.tr==='div'&&!e.lm){var o=E.filter(function(q){return q!==e&&q.hp>0}).length,n=Math.max(1,Math.min(2,3-o)),i,q; // División (src/js/ `splitFoe`)
   for(i=0;i<n;i++){q=Object.assign({},e.f,{max:e.f.max*DIVH});E.push({f:q,hp:q.max,max:q.max,tg:0,ICE:0,FB:[],FP:0,BRK:0,slam:0,fury:false,tr:'',lm:1})}}}
  function tgt(){var best=null,pr=function(e){return e.tr==='chupa'?2:e.tr==='coraza'?1:0}; // objetivo automático (src/js/ `autoT`): murciélago > jabalí > el de menos vida (empate: el primero)
@@ -113,7 +113,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
   E.forEach(function(e){if(e.hp>0&&!e.fury&&e.tr==='furia'&&e.hp<e.max*FURH)e.fury=true}); // Furia del Oso: bajo el 50 % de vida
   t+=dt/spd;
   var tcz=function(a){return dt/(300/a.s.vel)*(a.WEB>0?.5:1)}; // Telaraña: la barra del aliado enredado carga a la mitad
-  var eStep=function(e){return dt/(300/(e.f.vel*(e.fury?FURV:1)))*(e.ICE>0?P.ICEM:1)};
+  var eStep=function(e){return dt/(300/(e.f.vel*(e.fury?FURV:1)*(e.f.b&&e.f.k===2&&!e.msk?ERKV:1)))*(e.ICE>0?P.ICEM:1)};
   if(busy>0){busy-=dt; // 2026-12-01: las barras siguen llenándose mientras otro actúa (como en el juego); no sube la de quien actúa (ACT)
    al().forEach(function(a){if(ACT!==a.id)a.TGA+=tcz(a)});if(ACT!=='e')E.forEach(function(e){if(e.hp>0)e.tg+=eStep(e)});continue}
   var bi=null,bv=.9999;
@@ -130,6 +130,8 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    if(E.length===1&&ef.b&&ef.k===4){var rr=e.hp/e.max,nd=e.slam<1&&rr<=.5?1:e.slam<2&&rr<=.25?(e.slam?2:1):0;if(nd){e.slam=nd;al().forEach(function(x){x.hp=Math.max(0,x.hp-ef.hit*(e.FP>0?.9:1)*(1-x.red)*(x.SH>0?P.SHM:1)*(pva&&x.id===25?P.PRRED:1)*P.SLAMK)});var vv=al();if(vv.length)vv[Math.floor(Math.random()*vv.length)].STN=P.STUN;busy=3;continue}} // Caída del cielo + aturdido
    var L=al();var v=pva?A[25]:e.tr==='caza'&&(E.length>1||Math.random()<HUNT1)?L.slice().sort(function(a,b){return a.hp/a.s.hp-b.hp/b.s.hp})[0]:L[Math.floor(Math.random()*L.length)]; // Cazador (lobo): muerde al de menos vida; Provocar manda
    var d=ef.hit*(e.FP>0?.9:1)*(e.fury?FURA:1)*(e.tr==='compa'?1+CMPA*CMPN:1)*(e.sur?CAMA:1)*(1-v.red)*(v.SH>0?P.SHM:1)*(pva&&v.id===25?P.PRRED:1),dg=v.RFL>0;
+   var erk=ef.b&&ef.k===2,tajo=erk&&++e.ek%ERKM===0; /* Erik: Tajo en X (×1,5 al de más vida, envenena) cada ERKM; si no, Lanza (ERKL al objetivo y al de al lado) */
+   if(tajo&&!pva){v=L.slice().sort(function(a,b){return b.hp-a.hp})[0];d=ef.hit*ERKT*(1-v.red)*(v.SH>0?P.SHM:1)}else if(erk)d*=ERKL;
    var cs=ef.b&&ef.k===1&&++e.cn%CONM===0; // Constricción de la Serpiente alfa: cada CONM-ésimo ataque aturde si acierta
    if(dg&&Math.random()<(opt.pd||0)){}else{var h0=v.hp;v.hp=Math.max(0,v.hp-d);var dd=h0-v.hp,vf=e.tr==='veneno'||(ef.b&&ef.k===1);
     if(v.hp>0&&ef.poison&&(!v.PSN||(vf&&v.PSN<VENF))&&(vf||Math.random()<.4))v.PSN=vf?VENF:true; // Veneno fuerte (serpiente): siempre y pega ×1,5; el resto 40 %
@@ -137,6 +139,8 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
     if(e.tr==='tela'&&v.hp>0)v.WEB=WEBN; // Telaraña
     if(e.tr==='cadena'&&v.hp>0&&!(v.STN>0)&&Math.random()<CADP)v.STN=CADT; // Cadena: aturde
     if(cs&&v.hp>0)v.STN=Math.max(v.STN||0,CONT);
+    if(tajo&&v.hp>0&&!v.PSN)v.PSN=true;
+    if(erk&&!tajo&&L.length>1){var nb=L[(L.indexOf(v)+1)%L.length];nb.hp=Math.max(0,nb.hp-ef.hit*ERKL*(1-nb.red)*(nb.SH>0?P.SHM:1));if(nb.hp<=0){nb.PSN=false;nb.WEB=0;if(nb.id===25)PV=0}}
     if(v.hp<=0){v.PSN=false;v.WEB=0;if(v.id===25)PV=0}}
    if(ef.b&&ef.k===0&&++e.mc%CARM===0&&v.hp>0&&!(dg&&Math.random()<(opt.pd||0))){v.hp=Math.max(0,v.hp-d/(e.sur?CAMA:1));if(v.hp<=0){v.PSN=false;v.WEB=0;if(v.id===25)PV=0}} // Machetazo: 2.º golpe seguido
    e.sur=false;team.forEach(function(i){if(A[i].RFL>0)A[i].RFL--});
@@ -201,4 +205,4 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  return{win:win,t:t,hp:hp,yb:yb,used:used,poisoned:team.filter(function(i){return A[i].PSN})}
 }
 module.exports={P:P,defaults:defaults,setP:function(o){Object.assign(P,o)},resetP:function(){var d=defaults();Object.keys(P).forEach(function(k){delete P[k]});Object.assign(P,d)},
- lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,CLN:CLN,CLJ:CLJ,FN_N:FN_N,FN_B:FN_B,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN,AFK_DIV:AFK_DIV,AFK_CMP:AFK_CMP,DIVH:DIVH,DIVSZ:DIVSZ,CMPA:CMPA,CAMA:CAMA,CAMN:CAMN,CADP:CADP,CADT:CADT,CARP:CARP,CART:CART,CARM:CARM,MUDH:MUDH,MUDR:MUDR,CONM:CONM,CONT:CONT},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};
+ lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,CLN:CLN,CLJ:CLJ,FN_N:FN_N,FN_B:FN_B,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN,AFK_DIV:AFK_DIV,AFK_CMP:AFK_CMP,DIVH:DIVH,DIVSZ:DIVSZ,CMPA:CMPA,CAMA:CAMA,CAMN:CAMN,CADP:CADP,CADT:CADT,CARP:CARP,CART:CART,CARM:CARM,MUDH:MUDH,MUDR:MUDR,CONM:CONM,CONT:CONT,ERKR:ERKR,ERKH:ERKH,ERKV:ERKV,ERKL:ERKL,ERKM:ERKM,ERKT:ERKT},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};

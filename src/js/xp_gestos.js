@@ -122,6 +122,7 @@ function critArm(delay){
  return true;
 }
 function showCrit(d){
+ erkCrit();
  if(!S.tutCrit){S.tutCrit=1;dirty=true;$("tutc").innerHTML="¡Genial! Eso es un golpe crítico: hace mucho más daño.";$("tutc").hidden=false;ST(function(){$("tutc").hidden=true},2200)}
  var f=C(TF());
  mk("dmg big","¡CRÍTICO!",{x:Math.min(Math.max(f.x,130),$("arena").clientWidth-130),y:Math.max(60,f.y-70)},null,1100);
@@ -130,7 +131,7 @@ function showCrit(d){
  A($("arena"),[{translate:"0 0"},{translate:"-4px 2px"},{translate:"4px -2px"},{translate:"0 0"}],220);
 }
 function critLate(w){
- w.used=true;var extra=CR.last.d*(CR.last.w.m-1);TE().hp-=extra;
+ w.used=true;var extra=CR.last.d*(CR.last.w.m-1)*erkRed(TE());TE().hp-=extra;
  impact("lunge","#ffd870","✦",extra);showCrit(extra);
  if(TE().hp<=0&&!vict)foeDown();render();
 }

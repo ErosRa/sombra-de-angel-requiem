@@ -193,8 +193,9 @@ function enemyTurn(ei){
  if(carTurn(ei,done))return; /* Disfraz del Carnicero: aún no ataca */
  serpCons(); /* Constricción de la Serpiente alfa: cada 4.º ataque deja Aturdido al aliado */
  var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'&&(EL.length>1||Math.random()<HUNT1)?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid));if(TE().sur){TE().sur=false;if(!hdn()){var sq=C(slotEl(ei));mk("fxp","🗡️ ¡Por sorpresa!",{x:sq.x,y:Math.max(55,sq.y-85)},"#ffd0a0",1000)}} /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
+ var ek=erkPlan(vic,al);if(ek.vic){vic=ek.vic;vid=+vic.dataset.id;d=eAtk()*3*(1-allyRed(vid))}d*=ek.m; /* Erik: Lanza / Tajo en X */
  if(carMach()){var dn0=done,two=0;done=function(){if(two||g!==gen||vict||lose||!alive(vid)){dn0();return}two=1;EL[ei].x2=1;if(hdn()){dealAlly(vid,d,true);done();return}if(dg){dodgeArm(vic,700+EM[1]);ST(go,700)}else go()}} /* Machetazo: 2.º golpe seguido */
- if(hdn()){var b1=AH[vid]||0;dealAlly(vid,d,true);maybePoison(vid);trHit(vid,b1-(AH[vid]||0));rflDown();done();return}
+ if(hdn()){var b1=AH[vid]||0;dealAlly(vid,d,true);maybePoison(vid);erkHit(vid);trHit(vid,b1-(AH[vid]||0));rflDown();done();return}
  if(foe.dataset.v&&!TE().ult&&TE().hp/eMax()<=.3){eUltGo(done);return}
  var bw=foe.firstChild&&foe.firstChild.dataset&&foe.firstChild.dataset.sp==="bestia"&&!foe.dataset.v;
  if(bw){var rr=TE().hp/eMax(),nd=TE().slam<1&&rr<=.5?1:TE().slam<2&&rr<=.25?(TE().slam?2:1):0;if(nd){TE().slam=nd;slamGo(done);return}} /* Caída del cielo: 1.ª vez al 50 % de vida y 2.ª al 25 % */
@@ -272,7 +273,7 @@ function enemyTurn(ei){
   A(foe,[{transform:"none"},{transform:gk,offset:.2},{transform:gl,offset:.5,easing:"cubic-bezier(.2,.9,.3,1)"},{transform:"translate(-"+gdx+"px,0) scale(1.05) rotate(3deg)",offset:.62},{transform:"none"}],dur);
   ST(function(){if(g!==gen)return;var fr=foe.getBoundingClientRect(),ar=$("arena").getBoundingClientRect(),kk=(ar.width/$("arena").offsetWidth)||1,cc=C(foe);dustAt(cc.x,(fr.bottom-ar.top)/kk-14,5,1)},180)}
  if(isV){var fi=foe.firstChild;fi.src=VIMG.atk;ST(function(){fi.src=VIMG.atk2},180);ST(function(){fi.src=VIMG.idle},560);valSlash(foe,fi,true)}
- ST(function(){if(dg&&DG.win&&DG.win.ok){dodgeFx(vic)}else{var b0=AH[vid]||0;dealAlly(vid,d);maybePoison(vid);if(g===gen)trHit(vid,b0-(AH[vid]||0));if(esp&&esp.pow){var pw=C(vic),pk=esp.pow,pc=esp.powc||"#ff5a5a",ps=function(a,b){return(a*pk).toFixed(1)+"px "+(b*pk).toFixed(1)+"px"};
+ ST(function(){if(dg&&DG.win&&DG.win.ok){dodgeFx(vic)}else{var b0=AH[vid]||0;dealAlly(vid,d);maybePoison(vid);erkHit(vid);if(g===gen)trHit(vid,b0-(AH[vid]||0));if(esp&&esp.pow){var pw=C(vic),pk=esp.pow,pc=esp.powc||"#ff5a5a",ps=function(a,b){return(a*pk).toFixed(1)+"px "+(b*pk).toFixed(1)+"px"};
    A($("arena"),[{translate:"0 0"},{translate:ps(-9,5)},{translate:ps(9,-5)},{translate:ps(-7,3)},{translate:ps(5,-2)},{translate:ps(-2,1)},{translate:"0 0"}],380);mk("ring","",{x:pw.x,y:pw.y+10},pc,520);mk("burst","✦",pw,esp.powc||"#ff7a5a",620);buzz(pk>=1?[70,30,100]:[30,20,40]);
    if(esp.drops)skDrops(pw.x,pw.y,esp.drops,11,"bub");
    if(esp.claw)clawFx(pw.x,pw.y,esp.claw);
