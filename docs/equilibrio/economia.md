@@ -21,7 +21,7 @@ Notas del tema: `simulador.md`, `objetivos.md`. Detalle de sistemas: `docs/equip
 
 ## Precios de venta de materiales
 - Madera 20, mineral 24; materiales de enemigos: colmillo de lobo 24, piel de lobo 20, colmillo de jabalí 28, cuero de jabalí 24, ala de murciélago 24, gel de limo 20, escama de serpiente 32, seda de araña 32, ceniza ardiente 32, garra de oso 40, ectoplasma 40.
-- Jefes: colmillos de los alfa 500, núcleo de la Bestia 1200, escama de dragón 600. Clan: acero 60, sello 2400 (algo menos que 50 aceros = 3000, para que fundir no dé ganancia vendiendo).
+- Jefes: colmillos de los alfa 500, núcleo de la Bestia 1200, Joya del Carnicero 600. Clan: acero 60, sello 2400 (algo menos que 50 aceros = 3000, para que fundir no dé ganancia vendiendo).
 - Farmear madera o mineral vende ≈6.000 oro/h al nivel 1 y ≈16.000 al 15, frente a ≈24.000/h de combate en la 31; el acero suelto del Clan añade ≈4.500 oro/h.
 - Tope: Daren paga 20.000 y Orin 10.000 al día, así que vender no sustituye al combate. La tienda de Orin usa `ORP` (precios antiguos, no se encarece).
 
