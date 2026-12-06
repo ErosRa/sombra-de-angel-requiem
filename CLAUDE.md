@@ -31,7 +31,7 @@ Carpetas con un archivo por tema (leer SOLO el que toque):
 - `progresion/`: `guardado` · `nube` · `social` (amigos, chat, mercado) · `antitrampas` · `ranking` · `zonas_y_mapa` · `clan_31_60` (plan de enemigos y jefes del Clan) · `clan_prompts` (lo que falta del Clan + prompts) · `afk` · `farmeo` · `invocacion` · `niveles` · `mascotas`.
 - `interfaz/`: `menu` (pestañas, menús bloqueados, iconos de estado) · `pestanas` (Estadísticas, Magias, Novedades…) · `tutoriales_guiados` (motor y guías) · `tarjetas_flotantes` (MEDIDAS) · `estilo_visual` · `pantalla_inicio` · `pruebas`.
 - `equilibrio/`: `simulador` · `objetivos` · `dificultad` (números de combate) · `economia` · `magias` · `resultados` · `pendiente_equilibrio`.
-- `equipo/`: `estadisticas` · `niveles_y_piedras` · `incursiones` · `sets_y_legendarias` · `materiales_y_taller` · `mochila` · `magias_y_gemas` · `por_personaje` · `poder`.
+- `equipo/`: `recetas_plan` (propuesta) · `estadisticas` · `niveles_y_piedras` · `incursiones` · `sets_y_legendarias` · `materiales_y_taller` · `mochila` · `magias_y_gemas` · `por_personaje` · `poder`.
 Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 
 ## Reglas que siempre aplican (detalle en `docs/reglas.md`)
