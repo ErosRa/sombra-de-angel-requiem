@@ -21,8 +21,9 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     Orden de los dos cubiles: 1 enemigo, 2, 3, 1 jefe alfa, 2 jefes alfa (el último combate).
     Cubil de Nika (Lobo alfa, `req:10`): `eq` 15 / 35 / 50 (mitad de la Selva / principio del Clan / fin del Clan); piedras 2, 3, 3, 4, 6 (=18; ×1,5 Difícil; ×2 Pesadilla; `ms`), ryo 30/35/40/50/200 (×`ms`), colmillo del Lobo alfa 15/20/25 % al vencer el último combate.
     Cubil del Jabalí (Jabalí alfa, `req:20`): `eq` 18 / 38 / 52 (algo más difícil), SIN piedras, da ryo: 200/300/400/600/1500 = 3.000 (×4 = 12.000 Difícil; ×10 = 30.000 Pesadilla), colmillo del Jabalí alfa igual que arriba.
-    DIFICULTADES (idea del usuario): Normal = se pasa con el combate automático sin objetos ni magias y se puede hacer nada más desbloquearla;
-    Difícil = hay que usar alguna poción; Pesadilla = exige usar bien objetos, habilidades y magias, y no debe poder hacerse justo al desbloquear la incursión.
+    PODER RECOMENDADO por dificultad (`recPow(eq)` de esa dificultad; el último combate es el más fuerte y usa esa etapa):
+    Cubil de Nika: Normal 223 · Difícil 1.025 · Pesadilla 10.045.
+    Cubil del Jabalí: Normal 299 · Difícil 1.130 · Pesadilla 10.865.
     Cada una se abre al superar la anterior. Cura entre combates: 60 % / 40 % / 25 %. Los caídos NO reviven entre combates.
     NÚMEROS SIN SIMULAR: solo se comprobó que el flujo funciona en el navegador (grupos, jefes dobles, premios). El simulador no modela incursiones (`simulador.md`).
     PENDIENTE: pasar el simulador o probar jugando las `eq`, `INCOFF` y `ms`/`rg`; guarida de la Bestia; decidir si dan algo de experiencia.
