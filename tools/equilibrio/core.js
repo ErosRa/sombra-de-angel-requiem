@@ -172,8 +172,8 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
   if(act==='phoenix'){items.phoenix--;used.phoenix=(used.phoenix||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);var dd2=dead[0];dd2.hp=Math.ceil(dd2.s.hp*.3);dd2.TGA=0;dur=1}
   else if(act==='heal'){var k=h.m<.15&&items.ultra>0?'ultra':items.potion>0?'potion':items.ultra>0?'ultra':'elixir';items[k]--;used[k]=(used[k]||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);var w=h.w;
    if(k==='potion')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.35*hmul);else if(k==='ultra')w.hp=Math.min(w.s.hp,w.hp+w.s.hp*.8*hmul);else{w.hp=w.s.hp;w.YB=w.ym}dur=1}
-  else if(act==='cure'){var k2=items.antidote>0?'antidote':'panacea';items[k2]--;used[k2]=(used[k2]||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);a.PSN=false;if(k2==='panacea')a.WEB=0;dur=1}
-  else if(act==='cureweb'){items.panacea--;used.panacea=(used.panacea||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);wb.WEB=0;dur=1}
+  else if(act==='cure'){var k2=items.antidote>0?'antidote':'panacea';items[k2]--;used[k2]=(used[k2]||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);a.PSN=false;if(k2==='panacea')al().forEach(function(x){x.PSN=false;x.WEB=0;x.STN=0});dur=1}
+  else if(act==='cureweb'){items.panacea--;used.panacea=(used.panacea||0)+1;a.YB=Math.max(0,a.YB-P.itemBar);al().forEach(function(x){x.PSN=false;x.WEB=0;x.STN=0});dur=1}
   else if(act==='magic'){var m=pk;a.YB=Math.max(0,a.YB-((m==='prisa'||m==='reflejos')?1:P.itemBar)); // comunes = media barra, raras = entera (resta, no pone a 0: con segmentos extra sobra barra)
    if(m==='cura'){var w2=h.w;if(w2)w2.hp=Math.min(w2.s.hp,w2.hp+w2.s.hp*P.curaK*hmul)}
    if(m==='escudo')al().forEach(function(x){x.SH=P.shT});

@@ -2,7 +2,7 @@
 var ITEMS={
  potion:{n:"Poción",d:"restaura el 35% de PV"},
  ultra:{n:"Ultra poción",d:"restaura el 80% de PV"},
- panacea:{n:"Panacea",d:"cura todos los estados alterados"},
+ panacea:{n:"Panacea",d:"cura todos los estados alterados de TODO el equipo"},
  elixir:{n:"Elixir",d:"restaura todos los PV y recarga la barra amarilla"},
  antidote:{n:"Antídoto",d:"cura el veneno"},
  phoenix:{n:"Pluma de fénix",d:"revive a un aliado caído (30% de PV)"}
@@ -285,8 +285,9 @@ function useItem(id,q,done){
  if(!validT(k,t))t=pickTarget(k);
  if(t===null||t===undefined){log("No hay objetivo válido para "+ITEMS[k].n+".");basicAttack(id,done);return}
  S.items[k]--;YB[id]=Math.max(0,(YB[id]||0)-IBAR);
- var gain=applyItem(k,t),el=elOf(id),tel=elOf(t);
- log(CH[id][0]+" usa "+ITEMS[k].n+" en "+CH[t][0]+".");
+ var gain=applyItem(k,t),el=elOf(id),tel=elOf(t),pall=k==="panacea"?team().filter(function(i){return alive(i)&&i!==t}):[];
+ pall.forEach(function(i){applyItem(k,i)});
+ log(CH[id][0]+" usa "+ITEMS[k].n+(pall.length?" en todo el equipo.":" en "+CH[t][0]+"."));
  if(hdn()||!el||!tel){done();return}
  var from=C(el),tp=C(tel),col=k==="phoenix"?"#ff9a4a":k==="antidote"||k==="panacea"?"#c070ff":"#7be0a0";
  mk("skill",ITEMS[k].n,{x:Math.max(70,from.x),y:from.y-70},"#ffe08a",1100);
@@ -297,6 +298,7 @@ function useItem(id,q,done){
   ST(function(){
    if(gain>0.5)mk("dmg g","+"+fmt(gain),{x:tp.x,y:tp.y-40},null,900);
    if(k==="antidote"||k==="panacea")mk("fxp","✔ Curado",{x:tp.x,y:tp.y-60},col,900);
+   pall.forEach(function(i){var pe=elOf(i);if(!pe)return;var pc=C(pe);mk("fxp","✔ Curado",{x:pc.x,y:pc.y-60},col,900);A(pe,[{filter:"none"},{filter:"drop-shadow(0 0 12px "+col+") brightness(1.4)"},{filter:"none"}],700)});
    if(k==="elixir")mk("fxp","✦ Barra recargada",{x:tp.x,y:tp.y-70},"#ffe14a",1000);
    if(k==="phoenix")mk("fxp","🔥 ¡Revive!",{x:tp.x,y:tp.y-60},col,1000);
    if(k==="potion"||k==="ultra"||k==="elixir")plusFx(tp.x,tp.y-30,24);

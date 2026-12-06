@@ -204,6 +204,7 @@ function cmdClick(e){
  else if(a==="magic"){cmdStep=3;renderCmd()}
  else if(a==="mg"&&b.dataset.m==="cura"){cmdIt="cura";cmdStep=2;renderCmd()}
  else if(a==="mg"){CQ[cmdFor]={t:"magic",m:b.dataset.m};log(CH[cmdFor][0]+" lanzará "+MG[b.dataset.m].n+((YB[cmdFor]||0)>=mgBar(b.dataset.m)?" en su turno.":" en cuanto cargue la barra amarilla."));closeCmd()}
+ else if(a==="it"&&b.dataset.k==="panacea"){CQ[cmdFor]={t:"item",i:"panacea",tg:cmdFor};log(CH[cmdFor][0]+" usará Panacea en todo el equipo"+((YB[cmdFor]||0)>=IBAR?" en su turno.":" en cuanto tenga 1 segmento de barra amarilla."));closeCmd()}
  else if(a==="it"){cmdIt=b.dataset.k;cmdStep=2;renderCmd()}
  else if(a==="back"){cmdStep=cmdStep===5?4:cmdStep===2?(cmdIt==="cura"?3:1):0;renderCmd()}
  else if(a==="tg"&&cmdIt==="cura"){CQ[cmdFor]={t:"magic",m:"cura",tg:+b.dataset.t};log(CH[cmdFor][0]+" lanzará Cura en "+CH[+b.dataset.t][0]+((YB[cmdFor]||0)>=mgBar("cura")?" en su turno.":" en cuanto cargue la barra amarilla."));closeCmd()}

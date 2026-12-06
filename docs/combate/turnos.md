@@ -45,7 +45,7 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   Cuando le toca actuar (`allyTurn`, justo después del veneno) NO actúa: gasta 1 turno, su barra azul vuelve a empezar y sale «💫 Aturdido» con un temblor.
   Las barras (amarilla incluida) siguen cargando y se conservan, y las órdenes en espera (`CQ`) se mantienen: cuando se le pasa, puede actuar.
   Icono 💫 con el número de turnos sobre la cabeza (`stOf`) y «💫 Aturdido (n)» en su carta.
-  Se cura con la PANACEA (`applyItem`; el antídoto solo cura el veneno).
+  Se cura con la PANACEA (`applyItem`; el antídoto solo cura el veneno). La Panacea actúa sobre TODO el equipo vivo (veneno, aturdimiento y telaraña) con un solo uso, sin escoger objetivo (`useItem`; el simulador igual: acciones `cure`/`cureweb` de `core.js`).
   Se borra al ganar/perder/caer, se guarda con el combate (`sn`).
   PENDIENTE (el usuario lo hará más adelante): otras formas de curarlo (otro objeto, una magia…) y que otros enemigos lo usen.
   Sin simular.
