@@ -15,7 +15,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
   Cristales de jefes/Valerius solo la primera vez (`S.stage>S.best`).
 - TOCAR LA ETAPA SIGUIENTE EN EL MAPA (pedido del usuario): el mapa de etapas usa la misma regla que las flechas (`canGo`):
   además de las etapas hasta el último punto de control, se puede tocar la etapa justo después (p. ej. estás en la 30 con el punto de control de la 30 y tocas la 31).
-- PUNTOS DE CONTROL (etapa 5 = último lobo, y cada jefe: 10, 20, 30… y, en el Clan, TODO múltiplo de 5: 35, 40, 45…; `bossAt(n)`, `cpAt(n)` y `cp()`; motivo de la 35: poder dejar farmeando (AFK y x2) el Acero del Clan sin esperar al jefe 40):
+- PUNTOS DE CONTROL (etapa 5 = último lobo, y cada jefe: 10, 20, 30… y, en el Clan, cada jefe de `CLJ`: 35, 40, 45, 50 y 60 (la 55 no); `bossAt(n)`, `cpAt(n)` y `cp()`; motivo de la 35: poder dejar farmeando (AFK y x2) el Acero del Clan sin esperar al jefe 40):
   `cp()` = último punto superado (`S.best>=35&&S.best<40?35:S.best>=10?floor(S.best/10)*10:S.best>=5?5:0`), `nxc()` = el siguiente.
   Al superar uno por primera vez sale un cartel «PUNTO DE CONTROL» (más largo que el de victoria, 4,2 s).
   El tramo actual es `cp()+1 … S.best+1`.

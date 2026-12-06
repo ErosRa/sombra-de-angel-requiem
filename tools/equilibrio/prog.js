@@ -47,7 +47,7 @@ function newGame(o){o=o||{};return{own:{26:{lv:1,xp:0}},team:[26],eqb:C.eqZero()
  stage:1,best:0,items:{potion:3,ultra:1,panacea:1,elixir:1,antidote:2,phoenix:1},gil:350,cry:3,mats:{wood:0,ore:0},bag:[],eq:{},
  pets:{},petEq:"",farm:{lv:{wood:1,ore:1},xp:{wood:0,ore:0},job:null,store:0,acc:0},gems:[],mg:{},tr:{26:[],24:[],25:[]},tq:{26:[],24:[],25:[]},trB:{},itd:{d:-1,g:{},b:{}},merD:-1,merC:0,q:{},met:false,skill:null,skillPref:o.skill||'bleed',
  clock:0,active:0,log:[],stageInfo:{},kills:0,wipes:0,npc:false,eqq:[]}}
-function cp(G){return G.best>30?Math.floor(G.best/5)*5:G.best>=10?Math.floor(G.best/10)*10:G.best>=5?5:0}
+function cp(G){for(var n=G.best;n>0;n--)if(C.cpAt(n))return n;return 0}
 function lvMax(G){return Math.max(1,Math.min(P.LVMAX,C.lvOfStage(G.best)+(P.capX||0)))}
 function xpNeed(l){return Math.round(P.kLv(l)*P.xpWin(l))}
 function xpFor(lv,Le,m){var d=Le-lv;return P.xpWin(Le)*m*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d))}

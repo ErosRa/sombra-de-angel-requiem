@@ -25,7 +25,7 @@ Instrucciones de uso: `tools/equilibrio/LEEME.md`. Otras notas del tema: `objeti
 - Mascotas: `prog.js` (`PETS` con `p` códigos y `w` pesos, `petRecalc`) y `core.js` (`st()` aplica defensa, velocidad y crítico de la pasiva; sangrado/veneno ×`petB.t`). Elige sola, prefiriendo las de ataque; no puede equiparse otra a propósito.
 - Grupos y rasgos (`core.js`): `GRPS`/`grpOf`, `GRPH`/`GRPA`/`GRPR`/`GRPD`, `foeGroup(n)`; los 9 rasgos de `docs/combate/rasgos.md` (División del Limo, Compañerismo del Recluta y Camuflaje del Shinobi incluidos; Cazador, Coraza 30 %, Chupasangre 50 %, Veneno fuerte ×1,5, Telaraña 2 turnos a la mitad, Furia ×1,5 daño y ×1,25 velocidad bajo el 50 %); `C.fight` pelea con LISTA de enemigos (barras escalonadas −.3/−.6, objetivo automático murciélago > jabalí > menos vida, estados por enemigo). Premios: oro y experiencia ×`GRPR`, materiales ×`GRPD` por enemigo, items/piezas ×`GRPR/n`, mascota una victoria por enemigo (`play.js doFight`). Venenosos en normales: solo serpiente (k7) y Fantasma (k4). Quita la Telaraña con Panacea.
 - AFK con grupos: `afkfn.js` usa `grpEq` y `offline` reparte premios ×`GRPR` y materiales de cada enemigo (`docs/progresion/afk.md`).
-- Jefes: todo múltiplo de 5 del Clan (`bossAt`/`cpAt` en `core.js` y `prog.js cp()`; etapas y jefes `CLN`/`CLJ` leídos del juego), `bossAtkN`, jefe 30 = Bestia invocada.
+- Jefes: los de `CLJ` en el Clan (35, 40, 45, 50, 60) (`bossAt`/`cpAt` en `core.js` y `prog.js cp()`; etapas y jefes `CLN`/`CLJ` leídos del juego), `bossAtkN`, jefe 30 = Bestia invocada.
 - Taller: `prog.js crafting` no hace nada hasta `G.npc` (el taller abre en el Clan Musashi).
 - Farmeo: `JB` copiado y vigilado por `comprobar.js`. Botín del Jabalí alfa incluido.
 

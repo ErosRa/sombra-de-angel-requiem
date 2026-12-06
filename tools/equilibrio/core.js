@@ -24,8 +24,8 @@ var SELVA=[5,6,1,7,8,9],FN_N=K('FN_N'),FN_B=K('FN_B'),CLN=K('CLN'),CLJ=K('CLJ');
 function lvM(L){return Math.pow(1.1,L-1)}
 function lvOfStage(n){return Math.min(P.FLVMAX,n<=30?n:n<=50?30+Math.ceil((n-30)/2):40+(n-50))}
 function zoneIx(n){return n<=30?0:1}
-function bossAt(n){return n%10===0||(n>30&&n%5===0)} // jefe cada 10 etapas y cada 5 en el Clan (src/js/ `bossAt`)
-function cpAt(n){return n===5||n%10===0||(n>30&&n%5===0)} // etapas que dan punto de control
+function bossAt(n){return n>30?CLJ[n]!=null:n%10===0} // jefe cada 10 etapas; en el Clan, las de CLJ (src/js/ `bossAt`)
+function cpAt(n){return n===5||bossAt(n)} // etapas que dan punto de control
 function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
  else k=b?(CLJ[n]||0):(CLN[n]||[0])[0];

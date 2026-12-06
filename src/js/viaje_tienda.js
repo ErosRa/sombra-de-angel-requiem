@@ -1,5 +1,5 @@
 // Bucle por trayecto, viaje entre etapas, límites diarios y tienda. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
-function cp(){return S.best>30?Math.floor(S.best/5)*5:S.best>=10?Math.floor(S.best/10)*10:S.best>=5?5:0}
+function cp(){for(var n=S.best;n>0;n--)if(cpAt(n))return n;return 0}
 function nxc(){return S.best<5?5:(S.best>=30&&S.best<35)?35:(Math.floor(S.best/10)+1)*10}
 function canGo(n){return n>=1&&n<=LASTST&&n<=S.best+1&&(n<=cp()||(n===S.best+1&&(S.stage>=S.best||S.best<=cp()))||n===cp()+1)} /* a la etapa nueva solo desde la anterior: tras caer no se puede saltar directo al jefe */
 function canLoop(){return S.stage<=cp()}
