@@ -216,7 +216,7 @@ function enemyTurn(ei){
    for(i=0;i<3;i++)ST(function(){mk("ring","",{x:hx,y:hy},"#ffe2b0",560)},i*180); /* anillos redondos que se expanden desde la boca (ondas del rugido) */
    A(wi,[{transform:"scale(1)",transformOrigin:"50% 100%"},{transform:"scale(1.05)",transformOrigin:"50% 100%",offset:.3},{transform:"scale(1)",transformOrigin:"50% 100%",offset:.55},{transform:"scale(1.04)",transformOrigin:"50% 100%",offset:.8},{transform:"scale(1)",transformOrigin:"50% 100%"}],600,{easing:"ease-in-out"});
    A($("arena"),[{translate:"0 0"},{translate:"-2px 1px"},{translate:"2px -1px"},{translate:"-2px 0"},{translate:"2px 1px"},{translate:"0 0"}],520,{easing:"linear"});buzz([20,20,20])},esp.roar.at)}
- if(esp){var wa=esp.a;wi.dataset.atk=1;(esp.t||[0,90,220,360]).forEach(function(t,j){ST(function(){wi.src=wa[esp.ord?esp.ord[j]:j]},t)});ST(function(){delete wi.dataset.atk},dur)}
+ if(esp){var wa=esp.a;wi.dataset.atk=1;(EM[3]||esp.t||[0,90,220,360]).forEach(function(t,j){ST(function(){wi.src=wa[esp.ord?esp.ord[j]:j]},t)});ST(function(){delete wi.dataset.atk},dur)}
  if(isV)A(foe,[{transform:"none"},{transform:"translateX(-110px) scale(1.1)",offset:.27},{transform:"translateX(-110px) scale(1.1)",offset:.78},{transform:"none"}],720);
  else if(esp&&esp.hit){var DXF=fitDx(esp,wi,vic),dxs="translateX(-"+(DXF)+"px) scale(1.1)"; /* con EN[x].hit: se queda quieto preparándose y solo avanza justo antes del golpe */
   var H=esp.hit/dur,dxn=DXF;

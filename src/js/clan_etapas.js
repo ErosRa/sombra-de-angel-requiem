@@ -29,6 +29,5 @@ var CLN={
 /* Jefes (todo múltiplo de 5 del Clan): k de FN_B. */
 var CLJ={35:6,40:0,45:1,50:2,55:7,60:8};
 /* Dibujo provisional (emoji) de los enemigos sin imagen propia: por k de FN_N y de FN_B. */
-var CLE_N={4:"⛓️",11:"🤺",12:"🌑"};
-var CLE_D={0:"🧑‍🌾"}; /* dibujo del jefe con DISFRAZ (k de FN_B) */
-var CLE_B={0:"🔪",1:"🐍",2:"🔱",7:"🍶",8:"🐺"};
+var CLE_N={11:"🤺",12:"🌑"};
+var CLE_B={1:"🐍",2:"🔱",7:"🍶",8:"🐺"};
