@@ -91,6 +91,11 @@ function trIntro(){var q=S.trSeen||(S.trSeen={}),t="",i,x,I,pv=EL.length>1&&!q.p
  var o=document.createElement("div");o.className="ovl";
  o.innerHTML='<div class="win">'+(I?'<h2>'+I[0]+' '+I[1]+'</h2><p>'+I[2]+'</p><p class="dim">Cómo pararlo: '+I[3]+'</p>':'<h2>'+(ic("mark")||"📌")+' Marcar presa</h2>')+(pv?'<p>👆 Toca a un enemigo para marcarlo como <b>presa</b>: tus ataques irán a él hasta que caiga. Tócalo otra vez para quitarla.</p>':'')+'<p><button class="btn">¡Entendido!</button></p></div>';
  o.addEventListener("click",function(e){if(e.target.closest("button")){o.remove();tutPause=false;ST(trIntro,400)}});document.body.appendChild(o)}
+/* TUTORIALES DE ENEMIGOS desde Más → Tutorial (lista TRIK): mismo cartel que trIntro, sin condiciones ni banderas. */
+var TRIK=["caza","coraza","chupa","veneno","tela","furia","div","compa","cam","cadena","prey"];
+function trTutShow(t){var I=t!=="prey"&&TRI[t],o=document.createElement("div");o.className="ovl";
+ o.innerHTML='<div class="win">'+(I?'<h2>'+I[0]+' '+I[1]+'</h2><p>'+I[2]+'</p><p class="dim">Cómo pararlo: '+I[3]+'</p>':'<h2>📌 Marcar presa</h2><p>👆 Toca a un enemigo para marcarlo como <b>presa</b>: tus ataques irán a él hasta que caiga. Tócalo otra vez para quitarla.</p>')+'<p><button class="btn">¡Entendido!</button></p></div>';
+ o.addEventListener("click",function(e){if(e.target.closest("button"))o.remove()});document.body.appendChild(o)}
 function TF(){return slotEl(TI)}
 var FMUL=[1,.97,.94]; /* profundidad de la diagonal: 2.º x0,97 y 3.º x0,94 (antes x0,9 y x0,8: los de atrás se veían pequeñitos y feos; cambiado el 2026-12-05 a petición del usuario) */
 var ALLYR=0; /* borde derecho del aliado más adelantado (lo pone arena()) */
