@@ -31,7 +31,8 @@ function view(n){var s=saved(),h="",G0=window.CCtitulo,ses=G0&&G0.sesion?G0.sesi
  else if(n==="new")h='<p class="spw">⚠ Esto va a sobrescribir los datos de tu partida anterior: se borrará la partida anterior y no se puede deshacer. ¿Estás seguro? Te recomiendo copiar antes el código de tu partida.</p>'+btn("copy","Copiar mi partida")+btn("newyes","Sí, empezar de nuevo","red")+btn("back","Cancelar")+'<div class="dim spm" id="spmsg"></div>';
  else if(n==="load")h='<p class="spw">Pega aquí el código de tu partida (se copia en Más → Partida → Copiar partida).</p><textarea id="spt" class="spt" rows="4" spellcheck="false" autocomplete="off"></textarea>'+btn("loadyes","Cargar")+btn("back","Volver")+'<div class="dim spm" id="spmsg"></div>';
  else if(n==="loadc")h='<p class="spw">⚠ Esta partida sustituirá la que hay en este dispositivo (etapa '+((saved()||{}).stage|0)+" por la etapa "+pend.stage+'). No se puede deshacer. Te recomiendo copiar antes el código de la actual.</p>'+btn("copy","Copiar la actual")+btn("loadgo","Sí, cargar","red")+btn("back","Cancelar")+'<div class="dim spm" id="spmsg"></div>';
- else if(n==="opt")h='<label class="spo">Música <input type="range" id="spv" min="0" max="100" value="'+O.vol+'"></label><label class="spo"><input type="checkbox" id="spq"'+(O.mute?" checked":"")+'> Silenciar la música</label>'+btn("back","Volver");
+ else if(n==="opt")h='<label class="spo">Música <input type="range" id="spv" min="0" max="100" value="'+O.vol+'"></label><label class="spo"><input type="checkbox" id="spq"'+(O.mute?" checked":"")+'> Silenciar la música</label>'+btn("don","♥ Apoyar el juego")+btn("back","Volver");
+ else if(n==="don")h='<p class="spw">Las donaciones todavía no están disponibles. ¡Gracias de corazón por querer apoyar el juego!</p>'+btn("opt","Volver");
  M.innerHTML=h;M.hidden=false}
 function copyCode(){var G=window.CCtitulo;if(!G){msg("El juego aún está cargando; espera un momento y vuelve a probar.");return}var c=G.codigo();
  function man(){var x=document.createElement("textarea");x.value=c;x.rows=3;x.readOnly=true;x.className="spt";M.appendChild(x);x.focus();x.select();msg("Selecciona el código entero y cópialo a mano.")}
@@ -39,7 +40,7 @@ function copyCode(){var G=window.CCtitulo;if(!G){msg("El juego aún está cargan
 function act(a){var G=window.CCtitulo;
  if(a==="go")enter();
  else if(a==="back")view("main");
- else if(a==="new"||a==="load"||a==="opt")view(a);
+ else if(a==="new"||a==="load"||a==="opt"||a==="don")view(a);
  else if(a==="login")view("login");
  else if(a==="lgd"||a==="lgg"){if(!G||!G.entrar||!G.entrar(a==="lgd"?"discord":"google"))msg("La nube no está disponible ahora. Espera un momento y vuelve a probar.")}
  else if(a==="copy")copyCode();
