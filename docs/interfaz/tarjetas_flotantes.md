@@ -9,5 +9,6 @@ Otras notas: `menu.md`, `estilo_visual.md`.
 
 ## Cierre
 - Regla (vale para TODA ventanita/tarjeta nueva): además de la ✕, pulsar fuera la cierra. Hecho en el menú de combate (`#cmd`), la tarjeta de equipar/quitar pieza de la Mochila (`#eqd.pop`) y la de desbloquear nodo del árbol (`.skc`): un `click` en fase de captura junto a `cmdClick`.
+- `popup(html,go,out)`: con `out`=1 también se cierra pulsando fuera (la usa la ficha de mascota `petInfo`).
 - EXCEPCIÓN: las importantes (tutoriales, cinemáticas, avisos que no se deben perder) SOLO se cierran con su botón.
 - Tocar la carta de un personaje abre el menú de comandos (ataque, habilidades, magia, objetos); no hay atajo a Estadísticas por chocar con eso.

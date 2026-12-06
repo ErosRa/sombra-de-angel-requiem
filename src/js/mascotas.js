@@ -70,4 +70,4 @@ function petInfo(k){var eq=petEqd();
    +(un?'<div class="dim">'+(lv>=LVMAX?"Nivel máximo":"✨ Experiencia: "+Math.floor(o.xp||0)+" / "+xn+" (solo equipada)")+'</div><div class="bar thin"><i style="width:'+xr+'%"></i></div>'
     +'<div class="psb">Subestadísticas (siempre activas): <b>'+petSubTxt(k)+'</b> · '+petN(o)+'/4'+(nl?' <span class="dim">(otra al nivel '+nl+')</span>':'')+'</div>'
     :'<div class="psb">Subestadísticas: <b>???</b> <span class="dim">(por descubrir)</span></div>')+'</div>';
-  var P2=PETS[k];popup('<h2>'+(un?'🐾 '+P2.n+' ★'+s:'🐾 ???')+'</h2>'+(eq===k?'<p><span class="peq">EQUIPADA</span></p>':'')+bs+bl+(un?petStatTxt(k)+petDropTxt(k):'')+(un?'<p style="text-align:center"><button class="btn" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button></p>':''))}
+  var P2=PETS[k];popup('<h2>'+(un?'🐾 '+P2.n+' ★'+s:'🐾 ???')+'</h2>'+(eq===k?'<p><span class="peq">EQUIPADA</span></p>':'')+bs+bl+(un?petStatTxt(k)+petDropTxt(k):'')+(un?'<p style="text-align:center"><button class="btn" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button></p>':''),0,1)}

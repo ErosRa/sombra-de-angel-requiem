@@ -9,7 +9,7 @@ function sumShow(){popup('<h2>🔮 ¡Invoca a tu primer compañero!</h2><p>Tiene
 function cpTut(cb){
  var o=document.createElement("div");o.className="ovl";
  o.innerHTML='<div class="win long"><h2>🚩 ¡Punto de control!</h2><p>Has llegado a tu primer <b>punto de control</b>. Hay uno en la etapa 5 y otro después de cada jefe (10, 20, 30…).</p><h3>¿Para qué sirve?</h3><ul><li>Si tu equipo cae, <b>no empiezas de cero</b>: vuelves a la etapa <b>'+(cp()+1)+'</b>.</li><li>Mientras avanzas por etapas nuevas no se puede volver atrás ni repetir etapa: solo avanzar. Si pulsas ◀ en ese tramo, el juego te avisa y te lleva al punto de control.</li></ul><h3>Ahora puedes farmear</h3><p>Todo lo que queda <b>detrás del punto de control</b> ya es libre:</p><ul><li>Con <b>◀ ▶</b> o tocando el mapa de arriba viajas a cualquier etapa anterior.</li><li>Con <b>«Repetir etapa»</b> peleas siempre contra los mismos enemigos: así ganas <b>oro, experiencia, materiales</b> y avanzas las misiones sin arriesgar nada.</li><li>Se desbloquea <b>Velocidad x2</b> para que vaya más rápido.</li><li>Si cierras el juego, el modo <b>AFK</b> sigue ganando victorias por ti en esas etapas.</li></ul><p>⛏️ Además, se ha abierto <b>Fabricar → Farmeo</b>: ahora te lo enseño.</p><p class="dim">Consejo: si un enemigo te cuesta mucho, vuelve a una etapa anterior, repítela hasta subir de nivel y regresa más fuerte.</p><p><button class="btn" data-y="1">¡Entendido!</button></p></div>';
- o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;o.remove();if(cb)cb()});
+ o.addEventListener("click",function(e){if(out&&e.target===o){o.remove();return}var b=e.target.closest("button");if(!b)return;o.remove();if(cb)cb()});
  document.body.appendChild(o);
 }
 /* ===== DESBLOQUEO PROGRESIVO DE MENÚS (2026-11-29) =====
@@ -45,7 +45,7 @@ function unlCheck(){
  if(!u.pet)PKEYS.forEach(function(k){if(S.pets[k]&&S.pets[k].n>=PETS[k].s[0]){u.pet=1;dirty=true;if(!S.tutPet){S.tutPet=1;guide("pet")}}});
  Object.keys(LKT).forEach(function(p){var t=tabEl(p);if(t)t.classList.toggle("lk",!ul(LKT[p][0]))});
  bagCheck()}
-function popup(html,go){ /* ventana de aviso con botón «Entendido» y, si hay `go`, otro que lleva a esa pestaña */
+function popup(html,go,out){ /* ventana de aviso con botón «Entendido» y, si hay `go`, otro que lleva a esa pestaña */
  var o=document.createElement("div");o.className="ovl";o.innerHTML='<div class="win long">'+html+'<p style="text-align:center">'+(go?'<button class="btn" data-y="1">Ir allí</button> ':'')+'<button class="btn" data-y="0">Entendido</button></p></div>';
  o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;o.remove();if(b.dataset.y==="1"&&go)goPanel(go)});document.body.appendChild(o)}
 /* ===== TUTORIALES GUIADOS (2026-11-29, idea del usuario) =====
