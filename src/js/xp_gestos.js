@@ -78,13 +78,20 @@ function lpStep(){
  fHint(el,tx)}
 /* TUTORIAL FORZADO DE EQUIPAR: con la primera pieza de Orin sin equipar (S.tutEq=1) se señala Mochila → Equipo → la pieza → «Equipar». Termina en eqPut (S.tutEq=2). */
 function eqPiece(){return S.bag.filter(function(p){return canUse(26,p)})[0]}
-function eqOn(){return S.tutEq===1&&!!S.hero&&!INC&&!TCW&&!fgOn()&&!lpOn()&&S.tutSk!==1&&!(gcur()&&gcur()[0]==="sk")}
+function eqOn(){return (S.tutEq===1||S.tutUp===1)&&!!S.hero&&!INC&&!TCW&&!fgOn()&&!lpOn()&&S.tutSk!==1&&!(gcur()&&gcur()[0]==="sk")}
+function eqUpSlot(){var m=EQM(26),r=null;Object.keys(m).forEach(function(k){if(m[k]&&!r)r=k});return r}
 function eqStep(){
- healClear();var pc=eqPiece();
- if(!pc){S.tutEq=3;dirty=true;fHint(null);return}
+ healClear();var pc=S.tutEq===1?eqPiece():null,usl=S.tutEq!==1?eqUpSlot():null;
+ if(S.tutEq===1&&!pc){S.tutEq=3;dirty=true;fHint(null);return}
+ if(S.tutEq!==1){var up=usl&&EQM(26)[usl],uc=up&&upCost(up);
+  if(!up||up.l>=RLV[EQ[up.t][3]][1]||(S.mats.piedra_mejora||0)<uc.s||S.gil<uc.g){S.tutUp=2;dirty=true;fHint(null);return}}
  if(document.querySelector(".ovl")){fHint(null);return}
  var el=null,tx="",q=function(c){return document.querySelector(c)};
- if($("p-eq").hidden){var g=GROUPS.filter(function(x){return x[3].indexOf("eq")>-1})[0];el=g&&q('#gtabs button[data-g="'+g[0]+'"]');tx="Abre la Mochila"}
+ if(S.tutEq!==1&&!$("p-eq").hidden&&invChar===26){
+  if(invSel&&invSel.k==="slot"&&invSel.s===usl){el=q('#eqd button[data-a="up"]');tx="Toca «Subir de nivel»"}
+  else{el=q('#p-eq button.slot[data-s="'+usl+'"]');tx="Toca la pieza equipada"}}
+ else if($("p-eq").hidden){var g=GROUPS.filter(function(x){return x[3].indexOf("eq")>-1})[0];el=g&&q('#gtabs button[data-g="'+g[0]+'"]');tx="Abre la Mochila"}
+ else if(S.tutEq!==1){el=q('#p-eq button[data-ic="26"]');tx="Elige a "+shn(26)}
  else if(invCat!=="eq"){el=q('#p-eq .bgt[data-bc="eq"]');tx="Toca «Equipo»"}
  else if(invChar!==26){el=q('#p-eq button[data-ic="26"]');tx="Elige a "+shn(26)}
  else if(invTy&&EQ[pc.t][1]!==invTy&&!(invTy==="anillo"&&EQ[pc.t][1].indexOf("anillo")===0)){el=q('#p-eq button[data-bt=""]');tx="Toca «Todo»"}
