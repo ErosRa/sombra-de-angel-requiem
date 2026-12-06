@@ -28,5 +28,5 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 24. Recalibrar `recPow`/`PWREC` con `recal.js` (mascotas y grupos aún no incluidos) cuando el usuario lo pida; y, si decide, ajustar `GRPH`/`GRPA` según el estudio. Ver `docs/equilibrio/pendiente_equilibrio.md`.
 25. PLAN DEL CLAN (etapas 31-60): 6 capítulos con enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik, Senséi, Nika); Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1 hecha; siguiente: F2.
 
-26. Núcleo de gólem y Tentáculo de kraken ya no los suelta nadie ni sirven en recetas: decidir con el usuario si se quitan o se reasignan.
+26. Quitar del todo Núcleo de gólem y Tentáculo de kraken y pagar en oro a quien los tenga (decidido; se hace en la F2 del Clan).
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.
