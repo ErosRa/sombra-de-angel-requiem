@@ -18,6 +18,10 @@ Orden de los tutoriales y receta para uno forzado: `docs/tutoriales.md`. Otras n
 - `esq` (primera esquirla; `S.tutEsq` 0 no vista, 1 en curso, 2 hecha): `unlCheck` la lanza con alguna esquirla y Daren ya presente (`S.npc`; si cae antes, al llegar al Clan; si ya había gemas, se da por hecha sin avisar). Ilumina NPCs → `esqShow` → `tapHint` señala «Hablar» y «💬 Charlar» (`DLN=0` para que salga primero su mensaje de las esquirlas); al pulsar Charlar queda en 2.
 - Invocar (`sumCheck`, `S.tutSum`): sin acompañantes, sin haber invocado y con ≥3 cristales (`sumPending`), al ganar la etapa 1 (o caer) sale «¡Invoca a tu primer compañero!» con botón «Ir a Invocar»; la pestaña Invocar y `#sc` brillan (`.btn.glow`) hasta la primera invocación. Solo, el segundo lobo es muy duro.
 
+## Equipar la primera pieza (forzado, `eqOn`/`eqStep` en `xp_gestos.js`)
+- `S.tutEq`=1 (lo pone `qClaim` al dar la primera pieza de Orin). `eqOn()` está sumado a `ukOn()` (combate parado, capa gris) y `healTick` llama a `eqStep()`, que señala en cada vuelta: botón de la Mochila → pestaña «Equipo» → personaje Kuro (si hay selector) → filtro «Todo» si la pieza queda oculta → la pieza → botón «Equipar» de `#eqd`.
+- Acaba en `eqPut` (`S.tutEq`=2, `S.tutUp`=1 y `upShow`). Si no hay pieza que Kuro pueda usar, `S.tutEq`=3 (no se queda atascado). No se fuerza durante otros forzados (mapa, bucle, Habilidades) ni en incursión.
+
 ## Tutorial de la carta (`cardTut(force)`, pasos en `CARDT`)
 - Ventana con una CARTA GRANDE de ejemplo (`.tcw`, `zoom:1.7`, valores falsos: Nv 3, PV 368/470…) y 6 pasos: la carta, vida, turno (barra azul), barra amarilla (media barra = objeto, entera = habilidad; las magias no se mencionan), experiencia y cómo dar órdenes. Cada paso resalta la barra con `.tuth` (contorno dorado parpadeante). Pausa el combate (`tutPause`).
 - `S.tutCard` (0/1, 0 por defecto en `fresh()`): lo ven UNA vez TODOS los jugadores, también los de partida vieja. Se guarda al abrirse; si hay otra ventana abierta (resumen del AFK…) espera a cerrarse. Repetible desde Más → Tutoriales («🃏 La carta del personaje», `POPS`); botón en Pruebas.

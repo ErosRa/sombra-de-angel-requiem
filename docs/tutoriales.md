@@ -23,7 +23,7 @@ Las guías van en una cola (`S.gq`): si hay otra pendiente delante (p. ej. Habil
 ## Resto (por progreso)
 - Nv 5 de Kuro: Habilidades → desbloquear Tajo sangrante (nodo → «Desbloquear el camino»). FORZADO. No se fuerza lanzarla con Kuro.
 - Primer botín → Mochila (`bag`). GUIADO.
-- Primera pieza de Orin → Mochila, equipar y subir de nivel (`eqp`, `tutEq`, `tutUp`). GUIADO.
+- Primera pieza de Orin → EQUIPARLA: FORZADO (`eqOn`/`eqStep`, `S.tutEq`=1): Mochila → Equipo → tocar la pieza → «Equipar». Después sale el aviso de subir de nivel (`upShow`, `tutUp`), este NORMAL.
 - Primera mascota → Mascotas (`pet`). GUIADO.
 - Etapa 10 superada → Incursiones (`inc`, `tutIncB`). GUIADO.
 - Orin (primera charla) → NPCs (`orin`). GUIADO. Llegar al Clan → NPCs con Daren (`daren`). GUIADO.

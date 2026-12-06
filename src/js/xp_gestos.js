@@ -41,7 +41,7 @@ function bleedNode(){var N=TRG[26].N,k=Object.keys(N).filter(function(x){return 
 var HFX=null,HFXR=0;
 function fgOn(){return Array.isArray(S.gq)&&S.gq[0]==="map"&&!!gcur()&&!hdn()} /* solo se fuerza estando en Batalla (2026-12-04, queja del usuario: tras la guía del Farmeo la pantalla quedaba gris y no dejaba probar el farmeo; antes se forzaba en cualquier pestaña) */ /* guía de la barra de etapas, FORZADA (2026-12-04) */
 function lpOn(){return S.tutLp===1&&!INC&&canLoop()} /* tutorial forzado del bucle (activo solo en una etapa libre) */
-function ukOn(){return (S.tutSk!==3&&(S.tutSk===1||(!!gcur()&&gcur()[0]==="sk"&&skPending())))||fgOn()||lpOn()} /* tutorial forzado de desbloquear la primera habilidad de Kuro (2026-12-04) */
+function ukOn(){return (S.tutSk!==3&&(S.tutSk===1||(!!gcur()&&gcur()[0]==="sk"&&skPending())))||fgOn()||lpOn()||eqOn()} /* tutorial forzado de desbloquear la primera habilidad de Kuro (2026-12-04) */
 var HFB=false,HFE=[]; /* HFB = hay tutorial forzado en pantalla; HFE = lo único que se puede tocar (2026-12-04: la capa gris ya no bloquea ella, ver el bloqueo de abajo) */
 function hfxUpdate(){
  var els=[],uk=ukOn(),on=(HTUT||HUM||uk)&&!document.querySelector(".ovl");
@@ -76,6 +76,22 @@ function lpStep(){
   else{el=$("rsok");tx="Pulsa «Listo»"}}
  if(el){el.classList.add("tuth","ht");fScr(el,k||tx)}
  fHint(el,tx)}
+/* TUTORIAL FORZADO DE EQUIPAR: con la primera pieza de Orin sin equipar (S.tutEq=1) se señala Mochila → Equipo → la pieza → «Equipar». Termina en eqPut (S.tutEq=2). */
+function eqPiece(){return S.bag.filter(function(p){return canUse(26,p)})[0]}
+function eqOn(){return S.tutEq===1&&!!S.hero&&!INC&&!TCW&&!fgOn()&&!lpOn()&&S.tutSk!==1&&!(gcur()&&gcur()[0]==="sk")}
+function eqStep(){
+ healClear();var pc=eqPiece();
+ if(!pc){S.tutEq=3;dirty=true;fHint(null);return}
+ if(document.querySelector(".ovl")){fHint(null);return}
+ var el=null,tx="",q=function(c){return document.querySelector(c)};
+ if($("p-eq").hidden){var g=GROUPS.filter(function(x){return x[3].indexOf("eq")>-1})[0];el=g&&q('#gtabs button[data-g="'+g[0]+'"]');tx="Abre la Mochila"}
+ else if(invCat!=="eq"){el=q('#p-eq .bgt[data-bc="eq"]');tx="Toca «Equipo»"}
+ else if(invChar!==26){el=q('#p-eq button[data-ic="26"]');tx="Elige a "+shn(26)}
+ else if(invTy&&EQ[pc.t][1]!==invTy&&!(invTy==="anillo"&&EQ[pc.t][1].indexOf("anillo")===0)){el=q('#p-eq button[data-bt=""]');tx="Toca «Todo»"}
+ else if(invSel&&invSel.k==="bag"&&invSel.id===pc.u){el=q('#eqd button[data-a="eq"]');tx="Toca «Equipar»"}
+ else{el=q('#bgq button[data-b="'+pc.u+'"]');tx="Toca la pieza"}
+ if(el){el.classList.add("tuth","ht");fScr(el,tx)}
+ fHint(el,tx)}
 function healTick(){
  clearTimeout(HTT);if(fgOn()&&!document.querySelector(".ovl"))fScr($("map"),"map");if((HTUT||HUM||ukOn())&&!HFXR){HFXR=1;hfxLoop()}
  if(!S.tutSk&&!skPending()&&kuroLearned().length)S.tutSk=3; /* quien ya tiene habilidades no necesita la guía */
@@ -83,6 +99,7 @@ function healTick(){
  if(S.tutSk===1&&!$("p-sk").hidden&&skNode===bleedNode()&&!document.querySelector(".ovl")&&$("trv")&&!document.querySelector('.skc button[data-a="tgo"],.skc button[data-a="tunl"]')){S.tutSk=3;dirty=true;log("No se puede guiar el desbloqueo (faltan puntos): elige tú las mejoras del árbol.")} /* seguridad: si el camino hasta Tajo sangrante no se puede pagar, se suelta la pantalla */
  if(S.tutLp===1&&S.lpR&&S.loop&&!RSEL&&[1,2,3].every(function(n){return S.route.indexOf(n)>-1})){S.tutLp=2;dirty=true;healClear();fHint(null);var tcl=$("tutc");tcl.innerHTML="¡Bucle activado! Las etapas 1, 2 y 3 se repiten solas. Toca «Bucle» para pararlo.";tcl.hidden=false;ST(function(){tcl.hidden=true},4500);log("🔁 ¡Has aprendido el bucle por trayecto!")}
  if(lpOn()&&!HTUT&&!HUM)lpStep();
+ if(eqOn()&&!HTUT&&!HUM)eqStep();
  if(ukOn()&&!HTUT&&!HUM){tutPause=true;HUKP=1}else if(HUKP&&!HTUT&&!HUM){HUKP=0;tutPause=false}
  HTT=ST0(healTick,250); /* no se apaga nunca (2026-12-04): las guías forzadas de después (barra de etapas, bucle) también lo necesitan */
  if(HTUT){healStep();return}
