@@ -14,7 +14,7 @@ function rsDone(){var l=RSEL.slice().sort(function(a,c){return a-c});if(!l.lengt
  dirty=true;render()}
 /* Al tocar «Repetir etapa» apagado: tarjeta con las opciones (solo esta etapa · repetir el trayecto anterior · escoger etapas). Desde un tramo sin superar solo deja escoger etapas (avisa de que se pierde el avance). */
 function loopAsk(){var fr=canLoop(),tt=lpOn(),o=document.createElement("div");o.className="ovl";
- o.innerHTML='<div class="win"><h2>🔁 Repetir en bucle</h2>'+(fr?"":'<p class="dim">Estás en un tramo sin superar: al empezar el bucle volverás atrás y perderás el avance de este tramo.</p>')+(tt?'<p>Puedes repetir etapas en bucle, sin parar: para farmear experiencia, oro y materiales.</p><div class="lpo"><button class="btn tuth ht" data-l="3">🗺️ Escoger etapas en el mapa</button></div></div>':'')+(tt?'<div hidden>':'')+'<div class="lpo">'+(fr?'<button class="btn" data-l="1">🔁 Solo esta etapa ('+S.stage+')</button>':"")+(S.route.length>1?'<button class="btn" data-l="2">▶ Mi trayecto anterior: '+S.route.join(", ")+'</button>':"")+'<button class="btn" data-l="3">🗺️ Escoger etapas en el mapa</button><button class="btn" data-l="0">Cancelar</button></div>'+(tt?'</div>':'')+'</div>';
+ o.innerHTML='<div class="win"><h2>🔁 Repetir en bucle</h2>'+(fr?"":'<p class="dim">Estás en un tramo sin superar: al empezar el bucle volverás atrás y perderás el avance de este tramo.</p>')+(tt?'<p>Puedes repetir etapas en bucle, sin parar: para farmear experiencia, ryo y materiales.</p><div class="lpo"><button class="btn tuth ht" data-l="3">🗺️ Escoger etapas en el mapa</button></div></div>':'')+(tt?'<div hidden>':'')+'<div class="lpo">'+(fr?'<button class="btn" data-l="1">🔁 Solo esta etapa ('+S.stage+')</button>':"")+(S.route.length>1?'<button class="btn" data-l="2">▶ Mi trayecto anterior: '+S.route.join(", ")+'</button>':"")+'<button class="btn" data-l="3">🗺️ Escoger etapas en el mapa</button><button class="btn" data-l="0">Cancelar</button></div>'+(tt?'</div>':'')+'</div>';
  o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b&&e.target!==o)return;if(tt&&(!b||b.dataset.l!=="3"))return;o.remove();var v=b?b.dataset.l:"0";
   if(v==="1"){S.lpR=0;S.loop=true}else if(v==="2"){S.lpR=1;S.loop=true;if(S.route.indexOf(S.stage)<0)travel(S.route[0])}else if(v==="3"){RSEL=tt?[]:fr&&!S.route.length?[S.stage]:S.route.slice();$("map").scrollIntoView({block:"center",behavior:"smooth"})}
   dirty=true;render()});document.body.appendChild(o)}
@@ -51,6 +51,6 @@ function buildShop(){
   var b=e.target.closest("button[data-buy]");if(!b||b.disabled)return;
   var k=b.dataset.buy,q=+b.dataset.q,c=price(k)*q;
   if(itBuyLeft(k)<q){log("A Daren se le han acabado las existencias de "+ITEMS[k].n+" por hoy. Vuelve mañana.");render();return}
-  if(S.gil>=c&&(S.items[k]||0)+q<=99){S.gil-=c;S.items[k]=(S.items[k]||0)+q;var itb=itDay();itb.b[k]=(itb.b[k]||0)+q;dirty=true;log("Compras "+ITEMS[k].n+" ×"+q+" por "+fmt(c)+" oro.");render()}
+  if(S.gil>=c&&(S.items[k]||0)+q<=99){S.gil-=c;S.items[k]=(S.items[k]||0)+q;var itb=itDay();itb.b[k]=(itb.b[k]||0)+q;dirty=true;log("Compras "+ITEMS[k].n+" ×"+q+" por "+fmt(c)+" ryo.");render()}
  });
 }

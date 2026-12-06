@@ -42,7 +42,7 @@ Código en `src/js/`, junto a `autoT`/`foeList`.
   Jefes y etapas 1-7 y 10, solos.
   `foeList()` crea cada enemigo copiando `foeOf(n)` con su `k` y su nombre (`FN_N`), así sale con su dibujo, ataque y botín propios.
 - NÚMEROS (constantes con índice = nº de enemigos−1): `GRPH`=[1,.6,.45] vida por enemigo, `GRPA`=[1,.72,.55] daño por enemigo (en `f.gh`/`f.ga`),
-  `GRPR`=[1,1.25,1.5] premio TOTAL del grupo en oro y experiencia (`SH()` = `GRPR[n-1]/n` es lo que da cada uno; también escala los objetos/pociones y las piezas), `GRPD`=[1,.6,.5] probabilidad del botín de MATERIALES de cada enemigo (`SD()` en `dropItems`).
+  `GRPR`=[1,1.25,1.5] premio TOTAL del grupo en ryo y experiencia (`SH()` = `GRPR[n-1]/n` es lo que da cada uno; también escala los objetos/pociones y las piezas), `GRPD`=[1,.6,.5] probabilidad del botín de MATERIALES de cada enemigo (`SD()` en `dropItems`).
 - BARRAS DE TURNO ESCALONADAS: al empezar, el 2.º enemigo tiene `tg`=−.3 (30 % de retraso) y el 3.º −.6.
   La barra `#etg` se acota a 0.
 - MASCOTAS: `petKill(n,f)` recibe el enemigo; en `foeLoot` (cae uno) y en `win` (cae el último) cuenta una victoria contra SU tipo.
@@ -76,13 +76,13 @@ Ahora el tope nunca baja de ×0,92 de la escala base (el grupo usa ×0,85); con 
 Decisiones aprobadas por el usuario: hasta 3 enemigos, cada uno con SU vida, estados, velocidad y turnos, para que cada enemigo tenga habilidades distintas que haya que parar con magias, pociones o habilidades.
 1. OBJETIVO: los ataques BÁSICOS de los aliados van SOLOS al enemigo con menos vida (empate: el primero de la fila); no hay que tocar enemigos para atacar. Solo las HABILIDADES de un objetivo piden elegir a quién; las que golpean a todos se lanzan sin preguntar.
 2. Máx. 3 (los jefes siguen solos). 3. Habilidades de varios objetivos: más adelante.
-4. Cada enemigo da su oro/exp/botín; la etapa se pasa al caer todos; grupos más flojos por enemigo.
+4. Cada enemigo da su ryo/exp/botín; la etapa se pasa al caer todos; grupos más flojos por enemigo.
 5. Cada uno ataca según su velocidad; el aro de esquiva sale del que ataca. 6. Estados por enemigo. 7. En móvil (420 px) se dibujan más pequeños si no caben.
 
 Fases (todas hechas y en `main`):
 - A) El estado del enemigo (`eHP`, `FB`, `FP`, `ICE`, `BRK`, `eUlt`, `eSlam`) es un objeto por enemigo en la lista `EL` (`newE()`, `TE()`); `spawn()` crea la lista nueva (sin estados fantasma).
 - B) `EL` guarda `f` (descriptor); `TI` = objetivo; el [0] ataca (#foe) y los extras salen en #foe1/#foe2 (`foeSlots`, `drawX`, escala `gsc()`, mini barra `.ehm`, marca ▼ en el objetivo). Habilidades de un objetivo (protagonista y Valerius, no Lyra): paso 5 del menú de comandos o tocar al enemigo (`CQ[id].et`, `pickEnemy`). Al caer uno pasa al final y el siguiente vivo ataca (`foeDown`). Prueba: botón «Enemigos extra» de Pruebas (`DEVG`).
-- C) Cada enemigo tiene su barra de turno (`e.tg`, velocidad `eTimeE`) y ataca con su dibujo (`enemyTurn(ei)`); veneno/sangrado se aplican en SU turno; el hielo se deshiela en todos. Recompensas: `foeLoot` da `1/n` del oro y la exp de la etapa y tira su botín (probabilidades ×`SH()`); el cartel de victoria suma el oro del grupo (`GRG`). Provocar de Lyra vale para todo el grupo. Un grupo a medias al recargar reaparece entero (`gp` en `fightSave`).
+- C) Cada enemigo tiene su barra de turno (`e.tg`, velocidad `eTimeE`) y ataca con su dibujo (`enemyTurn(ei)`); veneno/sangrado se aplican en SU turno; el hielo se deshiela en todos. Recompensas: `foeLoot` da `1/n` del ryo y la exp de la etapa y tira su botín (probabilidades ×`SH()`); el cartel de victoria suma el ryo del grupo (`GRG`). Provocar de Lyra vale para todo el grupo. Un grupo a medias al recargar reaparece entero (`gp` en `fightSave`).
 - D) Grupos y rasgos de Selva y Clan (arriba y `rasgos.md`): `GRPS`/`grpOf`, `GRPH`/`GRPA`, premios `GRPR`/`GRPD`, barras escalonadas, presa.
 - E) AFK/sin conexión y simulador con grupos (`grpEq`; `comprobar.js` OK; resultados en `docs/equilibrio/resultados.md`). Falta recalibrar `recPow` con `recal.js`.
 
@@ -90,7 +90,7 @@ Riesgos a vigilar al tocar el combate: `eHP/eMax()` se lee en ~30 sitios; estado
 
 ## Diseño de rasgos y grupos de la Selva (aprobado)
 - Rasgos (solo normales; icono encima del enemigo, tocarlo explica qué hace y cómo pararlo; cartel corto la 1.ª vez): detalle en `rasgos.md`. En la Selva SOLO envenena la serpiente.
-- Dureza: daño recibido frente a 1 enemigo ≈ vida×daño×n(n+1)/2 (pareja ×1,3, trío ×1,5). Números: pareja 60 % vida / 72 % daño; trío y reclutas del Clan 45 % / 55 %. Barras escalonadas (2.º 30 % de retraso, 3.º 60 %), jabalí delante. Premios: pareja ×1,25 de oro y exp, trío ×1,5; cada enemigo suelta SU botín.
+- Dureza: daño recibido frente a 1 enemigo ≈ vida×daño×n(n+1)/2 (pareja ×1,3, trío ×1,5). Números: pareja 60 % vida / 72 % daño; trío y reclutas del Clan 45 % / 55 %. Barras escalonadas (2.º 30 % de retraso, 3.º 60 %), jabalí delante. Premios: pareja ×1,25 de ryo y exp, trío ×1,5; cada enemigo suelta SU botín.
 - QoL: marcar presa con un toque (los básicos van a ella hasta que cae); objetivo automático murciélago > jabalí > menos vida; Provocar afecta a todo el grupo.
 - Los números de `GRPH`/`GRPA` se pueden suavizar según el estudio (`docs/equilibrio/resultados.md`) si el usuario lo decide.
 

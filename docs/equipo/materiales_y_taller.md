@@ -35,10 +35,10 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   La caída del jefe (15 %) se mantiene.
   Pendiente: calibrar los 50 según cuánto tarde un combate (tiempo por sello = 200 × segundos por combate: 6 s → 20 min, 10 s → 33 min, 15 s → 50 min).
 - VENTA DE MATERIALES Y DINERO DEL COMERCIANTE (pedido del usuario): se vende en CUALQUIER tienda con vendedor: la de Daren (NPCs → Daren → Tienda → «Vender materiales») y la de Orin (su ventana → Tienda → «💰 Vender»).
-  Se elige la cantidad: −10/−1/+1/+10, «Todo» y casilla numérica (`sellList`, `sellRows`, `sellRow`, `sellQ`, `sellClick`, `sellInput`, `sellMat(id,q,mer)`; el botón muestra «Vender ×q · oro»).
-  MECÁNICA DEL DINERO MÁXIMO (idea del usuario, vista en otros juegos): cada comerciante (`MER`) solo puede pagarte hasta `max` oro (Daren 20.000, Orin 10.000) y lo que paga se descuenta;
+  Se elige la cantidad: −10/−1/+1/+10, «Todo» y casilla numérica (`sellList`, `sellRows`, `sellRow`, `sellQ`, `sellClick`, `sellInput`, `sellMat(id,q,mer)`; el botón muestra «Vender ×q · ryo»).
+  MECÁNICA DEL DINERO MÁXIMO (idea del usuario, vista en otros juegos): cada comerciante (`MER`) solo puede pagarte hasta `max` ryo (Daren 20.000, Orin 10.000) y lo que paga se descuenta;
   la caja se RELLENA ENTERA cada día a medianoche (`merCash`, `merSpend`, estado `S.mer[id]={c,d}`, sin entrada o de otro día = lleno, reloj `incDay`).
-  Si no le alcanza, «Todo» y el máximo se limitan a lo que puede pagar; sin oro sale «Sin oro para comprarte» y la cabecera dice que se renueva a medianoche (`merHead`).
+  Si no le alcanza, «Todo» y el máximo se limitan a lo que puede pagar; sin ryo sale «Sin ryo para comprarte» y la cabecera dice que se renueva a medianoche (`merHead`).
   Los dos comerciantes tienen cajas independientes.
   Precio de compra = el valor del material (`MAT[id][2]`).
   No salen los materiales de precio 0 (Piedra de Ascensión, Esquirla arcana).
@@ -73,7 +73,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
 - SUERTE GARANTIZADA (`matRoll`, `PITY_P`=10 %, `PITY_ST`=1 %, estado `S.bpity={material:fallos}`; `S.pity` ya es el de las invocaciones): todo material de botín con probabilidad base < 10 % (alfas, Núcleo, Joya, Escama de la Serpiente alfa, Sello) suma +1 % por cada victoria que podía soltarlo y no lo soltó; al caer vuelve a 0. Vale en combate (`dropItems`) y en el AFK (`matBulk`). Un 5 % pasa a ser, en el peor caso, unas 35 victorias (medido: espera máxima 34 con 4 %).
 - DESTRUIR EQUIPO SOBRANTE — HECHO (idea del usuario).
   En la Mochila, tocar una pieza → «🔨 Destruir (+N 🌠)».
-  Da Piedras de Ascensión = `DSTONE[rareza]` (blanca 1, verde 2, azul 4, morada 8, legendaria 16) + la MITAD de las piedras que gastaste en subirla de nivel (`spentStones`: suma de `3·(1+⌊nivel/10⌋)` por cada nivel desde el de la plantilla; decisión del usuario: «por rareza más la mitad de lo que subiste»; el ORO gastado NO se devuelve y no se da oro por destruir, para no tocar la economía).
+  Da Piedras de Ascensión = `DSTONE[rareza]` (blanca 1, verde 2, azul 4, morada 8, legendaria 16) + la MITAD de las piedras que gastaste en subirla de nivel (`spentStones`: suma de `3·(1+⌊nivel/10⌋)` por cada nivel desde el de la plantilla; decisión del usuario: «por rareza más la mitad de lo que subiste»; el ORO gastado NO se devuelve y no se da ryo por destruir, para no tocar la economía).
   Nunca se destruye lo EQUIPADO.
   Confirma con Sí/No (en la propia ficha, sin ventanas) si la pieza es azul o mejor, está subida de nivel, o es «NUEVO» y mejora a alguien (`destroyAsk`);
   las blancas/verdes normales se destruyen a un toque.

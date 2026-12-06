@@ -46,7 +46,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
   Vida: entre combates todos se curan del todo (como «Repetir etapa»).
   Si el equipo cae, retrocede una etapa como siempre y al ganar sigue por la siguiente etapa elegida.
   AFK (`afkRoute`): una vuelta = suma de los tiempos de `afkRate()` de cada etapa;
-  si no aguanta la más difícil (menor `w`) no hay victorias; cada etapa da su oro, materiales, experiencia, mascotas y misiones.
+  si no aguanta la más difícil (menor `w`) no hay victorias; cada etapa da su ryo, materiales, experiencia, mascotas y misiones.
   MISIONES: desde el 2026-12-03 cumplir una misión YA NO para el bucle.
 - MARCAS DEL MAPA (pedido del usuario; `buildMap`, clases `.mn.new` y `.mn.lock`): «✔» = etapa superada alguna vez (`n<=S.best`; atenuada solo si además quedó atrás);
   número naranja con ⚔ y un brillo naranja que late bajo el enemigo = la primera sin superar (`S.best+1`, donde las habilidades son a mano);
@@ -56,7 +56,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
 El juego termina en la etapa 60 hasta que el usuario diga lo contrario.
 `LASTST=60` en `src/js/`: `nextStage()` no pasa de 60 (al ganar la 60 se repite con un aviso «próximamente»), `canGo`/`travel`/pruebas (`goStage`, botón Valerius) y `load()` lo respetan, y el mapa acaba en la 60 con una casilla «Próximamente».
 Para ampliar: subir `LASTST` y completar `CLN`/`CLJ` con las nuevas etapas.
-- PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de oro y experiencia de la etapa repartidos entre los enemigos);
+- PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de ryo y experiencia de la etapa repartidos entre los enemigos);
   el botín de materiales de cada enemigo (`matDrops` de SU tipo) sale con `SD()` = `GRPD` (×.6 pareja, ×.5 trío).
   Cada enemigo caído cuenta como una victoria contra SU tipo para las mascotas (`petKill(1,f)`, antes una por etapa con el enemigo de la etapa).
   Detalle en `docs/combate/grupos.md` («RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»).

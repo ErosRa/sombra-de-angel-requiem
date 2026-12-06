@@ -11,7 +11,7 @@ y sustituir los emojis por `<img class="ic">` en los sitios (menú `GROUPS`/`#ta
 Reusar la hoja 1 como referencia de estilo al pedir las otras dos.
 - HOJA 1, MENÚ Y SISTEMA: 1 batalla (espadas cruzadas), 2 personajes (dos siluetas), 3 fabricar (yunque), 4 mochila, 5 invocar (cristal mágico), 6 NPCs (mago con capucha), 7 más (engranaje), 8 incursiones (castillo),
   9 colección (libro), 10 estadísticas (gráfico de barras), 11 habilidades (red de nodos), 12 magias (gema), 13 mascotas (huella), 14 farmeo (hacha y pico), 15 taller (martillo), 16 partida (guardar), 17 tutorial (interrogación),
-  18 novedades (pergamino), 19 pruebas (matraz), 20 oro (moneda), 21 cristal de invocación, 22 estrella dorada, 23 candado, 24 punto de control (bandera), 25 mapa, 26 tienda (bolsa de monedas), 27 misión (pergamino con !),
+  18 novedades (pergamino), 19 pruebas (matraz), 20 ryo (moneda), 21 cristal de invocación, 22 estrella dorada, 23 candado, 24 punto de control (bandera), 25 mapa, 26 tienda (bolsa de monedas), 27 misión (pergamino con !),
   28 recompensa (cofre), 29 trofeo, 30 jefe (calavera con cuernos), 31 automático (robot), 32 velocidad x2 (doble flecha), 33 aviso (triángulo !), 34 hecho (✓), 35 cerrar (✕), 36 cambiar (flechas circulares).
 - HOJA 2, COMBATE: 1 ataque, 2 vida, 3 defensa, 4 prob. crítico (diana), 5 daño crítico (explosión), 6 velocidad, 7 barra amarilla, 8 experiencia, 9 punto de habilidad,
   10 centro del árbol, 11 nodo de barra (+1 segmento), 12 turno (reloj), 13 Tajo sangrante, 14 Estocada venenosa, 15 Sombras, 16 Ataque final (Valerius), 17 Bendición celestial (Lyra),
@@ -50,7 +50,7 @@ Pasados al automático (`EMI`): 💢 🧰 🕊 💚 🧛 🎣 🪨 ☣ 😡 📌
 El icono de Reflejos ahora sí se usa (magia, estado de la arena y texto flotante).
 HECHO: las 3 hojas de Gemini (108 iconos) están recortadas en `src/assets/img/ic_<id>.webp` (128×128, lossless; se cortaron en `tools`-style con `cutlib` por casillas 6×6 y se quitó el blanco encerrado dentro de los huecos, ver abajo) y tabla `IC` en `sprites.js`.
 Función `ic(id)` en src/js/ (devuelve `<img class="ic">`, o "" si no hay icono → se usa el emoji provisional).
-Puestos: menú de grupos y subpestañas (`ICGR`/`ICTAB`), cabecera (oro, cristales, colección), materiales (`MAT[k][1]`), objetos (`ITEMS[k].i`), magias (`MG[k].ic`, salvo Reflejos), habilidades (`HSK`),
+Puestos: menú de grupos y subpestañas (`ICGR`/`ICTAB`), cabecera (ryo, cristales, colección), materiales (`MAT[k][1]`), objetos (`ITEMS[k].i`), magias (`MG[k].ic`, salvo Reflejos), habilidades (`HSK`),
 equipo por tipo (`EQ[k][2]`, huecos `SLOTS`, categorías del Taller `CRC`), oficios (`JOBS`), estadísticas y red de habilidades (`TRSTAT`, centro, nodos de barra), estados/insignias (`stOf`/`foeSt`), menú de combate, huecos de gema.
 `mk(...)` acepta HTML con `<img>`.
 Los textos de log siguen sin icono (usan `textContent`).

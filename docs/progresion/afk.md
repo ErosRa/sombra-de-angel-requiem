@@ -19,7 +19,7 @@ Léelo al tocar el AFK, el resumen al volver o el AFK con grupos.
   matando en el orden del objetivo automático (Murciélago, Jabalí, resto) y con el daño de cada uno × su velocidad frente a la del enemigo base de la etapa (ampliación mía: el lobo es un 25 % más rápido que el jabalí).
   Extras de rasgos como constantes (solo en grupos): `AFK_BAT`=1,15 (Murciélago: vida ×, se cura), `AFK_JAB`=1,1 (Jabalí con compañeros: vida ×, Coraza), `AFK_OSO`=1,15 (Oso: daño ×, Furia), `AFK_VEN`=1,1 (Serpiente o Araña: daño ×), `AFK_DIV`=1,5 (Limo: vida × por cada limo, también solo), `AFK_CMP`=1,1 (Reclutas: daño ×).
   Cazador no cuenta.
-  Premio por victoria: oro y experiencia ×`GRPR[n-1]` (`grpR(n)`; `afkCore` y `afkRoute`; la experiencia entra en `giveXp(k*grpR)`);
+  Premio por victoria: ryo y experiencia ×`GRPR[n-1]` (`grpR(n)`; `afkCore` y `afkRoute`; la experiencia entra en `giveXp(k*grpR)`);
   `matBulk`: tira el botín de CADA enemigo del grupo (su tipo, con duplicados) con probabilidad ×`GRPD` y las piezas sueltas (`pzBulk`) ×`GRPR`;
   mascotas (`petKillG`): una victoria por cada enemigo de su tipo (2 murciélagos = 2).
   Misiones (`qCount`) y `S.kills` siguen contando 1 por victoria.

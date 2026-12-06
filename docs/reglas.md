@@ -7,7 +7,7 @@ NOMBRE (decisión del usuario, 2026-11-30): «Sombra de Ángel: Réquiem» (Somb
 Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y se separó en archivos el 2026-11-27.
 
 ## Reglas y decisiones del usuario que siempre aplican
-- MONEDA (2026-11-30): la moneda se llama «oro» (nombre PROVISIONAL, el usuario ya pensará otro) porque «Gil» es de Final Fantasy. Solo cambia el texto visible: por dentro sigue `S.gil` y el id `gil`.
+- MONEDA: la moneda se llama «ryo» (nombre elegido por el usuario el 2026-12-06; antes «oro»). «Gil» es de Final Fantasy. Solo cambia el texto visible: por dentro sigue `S.gil` y el id `gil`. El metal «Oro» (`oro_m`) es otra cosa y se llama igual.
 - DIFICULTAD (decisión del usuario, 2026-11-30): el juego está pensado para 3 personajes desde la etapa 11; desde el Clan (31+) debe ser bastante difícil para obligar a farmear y fabricar equipo, que es lo que lo compensa. Ver `docs/equilibrio/objetivos.md`.
 - LAS MAZMORRAS ESTÁN APARCADAS: no proponerlas ni empezarlas hasta que el usuario lo diga.
 - NO existe sistema de mejoras globales por gil (Armería/Armaduras/Saqueo): no volver a añadirlo.
