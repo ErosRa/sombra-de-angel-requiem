@@ -156,7 +156,7 @@ function step(dt){
  ids.forEach(function(id){if(SHL[id]>0)SHL[id]=Math.max(0,SHL[id]-dt)});EL.forEach(function(e){if(e.ICE>0)e.ICE=Math.max(0,e.ICE-dt)});
  /* BARRAS SIN PAUSA (2026-12-01, opción elegida por el usuario): las barras de turno siguen llenándose mientras otro actúa; solo no sube la de quien está actuando (ACTOR: id del aliado o "e" = enemigo). Antes se paraban todas durante cada animación. */
  var bi=null,bv=.9999;
- furyChk();
+ furyChk();serpChk();
  ids.forEach(function(id){if(!alive(id)||(busy&&ACTOR===id))return;TGA[id]=(TGA[id]||0)+dt/turnTime(id)*(WEB[id]>0?.5:1);if(TGA[id]>bv){bv=TGA[id];bi=id}});
  if(!(busy&&ACTOR==="e"))EL.forEach(function(e){if(e.hp>0)e.tg+=dt/eTimeE(e)*(e.ICE>0?ICEM:1)}); /* cada enemigo tiene su barra de turno y su velocidad */
  if(busy)return;
@@ -207,7 +207,7 @@ function dealAlly(id,d,hid){
 }
 function healNow(id,h){var b=AH[id]||0;AH[id]=Math.min(mhp(id),b+h*hmul());return AH[id]-b}
 function anyHurt(){return team().some(function(i){return alive(i)&&AH[i]<mhp(i)*.97})}
-function poisoners(){var f=curFoe();return !f.v&&((!f.b&&f.k===7)||(f.b&&f.k===4))}
+function poisoners(){var f=curFoe();return !f.v&&((!f.b&&f.k===7)||(f.b&&(f.k===4||f.k===1)))}
 /* TUTORIAL DE ESTADOS NEGATIVOS: la primera vez que envenenan a alguien el combate se pausa (tutPause) hasta cerrar la ventana. */
 var tutPause=false;
 /* TUTORIAL DE LA CARTA DEL PERSONAJE (2026-11-30, idea del usuario): al empezar, una carta GRANDE de ejemplo y un paso por barra (vida, turno, amarilla, experiencia) con la barra resaltada. `force` = repetirlo desde la pestaña Tutoriales. */
@@ -236,7 +236,7 @@ function psnTut(){
  tutPause=true;var o=document.createElement("div");o.className="ovl";
  o.innerHTML='<div class="win long"><h2>☠ ¡Te han envenenado!</h2><p>El veneno es un <b>estado negativo</b>: un efecto malo que los enemigos te ponen y que se queda en el personaje.</p><h3>Qué hace el veneno</h3><ul><li>El personaje envenenado pierde un poco de vida <b>en cada turno</b> (se ve el símbolo ☠ sobre su cabeza).</li><li>El veneno <b>no lo mata</b>: lo deja en 1 de vida como mucho. Pero lo debilita mucho para el siguiente golpe.</li><li>Se quita solo al pasar a la siguiente etapa.</li></ul><h3>Cómo quitarlo</h3><ul><li>Usa un <b>🌿 Antídoto</b>: cura el veneno.</li><li>La <b>Panacea</b> cura todos los estados negativos a la vez.</li></ul><p class="dim">Toca la carta del personaje envenenado → <b>Objeto</b> → elige el Antídoto y a quién se lo das. Los antídotos se encuentran de vez en cuando como botín y se compran más adelante.</p><p><button class="btn">¡Entendido!</button></p></div>';
  o.addEventListener("click",function(e){if(e.target.closest("button")){o.remove();tutPause=false}});document.body.appendChild(o)}
-function maybePoison(id){var vf=trOf(curFoe())==="veneno"; /* Veneno fuerte (serpiente): siempre envenena y `PSN[id]`=1,5 (el tic pega ×1,5); el resto, 40 % y `true`. Antes: murciélago, serpiente y araña envenenaban al 40 %; cambiado el 2026-12-05 porque cada enemigo de la Selva tiene su rasgo. */
+function maybePoison(id){var vf=trOf(curFoe())==="veneno"||isSerpF(curFoe()); /* Veneno fuerte (serpiente): siempre envenena y `PSN[id]`=1,5 (el tic pega ×1,5); el resto, 40 % y `true`. Antes: murciélago, serpiente y araña envenenaban al 40 %; cambiado el 2026-12-05 porque cada enemigo de la Selva tiene su rasgo. */
  if(alive(id)&&(!PSN[id]||(vf&&PSN[id]<VENF))&&poisoners()&&(vf||Math.random()<.4)){PSN[id]=vf?VENF:true;if(!S.tutPsn){S.tutPsn=1;dirty=true;ST(psnTut,1100)}var el=elOf(id);if(el&&!hdn()){var p=C(el);mk("fxp","☠ Veneno",{x:p.x,y:p.y-60},"#c070ff",1000)}log(CH[id][0]+" ha sido envenenado.")}}
 function allyTurn(id){
  TGA[id]=0;busy=true;ACTOR=id;var g=gen,sk=skl(id);if(WEB[id]>0)WEB[id]--; /* Telaraña: cada turno suyo baja 1 */

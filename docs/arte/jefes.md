@@ -77,9 +77,13 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
   BOTÍN: material nuevo `colmillo_jabali_alfa` (Colmillo del Jabalí alfa, 120 gil, nivel 3, muy raro, 5 % por victoria; en `MAT`, `MD.b[5]` junto con colmillo de jabalí 60 % y cuero de jabalí 50 %, en la tienda de Orin y en el apartado «De jefes» de la Mochila).
   HECHO: lo usan el Peto y el Yelmo del Jabalí alfa (`docs/equipo/materiales_y_taller.md`); simular el equilibrio del jefe de la etapa 20 (aún sin pasar el simulador).
 
+- SERPIENTE ALFA (jefe y punto de control de la etapa 45, clave `serpiente_alfa`): como los demás alfa, la Serpiente normal RECOLOREADA con `python3 tools/serpiente_alfa.py`
+  (escamas violeta casi negro, vientre dorado, ojos rojos si se detectan) → `serpiente_alfa_i0..3/_a0..3.png`, `m`:1.45, `r`:16, aura pulsante de alfa (`setFoe` reconoce claves acabadas en «alfa»).
+  `EN.serpiente_alfa` copia la Serpiente con efectos violeta; ataque propio «enroscarse y apretar» (`coil`, ver `docs/combate/jefes.md`), elegido entre 3 propuestas. Sin imagen nueva de IA.
+
 ## PLAN: JEFES «ALFA» DE LOS MONSTRUOS ANTIGUOS (idea del usuario,; NO implementado)
 Cada 10 etapas hay un jefe.
-Hoy: etapas 10 y 20 = Lobo alfa (`k=3`), 30 = Bestia invocada (`k=4`), 35 = Murciélago alfa (`k=6`) y los demás jefes del Clan (40, 45, 50, 55, 60) según `CLJ` (`docs/progresion/clan_31_60.md`; dibujo provisional en emoji, `CLE_B`).
+Hoy: etapas 10 y 20 = Lobo alfa (`k=3`), 30 = Bestia invocada (`k=4`), 35 = Murciélago alfa (`k=6`) y el resto de jefes del Clan según `CLJ` (`docs/progresion/clan_31_60.md`; dibujo provisional en emoji, `CLE_B`).
 Dragón, Gólem y Kraken ya no existen.
 - Cómo se hace un alfa (receta del Lobo alfa): el MISMO sprite del monstruo recoloreado con un script (`tools/lobo_alfa.py`: pelaje negro azulado, ojos rojos…), `m`:1.3, `r`:16, resplandor violeta/rojo (`setFoe`, ya generalizado),
   nombre en `FN_B`, entradas en `enKey`, `EN`, drops de jefe `MD.b`, `FDEF_B`/`FVEL_B` y `BHPN`/`BLVZ` (vida/nivel de jefe por etapa; hoy `BHPN`: 10→0,75 · 20→1,25 · 30→0,62 · 40→0,9).

@@ -31,4 +31,4 @@ var CLN={
 var CLJ={35:6,40:0,45:1,50:2,60:7};
 /* Dibujo provisional (emoji) de los enemigos sin imagen propia: por k de FN_N y de FN_B. */
 var CLE_N={11:"🌑"};
-var CLE_B={1:"🐍",2:"🔱",7:"🐺"};
+var CLE_B={2:"🔱",7:"🐺"};

@@ -16,6 +16,7 @@ var TUTS=[
 ];
 
 /* Notas de cada versión (ver «ACERCA DEL JUEGO» en src/js/): arriba la más nueva. */
+var SERF={ent:"Sssí… la corona del abuelo de Erik duerme aquí. Yo la guardo."};
 var CARF={ent:"¡Por favor, ayudadme! Algo ha entrado en mi cobertizo…",ped:["¡No me dejéis solo!","¡Está ahí dentro, os lo ruego!"],rev:"¿De verdad creíais que yo era la víctima?"};
 var VERNOTES=[
 {"v":"Alfa 0.4","d":"4 de diciembre de 2026","n":[
