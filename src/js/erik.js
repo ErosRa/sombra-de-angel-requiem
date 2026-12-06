@@ -27,7 +27,9 @@ function erkHit(vid){var e=TE();if(!isErk(e))return;var el,p;
   if(!hdn()){el=elOf(vid);if(el){p=C(el);mk("slash","",{x:p.x,y:p.y-6},"#ff4a3a",400);mk("slash","",{x:p.x,y:p.y-6},"#ff4a3a",400)}}return}
  var n=e.sd;e.sd=null;if(!n)return;var nid=+n.dataset.id;if(!alive(nid))return;
  var dn=eAtk()*3*(1-allyRed(nid))*ERKL,g=gen;if(hdn()){dealAlly(nid,dn,true);return}
- ST(function(){if(g!==gen||!alive(nid))return;dealAlly(nid,dn);p=C(n);mk("slash","",{x:p.x,y:p.y-6},"#cfd8e6",400);A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],240)},200)}
+ ST(function(){if(g!==gen||!alive(nid))return;dealAlly(nid,dn);p=C(n); /* 2.º golpe, aparte y con peso: su propia espera, anillo, sangre y sacudida mayor */
+  mk("slash","",{x:p.x,y:p.y-6},"#cfd8e6",400);mk("ring","",{x:p.x,y:p.y+8},"#cfd8e6",560);skDrops(p.x,p.y,"#b01818",12,"blood");emoBar(p.x,p.y,10,110,6,"linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0))",320,0);
+  buzz([50,30,80]);A($("arena"),[{translate:"0 0"},{translate:"-7px 4px"},{translate:"7px -4px"},{translate:"-4px 2px"},{translate:"0 0"}],420)},440)}
 /* EL PODER DE LA OSCURIDAD: al romperse la máscara, su siguiente turno es este (1 vez por combate). Cada aliado vivo recibe «Muerte»:
    `DTH[id]` = turnos suyos que le quedan; al llegar a 0 muere y no se puede revivir (`DTX[id]`: ni Pluma de fénix ni Revivir). La Panacea no lo quita. */
 var ERKD=10,DTH={},DTX={};
@@ -49,12 +51,12 @@ function dthTick(id){if(!(DTH[id]>0))return false;DTH[id]--;if(DTH[id]>0)return 
  log(CH[id][0]+" muere por el poder de la oscuridad.");dealAlly(id,(AH[id]||0)+1,hdn());return true}
 /* ATAQUE DE LA LANZA (se usa desde `emoAtk`): prepara el golpe ~0,5 s (se echa atrás y se encoge), estocada con estela de acero hasta el aliado, barrido de la punta
    de atrás (golpea al de al lado, `erkHit`) y vuelve. Tajo en X (`e.tj`): antes SALTA y baja cruzando dos cortes rojos. [duración, golpe, 0, poses `a0..a3`] */
-var ERKA=[1300,540,0,[0,520,720,950]];
+var ERKA=[1700,540,0,[0,520,900,1200]];
 function erkAtk(foe,vic,g,dur){var e=TE(),tj=e.tj,hit=ERKA[1],p0=C(foe),p1=C(vic),gdx=Math.max(50,Math.min(300,p0.x-p1.x-40)),H=hit/dur,col=tj?"#ff6a4a":"#cfd8e6",
- bk="translate(12px,0) scale(1.03,.93)",ln="translate(-"+gdx+"px,0) scale(1.1) rotate(-3deg)",sw="translate(-"+(gdx+8)+"px,0) scale(1.08) rotate(2deg)",
+ bk="translate(12px,0) scale(1.03,.93)",ln="translate(-"+gdx+"px,0) scale(1.1) rotate(-3deg)",sw="translate(-"+(gdx+14)+"px,0) scale(1.1) rotate(-5deg)",
  kf=[{transform:"none"},{transform:bk,offset:.26,easing:"ease-out"}];
  if(tj)kf.push({transform:bk,offset:.3},{transform:"translate(-"+gdx*.5+"px,-36px) scale(1.04)",offset:(hit-110)/dur,easing:"ease-in"});else kf.push({transform:bk,offset:(hit-130)/dur,easing:"cubic-bezier(.3,0,.8,.4)"});
- kf.push({transform:ln,offset:H},{transform:sw,offset:(hit+190)/dur},{transform:sw,offset:(hit+330)/dur},{transform:"none"});A(foe,kf,dur);
+ kf.push({transform:ln,offset:H},{transform:ln,offset:(hit+340)/dur},{transform:sw,offset:(hit+460)/dur},{transform:sw,offset:(hit+660)/dur},{transform:"none"});A(foe,kf,dur);
  ST(function(){if(g!==gen)return;var fr=foe.getBoundingClientRect(),ar=$("arena").getBoundingClientRect(),kk=(ar.width/$("arena").offsetWidth)||1;dustAt(C(foe).x+6,(fr.bottom-ar.top)/kk-14,6,1.1)},90);
  ST(function(){if(g!==gen)return;trail(foe,0,130,col,12);var q=C(foe),i;for(i=0;i<5;i++){var l=fxEl("spd",q.x-10+i*4,q.y-26+i*11,"width:"+(46+i%3*22)+"px;background:linear-gradient(90deg,rgba(220,230,245,0),rgba(235,242,255,.95))");fxGo(l,[{opacity:.9},{opacity:0}],260)}},hit-150);
  ST(function(){if(g!==gen)return;var q=C(vic);skDrops(q.x,q.y,"#b01818",10,"blood");mk("ring","",{x:q.x,y:q.y+8},col,520);buzz([40,20,60]);A($("arena"),[{translate:"0 0"},{translate:"-5px 3px"},{translate:"5px -3px"},{translate:"-3px 1px"},{translate:"0 0"}],360);
