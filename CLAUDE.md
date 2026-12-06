@@ -15,6 +15,14 @@ No es programador: lenguaje sencillo, sin jerga. Si hace falta un término técn
   - El prompt: corto, con qué hacer, qué archivos tocar y lo ya averiguado. Si yo soy Haiku y el encargo me supera, decirlo y dar el prompt para Sonnet.
 - Pruebas mínimas: pocas etapas, capturas solo si hacen falta, como mucho un retoque.
 
+## LECTURA OBLIGATORIA (antes de actuar; falló 4 veces por escribir de memoria lo que ya tenía una nota)
+Si la tarea es de la izquierda, ABRIR primero lo de la derecha (entero si es corto; ahorrar fichas NO excusa saltárselo). «Ya sé lo que dice» no cuenta.
+- Prompt de imágenes para Gemini → `docs/arte/enemigos_base.md` y `docs/arte/recortar.md` (plantilla).
+- Enemigo/jefe nuevo, o su ataque o efectos → `docs/arte/animaciones.md` (receta) y `docs/arte/enemigos_base.md`. El ataque NUNCA se deja genérico.
+- Recortar hojas → `docs/arte/recortar.md`. Rasgo o jefe → `docs/combate/rasgos.md`, `jefes.md` y `docs/progresion/clan_31_60.md`.
+- Fórmula de combate o poder → `docs/equilibrio/simulador.md`. Tutorial → `docs/tutoriales.md`.
+Decirle al usuario, en una línea, qué notas se han abierto.
+
 ## Notas (`docs/`, leer SOLO la que toque)
 `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
 Carpetas con un archivo por tema (leer SOLO el que toque):
