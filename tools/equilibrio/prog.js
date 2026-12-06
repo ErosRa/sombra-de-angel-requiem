@@ -38,7 +38,7 @@ function slotTy(s){return s.indexOf("anillo")===0?"anillo":s}
 var PETS={};/* p = códigos de pasiva (a ataque, h vida, d defensa, v velocidad, c prob. crítico en puntos, t daño de veneno/sangrado); w = pesos (2026-12-01, igual que PETS del juego); g = orden de subestadísticas */
 (function(g){Object.keys(g).forEach(function(k){var a=g[k],big=a.u===P.petU.b[0]?1:0; /* pet grande (de jefe) = sube más por nivel; pasivas, pesos y subestadísticas: del juego */
  PETS[k]={p:a.p,w:a.pw||(a.p.length>1?[1,.5]:[1]),g:a.g,b:big};P.petS[k]=a.s;P.PB[k]=a.pb})})(K('PETS'));
-function enKey(f){var k=f.k;return f.b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":null}
+function enKey(f){var k=f.k;return f.b?(k===0?"carnicero":k===1?"serpiente_alfa":k===2?"erik":k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":k===3?"shinobi":k===4?"kusarigama":null}
 function petStars(k,n){var s=0;P.petS[k].forEach(function(v){if(n>=v)s++});return s}
 function petPct(s,k){return s>0?(k?P.PB[k]:P.PBASE)+P.PSTEP*(s-1):0}
 function petN(o){var l=o.lv;return 1+(l>=10)+(l>=20)+(l>=30)}

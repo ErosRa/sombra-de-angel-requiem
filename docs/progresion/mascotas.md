@@ -4,7 +4,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
 
 - Mascotas (`PETS` en src/js/): pasiva de la 1.ª ★ por mascota (`pb`): lobo y jabalí 6 %, lobo alfa y jabalí alfa 10 % (+`PSTEP`=2 por ★, `petPct(s,k)`).
   TODAS piden las mismas victorias por estrella (30/400/800/1400/2200/3200), también el lobo alfa: decisión del usuario: el alfa es mejor y quien quiera subirlo repite su etapa (la 10).
-  La primera mascota que desbloqueas se equipa sola. El Shinobi musaäshi (`shinobi`, crítico) usa su emoji hasta tener imagen (`petSrc`); el Guerrero de la kusarigama (`kusarigama`, ataque) ya con su dibujo; los Limitos de la División dan media victoria cada uno.
+  La primera mascota que desbloqueas se equipa sola. Todas las mascotas se dibujan con el primer fotograma de su enemigo (`petSrc`; si no tiene imagen, su emoji `PEK`); `shinobi` (crítico) y `kusarigama` (ataque) ya con su dibujo; los Limitos de la División dan media victoria cada uno.
   Nivel de mascota hasta `LVMAX`; cada mascota da una subestadística al desbloquearla y otra en los niveles 10, 20 y 30 (`petN`, máx. 4).
 - MASCOTA NUEVA = ENEMIGO NUEVO CON IMÁGENES BUENAS (decisión del usuario): al terminar un enemigo animado (`docs/arte/enemigos_base.md`), se añade en el mismo momento a `PETS` (clave = la de `enKey`/`EN`),
   a `PKEYS` (en su posición por etapas: lobo, jabalí, lobo alfa, murciélago…) y a `PETDROP` (`["n",k]` normal o `["b",k]` jefe; sirve para enseñar su defensa, velocidad y botín en la ficha).
@@ -22,6 +22,8 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   `petBonus()` devuelve `{a,h,d,v,c,t}`; `st()` aplica `d`, `v` y `c` (y `stBreak` los enseña como «Mascota equipada (pasiva)»).
   Textos con `petTxt(k,s,corto)`.
   Reparto: lobo a · jabalí h · lobo alfa ac · murciélago v · serpiente c · jabalí alfa hd · araña t · oso d · bestia ah · serpiente alfa ch (`pw` [1,.5], `pb` 10, `u` 6, `uh` 20; `PETDROP` `["b",1]`, dibujo `EN.serpiente_alfa`).
+  Clan: limo r · recluta a · shinobi c · kusarigama a · CARNICERO `at` (ataque y daño de veneno/sangrado: el machete hace heridas) · ERIK `dv` (defensa y velocidad: la máscara y su rapidez al romperse); los dos con `pw` [1,1], `pb` 10, `u` 6, `uh` 20, `PETDROP` `["b",0]` y `["b",2]`. Cuentan victorias del Carnicero (etapa 40) y de Erik (50 y 60).
+  REGLA (decisión del usuario, 2026-12-06): TODOS los enemigos son mascota, también los humanos y los jefes únicos. Apartados (no salen, sin mascota hasta retomarlos): Oscuro del Lobo, Lobo de la noche roja y Nika.
   Números base sin cambios (6 % normales, 10 % jefes, +2 por ★).
   Las subestadísticas (+3 ataque / +10 vida) NO se cambiaron.
   El simulador `tools/equilibrio` no conoce estas pasivas nuevas (pendiente cuando se reajusten las mascotas).
