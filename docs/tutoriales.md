@@ -30,7 +30,7 @@ Las guías van en una cola (`S.gq`): si hay otra pendiente delante (p. ej. Habil
 - Primera esquirla (`esq`), primera gema → Magias (`gem`), primer Acero del Clan (`acero`), Mercado tras el jefe 30 (`mkt`). GUIADOS.
 - Veneno (`psnTut`): ventana normal la primera vez que envenenan a alguien.
 - Rasgos de los enemigos (`trIntro`, 2026-12-05): la primera vez que sale cada rasgo (Cazador, Coraza de la manada, Chupasangre, Veneno fuerte, Telaraña, Furia) en un combate, ventana corta con su nombre, qué hace y cómo pararlo (`S.trSeen`); y la primera vez con grupo, la pista de «Marcar presa» (`S.trSeen.prey`). NO forzados con capa gris: ventana normal con botón (para el combate hasta pulsarlo), sin repetir desde Más → Tutorial (se relee tocando el icono del rasgo sobre el enemigo). No salen hasta que `S.tutHeal`===2 ni con otra ventana abierta.
-- Todos se pueden repetir desde Más → Tutorial: la sección «Enemigos y estados» tiene un botón por rasgo y el de «Marcar presa» (`TRIK` y `trTutShow` en `src/js/enemigos.js`; la lista en `src/js/orin.js`, `buildTut`).
+- Todos se pueden repetir desde Más → Tutorial: la sección «Enemigos y estados» tiene un botón por rasgo, por Serpiente alfa y Máscara de Hikiïo, y el de «Marcar presa» (`TRIK` y `trTutShow` en `src/js/enemigos.js`; la lista en `src/js/orin.js`, `buildTut`).
 
 ## CÓMO HACER BIEN UN TUTORIAL FORZADO (receta, 2026-12-04)
 Sacada de todo lo que costó acertar con la invocación forzada, la habilidad del compañero, el desbloqueo de Kuro, la barra de etapas y el bucle. Detalle del código en `docs/interfaz/tutoriales_guiados.md`. Sigue estos pasos y no habrá que ir a tientas:
