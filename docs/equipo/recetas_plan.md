@@ -1,7 +1,7 @@
-# Equipo: plan de recetas con personalidad (PROPUESTA, sin hacer)
+# Equipo: plan de recetas con personalidad (APROBADO, sin hacer)
 
 Léelo al rehacer las recetas del Taller, los metales/maderas nuevos o el botín para legendarias.
-Diseñado con Opus a petición del usuario; se ejecuta con Sonnet cuando él lo apruebe.
+Diseñado con Opus y APROBADO entero por el usuario (nombres incluidos; Erik sin botín nuevo hasta el tier 2). Se ejecuta con Sonnet.
 
 ## Problema de ahora
 - Las recetas se van SUMANDO: la legendaria lleva lo de la morada, que lleva lo de la azul… y más cantidad. No tienen identidad.
