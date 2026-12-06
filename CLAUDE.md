@@ -41,7 +41,7 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Objetos/magias nuevos (o cambios en `RLV`/`NST`): `node tools/claves_mercado.js` y pedirle que pegue `docs/supabase_claves_mercado.sql` en Supabase.
 - Enemigo nuevo: proponer antes 2-3 animaciones de ataque; cada uno con personalidad y efectos (receta en `docs/arte/animaciones.md`); `fit`:20 si salta/embiste; probar en móvil (420 px) con 2 aliados; meterlo también como mascota (ver `docs/reglas.md`).
 - Probar combate en el navegador: `tools/probar_combate.js`.
-- Prompts de imágenes para Gemini: SIEMPRE empezar pidiendo «PIXEL ART detallado» (nunca olvidarlo; falló 2 veces), de perfil mirando a la IZQUIERDA, fondo blanco liso, sin estelas ni efectos blancos.
+- Prompts de imágenes para Gemini: SIEMPRE empezar pidiendo «PIXEL ART detallado» (nunca olvidarlo; falló 2 veces; ANTES de escribirlo, leer `docs/arte/enemigos_base.md`: son hojas de 4 dibujos de reposo y de ataque, no imágenes sueltas), de perfil mirando a la IZQUIERDA, fondo blanco liso, sin estelas ni efectos blancos.
 - Imágenes de IA: personajes sobre BLANCO, efectos sobre NEGRO; recortar con `tools/recortar.py` / `tools/hoja_enemigo.py` leyendo antes `docs/arte/recortar.md`; decir con sinceridad si una hoja sirve.
 - Versión nueva (cuando él lo diga): subir `VER` en `index.html` y añadir arriba de `VERNOTES` (en `src/textos.js`) los cambios en lenguaje sencillo. © 2026 ErosRa (archivo `LICENSE`).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
