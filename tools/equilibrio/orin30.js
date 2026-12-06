@@ -13,12 +13,12 @@ function pieces(){var out=[],g=[];for(var i=0;i<Q;i++){var t=QTS[i];for(var k=0;
  var l=lvOf(t),id="o_"+ty+"_"+t[1]+"_"+l;R.EQ[id]=[ty,t[1],l,1];out.push(R.rollPiece(id))}}return out}
 // reparto: cada pieza al personaje que menos lleva (la katana solo a Kuro o Valerius; los anillos caben dos por personaje)
 function deal(){var ps=pieces(),ids=[26,24,25],m={26:{},24:{},25:{}},cnt={26:0,24:0,25:0};ps.sort(function(a,b){return b.r*100+b.l-(a.r*100+a.l)});
- ps.forEach(function(p){var c=ids.filter(function(i){var s=p.ty==="anillo"?(m[i].anillo1?(m[i].anillo2?null:"anillo2"):"anillo1"):p.ty;if(!s||m[i][s])return false;if(p.ty==="arma"&&i===25)return false;return true}).sort(function(a,b){return cnt[a]-cnt[b]})[0];if(c===undefined)return;
+ ps.forEach(function(p){var c=ids.filter(function(i){var s=p.ty==="anillo"?(m[i].anillo1?(m[i].anillo2?null:"anillo2"):"anillo1"):p.ty;if(!s||m[i][s])return false;if(p.ty==="arma"&&i===25)return false;return true}).sort(function(a,b){return A.conc?ids.indexOf(a)-ids.indexOf(b):cnt[a]-cnt[b]})[0]; /* conc:1 = todo al protagonista y el resto a Valerius */if(c===undefined)return;
   var s=p.ty==="anillo"?(m[c].anillo1?"anillo2":"anillo1"):p.ty;m[c][s]=p;cnt[c]++});return m}
 function mk(){var G=R.newGame({}),m=deal();G.own={26:{lv:LV,xp:0},24:{lv:LV,xp:0},25:{lv:LV,xp:0}};G.team=[26,24,25];G.best=FROM-1;G.npc=true;
  G.eq=m[26];G.eqs={24:m[24],25:m[25]};G.eqb=R.eqBonusOf(R.SLOTS.map(function(s){return G.eq[s]}));G.eqbs={};[24,25].forEach(function(i){G.eqbs[i]=R.eqBonusOf(R.SLOTS.map(function(s){return G.eqs[i][s]}))});
  R.treeAll(G);
- if(PET){['lobo','jabali','alfa','murcielago','serpiente','arana','oso','jabali_alfa'].forEach(function(k){G.pets[k]={n:1400,lv:Math.min(LV,40),xp:0}});R.petRecalc(G)}
+ if(PET){[['lobo',1600,LV-1],['jabali',74,1],['murcielago',230,1],['serpiente',100,1],['arana',250,1],['oso',72,1]].forEach(function(k){G.pets[k[0]]={n:k[1],lv:k[2],xp:0}});R.petRecalc(G)} // mascotas de un jugador normal
  G.gems=GEMS.slice();R.gemEquip(G);return G}
 function stock(){return{potion:8,ultra:2,panacea:1,elixir:1,antidote:3,phoenix:2}}
 function opt(G){return{pc:PC,pd:PD,items:stock(),magic:G.gems.length?G.mg:null,hp:null,yb:null,spd:1,potAt:.3}}

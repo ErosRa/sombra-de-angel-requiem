@@ -5,10 +5,10 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 ## Enemigos normales y jefes
 - Normales: `NHP`=1,35 de vida, `NATK`=1,6 de ataque.
 - Jefes: `BHP`=2,2; nivel extra por zona `BLVZ`=[2,4] (Selva +2, Clan +4).
-- Vida del jefe por etapa `BHPN`={10:.9, 20:2, 30:1.5, 35:1.1, 40:1.2, 50:1.3}.
-- Daño extra del jefe `BATKN` (en `eAtkOf`; simulador `bossAtkN`): 20: 1,3 · 30: 1,1.
+- Vida del jefe por etapa `BHPN`={10:.9, 20:2, 30:2.4, 35:1.1, 40:1.2, 50:1.3}.
+- Daño extra del jefe `BATKN` (en `eAtkOf`; simulador `bossAtkN`): 20: 1,3 · 30: 1,25.
 - `ULTM`=15 (ataque final de Valerius): a 22 casi mataba de un golpe a un enemigo de su nivel.
-- `PWREC[30]`=430 (con las 13 piezas de Orin el poder medio ronda 440); `PWREC` +8 % desde la etapa 10 por las mascotas (a ojo, sin recalibrar).
+- `PWREC[30]`=520 (las 13 piezas de Orin a Nv 20 de media y personajes Nv 28: poder medio ~520); `PWREC` +8 % desde la etapa 10 por las mascotas (a ojo, sin recalibrar).
 
 ## Rampa de los primeros niveles
 - `EARLY`={2:1.25, 3:1.5, 4:1.6, 5:1.55, 6:1.25, 7:1.1, 8:1.1}: multiplicador del daño enemigo por nivel (en el simulador `early`). No afecta a las incursiones.
@@ -43,3 +43,6 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 - Estrellas de mascotas ×4 salvo la primera; `FLAT` del equipo más alto (set ≈ 12/20/30/45/65 % por rareza).
 - Mapa: a la etapa nueva solo desde la anterior (`canGo`); tienda con precio por la etapa más lejana (`price`).
 - Sombras hacía ×0,7 en vez de ×1,8 por una constante repetida con el escudo; ahora `SHDM`.
+
+## Jefe 30 medido otra vez (2026-12-06, `orin30.js`, mascotas de jugador normal, críticos 65 %)
+Con BHPN 2,4 y daño 1,25 a la 1.ª, 13 piezas de Orin (6 misiones): Nv 28 ≈ 56 % (todo en el protagonista 62 %) · Nv 29 ≈ 82 %. Sin Orin: Nv 28 ≈ 14 %, Nv 29 ≈ 42 %. Nv 26 ≈ 5-10 %. Antes (1,5 y 1,1) con Nv 28 se ganaba 95-99 % hasta sin Orin: el nivel mandaba y el equipo no. Repartir las piezas parejo o concentrarlas casi no cambia (al principio concentrar va igual o mejor).
