@@ -156,7 +156,7 @@ function ult(done){
    for(var t=0;t<=170;t+=34)ST(function(){ghostSp(sp);streak(sp,uz)},t)}],
   [1700,function(){ /* primer impacto: el choque */
    sp.getAnimations().forEach(function(x){x.cancel()});pose("u3",hx,from.y-lift);
-   TE().hp=Math.max(1,TE().hp-d1);mk("dmg","-"+fmt(d1),{x:to.x+14,y:Math.max(40,to.y-50)},null,900);foeHurt();foeKnock(26);
+   TE().cam=false;TE().hp=Math.max(1,TE().hp-d1);mk("dmg","-"+fmt(d1),{x:to.x+14,y:Math.max(40,to.y-50)},null,900);foeHurt();foeKnock(26);
    mk("ring","",{x:to.x-35,y:to.y},"#ffffff",380);mk("slash","",to,"#cfd6ff",400);ultFx(to.x-30,to.y,1);sparks(to.x-35,to.y,12,"#b99aff");
    var f1=document.createElement("div");f1.style.cssText="position:absolute;inset:0;background:#fff";fx.appendChild(f1);A(f1,[{opacity:.65},{opacity:0}],160);ST(function(){f1.remove()},160);
    A($("arena"),[{translate:"0 0"},{translate:"-6px 3px"},{translate:"6px -3px"},{translate:"-4px 2px"},{translate:"2px -1px"},{translate:"0 0"}],280);buzz(40);render()}],

@@ -29,13 +29,13 @@ for(var e=1;e<=60;e++){var gf=G('foeOf('+e+')'),sf=C.foeStats(e);
  eq('etapa '+e+' jefe',!!gf.b,sf.b);eq('etapa '+e+' veneno',G('(function(){S.stage='+e+';return poisoners()})()'),sf.poison)}
 for(var e1=1;e1<=60;e1++){eq('cpAt('+e1+')',G('cpAt('+e1+')'),C.cpAt(e1));eq('bossAt('+e1+')',G('bossAt('+e1+')'),C.bossAt(e1));eq('cp() con best '+e1,G('(function(){S.best='+e1+';return cp()})()'),R.cp({best:e1}))}
 /* 2b. GRUPOS Y RASGOS (2026-12-05, fase E): tablas, grpOf, enemigo equivalente del AFK (grpEq) y premio por grupo (grpR) de las etapas 1-60 */
-['GRPK','HUNT1','GRPH','GRPA','GRPR','GRPD','GRPS','CLN','CLJ','FN_N','FN_B','TRAIT','CORAZA','CHUPA','VENF','WEBN','FURH','FURA','FURV','AFK_BAT','AFK_JAB','AFK_OSO','AFK_VEN'].forEach(function(k){eq('grupos/rasgos: '+k,G(k),C.GR[k])});
+['GRPK','HUNT1','GRPH','GRPA','GRPR','GRPD','GRPS','CLN','CLJ','FN_N','FN_B','TRAIT','CORAZA','CHUPA','VENF','WEBN','FURH','FURA','FURV','AFK_BAT','AFK_JAB','AFK_OSO','AFK_VEN','AFK_DIV','AFK_CMP','DIVH','DIVSZ','CMPA','CAMA'].forEach(function(k){eq('grupos/rasgos: '+k,G(k),C.GR[k])});
 for(var e2=1;e2<=60;e2++){eq('grpOf('+e2+')',G('grpOf('+e2+')'),C.grpOf(e2));var ge2=G('grpEq('+e2+')'),se2=C.grpEq(e2);near('grpEq('+e2+').h',ge2.h,se2.h);near('grpEq('+e2+').a',ge2.a,se2.a);near('grpR('+e2+')',G('grpR('+e2+')'),C.grpR(e2));
  var gf2=G('grpOf('+e2+').map(function(k){var q=Object.assign({},foeOf('+e2+'),{k:k,gh:GRPH[grpOf('+e2+').length-1]*(GRPK['+e2+']||1),ga:GRPA[grpOf('+e2+').length-1]*(GRPK['+e2+']||1)});return[k,eMaxOf(q),eAtkOf(q)*3,foeDefAt(q,q.lv),foeVelOf(q)]})'),sf2=C.foeGroup(e2);
  if(gf2.length)gf2.forEach(function(q,i){var s2=sf2[i];near('etapa '+e2+' grupo #'+i+' tipo',q[0],s2.k);near('etapa '+e2+' grupo #'+i+' vida',q[1],s2.max);near('etapa '+e2+' grupo #'+i+' golpe',q[2],s2.hit);near('etapa '+e2+' grupo #'+i+' defensa',q[3],s2.def);near('etapa '+e2+' grupo #'+i+' velocidad',q[4],s2.vel);
   eq('etapa '+e2+' grupo #'+i+' rasgo y veneno',G('(function(){var f=Object.assign({},foeOf('+e2+'),{k:'+q[0]+'});S.stage='+e2+';return[trOf(f),(!f.b&&f.k===7)||(f.b&&f.k===4)]})()'),[s2.tr,s2.poison])});
  else eq('etapa '+e2+' sin grupo (simulador)',sf2.length,1)}
-eq('premios por grupo (SH y SD de pareja y trío)',G('(function(){var o=[];[2,3].forEach(function(n){EL=[];for(var i=0;i<n;i++)EL.push(newE());o.push([SH()*n,SD()])});EL=[newE()];return o})()'),[[C.GR.GRPR[1],C.GR.GRPD[1]],[C.GR.GRPR[2],C.GR.GRPD[2]]]);
+eq('premios por grupo (SH y SD de pareja y trío)',G('(function(){var o=[];[2,3].forEach(function(n){EL=[];for(var i=0;i<n;i++)EL.push(newE());GN=n;o.push([SH()*n,SD()])});EL=[newE()];GN=1;return o})()'),[[C.GR.GRPR[1],C.GR.GRPD[1]],[C.GR.GRPR[2],C.GR.GRPD[2]]]);
 /* 3. PERSONAJES: estadísticas (sin equipo) con y sin árbol, niveles 1/10/25/34/40 */
 var tr={26:[],24:[],25:[]},Gm={own:{},trB:{}};
 [26,24,25].forEach(function(id){Gm.own[id]={lv:34,xp:0}});Gm.tr=tr;T.init(Gm);[26,24,25].forEach(function(i){T.spend(Gm,i);Gm.trB[i]=T.bonus(Gm,i)});

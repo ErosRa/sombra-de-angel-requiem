@@ -26,7 +26,5 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 22. Discord del juego y acceso anticipado: esperar el aviso del usuario; antes de abrir del todo, terminar el Clan y equilibrar sus jefes. Plan en `docs/progresion/social.md`, «DISCORD».
 23. Incursión del Jabalí que da oro (como el Cubil de Nika) para ayudar a subir el equipo; por decidir oro, entradas al día y dificultades (`docs/equipo/incursiones.md`).
 24. Recalibrar `recPow`/`PWREC` con `recal.js` (mascotas y grupos aún no incluidos) cuando el usuario lo pida; y, si decide, ajustar `GRPH`/`GRPA` según el estudio. Ver `docs/equilibrio/pendiente_equilibrio.md`.
-25. PLAN DEL CLAN (etapas 31-60): 6 capítulos con enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik, Senséi, Nika); Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1 hecha; siguiente: F2.
-
-26. Quitar del todo Núcleo de gólem y Tentáculo de kraken y pagar en oro a quien los tenga (decidido; se hace en la F2 del Clan).
+25. PLAN DEL CLAN (etapas 31-60): 6 capítulos con enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik, Senséi, Nika); Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1 hecha; F2 hecha salvo la animación y las hojas del Shinobi; siguiente: F3.
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.

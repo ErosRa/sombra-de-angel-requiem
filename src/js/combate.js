@@ -44,7 +44,7 @@ function win(){if(vict)return;if(INC)return incWin();evt("win");fightClear();
  var rg=Math.ceil(rew()*SH()),rc=0;S.gil+=rg;rg+=GRG;GRG=0; /* el cartel enseña el oro de todo el grupo */S.kills++;S.chW=(S.chW||0)+1;
  var nw=S.stage>S.best;
  if(val()){dirty=true;if(nw){log("¡Valerius derrotado! Recibes 3 cristales.");S.cry+=3;rc=3}else log("¡Valerius derrotado otra vez! Sin cristales: ya los recibiste.")}else if(boss()){if(nw){rc=2+Math.floor(S.stage/10);S.cry+=rc;log("¡Guardián derrotado! Recibes cristales.")}else log("¡Guardián derrotado otra vez! Sin cristales: ya los recibiste.")}
- S.best=Math.max(S.best,S.stage);qCount(1);petKill(1,TE().f);
+ S.best=Math.max(S.best,S.stage);qCount(1);petKill(TE().rw||1,TE().f);
  var dr=dropItems(nw&&boss());dropFx();giveXp(SH());
  var cpn=nw&&cpAt(S.stage),dur=cpn?4200:1800;
  vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);victT=ST(cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+(S.stage+1)+".");
@@ -181,19 +181,19 @@ function foeDots(){
  if(TE().hp<=0&&!vict){foeDown();return true}
  return false;
 }
-function dealFoe(d){d*=cz(TE());TE().hp-=d;if(TE().hp<=0&&!vict)foeDown()}
+function dealFoe(d){if(camMiss())return;d*=cz(TE());TE().hp-=d;if(TE().hp<=0&&!vict)foeDown()}
 /* MUERTE DE UN ENEMIGO (2026-12-05, pedido del usuario: «cuando muera un enemigo, aunque queden más vivos, que salga la animación de muerte»): `foeDeath(el,hide)` deja una COPIA del dibujo encima (z-index 30, sin barra ni cartel) que se pone blanca, tiembla y se deshace hacia arriba en 760 ms. Se usa con CADA muerte, también la del último (entonces `hide`=true: el dibujo real se oculta, `spawn()` lo vuelve a mostrar). Antes (hasta el 2026-12-05): solo si quedaban más vivos, y era un simple desvanecido de 520 ms por DEBAJO del siguiente enemigo, que ocupa el mismo sitio de golpe: apenas se notaba. */
 function foeDeath(el,hide){if(!el||hdn())return;var gh=el.cloneNode(true);gh.removeAttribute("id");gh.className=el.className+" ghost";gh.classList.remove("tgt","hurt","atk","prey");gh.style.pointerEvents="none";gh.style.animation="none";gh.style.zIndex=30;[].forEach.call(gh.querySelectorAll(".ehm,.ename,.sbs"),function(x){x.remove()});
  el.parentNode.insertBefore(gh,el);
  A(gh,[{opacity:1,transform:"none",filter:"none",offset:0},{opacity:1,transform:"translateX(9px)",filter:"brightness(3) saturate(0)",offset:.18},{opacity:1,transform:"translateX(-6px) scale(1.04)",filter:"brightness(2.2) saturate(0)",offset:.4},{opacity:0,transform:"translateY(-30px) scale(.5) rotate(8deg)",filter:"brightness(3) saturate(0) blur(3px)",offset:1}],760,{fill:"forwards",easing:"ease-in"});
  if(hide)el.style.visibility="hidden";ST(function(){gh.remove()},800)}
 /* Cae un enemigo: SIEMPRE sale su animación de muerte; si quedan más, pasa al final de la lista (el siguiente vivo se convierte en el que ataca, `EL[0]`) y se elige nuevo objetivo; si era el último, victoria. */
-function foeDown(){var d=TE(),lead=TI===0;if(!liveE().some(function(e){return e!==d&&e.hp>0})){foeDeath(TF(),true);win();return}
+function foeDown(){var d=TE(),lead=TI===0;if(splitFoe(d))return;cmpFall(d);if(!liveE().some(function(e){return e!==d&&e.hp>0})){foeDeath(TF(),true);win();return}
  if(PREY===d)PREY=null;foeLoot();foeDeath(TF());
  EL.splice(EL.indexOf(d),1);EL.push(d);autoT();render();
  if(lead&&!hdn()){var nl=$("foe");if(nl)A(nl,[{opacity:0,transform:"translateX(24px)"},{opacity:1,transform:"none"}],380)}}
 function hitFoe(d,kind,col,par,main){
- var w=CR.win,crit=false;d*=cz(TE()); /* Coraza de la manada */
+ if(camMiss())return;var w=CR.win,crit=false;d*=cz(TE()); /* Coraza de la manada */
  if(main&&w&&!w.used){if(w.tapped){crit=true;w.used=true;d*=w.m}else CR.last={w:w,d:d}}
  TE().hp-=d;impact(kind,col,par,d);if(crit)showCrit(d);
  if(TE().hp<=0&&!vict)foeDown();render();

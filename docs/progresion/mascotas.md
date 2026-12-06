@@ -4,7 +4,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
 
 - Mascotas (`PETS` en src/js/): pasiva de la 1.ª ★ por mascota (`pb`): lobo y jabalí 6 %, lobo alfa y jabalí alfa 10 % (+`PSTEP`=2 por ★, `petPct(s,k)`).
   TODAS piden las mismas victorias por estrella (30/400/800/1400/2200/3200), también el lobo alfa: decisión del usuario: el alfa es mejor y quien quiera subirlo repite su etapa (la 10).
-  La primera mascota que desbloqueas se equipa sola.
+  La primera mascota que desbloqueas se equipa sola. El Shinobi musaäshi (`shinobi`, crítico) usa su emoji hasta tener imagen (`petSrc`); los Limitos de la División dan media victoria cada uno.
   Nivel de mascota hasta `LVMAX`; cada mascota da una subestadística al desbloquearla y otra en los niveles 10, 20 y 30 (`petN`, máx. 4).
 - MASCOTA NUEVA = ENEMIGO NUEVO CON IMÁGENES BUENAS (decisión del usuario): al terminar un enemigo animado (`docs/arte/enemigos_base.md`), se añade en el mismo momento a `PETS` (clave = la de `enKey`/`EN`),
   a `PKEYS` (en su posición por etapas: lobo, jabalí, lobo alfa, murciélago…) y a `PETDROP` (`["n",k]` normal o `["b",k]` jefe; sirve para enseñar su defensa, velocidad y botín en la ficha).
