@@ -22,16 +22,12 @@ Léelo al tocar el set del Clan, legendarias, mejora de rareza o recetas legenda
     si funciona con espadas y bastones (el bastón legendario de Lyra), y la interacción con «Destruir sobrantes» (las legendarias ya están excluidas de destruir en bloque, ver «DESTRUIR EQUIPO SOBRANTE»).
 - LEGENDARIAS DEL PROTAGONISTA (pedido del usuario: en la etapa 50 hay que llevar al protagonista todo legendario).
   Nombres PROVISIONALES (puestos por Claude, lore de los musaäshi): Casco del viento blanco, Coraza del viento blanco, Grebas del viento blanco, Botas del viento blanco, Puños del viento blanco,
-  Anillo del juramento, Colgante del juramento, Pendiente de juramento (con la katana Rompecráneos ya hay pieza legendaria en todos los huecos).
-  Recetas con Joya del Carnicero (1-3), materiales de los jefes alfa/Bestia, Acero (25-40) y Sellos del Clan (2-3), mineral y madera; usan el icono de su tipo.
-  La Joya del Carnicero (jefe 40) cae al 5 % (épica, rara).
-- RECETAS LEGENDARIAS MÁS BARATAS EN PIEZAS PEQUEÑAS Y MÁS CARAS EN FARMEO (pedido del usuario: muchas más piezas pequeñas, madera y drops de monstruos normales; vale para TODO el equipo legendario).
-  Ahora: Rompecráneos y Cetro de Demon piden 120 mineral, 120 madera, 100 acero, 30 garras de oso, 40 colmillos de lobo, 30 pieles de lobo, 30 colmillos de jabalí, 30 cueros de jabalí (el Cetro además 30 alas de murciélago);
-  armaduras legendarias: piezas pequeñas x5, mineral x3, acero x2,5, madera x3;
-  joyas legendarias: piezas pequeñas x5, mineral x3, acero x2,5 (sin madera, como antes).
-  Los materiales raros (Joya del Carnicero, núcleo, colmillos y alas de alfa, sellos) NO cambian.
-  Copiado a `tools/equilibrio/prog.js` (simulador sin ejecutar).
-  AJUSTE POSTERIOR (mismo día, a petición del usuario): el acero del Clan de TODAS las legendarias baja a 60 por pieza, porque el acero solo cae en el Clan (25 % por enemigo) y es el cuello de botella.
+  Anillo del juramento, Colgante del juramento, Pendiente de juramento (con la katana Rompecráneos y el Cetro de Demon hay pieza legendaria en todos los huecos).
+  Receta: Platino + Cerezo sagrado (menos las joyas, que no llevan madera) + Joya del Carnicero (1-3) o Núcleo de la Bestia + material temático en cantidad (Cinta de recluta, Eslabón de cadena, Tela de camuflaje, Escama de serpiente, Gel de limo, Seda de araña) + 2-3 Sellos del Clan. Sin Acero, Mineral ni Madera comunes.
+  Detalle de cada una en `RCP` y en `materiales_y_taller.md` («RECETAS CON PERSONALIDAD»). La Joya del Carnicero (jefe 40) cae al 5 %; la Escama de la Serpiente alfa (jefe 45, anillo y pendiente) al 5 %.
+  REGLA SIN TRAMPA: lo necesario para el set legendario de la etapa 50 sale SIEMPRE de etapas anteriores a la 50 (alfas, Bestia, Carnicero 40, Serpiente 45); nunca botín de Erik.
+- BOTÍN QUE USAN LAS LEGENDARIAS: antes del plan de recetas se pedían cientos de mineral, madera y acero; ahora son pocas unidades de nobles (Platino, Cerezo), el material temático en cantidad moderada y los Sellos. El Acero del Clan ya no entra en las moradas ni legendarias (el Sello es Acero fundido).
+  Los materiales raros (Joya del Carnicero, Núcleo, colmillos y alas de alfa, Escama de la Serpiente alfa, Sellos) llevan suerte garantizada (ver `materiales_y_taller.md`).
 - DEFENSA LEGENDARIA NERFEADA (pedido del usuario: un set legendario a Nv 50 volvía al personaje demasiado tanque).
   `FLAT.d` legendaria: 86 → 45 (solo la columna legendaria).
   Cuenta a ojo: casco y grebas fijas a Nv 50 daban 2×579 de defensa (≈70 % de reducción frente a un enemigo de nivel 50, cerca del tope del 75 %);

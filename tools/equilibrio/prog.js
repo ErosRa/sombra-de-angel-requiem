@@ -64,6 +64,12 @@ function petRecalc(G){var best="",bv=-1;Object.keys(G.pets).forEach(function(k){
  G.petSub={a:a,h:h};var pb={a:0,h:0,d:0,v:0,c:0,t:0,r:0};if(G.petEq){var v=petPct(petStars(G.petEq,G.pets[G.petEq].n),G.petEq)/100;PETS[G.petEq].p.split("").forEach(function(c,i){pb[c]+=Math.round(v*PETS[G.petEq].w[i]*1000)/1000})}G.petB=pb}
 /* ---------- BOTÍN ---------- */
 function matDrops(f){var l=(f.b?MD.b:MD.n)[f.k]||[];return C.zoneIx(f.n)>=1?l.concat(f.b?ZD.b:ZD.n):l}
+/* SUERTE GARANTIZADA (copia de src/js/ `matRoll`): material con prob. base < PITY_P suma PITY_ST por cada intento fallido */
+var PITY_P=K('PITY_P'),PITY_ST=K('PITY_ST');
+function matRoll(G,id,base,mul){if(base>=PITY_P)return Math.random()<base*mul;var b=G.bpity||(G.bpity={}),f=b[id]||0,hit=Math.random()<Math.min(1,base*mul+PITY_ST*f);if(hit)delete b[id];else b[id]=f+1;return hit}
+/* METALES Y MADERAS NOBLES (copia de src/js/nobles.js `nobleRoll`): al recoger el farmeo salen vetas según el nivel de oficio. No se simula el refinado (solo es red de seguridad). */
+var NOB=K('NOB'),NOBS={};Object.keys(NOB).forEach(function(j){NOB[j].forEach(function(v){NOBS[v[0]]=[j,v[1],v[2]]})});
+function nobleRoll(G,j,n,lv){(NOB[j]||[]).forEach(function(v){if(lv<v[1])return;var c=binom(n,v[2]/100);if(c>0)addMat(G,v[0],c)})}
 function addMat(G,k,n){G.mats[k]=(G.mats[k]||0)+n;if(k==="piedra_mejora")ac(G,"stGot",n)}
 /* CONTABILIDAD PARA EL ESTUDIO (2026-12-02): G.ac guarda oro y piedras ganados/gastados por fuente (no cambia nada del juego) */
 function ac(G,k,v){var a=G.ac||(G.ac={});a[k]=(a[k]||0)+v}
@@ -76,7 +82,7 @@ function itGot(G,k){G.items[k]++;var o=itDay(G);o.g[k]=(o.g[k]||0)+1}
 function dropWin(G,f,first,sh,sd){sh=sh||1;sd=sd||1; // sh/sd (2026-12-05): parte del premio de cada enemigo de un grupo (`SH()` = GRPR/n) y probabilidad de sus materiales (`SD()` = GRPD)
  if(first)addMat(G,"piedra_mejora",1); // 1ª victoria contra un jefe: piedra segura
  P.DROPS.forEach(function(d){if(Math.random()<d[1]*P.dropMul*(f.b?3:1)*sh&&itDropLeft(G,d[0])>0){itGot(G,d[0]);f._got=1}});if(f.b&&!f._got&&itDropLeft(G,"ultra")>0)itGot(G,"ultra");
- matDrops(f).forEach(function(d){if(Math.random()<d[1]*sd)addMat(G,d[0],1)});pzDrop(G,f,1,sh)}
+ matDrops(f).forEach(function(d){if(matRoll(G,d[0],d[1],sd))addMat(G,d[0],1)});pzDrop(G,f,1,sh)}
 function binom(k,p){if(k<=60){var n=0;for(var i=0;i<k;i++)if(Math.random()<p)n++;return n}var g=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());return Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*g))}
 /* ---------- MISIONES DE ORIN ---------- */
 var QS=K('QS').filter(function(q){return /^err/.test(q.id)}); // las 6 misiones de Orin (err1-err6), tal como están en el juego
@@ -137,7 +143,7 @@ function teamPow(G){var ids=G.team.filter(function(i){return G.own[i]});return i
 function recPow(n){return Math.round(n>50?PWREC[50]*Math.pow(1.04,n-50):ipol(PWREC,n))}
 /* FARMEAR A PROPÓSITO (2026-12-02, pedido del usuario; DECISIÓN DEL JUGADOR SIMULADO, no del juego): busca la receta deseada más alta a la que le falte un material de enemigo y la etapa ya superada que mejor lo da (la más alta; las de jefe solo si es material de jefe). Madera y mineral salen del farmeo; los Sellos, de fundir Acero (cuenta como 50 de Acero). Devuelve {m, n, r} o null. */
 function farmPlan(G){var w=wantRecipes(G).filter(function(rc){return !(EQ[rc[0]][2]>30&&C.zoneIx(G.best+1)<1)}),pick=null;
- for(var i=0;i<w.length;i++){var c=w[i][1],miss=[],cost=0,ok=true;Object.keys(c).forEach(function(m){if(m==="ore"||m==="wood"||m==="sello_clan")return;var have=G.mats[m]||0,need=c[m];if(m==="acero_clan")need+=Math.max(0,(c.sello_clan||0)-(G.mats.sello_clan||0))*SFUSE;if(have<need){var n=farmStage(G,m);if(!n){ok=false;return}miss.push([m,n]);cost+=(need-have)/farmP(n,m)}});
+ for(var i=0;i<w.length;i++){var c=w[i][1],miss=[],cost=0,ok=true;Object.keys(c).forEach(function(m){if(m==="ore"||m==="wood"||m==="sello_clan"||NOBS[m])return;var have=G.mats[m]||0,need=c[m];if(m==="acero_clan")need+=Math.max(0,(c.sello_clan||0)-(G.mats.sello_clan||0))*SFUSE;if(have<need){var n=farmStage(G,m);if(!n){ok=false;return}miss.push([m,n]);cost+=(need-have)/farmP(n,m)}});
   if(!ok||!miss.length)continue;if(!pick||cost<pick.cost)pick={cost:cost,m:miss[0][0],n:miss[0][1],r:w[i][0]}} // la receta que antes se completa (antes: la de más rareza aunque pidiera un 4 % de un jefe)
  return pick?{m:pick.m,n:pick.n,r:pick.r}:null}
 function farmP(n,m){var f=C.foeStats(n),p=0,bs=f.b?1/40:1,gl=C.grpOf(n),gd=gl.length>1?C.GR.GRPD[gl.length-1]:1;(gl.length?gl:[f.k]).forEach(function(kk){matDrops(Object.assign({},f,{k:kk})).forEach(function(d){if(d[0]===m)p+=d[1]*gd})});return Math.max(p*bs,1e-4)} // botín de jefe: el AFK no lo da, solo a mano (÷40)
@@ -149,7 +155,7 @@ function crafting(G){if(!G.npc)return;crafting0(G);craftStaff(G)} // el Taller s
 function craftStaff(G){ // Lyra: fabrica el mejor bastón que pueda pagar y que supere al que tiene (2026-12-02)
  if(!G.own[25])return;RCP.forEach(function(r){if(EQ[r[0]][0]==='baston')fuseFor(G,r[1])});var cur=0;G.bag.concat(Object.keys(G.eqs).map(function(i){return G.eqs[i].arma}).filter(Boolean)).forEach(function(p){if(p.ty==="baston")cur=Math.max(cur,p.l)});
  RCP.filter(function(r){return EQ[r[0]][0]==="baston"&&EQ[r[0]][2]>cur&&canCraft(G,r[1])&&!(EQ[r[0]][2]>30&&C.zoneIx(G.best+1)<1)}).sort(function(a,b){return EQ[b[0]][2]-EQ[a[0]][2]}).slice(0,1).forEach(function(r){Object.keys(r[1]).forEach(function(m){G.mats[m]-=r[1][m]});G.bag.push(rollPiece(r[0]));note(G,"fabrica "+r[0]);equipBest(G)})}
-function oreNeed(G){var n=0,w=0;wantRecipes(G).forEach(function(rc){if(EQ[rc[0]][2]>30&&C.zoneIx(G.best+1)<1)return;n+=rc[1].ore||0;w+=rc[1].wood||0});return{ore:Math.max(0,n-G.mats.ore),wood:Math.max(0,w-G.mats.wood)}}
+function oreNeed(G){var n=0,w=0,nu=0,nw=0;wantRecipes(G).forEach(function(rc){if(EQ[rc[0]][2]>30&&C.zoneIx(G.best+1)<1)return;n+=rc[1].ore||0;w+=rc[1].wood||0;Object.keys(rc[1]).forEach(function(m){var v=NOBS[m];if(!v)return;var u=Math.max(0,rc[1][m]-(G.mats[m]||0))*100/v[2];if(v[0]==='ore')nu=Math.max(nu,u);else nw=Math.max(nw,u)})});return{ore:Math.max(0,n-G.mats.ore)+nu,wood:Math.max(0,w-G.mats.wood)+nw}}
 /* ---------- VENDER MATERIALES (src/js/ `MAT[k][2]`, `MER`, `sellMat`; 2026-12-02) ----------
  Precios de venta y oro máximo diario de Daren (se renueva a medianoche). DECISIÓN DEL JUGADOR (no del juego): vende lo que NO necesita para las recetas que le interesan (las que mejoran su equipo y los bastones), lo más caro primero; solo a Daren (Orin aparece al azar, no se cuenta). */
 var MATP={},DAREN_MAX=K('MER').daren.max;(function(m){Object.keys(m).forEach(function(k){if(m[k][2]>0)MATP[k]=m[k][2]})})(K('MAT')); // precio de venta de cada material (MAT[k][2])
@@ -170,13 +176,13 @@ var JB={wood:K('JOBS').wood.base,ore:K('JOBS').ore.base}; /* copia de JOBS[j].ba
 function fNeed(l){return Math.round(20*Math.pow(1.25,l-1))}
 function farmFor(G,sec){var F=G.farm,j=F.job;if(!j)return;var rate=JB[j]*(1+.12*(F.lv[j]-1)),n=Math.min(P.FCAP-F.store,Math.floor(sec*rate));if(n<=0)return;F.store+=n;
  for(var i=0;i<n;i++){if(j==="ore"&&F.lv.ore>=P.FRLV&&Math.random()<P.FRP)addMat(G,"esquirla",1);F.xp[j]++;if(F.lv[j]<15&&F.xp[j]>=fNeed(F.lv[j])){F.xp[j]-=fNeed(F.lv[j]);F.lv[j]++}}}
-function collect(G){var F=G.farm;if(F.job&&F.store){addMat(G,F.job,F.store);F.store=0}
+function collect(G){var F=G.farm;if(F.job&&F.store){addMat(G,F.job,F.store);nobleRoll(G,F.job,F.store,F.lv[F.job]);F.store=0}
  while((G.mats.esquirla||0)>=P.GEMN){G.mats.esquirla-=P.GEMN;var ra=Math.random()<P.MGRARE,ks=ra?["prisa","reflejos"]:["cura","escudo","relampago","hielo","foco"];G.gems.push(ks[Math.floor(Math.random()*ks.length)]);note(G,"gema "+G.gems[G.gems.length-1])}gemEquip(G)}
 /* GEMAS EQUIPADAS: 2 huecos por personaje (`gemEquip` del juego). DECISIÓN DEL JUGADOR (no del juego): las mejores primero (según magias.js: Reflejos > Prisa ≈ Escudo > Hielo > Relámpago > Foco) y por orden Kuro, Valerius, Lyra. */
 var GVAL=["reflejos","prisa","escudo","hielo","relampago","foco","cura"];
 function gemEquip(G){var sl=[];[26,24,25].forEach(function(i){if(G.own[i]){sl.push(i);sl.push(i)}});G.mg={};var gs=G.gems.slice().sort(function(a,b){return GVAL.indexOf(a)-GVAL.indexOf(b)});gs.forEach(function(g,ix){var id=sl[ix];if(id===undefined)return;(G.mg[id]=G.mg[id]||[]).push(g)})}
 function note(G,t){G.log.push([G.clock,G.active,G.best,t])}
 function setFlat(m){['a','h','d'].forEach(function(k){FLAT[k]=FLAT[k].map(function(v,i){return Math.round(v*m[i])})})}
-module.exports={PZD:PZD,PZB:PZB,pzDrop:pzDrop,farmPlan:farmPlan,farmStage:farmStage,teamPow:teamPow,chPow:chPow,recPow:recPow,eqPow:eqPow,trPow:trPow,TRPW:TRPW,LVPW:LVPW,lvPow:lvPow,pPow:pPow,PWREC:PWREC,PWP:PWP,ac:ac,stoneL:stoneL,upCost:upCost,lvF:lvF,fixedVal:fixedVal,statRange:statRange,PCT:PCT,SLP:SLP,SLF:SLF,RP:RP,NST:NST,QT:QT,DSTONE:DSTONE,RLV:RLV,MATP:MATP,SFUSE:SFUSE,ITLIM:ITLIM,DAREN_MAX:DAREN_MAX,treeAll:treeAll,gOf:gOf,gemEquip:gemEquip,sellSurplus:sellSurplus,itBuyLeft:itBuyLeft,itDay:itDay,MD:MD,ZD:ZD,RCP:RCP,PETS:PETS,upgrade:upgrade,setFlat:setFlat,FLAT:FLAT,newGame:newGame,cp:cp,lvMax:lvMax,giveXp:giveXp,petKill:petKill,petRecalc:petRecalc,dropWin:dropWin,matDrops:matDrops,addMat:addMat,binom:binom,
+module.exports={NOB:NOB,PITY_P:PITY_P,PITY_ST:PITY_ST,PZD:PZD,PZB:PZB,pzDrop:pzDrop,farmPlan:farmPlan,farmStage:farmStage,teamPow:teamPow,chPow:chPow,recPow:recPow,eqPow:eqPow,trPow:trPow,TRPW:TRPW,LVPW:LVPW,lvPow:lvPow,pPow:pPow,PWREC:PWREC,PWP:PWP,ac:ac,stoneL:stoneL,upCost:upCost,lvF:lvF,fixedVal:fixedVal,statRange:statRange,PCT:PCT,SLP:SLP,SLF:SLF,RP:RP,NST:NST,QT:QT,DSTONE:DSTONE,RLV:RLV,MATP:MATP,SFUSE:SFUSE,ITLIM:ITLIM,DAREN_MAX:DAREN_MAX,treeAll:treeAll,gOf:gOf,gemEquip:gemEquip,sellSurplus:sellSurplus,itBuyLeft:itBuyLeft,itDay:itDay,MD:MD,ZD:ZD,RCP:RCP,PETS:PETS,upgrade:upgrade,setFlat:setFlat,FLAT:FLAT,newGame:newGame,cp:cp,lvMax:lvMax,giveXp:giveXp,petKill:petKill,petRecalc:petRecalc,dropWin:dropWin,matDrops:matDrops,addMat:addMat,binom:binom,
  JB:JB,qCount:qCount,qCur:qCur,orinMeet:orinMeet,equipBest:equipBest,destroySpare:destroySpare,crafting:crafting,oreNeed:oreNeed,summon:summon,farmFor:farmFor,collect:collect,note:note,fightTeam:fightTeam,
  heroScore:heroScore,rollPiece:rollPiece,EQ:EQ,eqBonusOf:eqBonusOf,SLOTS:SLOTS,petStars:petStars,QS:QS};

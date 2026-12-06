@@ -35,7 +35,7 @@ function dropItems(first){
  DROPS.forEach(function(d){if(Math.random()<d[1]*(b?3:1)*SH()&&itDropLeft(d[0])>0)itGot(d[0],r)});
  if(b&&!r.length&&itDropLeft("ultra")>0)itGot("ultra",r)
  r.forEach(function(k){nm.push(ITEMS[k].n);LD.push(ITEMS[k].i)});
- matDrops(curFoe()).forEach(function(d){if((first&&d[0]==="piedra_mejora")||Math.random()<d[1]*SD()){S.mats[d[0]]=(S.mats[d[0]]||0)+1;nm.push(MAT[d[0]][1]+" "+MAT[d[0]][0]);LD.push(MAT[d[0]][1])}});
+ matDrops(curFoe()).forEach(function(d){if((first&&d[0]==="piedra_mejora")||matRoll(d[0],d[1],SD())){S.mats[d[0]]=(S.mats[d[0]]||0)+1;nm.push(MAT[d[0]][1]+" "+MAT[d[0]][0]);LD.push(MAT[d[0]][1])}});
  pzDrops(b).forEach(function(id){S.bag.push(rollPiece(id,RLV[EQ[id][3]][0]));nm.push(EQ[id][2]+" "+EQ[id][0]);LD.push(EQ[id][2]);invKey=""});
  if(nm.length&&!S.unl.bag){S.unl.bag=1;S.tutBag=2;dirty=true;guide("bag")}
  return nm.join(", ");

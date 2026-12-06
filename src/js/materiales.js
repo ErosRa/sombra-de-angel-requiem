@@ -32,26 +32,20 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  cinta_recluta:["Cinta de recluta","🎗️",24,0,"La sueltan los reclutas."],tela_camuflaje:["Tela de camuflaje","🥋",32,1,"La sueltan los shinobi musaäshi."],eslabon_cadena:["Eslabón de cadena","⛓️",32,1,"Lo sueltan los guerreros de la kusarigama."],
  piedra_mejora:["Piedra de Ascensión","🌠",0,2,"Piedra de mejora: se utiliza para mejorar el equipo. La sueltan todos los monstruos, pero en poca cantidad."],
  esquirla:["Esquirla arcana","🔷",0,2,"Fragmento de energía cristalizada."],
+ plata:["Plata","🥈",40,2,"Metal noble. A veces sale al minar (Farmeo). Se refina con Mineral."],oro_m:["Oro","🥇",150,3,"Metal noble. A veces sale al minar con nivel de oficio 5+. Se refina con Plata."],platino:["Platino","🏅",600,4,"Metal legendario. A veces sale al minar con nivel de oficio 10+. Se refina con Oro."],
+ roble:["Roble","🌳",36,2,"Madera noble. A veces sale al talar (Farmeo). Se refina con Madera."],ebano:["Ébano","🌑",130,3,"Madera noble. A veces sale al talar con nivel de oficio 5+. Se refina con Roble."],cerezo:["Cerezo sagrado","🌸",520,4,"Madera legendaria. A veces sale al talar con nivel de oficio 10+. Se refina con Ébano."],
+ escama_serpiente_alfa:["Escama de la Serpiente alfa","🐲",500,3,"Muy rara. Solo la suelta la Serpiente alfa."],
  colmillo_alfa:["Colmillo del Lobo alfa","🌙",500,3,"Muy raro. Solo lo suelta el Lobo alfa."],colmillo_jabali_alfa:["Colmillo del Jabalí alfa","🐗",500,3,"Muy raro. Solo lo suelta el Jabalí alfa."],ala_murcielago_alfa:["Ala de murciélago alfa","🦇",500,3,"Muy rara. Solo la suelta el Murciélago alfa."],nucleo_bestia:["Núcleo de la Bestia","💠",1200,4,"Rarísimo. Solo lo suelta la Bestia invocada."],
  escama_dragon:["Joya del Carnicero","💎",600,3,"Épica. La suelta el Carnicero de Lunín."],
  acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 50 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 50 de Acero del Clan."]},
  MATK=Object.keys(MAT),
  /* Drops por enemigo (clave = k de foeOf): [material, probabilidad por victoria]. n = normales, b = jefes. */
  MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],11:[["polvora",.3],["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]],10:[["cinta_recluta",.3]],3:[["tela_camuflaje",.3]],4:[["eslabon_cadena",.3]]},
-  b:{0:[["escama_dragon",.05]],3:[["colmillo_alfa",.05],["colmillo_lobo",.6],["piel_lobo",.5]],5:[["colmillo_jabali_alfa",.05],["colmillo_jabali",.6],["cuero_jabali",.5]],4:[["nucleo_bestia",.04],["garra_oso",.5],["cuero_jabali",.5]],6:[["ala_murcielago_alfa",.05],["ala_murcielago",.6]],1:[["escama_serpiente",.6]]}}, /* jefe 6 = Murciélago alfa (etapa 35): Ala de murciélago alfa (material propio, 5 %, como los otros alfa) + alas normales */
+  b:{0:[["escama_dragon",.05]],3:[["colmillo_alfa",.05],["colmillo_lobo",.6],["piel_lobo",.5]],5:[["colmillo_jabali_alfa",.05],["colmillo_jabali",.6],["cuero_jabali",.5]],4:[["nucleo_bestia",.04],["garra_oso",.5],["cuero_jabali",.5]],6:[["ala_murcielago_alfa",.05],["ala_murcielago",.6]],1:[["escama_serpiente_alfa",.05],["escama_serpiente",.6]]}}, /* jefe 6 = Murciélago alfa (etapa 35): Ala de murciélago alfa (material propio, 5 %, como los otros alfa) + alas normales */
  /* Drops extra SOLO en la zona 2 en adelante (enemigos de nivel > 30). Con ellos se fabrican las piezas azules, moradas y legendarias (nivel de armamento > 30). */
  ZD={n:[["acero_clan",.25]],b:[["acero_clan",.25],["sello_clan",.05]]}, /* 2026-12-04 (pedido del usuario): los jefes del Clan (también los alfa) sueltan TAMBIÉN Acero del Clan, igual que los normales (antes solo Sello); Sello bajado de 15 % a 5 %, igual que el objeto propio de cada alfa */
  /* Recetas: [pieza, {material:cantidad}] agrupadas por tipo. Craftear es instantáneo. */
- RCP=[["katana_colmillo",{ore:20,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["katana_alfa",{ore:30,colmillo_alfa:2,colmillo_lobo:6,piel_lobo:4,acero_clan:20,sello_clan:1}],["filo_bestia",{nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}],
-  
-  
-  
-  
-  
-  ["anillo_plata",{ore:12,escama_serpiente:4,seda_arana:3,acero_clan:10}],
-  ["colgante_cristal",{nucleo_bestia:1,seda_arana:6,ore:15,acero_clan:20,sello_clan:1}],["pend_jade",{ala_murcielago:5,garra_oso:3,ore:8,acero_clan:10}],
-  ["peto_jabali_alfa",{colmillo_jabali_alfa:2,cuero_jabali:10,ore:30,acero_clan:20,sello_clan:1}],["yelmo_jabali_alfa",{colmillo_jabali_alfa:1,cuero_jabali:6,ore:20,acero_clan:15,sello_clan:1}],
-  ["grebas_clan",{ore:16,cuero_jabali:6,seda_arana:3,acero_clan:10}],["botas_clan",{ore:12,piel_lobo:6,escama_serpiente:3,acero_clan:10}],["guantes_clan",{ore:12,cuero_jabali:5,gel_limo:3,acero_clan:10}]];
+ RCP=[]; /* las recetas están más abajo, junto a F30 */
 /* PIEDRA DE MEJORA (2026-11-30): la sueltan TODOS los monstruos, poca cantidad: normales PDM_N por victoria, jefes PDM_B (10 %) y 1 segura SOLO la primera vez que vences a cada jefe (ver dropItems); antes siempre 1 y se farmeaba sin fin repitiendo un jefe. */
 var PDM_N=.12,PDM_B=.2,PDM_I;
 /* x2 el 2026-12-02 (antes 6 % y 10 %): con la curva nueva de piedras subir equipo era larguísimo */for(PDM_I=0;PDM_I<12;PDM_I++)MD.n[PDM_I]=(MD.n[PDM_I]||[]).concat([["piedra_mejora",PDM_N]]);
@@ -60,9 +54,6 @@ for(PDM_I=0;PDM_I<8;PDM_I++)MD.b[PDM_I]=(MD.b[PDM_I]||[]).concat([["piedra_mejor
 var F30=[["arma","Katana de la Selva","🗡️",{ore:30,colmillo_lobo:8,colmillo_jabali:6,colmillo_alfa:1}],["casco","Casco de la Selva","🪖",{ore:18,cuero_jabali:6,ala_murcielago:4}],["peto","Peto de la Selva","🥋",{ore:24,cuero_jabali:8,piel_lobo:8,escama_serpiente:4}],["piernas","Grebas de la Selva","🦿",{ore:20,cuero_jabali:6,piel_lobo:6,seda_arana:3}],["botas","Botas de la Selva","👢",{ore:16,piel_lobo:6,cuero_jabali:4,gel_limo:4}],["guantes","Guantes de la Selva","🧤",{ore:14,piel_lobo:5,cuero_jabali:4,seda_arana:3}],["anillo","Anillo de la Selva","💍",{ore:14,escama_serpiente:5,seda_arana:4,garra_oso:2}],["colgante","Colgante de la Selva","📿",{ore:20,escama_serpiente:4,garra_oso:4,colmillo_alfa:1}],["pendientes","Pendientes de la Selva","✨",{ore:14,ala_murcielago:6,garra_oso:3,gel_limo:4}]];
 F30.forEach(function(f){EQ["f30_"+f[0]]=[f[1],f[0],f[2],1,30];RCP.push(["f30_"+f[0],f[3]])});
 /* BASTONES (2026-12-02): armas de Lyra y de futuros personajes con bastón. Mismo hueco «arma», otra clase (`wcl`). */
-RCP.push(["casco_clan",{ore:12,cuero_jabali:5,ala_murcielago:3,acero_clan:10}],["peto_clan",{ore:20,cuero_jabali:8,piel_lobo:6,escama_serpiente:3,acero_clan:12}],["colgante_ambar",{ore:14,gel_limo:3,garra_oso:3,acero_clan:10}],
- ["baston_alfa",{ore:30,wood:25,ala_murcielago_alfa:1,colmillo_alfa:2,colmillo_lobo:6,piel_lobo:4,acero_clan:20,sello_clan:1}],["grebas_jabali_alfa",{colmillo_jabali_alfa:1,cuero_jabali:8,ore:24,acero_clan:15,sello_clan:1}],["botas_lobo_alfa",{colmillo_alfa:1,piel_lobo:8,ore:18,acero_clan:15,sello_clan:1}],["guantes_lobo_alfa",{colmillo_alfa:1,piel_lobo:6,ala_murcielago:4,ore:18,acero_clan:15,sello_clan:1}],["anillo_onix",{colmillo_alfa:1,ore:14,gel_limo:4,seda_arana:3,acero_clan:15,sello_clan:1}],["pend_opalo",{colmillo_jabali_alfa:1,ala_murcielago:6,garra_oso:4,ore:14,acero_clan:15,sello_clan:1}],
- ["baston_roble",{wood:20,ore:8}],["baston_colmillo",{ore:20,wood:15,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["baston_bestia",{ala_murcielago_alfa:2,ala_murcielago:30,nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}]);
 /* MADERA EN LAS RECETAS (2026-12-01, pedido del usuario; antes la madera solo se vendía): mangos de las armas y armazón de la ropa. Las joyas (anillos, colgantes, pendientes) no llevan. */
 /* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Joya del Carnicero (jefe 40, 5 %), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
 EQ.yelmo_dragon=["Casco del viento blanco","casco","🪖",4,40];
@@ -73,8 +64,40 @@ EQ.guanteletes_dragon=["Puños del viento blanco","guantes","🧤",4,40];
 EQ.anillo_caido=["Anillo del juramento","anillo","💍",4,40];
 EQ.colgante_requiem=["Colgante del juramento","colgante","📿",4,40];
 EQ.pend_sombra=["Pendiente de juramento","pendientes","✨",4,40];
-RCP.push.apply(RCP,[["yelmo_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,cuero_jabali:40,ore:120,acero_clan:60,sello_clan:2}],["coraza_dragon",{escama_dragon:3,colmillo_jabali_alfa:2,cuero_jabali:50,ore:150,acero_clan:60,sello_clan:3}],["grebas_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,piel_lobo:40,ore:120,acero_clan:60,sello_clan:2}],["botas_ala",{escama_dragon:2,ala_murcielago_alfa:2,ala_murcielago:50,ore:105,acero_clan:60,sello_clan:2}],["guanteletes_dragon",{escama_dragon:2,colmillo_alfa:2,piel_lobo:40,ore:105,acero_clan:60,sello_clan:2}],["anillo_caido",{escama_dragon:1,colmillo_alfa:2,seda_arana:30,ore:75,acero_clan:60,sello_clan:2}],["colgante_requiem",{escama_dragon:1,nucleo_bestia:1,ala_murcielago_alfa:1,gel_limo:40,ore:75,acero_clan:60,sello_clan:2}],["pend_sombra",{escama_dragon:1,ala_murcielago_alfa:1,garra_oso:30,ore:75,acero_clan:60,sello_clan:2}]]);
-var WOODC={f30_arma:12,f30_casco:6,f30_peto:6,f30_piernas:6,f30_botas:6,f30_guantes:6,katana_colmillo:15,katana_alfa:25,filo_bestia:120,baston_bestia:120,yelmo_dragon:45,coraza_dragon:60,grebas_dragon:45,botas_ala:45,guanteletes_dragon:45,peto_jabali_alfa:10,yelmo_jabali_alfa:10,grebas_clan:10,botas_clan:10,guantes_clan:10,casco_clan:10,peto_clan:10,grebas_jabali_alfa:10,botas_lobo_alfa:10,guantes_lobo_alfa:10};
+/* RECETAS CON PERSONALIDAD (docs/equipo/recetas_plan.md): cada rareza tiene SU familia (no suma la anterior). Azul: Acero+Plata+Roble+botín del Clan; morada: Oro+Ébano+trofeo de alfa+Sello; legendaria: Platino+Cerezo+Joya/jefe+Sellos. */
+RCP.push.apply(RCP,[
+ ["baston_roble",{wood:20,ore:8}],
+ ["katana_colmillo",{acero_clan:10,plata:4,roble:8,colmillo_lobo:8}],
+ ["baston_colmillo",{acero_clan:8,plata:3,roble:12,colmillo_jabali:6}],
+ ["casco_clan",{acero_clan:10,plata:4,roble:6,cinta_recluta:6}],
+ ["peto_clan",{acero_clan:12,plata:5,roble:8,eslabon_cadena:8}],
+ ["grebas_clan",{acero_clan:10,plata:4,roble:6,tela_camuflaje:6}],
+ ["botas_clan",{acero_clan:10,plata:3,roble:6,tela_camuflaje:6}],
+ ["guantes_clan",{acero_clan:10,plata:3,roble:6,eslabon_cadena:6}],
+ ["anillo_plata",{acero_clan:6,plata:8,escama_serpiente:4}],
+ ["colgante_ambar",{acero_clan:6,plata:6,gel_limo:6}],
+ ["pend_jade",{acero_clan:6,plata:6,ala_murcielago:5}],
+ ["katana_alfa",{colmillo_alfa:2,colmillo_lobo:10,oro_m:5,ebano:10,sello_clan:1}],
+ ["baston_alfa",{ala_murcielago_alfa:1,colmillo_alfa:1,ala_murcielago:10,oro_m:4,ebano:15,sello_clan:1}],
+ ["yelmo_jabali_alfa",{colmillo_jabali_alfa:1,cuero_jabali:8,oro_m:4,ebano:6,sello_clan:1}],
+ ["peto_jabali_alfa",{colmillo_jabali_alfa:2,cuero_jabali:12,oro_m:6,ebano:8,sello_clan:1}],
+ ["grebas_jabali_alfa",{colmillo_jabali_alfa:1,cuero_jabali:8,oro_m:4,ebano:6,sello_clan:1}],
+ ["botas_lobo_alfa",{colmillo_alfa:1,piel_lobo:8,oro_m:4,ebano:6,sello_clan:1}],
+ ["guantes_lobo_alfa",{colmillo_alfa:1,piel_lobo:6,oro_m:4,ebano:6,sello_clan:1}],
+ ["anillo_onix",{colmillo_alfa:1,escama_serpiente:6,oro_m:6,sello_clan:1}],
+ ["colgante_cristal",{nucleo_bestia:1,seda_arana:6,oro_m:5,sello_clan:1}],
+ ["pend_opalo",{ala_murcielago_alfa:1,ala_murcielago:6,oro_m:5,sello_clan:1}],
+ ["filo_bestia",{platino:12,cerezo:15,nucleo_bestia:2,garra_oso:20,sello_clan:3}],
+ ["baston_bestia",{platino:8,cerezo:25,nucleo_bestia:2,ala_murcielago_alfa:2,ala_murcielago:25,sello_clan:3}],
+ ["yelmo_dragon",{platino:10,cerezo:10,escama_dragon:2,cinta_recluta:25,sello_clan:2}],
+ ["coraza_dragon",{platino:14,cerezo:12,escama_dragon:3,colmillo_jabali_alfa:2,eslabon_cadena:30,sello_clan:3}],
+ ["grebas_dragon",{platino:10,cerezo:10,escama_dragon:2,tela_camuflaje:25,sello_clan:2}],
+ ["botas_ala",{platino:8,cerezo:10,escama_dragon:2,ala_murcielago_alfa:1,tela_camuflaje:20,sello_clan:2}],
+ ["guanteletes_dragon",{platino:10,cerezo:8,escama_dragon:2,colmillo_alfa:1,eslabon_cadena:20,sello_clan:2}],
+ ["anillo_caido",{platino:8,escama_dragon:1,escama_serpiente_alfa:1,escama_serpiente:25,sello_clan:2}],
+ ["colgante_requiem",{platino:6,oro_m:10,escama_dragon:1,nucleo_bestia:1,gel_limo:25,sello_clan:2}],
+ ["pend_sombra",{platino:6,plata:15,escama_dragon:1,escama_serpiente_alfa:1,seda_arana:25,sello_clan:2}]]);
+var WOODC={f30_arma:12,f30_casco:6,f30_peto:6,f30_piernas:6,f30_botas:6,f30_guantes:6}; /* solo las verdes; las demás llevan su madera noble en la receta */
 RCP.forEach(function(r){if(WOODC[r[0]])r[1].wood=WOODC[r[0]]});
 /* Sustituir emojis por iconos propios en los datos (solo si hay icono) */
 (function(){
@@ -105,10 +128,13 @@ function petStatTxt(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",f={b:
  return '<div class="dim">Estadísticas del enemigo: 🛡️ defensa <b>'+lb+'</b> (a Nv '+lv+': '+fmt(foeDefAt(f,lv))+' puntos; sube con su nivel) · ⚡ velocidad <b>'+Math.round(v)+'</b> ('+(v>=104?"rápido":v<=96?"lento":"normal")+')</div>'}
 function petDropTxt(k){var pd=PETDROP[k],l=pd&&MD[pd[0]][pd[1]];if(!l||!l.length)return"";return '<div class="dim">Botín al derrotarlo: '+l.map(function(d){return MAT[d[0]][1]+' '+MAT[d[0]][0]+' <b>'+(Math.round(d[1]*1000)/10)+'%</b>'}).join(' · ')+'</div>'}
 function matDrops(f){if(f.v)return[];var l=(f.b?MD.b:MD.n)[f.k]||[];return zoneIx(S.stage)>=1?l.concat(f.b?ZD.b:ZD.n):l}
+/* SUERTE GARANTIZADA (docs/equipo/recetas_plan.md): material con probabilidad base < PITY_P: cada intento sin él suma PITY_ST a su probabilidad; al caer vuelve a 0. Estado `S.bpity={material:fallos}` (S.pity ya es el de las invocaciones). */
+var PITY_P=.1,PITY_ST=.01;
+function matRoll(id,base,mul){var f=0,hit;if(base<PITY_P){f=S.bpity[id]||0;hit=Math.random()<Math.min(1,base*mul+PITY_ST*f);if(hit)delete S.bpity[id];else S.bpity[id]=f+1;return hit}return Math.random()<base*mul}
 function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random())}
 /* Drops de k victorias seguidas (para el AFK): binomial exacta si son pocas, aproximación normal si son muchas */
 function matBulk(k){var o={},g=grpOf(S.stage),f=foeOf(S.stage),m=g.length,pm=m?GRPD[m-1]:1; /* con grupo (2026-12-05): se tira el botín de CADA enemigo del grupo (su tipo) con probabilidad ×GRPD, y las piezas sueltas ×GRPR; antes solo el del tipo de la etapa */
- pzBulk(k,f.b,m?GRPR[m-1]:1);(m?g:[f.k]).forEach(function(kk){matDrops(m?grpFoe(f,kk):f).forEach(function(d){var n=0,i,p=d[1]*pm;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)n++}else n=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));if(n>0){S.mats[d[0]]=(S.mats[d[0]]||0)+n;o[d[0]]=(o[d[0]]||0)+n}})});return o}
+ pzBulk(k,f.b,m?GRPR[m-1]:1);(m?g:[f.k]).forEach(function(kk){matDrops(m?grpFoe(f,kk):f).forEach(function(d){var n=0,i,p=d[1]*pm;if(d[1]<PITY_P){for(i=0;i<k;i++)if(matRoll(d[0],d[1],pm))n++}else if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)n++}else n=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));if(n>0){S.mats[d[0]]=(S.mats[d[0]]||0)+n;o[d[0]]=(o[d[0]]||0)+n}})});return o}
 /* Mascotas en AFK con grupo: una victoria por cada enemigo de su tipo (2026-12-05) */
 function petKillG(k){var g=grpOf(S.stage),c={};if(!g.length)return petKill(k);g.forEach(function(kk){c[kk]=(c[kk]||0)+1});Object.keys(c).forEach(function(kk){petKill(k*c[kk],grpFoe(foeOf(S.stage),+kk))})}
 function matTxt(o){return Object.keys(o).map(function(k){return MAT[k][0]+" ×"+o[k]}).join(", ")}
@@ -154,7 +180,7 @@ function renderCraft(){
   var op=crOpen===id,inf=crInfo===id;
   h+='<div class="crc'+(op?" open":"")+'" style="--c:var(--r'+e[3]+')"><div class="crt"><button class="crh" data-co="'+id+'"><span class="ci">'+e[2]+'</span><div class="crw"><b style="color:var(--r'+e[3]+')">'+e[0]+'</b> <span class="dim">'+RN[e[3]]+(have?' · tienes ×'+have:'')+'</span><div>'+tplTxt(id)+'</div></div>'+(ok?'<b class="crd">●</b>':'')+'<span class="crcv">'+(op?"▴":"▾")+'</span></button><button class="cri'+(inf?" on":"")+'" data-ci="'+id+'" title="Probabilidades de las stats al azar" aria-label="Probabilidades">ℹ️</button></div>'+
    (inf?'<div class="crp">'+probTxt(id)+'</div>':'')+
-   (op?'<div class="crm">'+Object.keys(cost).map(function(m){var q=S.mats[m]||0;return '<span class="'+(q>=cost[m]?"ok":"no")+'">'+MAT[m][1]+' '+MAT[m][0]+' '+q+'/'+cost[m]+'</span>'}).join("")+'</div>'+((S.mats.wood||0)<(cost.wood||0)||(S.mats.ore||0)<(cost.ore||0)?'<div class="sumrow" style="justify-content:center">'+((S.mats.wood||0)<(cost.wood||0)?'<button class="btn" data-go="farm">🪓 Ir a talar</button>':'')+((S.mats.ore||0)<(cost.ore||0)?'<button class="btn" data-go="farm">⛏ Ir a minar</button>':'')+'</div>':'')+((S.mats.sello_clan||0)<(cost.sello_clan||0)?'<div class="sumrow" style="justify-content:center"><button class="btn" data-sf="1"'+((S.mats.acero_clan||0)>=SFUSE?"":" disabled")+'>📜 Fundir '+SFUSE+' acero → 1 sello ('+(S.mats.acero_clan||0)+'/'+SFUSE+')</button></div>':'')+'<button class="btn" data-c="'+id+'"'+(ok?"":" disabled")+'>Fabricar</button>':'')+'</div>'});
+   (op?'<div class="crm">'+Object.keys(cost).map(function(m){var q=S.mats[m]||0;return '<span class="'+(q>=cost[m]?"ok":"no")+'">'+MAT[m][1]+' '+MAT[m][0]+' '+q+'/'+cost[m]+'</span>'}).join("")+'</div>'+(crRefine(cost)?'<div class="sumrow" style="justify-content:center">'+crRefine(cost)+'</div>':'')+(crShort(cost,"wood")||crShort(cost,"ore")?'<div class="sumrow" style="justify-content:center">'+(crShort(cost,"wood")?'<button class="btn" data-go="farm">🪓 Ir a talar</button>':'')+(crShort(cost,"ore")?'<button class="btn" data-go="farm">⛏ Ir a minar</button>':'')+'</div>':'')+((S.mats.sello_clan||0)<(cost.sello_clan||0)?'<div class="sumrow" style="justify-content:center"><button class="btn" data-sf="1"'+((S.mats.acero_clan||0)>=SFUSE?"":" disabled")+'>📜 Fundir '+SFUSE+' acero → 1 sello ('+(S.mats.acero_clan||0)+'/'+SFUSE+')</button></div>':'')+'<button class="btn" data-c="'+id+'"'+(ok?"":" disabled")+'>Fabricar</button>':'')+'</div>'});
  if(!n)h+='<p class="dim">Aún no hay recetas aquí.</p>';
  $("crb").innerHTML=h;
 }
