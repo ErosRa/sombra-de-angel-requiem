@@ -20,9 +20,32 @@ var SERF={ent:"Sssí… la corona del abuelo de Erik duerme aquí. Yo la guardo.
 var ERKF={ent:"¿Vienes a por la corona de mi abuelo? Antes tendrás que quitarme la máscara.",rot:"¡Mi rostro es lo último que verás!",osc:"¡Que la oscuridad os reclame a todos!"};
 var CARF={ent:"¡Por favor, ayudadme! Algo ha entrado en mi cobertizo…",ped:["¡No me dejéis solo!","¡Está ahí dentro, os lo ruego!"],rev:"¿De verdad creíais que yo era la víctima?"};
 var VERNOTES=[
-{"v":"Alfa 0.4.1","d":"6 de diciembre de 2026","n":[
- {"h":"ð° Moneda"},
- "La moneda del juego pasa a llamarse Â«ryoÂ» (antes Â«oroÂ»). El metal oro sigue igual en las piezas y las recetas.",
+{"v":"Alfa 0.5","d":"6 de diciembre de 2026","n":[
+ {"h":"🏯 Clan Musaäshi: etapas 31-60"},
+ "El Clan llega hasta la etapa 60, con jefes cada 5 etapas: el Murciélago alfa (35), el Carnicero de Lunín (40), la Serpiente alfa (45), Erik, hijo de Ivar (50) y un combate final contra Erik y sus dos escoltas (60).",
+ "Nuevos enemigos: Shinobi, Recluta y Kusarigama, con dibujo y ataque propios. Cada jefe tiene su frase de entrada y sus poderes.",
+ "Nuevos rasgos: División, Compañerismo y Camuflaje, además de los poderes de los jefes (Muda, Máscara de Hikiïo, El poder de la oscuridad…).",
+ "El jefe 30 es más duro: hace falta el equipo de Orin y nivel ~28.",
+ {"h":"🐾 Mascotas"},
+ "Todos los enemigos pueden ser mascota, incluidos los jefes (el Carnicero y Erik también), cada uno con su propia pasiva.",
+ {"h":"⚔️ Equipo y recetas"},
+ "Recetas con personalidad: 30 recetas nuevas y piezas legendarias con nombres del lore de los musaäshi (Eoloa, camuflaje, senséi, juramento) y el set del viento blanco.",
+ "Metales y maderas nobles: Plata, Oro, Platino, Roble, Ébano y Cerezo sagrado. Salen como vetas al talar y minar, y se pueden refinar desde Mineral y Madera.",
+ "Suerte garantizada: los materiales raros de botín suben su probabilidad con cada fallo, hasta un tope del 30 %. Solo cuenta en combate a mano, no en el AFK.",
+ "La Escama de dragón pasa a llamarse Joya del Carnicero y cae menos (5 %).",
+ "Subir de nivel una pieza cuesta un 40 % menos de ryo.",
+ {"h":"💰 Moneda"},
+ "La moneda del juego pasa a llamarse «ryo» (antes «oro»). El metal oro sigue igual en las piezas y las recetas.",
+ {"h":"🚪 Incursiones"},
+ "Incursiones con grupos: el Cubil de Nika se rehace y llega el Cubil del Jabalí. Ahora se ve el poder recomendado de cada una.",
+ {"h":"⚖️ Equilibrio"},
+ "Etapas 11-60 reajustadas: la dureza y el poder recomendado suben de forma escalonada. La etapa 60 se puede ganar con todo el equipo.",
+ {"h":"📖 Tutorial"},
+ "Nueva sección «Enemigos y estados» (rasgos y marcar presa), que se puede repetir desde Más → Tutorial.",
+ {"h":"✨ Interfaz"},
+ "Lo que dicen el aldeano y el Carnicero sale en un globo de diálogo.",
+ {"h":"🔧 Arreglos"},
+ "Elegir enemigo tocándolo y el toque en el aro crítico vuelven a funcionar bien.",
  ]},
 {"v":"Alfa 0.4","d":"4 de diciembre de 2026","n":[
  {"h":"🚪 Acceso anticipado"},

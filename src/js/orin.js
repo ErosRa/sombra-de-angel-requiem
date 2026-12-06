@@ -189,7 +189,7 @@ function buildTut(open){
  v.innerHTML='<div class="sumrow"><button class="btn" data-t="-1">◀ Volver a los tutoriales</button></div>'+t.h;
 }
 /* ACERCA DEL JUEGO (2026-11-30): versión, notas de la versión y derechos de autor. Al hacer una VERSIÓN NUEVA (cuando el usuario lo diga): subir `VER` en el script de la pantalla de inicio de index.html (de ahí sale `VERSION`) y añadir arriba de VERNOTES (ahora en src/textos.js) un bloque con sus cambios. */
-var VERSION=window.CCVER||"Alfa 0.4";
+var VERSION=window.CCVER||"Alfa 0.5";
 function aboutInit(){var e=$("aboutv");if(!e)return;
  e.innerHTML='<h3>Sombra de Ángel: Réquiem</h3><p class="dim">Versión '+VERSION+'</p><h3>Notas de la versión</h3>'+VERNOTES.map(function(x){return'<p><b>Versión '+x.v+'</b> · <span class="dim">'+x.d+'</span></p><ul class="vn">'+x.n.map(function(t){return typeof t==='string'?'<li>'+t+'</li>':'</ul><h4>'+t.h+'</h4><ul>'}).join("")+'</ul>'}).join("")+'<h3>Derechos de autor</h3><p>© 2026 ErosRa. Todos los derechos reservados.</p><p class="dim">Sombra de Ángel: Réquiem, su historia, personajes, textos, imágenes y música son obra de su autor, que es titular de los derechos de autor. No se permite copiarlo, distribuirlo, modificarlo ni utilizarlo con fines comerciales (venderlo o ganar dinero con él) sin permiso expreso y por escrito del autor.</p>'}
 function initTut(){buildTut(-1);$("p-tut").addEventListener("click",function(e){var pb=e.target.closest("button[data-pop]");if(pb){POPS[+pb.dataset.pop][3]();return}var tb=e.target.closest("button[data-tri]");if(tb){trTutShow(tb.dataset.tri);return}var b=e.target.closest("button[data-t]");if(!b)return;buildTut(+b.dataset.t)})}
