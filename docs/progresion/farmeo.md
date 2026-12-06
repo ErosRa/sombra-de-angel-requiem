@@ -33,11 +33,11 @@ Léelo al tocar el farmeo, el almacén, el cofre, los pergaminos o los fondos.
 - AMPLIAR EL ALMACÉN DEL FARMEO (pedido del usuario: «se llena en un momento», sobre todo con pergamino; propuesta A aprobada con sus números): cada oficio tiene su nivel de almacén `S.fcap[j]` (0-8, `fresh()` y `load()`);
   `fcap(j)` = capacidad: `FCAPS`=100/200/350/550/800/1100/1500/2000/2500;
   coste de cada nivel en ORO `FUPO`=300/800/2000/4500/9000/16000/28000/45000 y en el MATERIAL PROPIO `FUPM`=60/120/200/320/480/700/1000/1400 (se paga de la mochila y, si falta, del almacén).
-  Botón ⬆ en la cabecera de cada oficio (`farmUp`): tarjeta «Capacidad 100 → 200», oro y material con lo que tienes, Ampliar / Ahora no, se cierra pulsando fuera;
+  Botón ⬆ en la cabecera de cada oficio (`farmUp`): tarjeta «Capacidad 100 → 200», ryo y material con lo que tienes, Ampliar / Ahora no, se cierra pulsando fuera;
   el ⬆ BRILLA cuando ya llega para pagarlo y desaparece en el nivel 8.
   Tocar la CAJA sigue siendo «recoger» (la acción habitual; por eso la ampliación va en un botón aparte y no en la caja, como se había propuesto al principio).
-  Calibrado con el oro de una victoria NORMAL (~110 en la etapa 32, ~235 en la 42, ~370 en la 48; el usuario corrigió que yo había contado la recompensa de un JEFE, 1610 en la 40): todo el almacén cuesta ~105.000 de oro (~500 victorias).
-  A 2500 un protagonista de oficio 1 tarda ~8 h en llenarlo (igual que el tope del oro offline) y uno de oficio 15 unas 3-4 h.
+  Calibrado con el ryo de una victoria NORMAL (~110 en la etapa 32, ~235 en la 42, ~370 en la 48; el usuario corrigió que yo había contado la recompensa de un JEFE, 1610 en la 40): todo el almacén cuesta ~105.000 de ryo (~500 victorias).
+  A 2500 un protagonista de oficio 1 tarda ~8 h en llenarlo (igual que el tope del ryo offline) y uno de oficio 15 unas 3-4 h.
   SIMULADOR: el farmeo del simulador sigue con el tope base (100, `P.FCAP`), sin ampliaciones;
   entra en el pendiente «enseñar al simulador a farmear» (nº 7b del equilibrio).
   Sin objetos nuevos, así que NO hace falta tocar `market_keys`.

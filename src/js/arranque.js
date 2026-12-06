@@ -77,7 +77,7 @@ function init(){
  [].forEach.call(document.querySelectorAll(".gk"),function(b){b.onclick=function(){var k=b.dataset.gk;S.tutGem=S.tutGem===1?2:S.tutGem;if(k==="gem"){S.gs={};if(!S.gems.length)S.gems.push({u:++S.gnu,m:"reflejos"});S.tutGem=1;S.unl.mg=1;gemSeen=gemScr=false;skKey=invKey=mgKey="";log("Tutorial de la primera gema: se quitan las gemas equipadas (prueba).")}S.gq=[k];dirty=true;render()}});
  $("tua").onclick=function(){Object.keys(LKT).forEach(function(p){S.unl[LKT[p][0]]=1});S.tutBag=2;dirty=true;invKey="";log("Todos los menús desbloqueados (prueba).");render()};
  $("tul").onclick=function(){goPanel("battle");S.unl={};S.tutBag=0;bagAsked=false;dirty=true;invKey="";log("Menús bloqueados (prueba).");render()};
- /* Pruebas: materiales por grupos (MAT[k][3] = rareza), esquirlas y gemas. «Dame de todo» (tall) los junta con objetos, oro y cristales. */
+ /* Pruebas: materiales por grupos (MAT[k][3] = rareza), esquirlas y gemas. «Dame de todo» (tall) los junta con objetos, ryo y cristales. */
  function tGive(f,n){MATK.forEach(function(k){if(f(k))S.mats[k]=(S.mats[k]||0)+n});dirty=true;invKey="";crKey="";skKey="";mgKey=""}
  var TG={tmf:["+50 de madera y mineral",function(){tGive(function(k){return k==="wood"||k==="ore"},50)}],
   tm:["+50 de cada material de enemigos",function(){tGive(function(k){return k!=="wood"&&k!=="ore"&&k!=="esquirla"&&MAT[k][3]<3},50)}],
@@ -85,7 +85,7 @@ function init(){
   tsh:["+50 esquirlas arcanas",function(){tGive(function(k){return k==="esquirla"},50)}],
   tge:["+1 gema de cada magia",function(){Object.keys(MG).forEach(function(m){S.gems.push({u:++S.gnu,m:m})});dirty=true;invKey="";skKey="";mgKey=""}]};
  Object.keys(TG).forEach(function(b){$(b).onclick=function(){TG[b][1]();save();log(TG[b][0]+" (prueba).");render()}});
- $("tall").onclick=function(){Object.keys(TG).forEach(function(b){TG[b][1]()});Object.keys(ITEMS).forEach(function(k){S.items[k]=(S.items[k]||0)+5});S.gil+=10000;S.cry+=10;save();log("🎁 Materiales, esquirlas, gemas, objetos, oro y cristales (prueba).");render()};
+ $("tall").onclick=function(){Object.keys(TG).forEach(function(b){TG[b][1]()});Object.keys(ITEMS).forEach(function(k){S.items[k]=(S.items[k]||0)+5});S.gil+=10000;S.cry+=10;save();log("🎁 Materiales, esquirlas, gemas, objetos, ryo y cristales (prueba).");render()};
  $("tge").onclick=function(){DEVG=DEVG.length>=2?[]:DEVG.concat([Math.max(1,S.stage-5*(DEVG.length+1))]);spawn();tHP=tstats().hp;log("Enemigos en pantalla: "+(1+DEVG.length)+" (prueba).");render()};
  $("tk").onclick=function(){var ids=team();if(ids.length){AH[ids[0]]=0;delete CQ[ids[0]];log(CH[ids[0]][0]+" ha caído (prueba).");render()}};
  if(!VAL_ON)$("tv").hidden=true;
@@ -102,7 +102,7 @@ $("ln").onclick=function(){
   else{S.own[25]={n:1};addComp(25);giveStaff();banner(25)}
   dirty=true;arenaKey="";fitTeam();render()};
   function goStage(n){S.stage=Math.min(LASTST,Math.max(1,n));spawn();tHP=tstats().hp;log("Saltas a la etapa "+S.stage+" (prueba).");render()}
-  $("gset").onclick=function(){var v=$("gon").value.trim(),n=Math.floor(+v);if(v===""||!isFinite(n)||n<0)return;S.gil=Math.min(n,Number.MAX_SAFE_INTEGER);log("Oro fijado a "+fmt(S.gil)+" (prueba).");save();render()};$("gon").onkeydown=function(e){if(e.key==="Enter")$("gset").onclick()};$("tg").onclick=function(){S.gil+=10000;log("+10.000 oro (prueba).");render()};$("tinr").onclick=function(){S.inc.n=0;S.inc.mx=0;S.inc.d=incDay();log("Entradas de incursión renovadas (prueba).");incKey="";render()};$("tpm").onclick=function(){S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+10;log("+10 piedras de mejora (prueba).");render()};$("tc").onclick=function(){S.cry+=10;log("+10 cristales (prueba).");render()};
+  $("gset").onclick=function(){var v=$("gon").value.trim(),n=Math.floor(+v);if(v===""||!isFinite(n)||n<0)return;S.gil=Math.min(n,Number.MAX_SAFE_INTEGER);log("Ryo fijado a "+fmt(S.gil)+" (prueba).");save();render()};$("gon").onkeydown=function(e){if(e.key==="Enter")$("gset").onclick()};$("tg").onclick=function(){S.gil+=10000;log("+10.000 ryo (prueba).");render()};$("tinr").onclick=function(){S.inc.n=0;S.inc.mx=0;S.inc.d=incDay();log("Entradas de incursión renovadas (prueba).");incKey="";render()};$("tpm").onclick=function(){S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+10;log("+10 piedras de mejora (prueba).");render()};$("tc").onclick=function(){S.cry+=10;log("+10 cristales (prueba).");render()};
   (function(){var h="";for(var i=1;i<=FLMAX;i++)h+="<option value=\""+i+"\">Nivel de oficio "+i+"</option>";$("tfl").innerHTML=h})();
   $("tfg").onclick=function(){var j=$("tfj").value,n=+$("tfl").value;var f=fLv(26,j);f.lv=n;f.xp=0;dirty=true;save();log(JOBS[j].n+": nivel de oficio "+n+" para "+CH[26][0]+" (prueba).");render()};
   var TPRI={26:["a","c","pc","v","h","d"],24:["a","h","d","pc","c","v"],25:["a","h","d","v","pc","c"]}; /* prioridad de estadísticas del botón «Rellenar el árbol» (2026-12-02) */

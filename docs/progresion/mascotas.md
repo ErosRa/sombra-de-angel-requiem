@@ -53,7 +53,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
 - BOTÓN ℹ DE LOS OFICIOS (pedido del usuario): en la cabecera de cada tarjeta de Farmeo (Talar, Minar) hay un botón ℹ (.finf, data-inf) que abre jobInfo(j):
   tabla Nivel / producción por minuto / práctica para subir (niveles 1-FLMAX), con el nivel del personaje asignado resaltado.
   Usa la misma fórmula que Rate (base·(1+0,12·(nivel−1)), sin pergamino) y Need; se cierra con «Entendido» o pulsando fuera.
-- PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de oro y experiencia de la etapa repartidos entre los enemigos);
+- PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de ryo y experiencia de la etapa repartidos entre los enemigos);
   el botín de materiales de cada enemigo (`matDrops` de SU tipo) sale con `SD()` = `GRPD` (×.6 pareja, ×.5 trío).
   Cada enemigo caído cuenta como una victoria contra SU tipo para las mascotas (`petKill(1,f)`, antes una por etapa con el enemigo de la etapa).
   Detalle en `docs/combate/grupos.md` («RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»).

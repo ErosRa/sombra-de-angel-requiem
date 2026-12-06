@@ -7,7 +7,7 @@ Cifras medidas con el simulador. Ruido entre pruebas: ±8-10 puntos por etapa. O
 - Etapas sueltas: 6 76 %, 7 55 %, 31 70 %, 32-33 ~56 %.
 - Jugador «menos experto» (críticos 30 %, sin magias): 90 · 87 · 82 · 72 · 89 %; llega a la 50 en 6,6 días (8,5 h activas).
 - Hallazgos: en el Clan ganar depende casi solo de JUGAR A MANO (sin habilidades 0-1 %; jefe 50: 97 % con pociones, 5 % sin); los personajes van siempre al tope de nivel de la etapa (subir de nivel no cuesta nada); los compañeros van casi sin equipo.
-- Economía del jugador normal: ≈1.160 victorias/día (ratos + AFK) ⇒ ≈139 piedras/día; oro/día: 19k etapa 10, 41k etapa 20, 87k etapa 30, 187k etapa 40, 404k etapa 50.
+- Economía del jugador normal: ≈1.160 victorias/día (ratos + AFK) ⇒ ≈139 piedras/día; ryo/día: 19k etapa 10, 41k etapa 20, 87k etapa 30, 187k etapa 40, 404k etapa 50.
 
 ## Con «el juego empieza en el 30» (10 jugadores, antes de las últimas rebajas)
 - 1-10 92 % · 11-20 88 % · 21-30 89 % · 31-40 57 % (jefes 23 % → 81 % preparado) · 41-50 48 % (jefe 50 28 % → 42 %). Días: etapa 30 día 1,6 · 40 día 8,6 · 50 día ~25 (≈34 h activas). 0 atascados. Sin farmear a propósito llega a la 40 el día 11,6.

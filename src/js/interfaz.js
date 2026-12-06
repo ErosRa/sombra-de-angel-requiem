@@ -4,7 +4,7 @@ function updShop(){
  [].forEach.call($("shopl").querySelectorAll("[data-own]"),function(x){x.textContent="(tienes "+(S.items[x.dataset.own]||0)+" · "+(itBuyLeft(x.dataset.own)?"hoy quedan "+itBuyLeft(x.dataset.own):"AGOTADO hoy")+")"});
  [].forEach.call($("shopl").querySelectorAll("button[data-buy]"),function(b){
   var k=b.dataset.buy,q=+b.dataset.q,c=price(k)*q;
-  b.textContent="Comprar ×"+q+" · "+fmt(c)+" oro";
+  b.textContent="Comprar ×"+q+" · "+fmt(c)+" ryo";
   b.disabled=S.gil<c||(S.items[k]||0)+q>99||itBuyLeft(k)<q;
  });
 }
@@ -52,7 +52,7 @@ function render(){spdUpd();unlCheck();syncNav();
   else{ar.style.backgroundImage=ar.style.backgroundSize=ar.style.backgroundPosition=ar.style.backgroundRepeat=""}}var pwp=teamPow(),pwr=recPow(S.stage),pwh="<span class=\"pw\" style=\"color:"+powCol(pwp,pwr)+";cursor:pointer;text-decoration:underline dotted\">💪 Poder "+fmt(pwp)+" / "+fmt(pwr)+"</span>"+(S.stage>cp()?" · 🚩 etapa "+(cp()+1):"");if(pwh!==powKey){powKey=pwh;$("stage").innerHTML=pwh}
  setFoe();foeSlots();trUpd();buildMap();
  $("ehp").style.width=Math.max(0,TE().hp/eMax()*100)+"%";$("ehp").style.background=boss()?"var(--bad)":"var(--hp)";
- $("ehpt").textContent="PV "+fmt(Math.max(0,TE().hp))+" / "+fmt(eMax())+" · Premio "+fmt(rew())+" oro";
+ $("ehpt").textContent="PV "+fmt(Math.max(0,TE().hp))+" / "+fmt(eMax())+" · Premio "+fmt(rew())+" ryo";
  buildParty();arena();updParty();updShop();renderSk();renderMg();renderCraft();renderStats();$("tsk").classList.toggle("glow",skPending());
  $("sc").textContent="Invocar · 3 cristales";$("sc").disabled=S.cry<3;var sp=sumPending();if(S.cry<3||!$("p-sum").hidden)S.sumNew=0;else if(prevCry!==undefined&&prevCry<3)S.sumNew=1;prevCry=S.cry;tabEl("sum").classList.toggle("glow",sp||!!S.sumNew);$("sc").classList.toggle("glow",sp);tabEl("eq").classList.toggle("glow",(S.tutEq===1&&S.bag.length>0)||(ul("eqp")&&S.bag.some(function(p){return p.n&&eqBetter(p)})));eqCheck(); /* el botón Mochila brilla mientras haya dentro una pieza marcada «NUEVO» (nueva y que mejora), hasta tocarla o equiparla */
  $("pity").textContent="Invocaciones: "+S.pulls;

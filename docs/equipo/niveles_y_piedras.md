@@ -23,17 +23,17 @@ Léelo al tocar el nivel de las piezas, las piedras de mejora o la subida de niv
   La sueltan TODOS los monstruos: normales `PDM_N`=12 % por victoria, jefes `PDM_B`=20 %, y 1 segura solo la primera vez que se vence a cada jefe;
   se añaden a `MD` justo tras `RCP` en src/js/, así que también salen en el AFK (`matBulk`) y en la ficha de botín de las mascotas.
   SUBIR DE NIVEL (solo piezas EQUIPADAS: Mochila → tocar la pieza en el muñeco → «Subir de nivel»): `upBlock` (panel con coste, stats que quedarían y botón), `eqUp`,
-  `upCost(p)` = {piedras `stoneL(nivel)` = `round(1+0,1·nivel+8·(nivel/50)^6)` (2 en el 10, 3 en el 20, 4 en el 30, 7 en el 40, 14 en el 49; una pieza de punta a punta de su rareza: blanca 14, verde 23, azul 32, morada 50, legendaria 90), oro `round(50·1,127^nivel)` (verde ~3.000, azul ~9.500, morada ~31.000, legendaria ~102.000 por pieza; bajado a la mitad desde `100·1,127^nivel` porque en el Clan el oro era lo que más frenaba)}.
+  `upCost(p)` = {piedras `stoneL(nivel)` = `round(1+0,1·nivel+8·(nivel/50)^6)` (2 en el 10, 3 en el 20, 4 en el 30, 7 en el 40, 14 en el 49; una pieza de punta a punta de su rareza: blanca 14, verde 23, azul 32, morada 50, legendaria 90), ryo `round(50·1,127^nivel)` (verde ~3.000, azul ~9.500, morada ~31.000, legendaria ~102.000 por pieza; bajado a la mitad desde `100·1,127^nivel` porque en el Clan el ryo era lo que más frenaba)}.
   HISTORIA: piedras `1+floor(nivel/10)` → triplicado el 2026-11-30 (escalones 6/9/12/15) → `round(3+0,2·nivel+30·(nivel/50)^6)` el 2026-12-02 → bajado a ~1/3 ese mismo día tras el estudio de equilibrio,
   porque un jugador normal (4 ratos de 20 min) tardaba ~12 días en subir el verde de los 3 y ~56 en el legendario (objetivo del usuario: verde 3-4 días, legendario 2-3 semanas; ahora ~5 y ~19 días).
-  Oro: `20·nivel·1,12^nivel` → `11·nivel·1,13^nivel`  → `100·1,127^nivel` (estudio: el oro era el cuello de botella, azul ~20 días, morado ~43, legendario ~87; ahora ~7, ~10 y ~15),
+  Ryo: `20·nivel·1,12^nivel` → `11·nivel·1,13^nivel`  → `100·1,127^nivel` (estudio: el ryo era el cuello de botella, azul ~20 días, morado ~43, legendario ~87; ahora ~7, ~10 y ~15),
   `upPiece` (la pieza sube 1 nivel y las stats planas al azar a/h/d se reescalan con `lvF`; la fija sale sola).
   Se para en el máximo de su rareza (`RLV`).
-  Con la PRIMERA pieza de Orin se regalan 3 piedras (`qClaim`) y el protagonista ya tiene oro; la primera pieza de Orin es blanca de Nv 5 (escalón 0).
+  Con la PRIMERA pieza de Orin se regalan 3 piedras (`qClaim`) y el protagonista ya tiene ryo; la primera pieza de Orin es blanca de Nv 5 (escalón 0).
   TUTORIAL: tras el de equipar, al equipar la primera pieza (`S.tutEq` 1→2) sale `upShow` (`S.tutUp`=1; el botón «Subir de nivel» brilla con `gd` hasta usarlo, entonces `S.tutUp`=2);
   también hay una entrada en Más → Tutoriales («Mejorar el equipo»).
   En Pruebas hay un botón «+10 piedras de mejora».
-  NÚMEROS SIN CALIBRAR (drop 6 %, coste de piedras y de oro): el usuario dijo que no se simule de momento;
+  NÚMEROS SIN CALIBRAR (drop 6 %, coste de piedras y de ryo): el usuario dijo que no se simule de momento;
   deben ajustarse luego para que el drop NO baste para subir todo el equipo (hecho a propósito).
   Detalle redondeo: a niveles bajos las stats planas son pequeñas y al redondear algunos niveles seguidos pueden mostrar el mismo valor.
   · BOTONES QUE NO SE MUEVEN (queja de un amigo del usuario: «al subir rápido se lo pasas sin querer a otro personaje»): en la tarjeta de una pieza equipada, «Quitar» y «Pasar a…» van ARRIBA, antes del bloque de subir de nivel.

@@ -8,7 +8,7 @@ function afkRate(){var f=foeOf(S.stage),q=grpEq(S.stage),tm=team(),dps=0,hp=0,he
   else dps+=s.atk*3*(1-dred(fd,S.own[id].lv||1))/(turn+(id===26?1.33:.76))+(id===24?s.atk*ULTM/CMDT[24]:0)});
  var T=eMaxOf(f)*q.h/Math.max(1e-9,dps)+4,ed=eAtkOf(f)*q.a*3*(1-red)/(300/foeVelOf(f)+.56),sv=ed<=heal?99:hp/((ed-heal)*(T-4));
  return{t:(T*1.35+3)/AFK_SLOW,w:Math.max(0,Math.min(1,(sv-.6)/.6))}}
-/* Resumen al volver del AFK: foto del estado antes y después; si cambió algo sale una ventana con oro, victorias, experiencia, materiales, misiones… */
+/* Resumen al volver del AFK: foto del estado antes y después; si cambió algo sale una ventana con ryo, victorias, experiencia, materiales, misiones… */
 function afkSnap(){var o={pets:JSON.parse(JSON.stringify(S.pets||{})),bag:S.bag.length,gil:S.gil,kills:S.kills,cry:S.cry,mats:JSON.parse(JSON.stringify(S.mats)),lv:{},xp:{},fm:{},q:{},qn:{},items:JSON.parse(JSON.stringify(S.items))};
  Object.keys(S.own).forEach(function(id){o.lv[id]=S.own[id].lv||1;o.xp[id]=S.own[id].xp||0});
  JOBK.forEach(function(j){o.fm[j]=S.farm[j].store});QS.forEach(function(q){o.q[q.id]=qs(q).st;o.qn[q.id]=qs(q).n||0});return o}
@@ -18,7 +18,7 @@ function afk(away){
  var b=afkSnap(),msg=afkCore(away);farmTick();
  var a=afkSnap(),ln=[],g=a.gil-b.gil,k=a.kills-b.kills,mt=[],xl=[],i;
  if(k>0)ln.push("<li>⚔️ <b>"+fmt(k)+"</b> victorias</li>");
- if(g>0)ln.push("<li>💰 <b>+"+fmt(g)+"</b> oro</li>");
+ if(g>0)ln.push("<li>💰 <b>+"+fmt(g)+"</b> ryo</li>");
  if(a.cry>b.cry)ln.push("<li>🔮 <b>+"+(a.cry-b.cry)+"</b> cristales</li>");
  Object.keys(S.own).forEach(function(id){var l0=b.lv[id],l1=a.lv[id];if(l0===undefined)return;var t=a.xp[id]-b.xp[id],l;for(l=l0;l<l1;l++)t+=xpNeed(l);if(t>0||l1>l0){var o1=S.own[id],cap=l1>=lvMax(o1),pc0=Math.min(100,b.xp[id]/xpNeed(l0)*100),pc1=cap?100:Math.min(100,a.xp[id]/xpNeed(l1)*100),up=l1>l0; /* barra de experiencia (2026-11-30): morado fuerte = lo que tenías; morado flojo = lo que has subido; si subes de nivel, la 1.ª barra se llena hasta el máximo y sale una 2.ª con el trozo del nivel nuevo */
   xl.push('<li class="xrow"><div><b>'+esc(CH[id][0])+'</b> <span class="dim">Nv '+l0+(up?' → ':'')+(up?'<b>'+l1+'</b>':'')+(cap&&up?' (tope)':'')+'</span>'+(up?' <span class="xup">+'+(l1-l0)+'</span>':'')+'</div><div class="afkx"><i class="a0" style="width:'+pc0+'%"></i><i class="a1" style="left:'+pc0+'%;width:'+((up?100:pc1)-pc0)+'%"></i></div>'+(up&&!cap?'<div class="afkx"><i class="a1" style="width:'+pc1+'%"></i></div>':'')+'</li>')}});
@@ -39,14 +39,14 @@ function afk(away){
   var o=document.createElement("div");o.className="ovl afkov";
   o.innerHTML='<div class="win long"><h2>💤 Mientras estabas fuera</h2><p class="dim" style="text-align:center">Has estado fuera <b>'+afkHours(away)+'</b>'+(away>8*3600?" (se cuentan 8 h como máximo)":"")+'.</p>'+(msg?'<p>'+msg+'</p>':"")+(ln.length?'<ul>'+ln.join("")+'</ul>':"")+(xl.length?'<h3>Experiencia</h3><ul>'+xl.join("")+'</ul>':"")+(pl.length?'<h3>Mascotas</h3><ul>'+pl.join("")+'</ul>':"")+(mt.length?'<h3>Materiales</h3><ul><li>'+mt.join("</li><li>")+'</li></ul>':"")+(qd.length?'<h3>Misiones</h3><ul>'+qd.join("")+'</ul>':"")+'<p><button class="btn">'+(msg?"Entendido":"¡Genial!")+'</button></p></div>';
   o.addEventListener("click",function(e){if(e.target.closest("button"))o.remove()});document.body.appendChild(o)},1200)}
-/* AFK con bucle por trayecto (2026-12-03): las victorias se reparten entre las etapas elegidas (una vuelta = la suma de sus tiempos); si el equipo no aguanta la MÁS difícil (menor `w`), no hay victorias. Cada etapa da su oro, materiales, experiencia y mascotas. */
+/* AFK con bucle por trayecto (2026-12-03): las victorias se reparten entre las etapas elegidas (una vuelta = la suma de sus tiempos); si el equipo no aguanta la MÁS difícil (menor `w`), no hay victorias. Cada etapa da su ryo, materiales, experiencia y mascotas. */
 function afkRoute(away){
  var st0=S.stage,T=0,w=1,g=0,k=0,mt={};S.route.forEach(function(n){S.stage=n;var r=afkRate();T+=r.t;w=Math.min(w,r.w)});
  if(w<=0){S.stage=st0;var m2="Tu equipo no pudo con alguna etapa de tu trayecto: sin conexión no consiguió victorias. Antes de salir, quita del bucle las etapas que le cuesten.";log(m2);return m2}
  var kc=away/T*w,b=Math.floor(kc),rm=kc-b;
  S.route.forEach(function(n){var ki=b+(Math.random()<rm?1:0);if(ki<1)return;S.stage=n;g+=Math.ceil(ki*rew()*grpR(n));k+=ki;S.kills+=ki;qCount(ki);petKillG(ki);giveXp(ki*grpR(n),true);var o=matBulk(ki);Object.keys(o).forEach(function(m){mt[m]=(mt[m]||0)+o[m]})});
  S.stage=st0;if(k<1)return "";S.gil+=g;
- log("Mientras no estabas (bucle de "+S.route.length+" etapas): +"+fmt(g)+" oro y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":""));return ""
+ log("Mientras no estabas (bucle de "+S.route.length+" etapas): +"+fmt(g)+" ryo y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":""));return ""
 }
 function afkCore(away){
  away=Math.min(away,8*3600);if(away<=30||!team().length||INC)return "";
@@ -56,5 +56,5 @@ function afkCore(away){
  if(r.w<=0){var m2="Tu equipo no pudo con esta etapa: sin conexión no consiguió victorias. Antes de salir, déjalo en una etapa que gane con soltura.";log(m2);return m2}
  if(k<1)return "";
  var g=Math.ceil(k*rew()*grpR(S.stage));S.gil+=g;S.kills+=k;qCount(k);petKillG(k);giveXp(k*grpR(S.stage),true);
- PZN=0;var mt=matBulk(k),pz=PZN;log("Mientras no estabas: +"+fmt(g)+" oro y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":"")+(pz?" Piezas de equipo: "+pz+".":""));
+ PZN=0;var mt=matBulk(k),pz=PZN;log("Mientras no estabas: +"+fmt(g)+" ryo y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":"")+(pz?" Piezas de equipo: "+pz+".":""));
 }

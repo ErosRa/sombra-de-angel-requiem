@@ -17,7 +17,7 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     `INCS` = guaridas; `DIFS` = dificultades.
     ENEMIGOS DE NIVEL FIJO (idea del usuario: no se adaptan al jugador; si eres muy fuerte, los destrozas y te da lo mismo; las guaridas de después serán de más nivel y darán más).
     Cubil de Nika: 4 lobos de Nv 7, 8, 9 y 10 + Lobo alfa (el de la etapa 10, Nv 12);
-    piedras 2, 3, 3, 4 y 6 (=18 en Normal; ×1,5 Difícil = 28; ×2 Pesadilla = 36), oro 30/35/40/50/200 (×multiplicador), colmillo del alfa 15 %/20 %/25 % solo al vencer al jefe.
+    piedras 2, 3, 3, 4 y 6 (=18 en Normal; ×1,5 Difícil = 28; ×2 Pesadilla = 36), ryo 30/35/40/50/200 (×multiplicador), colmillo del alfa 15 %/20 %/25 % solo al vencer al jefe.
     DIFICULTADES (idea del usuario): Normal = se pasa con el combate automático sin objetos ni magias y se puede hacer nada más desbloquearla;
     Difícil = hay que usar alguna poción; Pesadilla = exige usar bien objetos, habilidades y magias, y no debe poder hacerse justo al desbloquear la incursión.
     Cada una se abre al superar la anterior.

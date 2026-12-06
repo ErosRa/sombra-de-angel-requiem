@@ -13,4 +13,4 @@ Léelo al tocar el estado `S`, los personajes, el nombre del héroe o el menú d
   Los identificadores internos (`LN`, `leonRun`, `leon_*.png`) siguen con "leon".
 - NO existe sistema de mejoras globales por gil (Armería/Armaduras/Saqueo): se eliminó del todo.
   No volver a añadirlo.
-- MENÚ DE PRUEBAS: campo «Oro exacto» + botón «Fijar oro a esa cantidad» (`#gon`, `#gset`; pedido del usuario): pone el oro exactamente a lo escrito, subiendo o bajando.
+- MENÚ DE PRUEBAS: campo «Ryo exacto» + botón «Fijar ryo a esa cantidad» (`#gon`, `#gset`; pedido del usuario): pone el ryo exactamente a lo escrito, subiendo o bajando.

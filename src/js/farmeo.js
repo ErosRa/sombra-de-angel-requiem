@@ -1,5 +1,5 @@
 // Farmeo (trabajos, pergaminos, cofres, escena). Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
-var JOBS={wood:{n:"Talar",mat:"Madera",ic:"🪵",tool:"🪓",base:1/31},ore:{n:"Minar",mat:"Mineral",ic:"💎",tool:"⛏",base:1/32}},JOBK=["wood","ore"],FCAP=100,FLMAX=15,FCAPS=[FCAP,200,350,550,800,1100,1500,2000,2500],FUPO=[0,300,800,2000,4500,9000,16000,28000,45000],FUPM=[0,60,120,200,320,480,700,1000,1400], /* AMPLIAR EL ALMACÉN (2026-12-05, pedido del usuario): `S.fcap[j]` = nivel (0-8); capacidad `FCAPS`, coste en oro `FUPO` y en material propio `FUPM` (se paga de la mochila y, si falta, del almacén) */fkey="",fsKey={},FA={wood:{k:"f",d:[260,280,120,160,160,300],hit:2},ore:{k:"m",d:[260,260,300,140,200,220],hit:3}};
+var JOBS={wood:{n:"Talar",mat:"Madera",ic:"🪵",tool:"🪓",base:1/31},ore:{n:"Minar",mat:"Mineral",ic:"💎",tool:"⛏",base:1/32}},JOBK=["wood","ore"],FCAP=100,FLMAX=15,FCAPS=[FCAP,200,350,550,800,1100,1500,2000,2500],FUPO=[0,300,800,2000,4500,9000,16000,28000,45000],FUPM=[0,60,120,200,320,480,700,1000,1400], /* AMPLIAR EL ALMACÉN (2026-12-05, pedido del usuario): `S.fcap[j]` = nivel (0-8); capacidad `FCAPS`, coste en ryo `FUPO` y en material propio `FUPM` (se paga de la mochila y, si falta, del almacén) */fkey="",fsKey={},FA={wood:{k:"f",d:[260,280,120,160,160,300],hit:2},ore:{k:"m",d:[260,260,300,140,200,220],hit:3}};
 JOBS.wood.ic=ic("wood")||JOBS.wood.ic;
 JOBS.ore.ic=ic("ore")||JOBS.ore.ic;
 JOBS.wood.tool=ic("wood")||JOBS.wood.tool;
@@ -98,12 +98,12 @@ function buildFarm(){
   else{ask.hidden=false;clearTimeout(ask._t);ask._t=setTimeout(function(){ask.hidden=true},4000)}
  });
 }
-function farmUp(j){ /* AMPLIAR EL ALMACÉN (2026-12-05): botón ⬆ de la cabecera de cada oficio (tocar la caja sigue siendo «Recoger»). Tarjeta con capacidad actual → siguiente, coste en oro y en material propio (mochila + almacén) y Sí/No; se cierra pulsando fuera. */
+function farmUp(j){ /* AMPLIAR EL ALMACÉN (2026-12-05): botón ⬆ de la cabecera de cada oficio (tocar la caja sigue siendo «Recoger»). Tarjeta con capacidad actual → siguiente, coste en ryo y en material propio (mochila + almacén) y Sí/No; se cierra pulsando fuera. */
  var F=S.farm[j],lv=S.fcap[j]|0,mx=lv>=FCAPS.length-1,h='<h2>'+JOBS[j].ic+' Almacén de '+JOBS[j].mat.toLowerCase()+'</h2>';
  var o=document.createElement("div");o.className="ovl";
  if(mx)h+='<p>Tu almacén ya está al máximo: <b>'+fcap(j)+'</b>.</p><p style="text-align:center"><button class="btn">Entendido</button></p>';
  else{var go=FUPO[lv+1],gm=FUPM[lv+1],have=(S.mats[j]||0)+F.store,ok=(S.gil||0)>=go&&have>=gm;
-  h+='<p>Capacidad: <b>'+fcap(j)+'</b> → <b>'+FCAPS[lv+1]+'</b> (nivel '+lv+' de '+(FCAPS.length-1)+')</p><p class="'+((S.gil||0)>=go?"":"dim")+'">💰 Oro: '+go+' (tienes '+fmt(S.gil||0)+')</p><p class="'+(have>=gm?"":"dim")+'">'+JOBS[j].ic+' '+JOBS[j].mat+': '+gm+' (tienes '+have+', contando el almacén)</p>'+(ok?'':'<p class="dim">Aún no te llega.</p>')+'<p style="text-align:center"><button class="btn" data-y="1"'+(ok?'':' disabled')+'>Ampliar</button> <button class="btn">Ahora no</button></p>'}
+  h+='<p>Capacidad: <b>'+fcap(j)+'</b> → <b>'+FCAPS[lv+1]+'</b> (nivel '+lv+' de '+(FCAPS.length-1)+')</p><p class="'+((S.gil||0)>=go?"":"dim")+'">💰 Ryo: '+go+' (tienes '+fmt(S.gil||0)+')</p><p class="'+(have>=gm?"":"dim")+'">'+JOBS[j].ic+' '+JOBS[j].mat+': '+gm+' (tienes '+have+', contando el almacén)</p>'+(ok?'':'<p class="dim">Aún no te llega.</p>')+'<p style="text-align:center"><button class="btn" data-y="1"'+(ok?'':' disabled')+'>Ampliar</button> <button class="btn">Ahora no</button></p>'}
  o.innerHTML='<div class="win">'+h+'</div>';
  o.addEventListener("click",function(e){var b=e.target.closest("button");
   if(b&&b.dataset.y&&!b.disabled){var G=FUPO[lv+1],M=FUPM[lv+1],inv=Math.min(S.mats[j]||0,M);if((S.gil||0)<G||(S.mats[j]||0)+F.store<M)return;S.gil-=G;S.mats[j]=(S.mats[j]||0)-inv;F.store-=M-inv;S.fcap[j]=lv+1;log("⬆ Almacén de "+JOBS[j].mat.toLowerCase()+" ampliado: ahora guarda "+fcap(j)+".");dirty=true;save();invKey="";o.remove();render();return}

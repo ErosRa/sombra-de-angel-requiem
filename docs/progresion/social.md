@@ -52,11 +52,11 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
   Reglas: comisión 10 % (`floor(precio·90/100)` al vendedor, el resto sale del juego), MERCADO BLOQUEADO hasta superar al jefe de la etapa 30 (`S.best>=30`; hasta ahí el juego es «el tutorial» y no hay mercado; la pestaña sale en gris con 🔒 y `lockMsg`, clave `S.unl.mkt` en `unlCheck`/`LKT`; el servidor lo comprueba con `profiles.best`, que el juego sube solo en `frPush`, y exige ese mínimo tanto para comprar como para vender),
   máximo 10 anuncios activos por jugador, precio libre sin topes (decisión del usuario).
   Orden de seguridad: al VENDER el juego quita el objeto de la partida, guarda y luego llama al servidor (si falla, se lo devuelve);
-  al COMPRAR llama al servidor (que lo da una sola vez) y después mete el objeto y descuenta el oro.
-  El oro vendido queda «por cobrar» en el servidor: la pestaña BRILLA solo cuando hay oro por cobrar (accionable) y hay un botón «Cobrar».
+  al COMPRAR llama al servidor (que lo da una sola vez) y después mete el objeto y descuenta el ryo.
+  El ryo vendido queda «por cobrar» en el servidor: la pestaña BRILLA solo cuando hay ryo por cobrar (accionable) y hay un botón «Cobrar».
   Lo que llega del servidor se valida antes de entrar (`mkOk`/`mkPc`: pieza con nivel dentro del rango de su rareza, stats permitidos y recortados a su máximo; objeto/material/magia conocidos);
   si es de una versión más nueva se pide recargar.
-  Riesgos conocidos: el oro del comprador solo lo comprueba el juego (un tramposo puede comprar sin pagar o inventarse objetos antes de venderlos), y con precio libre se puede pasar oro entre cuentas propias: lo frena la comisión y queda todo en `market_log`;
+  Riesgos conocidos: el ryo del comprador solo lo comprueba el juego (un tramposo puede comprar sin pagar o inventarse objetos antes de venderlos), y con precio libre se puede pasar ryo entre cuentas propias: lo frena la comisión y queda todo en `market_log`;
   si hay abusos se bloquea desde el panel de Supabase.
   Una caída justo entre la llamada y el guardado local puede perder un objeto (ventana de milisegundos; está en `market_log` para devolverlo a mano).
   Pendiente: mascotas, compartir objeto en el chat.

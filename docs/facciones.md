@@ -11,7 +11,7 @@ Pendiente nº 18 de `docs/pendientes.md`. Lore en `docs/lore/` (`lugares/reino_m
 ## Propuesta base (aprobada en tamaño B; detalles por afinar)
 - PASIVA de reino, pequeña (≈5-10 %), con estadísticas que ya existen: Musaäshi = crítico y esquiva (Reflejos); Dega = vida, defensa y sanación; Demonios = ataque y daño crítico. Hay que copiarla al simulador y pasar `node tools/equilibrio/comprobar.js`.
 - REPUTACIÓN con rangos (se gana con etapas, jefes y misiones del reino); cada rango desbloquea cosas.
-- TIENDA y EQUIPO del reino: un NPC por reino vende (oro y materiales) un conjunto propio. Esas piezas NO se pueden vender en el mercado (la facción es identidad); hay que dejarlas fuera de `market_keys` (ver `tools/claves_mercado.js` y CLAUDE.md, «OBJETOS NUEVOS Y MERCADO»).
+- TIENDA y EQUIPO del reino: un NPC por reino vende (ryo y materiales) un conjunto propio. Esas piezas NO se pueden vender en el mercado (la facción es identidad); hay que dejarlas fuera de `market_keys` (ver `tools/claves_mercado.js` y CLAUDE.md, «OBJETOS NUEVOS Y MERCADO»).
 - EMBLEMA junto al apodo (chat, amigos, ranking): requiere guardar el reino en `profiles` (columna nueva + SQL que pegará el usuario) y respetar los topes antitrampas.
 - ONLINE: ranking por reino reutilizando `ranking_top` con un filtro.
 - QoL: tarjetas grandes para elegir tocando (con confirmación Sí/No), barra de reputación visible, recompensas listas con brillo, pestaña «Reino» (Social o NPCs) con tienda, rango y ranking a un toque. Iconos nuevos: emoji provisional apuntado en `docs/arte/iconos.md`.

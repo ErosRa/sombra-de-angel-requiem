@@ -41,7 +41,7 @@ function vHide(){var d=$("vict");if(d)d.remove()}
 function vShow(g,c,it,cpn,dur){
  if($("p-battle").hidden)return;vHide();
  var d=document.createElement("div");d.id="vict";d.className="vict";
- d.innerHTML='<div class="vt">¡VICTORIA!</div><div class="vs">Etapa '+S.stage+' superada</div><div class="vr">+'+fmt(g)+' oro'+(c?' · +'+c+' cristales':'')+'</div>'+(it?'<div class="vr" style="color:#ffd870;font-size:14px">Botín: '+it+'</div>':'')+(cpn?'<div class="vr" style="color:#7be0a0;margin-top:6px">🚩 ¡PUNTO DE CONTROL!</div><div class="vr" style="color:#bfe8cf;font-size:14px;padding:0 14px">Si caes, reaparecerás en la etapa '+(S.stage+1)+'. Puedes repetir en bucle cualquier etapa anterior (◀ y «Repetir etapa») para conseguir oro, nivel y experiencia.</div>':'');if(cpn)d.style.animationDuration=dur+"ms";
+ d.innerHTML='<div class="vt">¡VICTORIA!</div><div class="vs">Etapa '+S.stage+' superada</div><div class="vr">+'+fmt(g)+' ryo'+(c?' · +'+c+' cristales':'')+'</div>'+(it?'<div class="vr" style="color:#ffd870;font-size:14px">Botín: '+it+'</div>':'')+(cpn?'<div class="vr" style="color:#7be0a0;margin-top:6px">🚩 ¡PUNTO DE CONTROL!</div><div class="vr" style="color:#bfe8cf;font-size:14px;padding:0 14px">Si caes, reaparecerás en la etapa '+(S.stage+1)+'. Puedes repetir en bucle cualquier etapa anterior (◀ y «Repetir etapa») para conseguir ryo, nivel y experiencia.</div>':'');if(cpn)d.style.animationDuration=dur+"ms";
  $("arena").appendChild(d);syncAnim();
  [].forEach.call($("allies").children,function(x,i){if(!alive(+x.dataset.id))return; /* los caídos se quedan de rodillas: solo celebra el que sigue en pie */ A(x,[{transform:"none"},{transform:"translateY(-16px)"},{transform:"none"}],420,{delay:i*110+250,iterations:2})});
 }

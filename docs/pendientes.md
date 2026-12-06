@@ -24,7 +24,7 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 20. Compartir un objeto en el chat tocándolo (aparcado; la tarjeta del chat ya existe). Ver `docs/progresion/social.md`.
 21. Ver habilidades y magias del amigo en su perfil (aparcado; añadirlas a `frSnap`). Ver `docs/progresion/social.md`.
 22. Discord del juego y acceso anticipado: esperar el aviso del usuario; antes de abrir del todo, terminar el Clan y equilibrar sus jefes. Plan en `docs/progresion/social.md`, «DISCORD».
-23. Incursión del Jabalí que da oro (como el Cubil de Nika) para ayudar a subir el equipo; por decidir oro, entradas al día y dificultades (`docs/equipo/incursiones.md`).
+23. Incursión del Jabalí que da ryo (como el Cubil de Nika) para ayudar a subir el equipo; por decidir ryo, entradas al día y dificultades (`docs/equipo/incursiones.md`).
 24. Equilibrio: arreglar el farmeo del jugador simulado en el Clan (Acero→Sello→moradas) y repasar días hasta la 50; ver `docs/equilibrio/pendiente_equilibrio.md` y `escalera_equipo.md`.
 25. PLAN DEL CLAN (etapas 31-60): enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik; el jefe 60 es Erik con un Shinobi y un Kusarigama). Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1-F5 hechas; falta F7 (equilibrio hasta la 60); falta repetir la hoja de ataque del Carnicero sin estela (hoy 3 poses) y las hojas del Shinobi; lo que falta y los prompts listos, en orden: `docs/progresion/clan_prompts.md`.
 26. Retomar la «noche roja» del Clan (apartada): Oscuro del Lobo, Lobo de la noche roja y Nika como jefe 60. Ver «Apartado» en `docs/progresion/clan_31_60.md`.
