@@ -23,6 +23,12 @@ Léelo al tocar los rasgos (Cazador, Coraza, Chupasangre…), sus iconos, la tar
     icono en `stOf`.
   6. Oso «Furia» 😡: al bajar de `FURH`=50 % de vida se enfurece UNA vez (`furyChk` en cada paso, marca `e.fury`): +50 % de daño (`FURA`, en `eAtk`) y +25 % de velocidad (`FURV`, en `eTimeE`) hasta que muere;
     cartel «💢 ¡Furia!», sacudida de la arena y tinte rojo que pulsa (`.foe.fury img`, `furyp` en `style.css`).
+  7. Limo (k0 del Clan) «División» ✂️ (`splitFoe`): la 1.ª vez que cae (`e.split`) se cambia por 2 Limitos (`f.lm`, tamaño `DIVSZ`=.6 con `f.sz`, vida `DIVH`=.35 del Limo, mismo daño, no se vuelven a partir);
+    caben 3 vivos como mucho. Cuenta como UNA victoria: el Limo al partirse no da premio y cada Limito da la mitad (`e.rw`=.5; `SH()`/`SD()` usan `GN`, el nº de enemigos con que empezó el combate, y `TE().rw`; la mascota recibe .5 por Limito).
+  8. Recluta (k10) «Compañerismo» 📣 (`cmp`, `cmpFall`): cada recluta caído sube `CMPN` (a 0 en cada `spawn`) y los que quedan hacen +`CMPA`=20 % de daño cada vez (`eAtk`); sale «¡Por el compañero!» sobre ellos.
+  9. Shinobi musaäshi (k3) «Camuflaje» 🌫️ (`camMiss`): empieza con `e.cam` y `e.sur` (puestos en `spawn`). El 1.er golpe que recibe (`hitFoe`/`dealFoe`: básicos, habilidades y magias) FALLA («¡Falla!») y quita `cam`; sangrado y veneno no cuentan;
+    el ataque final de Valerius (efectos.js) quita `cam` sin fallar. Su 1.er ataque hace ×`CAMA`=1,5 (`eAtk`, se quita en `enemyTurn`). Se ve con un velo: `.foe.cam img` (`camp` en `style.css`, opacidad y brillo que pulsan; sin `opacity` en `.fx`).
+    Los 3 tienen tarjeta (`TRI`), cartel de la primera vez (`trSeen`: `div`, `compa`, `cam`, ya puestos en `tools/probar_combate.js`), AFK (`AFK_DIV`=1,5 vida por limo; `AFK_CMP`=1,1 daño) y copia en `tools/equilibrio/core.js`.
 - ICONOS Y TARJETA: `updBadges()` (en `render`; `trUpd()` solo pone las clases `fury`/`prey`) pinta en la FILA ÚNICA de cada enemigo vivo (`.sbs`, justo sobre su mini barra `.ehm`; `foeRow(e)`):
   primero el cuadradito del rasgo `.etr` (borde naranja), luego «protegido por la Coraza» (`.cz`, azul), 📌 de la presa (`.pr`, rojo) y sus estados (`foeSt(e)`, de CADA enemigo).
   Si no caben en el ancho del enemigo se encogen (`--isz`, mín. 16 px).

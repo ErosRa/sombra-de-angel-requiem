@@ -19,15 +19,19 @@ Reusar la hoja 1 como referencia de estilo al pedir las otras dos.
   27 Ultra poción, 28 Panacea, 29 Elixir, 30 Antídoto, 31 Pluma de fénix, 32 estado Veneno, 33 estado Sangrado, 34 estado Aturdido, 35 estado Provocado, 36 estado Escudo activo.
 - HOJA 3, MATERIALES Y EQUIPO: 1 madera, 2 mineral, 3 colmillo de lobo, 4 piel de lobo, 5 colmillo de jabalí, 6 cuero de jabalí, 7 ala de murciélago, 8 escama de serpiente,
   9 seda de araña, 10 garra de oso, 11 gel de limo, 12 ceniza ardiente, 13 ectoplasma, 14 piedra de Ascensión, 15 esquirla arcana, 16 colmillo del Lobo alfa, 17 colmillo del Jabalí alfa,
-  18 núcleo de la Bestia, 19 escama de dragón, 20 núcleo de gólem, 21 tentáculo de kraken, 22 acero del Clan, 23 sello del Clan, 24 arma (katana), 25 casco, 26 peto, 27 grebas,
+  18 núcleo de la Bestia, 19 escama de dragón, 20 y 21 (núcleo de gólem y tentáculo de kraken: quitados del juego), 22 acero del Clan, 23 sello del Clan, 24 arma (katana), 25 casco, 26 peto, 27 grebas,
   28 botas, 29 guantes, 30 anillo, 31 colgante, 32 pendientes, 33 hueco de gema vacío, 34 gema de magia, 35 mejora de pieza (subir de nivel), 36 vender (monedas en una mano).
 
 ### ICONOS NUEVOS PENDIENTES (se rellena SOLO desde aquí, a partir de las 3 hojas de arriba)
 Regla (orden del usuario): cada habilidad, objeto, material, magia, estado, nodo, pestaña, etc. NUEVO que necesite su propio icono se apunta aquí EN EL MOMENTO, y mientras tanto usa un emoji PROVISIONAL (anotado entre paréntesis).
 Cuando haya 32 pendientes (casi una hoja, el usuario lo cambió de 36 a 32 el), AVISAR al usuario y darle el prompt (misma parte común que las hojas 1-3, ver arriba).
 Al implementarse, borrarlos de esta lista y de este apartado.
-Pendientes ahora (1/32): 1.
+Pendientes ahora (6/32): Pergamino del Minero, 3 rasgos y 2 materiales (los de abajo).
 Pergamino del Minero (📜 provisional, que el automático cambia por el icono de misión `ic_quest`; Mochila → Objetos y botón en Farmeo): un pergamino atado con cinta morada y un pico/cristal (el del Leñador ya tiene el suyo, `ic_scroll_wood`).
+- Rasgo «División» ✂️ (Limo, `t_split`): tijeras o un limo partido en dos.
+- Rasgo «Compañerismo» 📣 (Recluta, `t_squad`): megáfono o puño con cinta.
+- Rasgo «Camuflaje» 🌫️ (Shinobi, `t_veil`): nube de humo o silueta que se desvanece.
+- Materiales «Cinta de recluta» 🎗️ (`cinta_recluta`) y «Tela de camuflaje» 🥋 (`tela_camuflaje`): cinta de tela atada y un trozo de tela gris con rayas.
 Anotado por si se repite hoja: el BASTÓN (`ic_eq_staff`, hoja 4) salió algo fino (alto y delgado, con el cristal pequeño); sirve, pero se puede pedir otro más grueso.
 (Hechos el con la hoja 4 y quitados de esta lista: Reflejos, Antídoto, colmillos de jabalí/Lobo alfa/Jabalí alfa, Personajes, Mascotas, Foco, Habilidades, katana, Defensa rota, Sanación, Bastón, Destruir, cofre, pergamino del Leñador, ala de murciélago alfa, candado, Poder, Revivir, Cura, jugadores conectados, Amigos, Chat, Social, Mercado, Ranking, Ampliar almacén y los 6 rasgos + presa.)
 Candidatos a icono nuevo que aún NO existen (sin contar hasta que se necesiten): zona Selva (árbol), zona Clan (aldea), AFK (dormir), diálogo, tiempo ralentizado (reloj de arena),
