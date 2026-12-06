@@ -44,7 +44,7 @@ var tr={26:[],24:[],25:[]},Gm={own:{},trB:{}};
  var gv=G(js),g2={own:{26:{lv:lv},24:{lv:lv},25:{lv:lv}},eqb:C.eqZero(),eqbs:{24:C.eqZero(),25:C.eqZero()},petB:{},petSub:{a:0,h:0},trB:conArbol?Gm.trB:{}};
  [26,24,25].forEach(function(id,i){var sv=C.st(g2,id),sm=[sv.atk,sv.hp,sv.def,sv.vel,sv.cd,sv.cr,1+.5*((g2.trB[id]||{seg:0}).seg||0)];sm.forEach(function(v,j){near('personaje '+id+' Nv'+lv+(conArbol?' con árbol':'')+' stat#'+j+' (atk,vida,def,vel,crít.dmg,crít.prob,barra)',gv[i][j],v)})})})});
 /* 4. TABLAS: botín, recetas, piezas, mascotas, misiones de Orin */
-eq('botín MD',G('MD'),R.MD);eq('vetas NOB',G('NOB'),R.NOB);eq('suerte PITY',[G('PITY_P'),G('PITY_ST')],[R.PITY_P,R.PITY_ST]);eq('botín ZD',G('ZD'),R.ZD);
+eq('botín MD',G('MD'),R.MD);eq('vetas NOB',G('NOB'),R.NOB);eq('suerte PITY',[G('PITY_P'),G('PITY_ST'),G('PITY_MAX')],[R.PITY_P,R.PITY_ST,R.PITY_MAX]);eq('botín ZD',G('ZD'),R.ZD);
 var gr={};G('RCP').forEach(function(r){gr[r[0]]=r[1]});var sr={};R.RCP.forEach(function(r){sr[r[0]]=r[1]});
 Object.keys(gr).concat(Object.keys(sr)).forEach(function(k){eq('receta '+k,gr[k],sr[k])});
 var ge=G('EQ'),se=R.EQ;Object.keys(ge).concat(Object.keys(se)).filter(function(k,i,a){return a.indexOf(k)===i}).forEach(function(k){var a=ge[k],b=se[k];eq('pieza '+k+' (tipo, rareza, nivel)',a?[/^baston_/.test(k)?'baston':a[1],a[3],a[4]]:null,b?[b[0],b[1],b[2]]:null)});

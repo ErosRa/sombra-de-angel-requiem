@@ -65,8 +65,8 @@ function petRecalc(G){var best="",bv=-1;Object.keys(G.pets).forEach(function(k){
 /* ---------- BOTÍN ---------- */
 function matDrops(f){var l=(f.b?MD.b:MD.n)[f.k]||[];return C.zoneIx(f.n)>=1?l.concat(f.b?ZD.b:ZD.n):l}
 /* SUERTE GARANTIZADA (copia de src/js/ `matRoll`): material con prob. base < PITY_P suma PITY_ST por cada intento fallido */
-var PITY_P=K('PITY_P'),PITY_ST=K('PITY_ST');
-function matRoll(G,id,base,mul){if(base>=PITY_P)return Math.random()<base*mul;var b=G.bpity||(G.bpity={}),f=b[id]||0,hit=Math.random()<Math.min(1,base*mul+PITY_ST*f);if(hit)delete b[id];else b[id]=f+1;return hit}
+var PITY_P=K('PITY_P'),PITY_ST=K('PITY_ST'),PITY_MAX=K('PITY_MAX');
+function matRoll(G,id,base,mul){if(base>=PITY_P)return Math.random()<base*mul;var b=G.bpity||(G.bpity={}),f=b[id]||0,hit=Math.random()<Math.min(PITY_MAX,base*mul+PITY_ST*f);if(hit)delete b[id];else b[id]=f+1;return hit}
 /* METALES Y MADERAS NOBLES (copia de src/js/nobles.js `nobleRoll`): al recoger el farmeo salen vetas según el nivel de oficio. No se simula el refinado (solo es red de seguridad). */
 var NOB=K('NOB'),NOBS={};Object.keys(NOB).forEach(function(j){NOB[j].forEach(function(v){NOBS[v[0]]=[j,v[1],v[2]]})});
 function nobleRoll(G,j,n,lv){(NOB[j]||[]).forEach(function(v){if(lv<v[1])return;var c=binom(n,v[2]/100);if(c>0)addMat(G,v[0],c)})}
@@ -183,6 +183,6 @@ var GVAL=["reflejos","prisa","escudo","hielo","relampago","foco","cura"];
 function gemEquip(G){var sl=[];[26,24,25].forEach(function(i){if(G.own[i]){sl.push(i);sl.push(i)}});G.mg={};var gs=G.gems.slice().sort(function(a,b){return GVAL.indexOf(a)-GVAL.indexOf(b)});gs.forEach(function(g,ix){var id=sl[ix];if(id===undefined)return;(G.mg[id]=G.mg[id]||[]).push(g)})}
 function note(G,t){G.log.push([G.clock,G.active,G.best,t])}
 function setFlat(m){['a','h','d'].forEach(function(k){FLAT[k]=FLAT[k].map(function(v,i){return Math.round(v*m[i])})})}
-module.exports={NOB:NOB,PITY_P:PITY_P,PITY_ST:PITY_ST,PZD:PZD,PZB:PZB,pzDrop:pzDrop,farmPlan:farmPlan,farmStage:farmStage,teamPow:teamPow,chPow:chPow,recPow:recPow,eqPow:eqPow,trPow:trPow,TRPW:TRPW,LVPW:LVPW,lvPow:lvPow,pPow:pPow,PWREC:PWREC,PWP:PWP,ac:ac,stoneL:stoneL,upCost:upCost,lvF:lvF,fixedVal:fixedVal,statRange:statRange,PCT:PCT,SLP:SLP,SLF:SLF,RP:RP,NST:NST,QT:QT,DSTONE:DSTONE,RLV:RLV,MATP:MATP,SFUSE:SFUSE,ITLIM:ITLIM,DAREN_MAX:DAREN_MAX,treeAll:treeAll,gOf:gOf,gemEquip:gemEquip,sellSurplus:sellSurplus,itBuyLeft:itBuyLeft,itDay:itDay,MD:MD,ZD:ZD,RCP:RCP,PETS:PETS,upgrade:upgrade,setFlat:setFlat,FLAT:FLAT,newGame:newGame,cp:cp,lvMax:lvMax,giveXp:giveXp,petKill:petKill,petRecalc:petRecalc,dropWin:dropWin,matDrops:matDrops,addMat:addMat,binom:binom,
+module.exports={NOB:NOB,PITY_P:PITY_P,PITY_ST:PITY_ST,PITY_MAX:PITY_MAX,PZD:PZD,PZB:PZB,pzDrop:pzDrop,farmPlan:farmPlan,farmStage:farmStage,teamPow:teamPow,chPow:chPow,recPow:recPow,eqPow:eqPow,trPow:trPow,TRPW:TRPW,LVPW:LVPW,lvPow:lvPow,pPow:pPow,PWREC:PWREC,PWP:PWP,ac:ac,stoneL:stoneL,upCost:upCost,lvF:lvF,fixedVal:fixedVal,statRange:statRange,PCT:PCT,SLP:SLP,SLF:SLF,RP:RP,NST:NST,QT:QT,DSTONE:DSTONE,RLV:RLV,MATP:MATP,SFUSE:SFUSE,ITLIM:ITLIM,DAREN_MAX:DAREN_MAX,treeAll:treeAll,gOf:gOf,gemEquip:gemEquip,sellSurplus:sellSurplus,itBuyLeft:itBuyLeft,itDay:itDay,MD:MD,ZD:ZD,RCP:RCP,PETS:PETS,upgrade:upgrade,setFlat:setFlat,FLAT:FLAT,newGame:newGame,cp:cp,lvMax:lvMax,giveXp:giveXp,petKill:petKill,petRecalc:petRecalc,dropWin:dropWin,matDrops:matDrops,addMat:addMat,binom:binom,
  JB:JB,qCount:qCount,qCur:qCur,orinMeet:orinMeet,equipBest:equipBest,destroySpare:destroySpare,crafting:crafting,oreNeed:oreNeed,summon:summon,farmFor:farmFor,collect:collect,note:note,fightTeam:fightTeam,
  heroScore:heroScore,rollPiece:rollPiece,EQ:EQ,eqBonusOf:eqBonusOf,SLOTS:SLOTS,petStars:petStars,QS:QS};
