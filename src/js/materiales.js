@@ -65,11 +65,11 @@ RCP.push(["casco_clan",{ore:12,cuero_jabali:5,ala_murcielago:3,acero_clan:10}],[
  ["baston_roble",{wood:20,ore:8}],["baston_colmillo",{ore:20,wood:15,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["baston_bestia",{ala_murcielago_alfa:2,ala_murcielago:30,nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}]);
 /* MADERA EN LAS RECETAS (2026-12-01, pedido del usuario; antes la madera solo se vendía): mangos de las armas y armazón de la ropa. Las joyas (anillos, colgantes, pendientes) no llevan. */
 /* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Joya del Carnicero (jefe 40, 5 %), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
-EQ.yelmo_dragon=["Casco de Eoloa","casco","🪖",4,40];
-EQ.coraza_dragon=["Coraza de camuflaje","peto","🛡️",4,40];
+EQ.yelmo_dragon=["Casco del viento blanco","casco","🪖",4,40];
+EQ.coraza_dragon=["Coraza del viento blanco","peto","🛡️",4,40];
 EQ.grebas_dragon=["Grebas del viento blanco","piernas","🦿",4,40];
-EQ.botas_ala=["Botas del shinobi","botas","👢",4,40];
-EQ.guanteletes_dragon=["Puños del senséi","guantes","🧤",4,40];
+EQ.botas_ala=["Botas del viento blanco","botas","👢",4,40];
+EQ.guanteletes_dragon=["Puños del viento blanco","guantes","🧤",4,40];
 EQ.anillo_caido=["Anillo del juramento","anillo","💍",4,40];
 EQ.colgante_requiem=["Colgante del juramento","colgante","📿",4,40];
 EQ.pend_sombra=["Pendiente de juramento","pendientes","✨",4,40];
