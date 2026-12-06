@@ -55,24 +55,24 @@ function pic(k,r){
  }
  return '<img class="px" alt="" src="'+SC[key]+'">';
 }
-function enemyImg(k,bs){ /* dibujo provisional: el emoji de CLE_N/CLE_B (clan_etapas.js) pintado en un canvas */
- var key=k+(bs?"b":"");
+function enemyImg(k,bs,ds){ /* dibujo provisional: el emoji de CLE_N/CLE_B (clan_etapas.js) pintado en un canvas */
+ var key=k+(bs?"b":"")+(ds?"d":"");
  if(!EC[key]){var cv=document.createElement("canvas"),x;cv.width=cv.height=96;x=cv.getContext("2d");x.font="76px sans-serif";x.textAlign="center";x.textBaseline="middle";
-  x.fillText((bs?CLE_B:CLE_N)[k]||"👾",48,52);EC[key]=cv.toDataURL()}
+  x.fillText((ds?CLE_D:bs?CLE_B:CLE_N)[k]||"👾",48,52);EC[key]=cv.toDataURL()}
  return '<img src="'+EC[key]+'" alt="enemigo">'
 }
 var foeKey="";
-function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":k===3?"shinobi":null}
+function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":k===3?"shinobi":k===4?"kusarigama":null}
 function reach(){var f=TF(),im=f&&f.firstChild,s=im&&im.dataset&&im.dataset.sp?EN[im.dataset.sp]:null;return s&&s.r?s.r*($("arena").clientWidth>=480?10:7)/7:0}
 function enSp(k,b){var n=enKey(k,b);return n?EN[n]:null}
 var ESEQ=[0,1,2,3,2,1];
 function enAnim(){[0,1,2].forEach(function(i){var fo=i?$("foe"+i):$("foe"),e=EL[i],im=fo&&fo.firstChild;if(!e||!im||!im.dataset||!im.dataset.sp||im.dataset.atk)return;
  var u=EN[im.dataset.sp].i[ESEQ[Math.floor((GT()+i*170)/((EN[im.dataset.sp].ts||220)*(e.ICE>0?1/ICEM:1)))%ESEQ.length]];if(im.getAttribute("src")!==u)im.src=u})}
 function setFoe(){
- var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc()*(F.sz||1),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc,lbl=fLbl(F);
+ var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc()*(F.sz||1),ds=!!(TE()&&TE().dis),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc+"|"+ds,lbl=fLbl(ds?Object.assign({},F,{name:"Aldeano afligido"}):F);
  var f=$("foe");
  if(key===foeKey){var en=f.querySelector(".ename");if(en&&en.textContent!==lbl)en.textContent=lbl;return}foeKey=key;
- var im;f.dataset.v=v?"1":"";if(v){f.innerHTML='<img src="'+VIMG.idle+'" alt="Valerius">';im=f.firstChild;im.style.scale="-1 1"}else{var sp=enSp(k,b);f.innerHTML=sp?'<img src="'+sp.i[0]+'" alt="'+F.name+'" data-sp="'+enKey(k,b)+'">':enemyImg(k,b);im=f.firstChild}
+ var im;f.dataset.v=v?"1":"";if(v){f.innerHTML='<img src="'+VIMG.idle+'" alt="Valerius">';im=f.firstChild;im.style.scale="-1 1"}else{var sp=enSp(k,b);f.innerHTML=sp?'<img src="'+sp.i[0]+'" alt="'+F.name+'" data-sp="'+enKey(k,b)+'">':enemyImg(k,b,ds);im=f.firstChild}
  if(v){im.style.width="auto";im.style.height=(sc>=10?210:150)+"px"}else{var sp2=enSp(k,b);im.style.width=(sp2?sp2.w*.135*sc*(sp2.m||1):(b?18:14)*sc)+"px";im.style.height="auto";if(sp2&&sp2.ox)im.style.marginRight=(-sp2.ox*.135*sc*(sp2.m||1))+"px"}im.style.filter="hue-rotate("+cyc*55+"deg) "+((im.dataset.sp==="alfa"||im.dataset.sp==="jabali_alfa"||im.dataset.sp==="murcielago_alfa"||im.dataset.sp==="bestia")?"drop-shadow(0 0 9px rgba(150,70,255,.95)) drop-shadow(0 0 3px rgba(255,60,60,.7))":"drop-shadow(0 0 5px rgba(255,255,255,.6))")+" drop-shadow(0 6px 0 #0006)";if(!im.dataset.sp)bob(im,1300);if((im.dataset.sp||"").slice(-4)==="alfa"){var hb="hue-rotate("+cyc*55+"deg) ";A(im,[{filter:hb+"drop-shadow(0 0 8px rgba(150,70,255,.9)) drop-shadow(0 0 3px rgba(255,60,60,.6)) drop-shadow(0 6px 0 #0006)"},{filter:hb+"drop-shadow(0 0 17px rgba(170,90,255,1)) drop-shadow(0 0 6px rgba(255,60,60,.95)) drop-shadow(0 6px 0 #0006)"}],1500,{iterations:Infinity,direction:"alternate",easing:"ease-in-out"})} /* aura del alfa que PULSA (2026-11-30) */f.insertAdjacentHTML("beforeend",'<span class="ename">'+lbl+'</span>');if(sp2&&sp2.lx!==undefined){var en2=f.lastChild,uu=.135*sc*(sp2.m||1);en2.style.top=(sp2.h*uu-272)+"px";en2.style.left=sp2.lx*uu+"px"} /* EN[x].lx (+.h = alto del lienzo), opcionales: el cartel del nombre va arriba del todo de la arena (6 px; arena de 300 de alto, enemigo a 22 del suelo) y a lx px del borde izquierdo del lienzo; la Bestia es tan alta que el cartel normal (encima de la imagen) se salía por arriba */
 }
 /* Dibujo de los enemigos EXTRA (#foe1, #foe2) y de las barras/cartel de objetivo de todos cuando hay más de uno. Los extras de momento solo son normales (sin aura de jefe). */

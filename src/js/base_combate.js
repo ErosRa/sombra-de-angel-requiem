@@ -10,7 +10,7 @@ function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*
 function allyRed(id){return dred(st(id).def,curFoe().lv)}
 function foeRed(id){return dred(foeDef()*(TE().BRK>0?1-BRKD:1),S.own[id].lv||1)} /* TE().BRK>0 = defensa rota por el Golpe quebrantador: su defensa vale un 25 % (baja un 75 %) */
 /* Enemigos: coef. de defensa y de velocidad por tipo (k de foeOf; jefes aparte). Valores propios de cada bicho para darles personalidad. */
-var FDEF_N=[.4,.3,.5,.4,.3,.5,1.2,.6,.8,1.5,.3,.5,.8,.4,1.2,1,.5],FDEF_B=[1.1,1,1.5,1,1.3,1.3,1,1,1],FVEL_N=[.9,1.15,1.12,1.2,1.2,1.12,.88,1.05,1,.85,1,.95,.9,1.1,.88,.8,1.15],FVEL_B=[1,.9,1.05,1.15,1,.92,1.15,1,1.2];
+var FDEF_N=[.4,.3,.5,.4,.5,.5,1.2,.6,.8,1.5,.3,1,.5],FDEF_B=[1.1,1,1.5,1,1.3,1.3,1,1,1],FVEL_N=[.9,1.15,1.12,1.2,.95,1.12,.88,1.05,1,.85,1,.8,1.15],FVEL_B=[1,.9,1.05,1.15,1,.92,1.15,1,1.2];
 function foeDefAt(f,lv){return(f.v?1.2:f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+lv)}
 function foeVelOf(f){var b=f.v?1.1:f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1;return Math.max(VMIN,Math.min(VMAX,94*b))}
 function foeDef(){var f=curFoe();return foeDefAt(f,f.lv)}
@@ -43,7 +43,7 @@ var EARLY={2:1.25,3:1.5,4:1.6,5:1.55,6:1.25,7:1.1,8:1.1}; /* 2026-12-02 (estudio
 function eAtkOf(f){return EHIT*lvM(f.lv)*(f.xa?1:EARLY[f.lv]||1)*Math.min(1,(f.lv+4)/19)*(f.v?.95:f.b?1.1*(BATKN[f.n]||1):NATK)*(1+.5*Math.min(1,Math.max(0,(f.lv-10)/20)))/3*lateK(f,MIDA,LATEA)*clanK(f)*(f.xa||1)*(f.ga||1)}
 /* ORO POR VICTORIA (2026-12-01, pedido del usuario): 8 × 1,08 por etapa; los jefes dan ×8 SOLO la primera vez que se vencen (`S.stage>S.best`); repetidos dan lo normal de su etapa (así no compensa farmear jefes). Antes: 8 × 1,15 por etapa (se duplicaba cada 5 etapas) y ×8 siempre; cambiado porque a partir de la etapa 30 sobraba oro (el jefe de la 30 repetido daba >1 millón por hora) y vender materiales era calderilla. */
 function rew(){return Math.ceil(10*Math.pow(1.08,S.stage-1)*(boss()&&S.stage>S.best?8:1))}
-function spawn(){if(lose){STC(loseT);lose=0;vHide()}if(vict){STC(victT);vict=0;vHide()}TI=0;GRG=0;EL=foeList().map(newE);GN=EL.length;CMPN=0;EL.forEach(function(e,i){e.hp=eMaxE(e);e.tg=-.3*i;e.sur=trOf(e.f)==="cam";e.cam=e.sur?CAMN:0}); /* barras de turno escalonadas: el 2.º empieza con 30 % de retraso y el 3.º con 60 % (antes: .15-.45 de ventaja) */PREY=null;ST(trIntro,1100);RFL={};PROV=0;PVA=false;REVU=false;gen++;busy=false;TGE=0;tutCritEnd();team().forEach(function(id){TGA[id]=Math.random()*.35});var f=$("foe");if(f)f.style.visibility="";wandRoll();rumor();bestiaIntro()}
+function spawn(){if(lose){STC(loseT);lose=0;vHide()}if(vict){STC(victT);vict=0;vHide()}TI=0;GRG=0;EL=foeList().map(newE);GN=EL.length;CMPN=0;EL.forEach(function(e,i){e.hp=eMaxE(e);e.tg=-.3*i;e.sur=trOf(e.f)==="cam";e.cam=e.sur?CAMN:0;carInit(e)}); /* barras de turno escalonadas: el 2.º empieza con 30 % de retraso y el 3.º con 60 % (antes: .15-.45 de ventaja) */PREY=null;ST(trIntro,1100);RFL={};PROV=0;PVA=false;REVU=false;gen++;busy=false;TGE=0;tutCritEnd();team().forEach(function(id){TGA[id]=Math.random()*.35});var f=$("foe");if(f)f.style.visibility="";wandRoll();rumor();bestiaIntro()}
 function pick(w){var r=Math.random()*w.reduce(function(a,b){return a+b},0);for(var i=0;i<w.length;i++){r-=w[i];if(r<0)return i}return 0}
 function pull(prem){
  var pool=[];CH.forEach(function(c,i){if(i!==26)pool.push(i)});

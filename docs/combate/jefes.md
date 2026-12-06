@@ -19,3 +19,5 @@ Léelo al tocar jefes, Valerius como enemigo, imágenes de Valerius o la Bestia 
 - INTRODUCCIÓN DE LA BESTIA INVOCADA: `bestiaIntro()` (al final de `spawn()`), `roarFx(big)` y `orinCine(cb)` en src/js/: cinemática de Orin la primera vez que se va a la etapa 30, rugido largo con globo de texto la primera vez y rugido corto después;
   estados en `S.cineB`.
   Detalle en `docs/orin.md` («CINEMÁTICA DE ORIN ANTES DE LA BESTIA»).
+- EL CARNICERO DE LUNÍN (etapa 40; `src/js/carnicero.js`, frases `CARF` en `src/textos.js`): «Disfraz» (`e.dis` puesto en `carInit` desde `spawn`): sale como «Aldeano afligido» (dibujo provisional `CLE_D`, `enemyImg(k,b,ds)`; `setFoe` cambia dibujo y nombre mientras `TE().dis`) y en sus turnos solo pide ayuda (`carTurn`, gancho en `enemyTurn`).
+  Se descubre a su 3.er turno o en cuanto tiene el `CARP`=15 % de daño (se comprueba en su turno): cartel «¡Era él!», cambia a 🔪 y ese 1.er golpe hace +50 % (`sur`, ×`CAMA`). «Machetazo» (`carMach`): cada `CARM`=3 ataques, 2.º golpe seguido al mismo aliado (se re-arma la esquiva). Copia en `core.js`. Animaciones propias: pendientes (hoy usa la genérica y emojis).

@@ -154,6 +154,7 @@ insert into public.market_keys (kind, key, rar, lmin, lmax, nst) values
   ('mat','ectoplasma',null,null,null,null),
   ('mat','cinta_recluta',null,null,null,null),
   ('mat','tela_camuflaje',null,null,null,null),
+  ('mat','eslabon_cadena',null,null,null,null),
   ('mat','piedra_mejora',null,null,null,null),
   ('mat','esquirla',null,null,null,null),
   ('mat','colmillo_alfa',null,null,null,null),

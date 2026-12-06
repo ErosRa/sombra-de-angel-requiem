@@ -26,12 +26,13 @@ Reusar la hoja 1 como referencia de estilo al pedir las otras dos.
 Regla (orden del usuario): cada habilidad, objeto, material, magia, estado, nodo, pestaña, etc. NUEVO que necesite su propio icono se apunta aquí EN EL MOMENTO, y mientras tanto usa un emoji PROVISIONAL (anotado entre paréntesis).
 Cuando haya 32 pendientes (casi una hoja, el usuario lo cambió de 36 a 32 el), AVISAR al usuario y darle el prompt (misma parte común que las hojas 1-3, ver arriba).
 Al implementarse, borrarlos de esta lista y de este apartado.
-Pendientes ahora (6/32): Pergamino del Minero, 3 rasgos y 2 materiales (los de abajo).
+Pendientes ahora (8/32): Pergamino del Minero, 4 rasgos y 3 materiales (los de abajo).
 Pergamino del Minero (📜 provisional, que el automático cambia por el icono de misión `ic_quest`; Mochila → Objetos y botón en Farmeo): un pergamino atado con cinta morada y un pico/cristal (el del Leñador ya tiene el suyo, `ic_scroll_wood`).
 - Rasgo «División» ✂️ (Limo, `t_split`): tijeras o un limo partido en dos.
 - Rasgo «Compañerismo» 📣 (Recluta, `t_squad`): megáfono o puño con cinta.
 - Rasgo «Camuflaje» 🌫️ (Shinobi, `t_veil`): nube de humo o silueta que se desvanece.
-- Materiales «Cinta de recluta» 🎗️ (`cinta_recluta`) y «Tela de camuflaje» 🥋 (`tela_camuflaje`): cinta de tela atada y un trozo de tela gris con rayas.
+- Rasgo «Cadena» ⛓️ (Kusarigama, `t_chain`): eslabones de cadena con una bola de pinchos.
+- Materiales «Cinta de recluta» 🎗️ (`cinta_recluta`), «Tela de camuflaje» 🥋 (`tela_camuflaje`) y «Eslabón de cadena» ⛓️ (`eslabon_cadena`): cinta de tela atada, un trozo de tela gris con rayas y un eslabón de hierro.
 Anotado por si se repite hoja: el BASTÓN (`ic_eq_staff`, hoja 4) salió algo fino (alto y delgado, con el cristal pequeño); sirve, pero se puede pedir otro más grueso.
 (Hechos el con la hoja 4 y quitados de esta lista: Reflejos, Antídoto, colmillos de jabalí/Lobo alfa/Jabalí alfa, Personajes, Mascotas, Foco, Habilidades, katana, Defensa rota, Sanación, Bastón, Destruir, cofre, pergamino del Leñador, ala de murciélago alfa, candado, Poder, Revivir, Cura, jugadores conectados, Amigos, Chat, Social, Mercado, Ranking, Ampliar almacén y los 6 rasgos + presa.)
 Candidatos a icono nuevo que aún NO existen (sin contar hasta que se necesiten): zona Selva (árbol), zona Clan (aldea), AFK (dormir), diálogo, tiempo ralentizado (reloj de arena),

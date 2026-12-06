@@ -1,5 +1,5 @@
 // Mapa de etapas. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
-var FN_N=["Limo","Murciélago","Lobo de la noche roja","Shinobi musaäshi","Saqueador de Lunín","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta","Guerrero de la kusarigama","Shinobi antiguo","Musaäshi desaparecido","Guardia de Hikiïo","Gladiador de la coronación","Oscuro del Lobo"];
+var FN_N=["Limo","Murciélago","Lobo de la noche roja","Shinobi musaäshi","Guerrero de la kusarigama","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta","Gladiador de la coronación","Oscuro del Lobo"];
 var FN_B=["El Carnicero de Lunín","Serpiente alfa","Erik, hijo de Ivar","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa","El Senséi","Nika"];
 var LASTST=60 /* ÚLTIMA ETAPA del juego (orden del usuario, 2026-12-05: «el juego termina ahora mismo en las 60»; no hay más etapas hasta que él lo diga) */,SELVA=[5,6,1,7,8,9];
 function foeOf(n){var v=VAL_ON&&n%15===5,b=bossAt(n)&&!v,z=zoneIx(n),k,cyc=0;
