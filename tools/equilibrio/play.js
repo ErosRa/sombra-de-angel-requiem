@@ -24,7 +24,7 @@ function offline(G,away){
   if(k>0){var gl=C.grpOf(G.stage),gm=gl.length||1,gR=C.grpR(G.stage),gd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(kk){return kk>=100?Object.assign({},f,{k:kk-100}):Object.assign({},f,{b:false,k:kk})}; // AFK con grupos (2026-12-05): premio ×GRPR, mascotas y materiales de CADA enemigo del grupo
   var og=k*P.rew(G.stage,false)*gR;G.gil+=og;R.ac(G,"gilAfk",og);G.kills+=k;R.qCount(G,G.stage,k);(gl.length?gl:[f.k]).forEach(function(kk){R.petKill(G,fk(kk),k,1);R.matDrops(fk(kk)).forEach(function(d){R.addMat(G,d[0],R.binom(k,d[1]*gd))})});R.giveXp(G,f,k*gR,tm);R.pzDrop(G,f,k,gR);G.afkK=(G.afkK||0)+k}}
  G.clock+=away}
-function sessionStart(G){R.collect(G);G.farm.job=null;if(!G.inStretch)G.hp=null;R.petRecalc(G);R.summon(G);R.treeAll(G);R.equipBest(G);R.crafting(G);R.destroySpare(G);R.sellSurplus(G);R.upgrade(G);
+function sessionStart(G){R.collect(G);G.farm.job=null;if(!G.inStretch)G.hp=null;R.petRecalc(G);R.summon(G);R.treeAll(G);R.equipBest(G);R.crafting(G);R.destroySpare(G);R.sellSurplus(G);R.farmUp(G);R.upgrade(G);
  if(G.best>=30&&!G.npc){G.npc=true;G.q.tut1={st:1}}
  if(G.npc){var pr=function(k,b){return Math.ceil(b*Math.pow(1.08,Math.max(G.stage,G.best)-1))}; /* precio por la etapa más lejana (src/js/ `price`); compra con límite diario a Daren (ITLIM[1]) */
   var buy=function(k,b){R.itDay(G).b[k]=(R.itDay(G).b[k]||0)+1;G.gil-=pr(k,b);R.ac(G,"gilShop",pr(k,b));G.items[k]++};
@@ -37,14 +37,14 @@ function sessionEnd(G,night){
  var nd=R.oreNeed(G),wantGem=G.gems.length<6;
  G.farm.job=null;
  if(G.fp&&!G.inStretch&&G.fp.n<=R.cp(G)){var tmf=R.fightTeam(G),e0=EST(R.gOf(G,tmf),G.fp.n);if(e0.surv>=1.2)G.stage=G.fp.n} // AFK en la etapa que da el material que le falta
- if(PL.mineDay&&(hasComp&&!night||R.cp(G)===0)&&(nd.ore>0||nd.wood>0||wantGem))G.farm.job=nd.wood>0&&G.mats.wood<12?'wood':'ore'}
+ if(PL.mineDay&&(hasComp&&!night||R.cp(G)===0)&&(nd.ore>0||nd.wood>0||wantGem))G.farm.job=nd.wood>0&&nd.wood>=nd.ore?'wood':'ore'}
 function stageRec(G,n){return G.stageInfo[n]||(G.stageInfo[n]={n:n,first:G.clock,firstA:G.active,lv0:G.own[26].lv,tries:0,wipes:0,mc:null})}
 function act(G,end){
  var c=R.qCur(G),cpv=R.cp(G);
  // entregar misión de Orin si está cumplida y su etapa es accesible
  if(c&&c.o&&c.o.st===2&&c.q.dv<=cpv){var n0=G.stage;G.stage=c.q.dv;G.hp=null;var tries=0;while(c.o.st===2&&tries<8&&G.clock<end){doFight(G,G.stage,G.stage<=cpv?2:1);tries++}
   if(G.stage<=cpv)G.stage=Math.max(G.stage,n0);return}
- if(G.grind){var gs=G.gstage||cpv;G.stage=gs;var t0=G.active;var w=doFight(G,gs,2);G.grindT+=G.active-t0;if(!w){G.gstage=Math.max(1,gs-1)}return}
+ if(G.grind){var gs=G.gstage||cpv;G.stage=gs;var t0=G.active;var w=doFight(G,gs,2);G.grindT+=G.active-t0;if(w)G.gl=0;else{G.gl=(G.gl||0)+1;if(G.gl>=3){G.gl=0;G.gstage=Math.max(1,gs-1)}}return} /* retrocede tras 3 derrotas seguidas */
  if(G.stage<=cpv){G.stage=PL.skipStretch?G.best+1:cpv+1;G.hp=null}
  var n=G.stage,nw=n>G.best,rec=nw?stageRec(G,n):null;
  if(rec&&!rec.gear){var el=R.SLOTS.map(function(s){return G.eq[s]}).filter(Boolean),tm0=R.fightTeam(G),s1=C.st(G,26),s0=C.st({own:G.own,eqb:C.eqZero(),petB:G.petB,petSub:G.petSub,trB:G.trB},26);rec.gear={n:el.length,r:el.map(function(p){return p.r}),l:el.map(function(p){return p.l}),src:el.map(function(p){return p.t.charAt(0)==="q"&&p.t.charAt(2)==="_"?"orin":"taller"}),atk:s1.atk/s0.atk-1,hp:s1.hp/s0.hp-1,pet:(G.petB.a||0)+(G.petB.h||0),team:tm0.length}}

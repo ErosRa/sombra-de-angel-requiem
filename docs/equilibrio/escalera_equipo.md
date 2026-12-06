@@ -20,6 +20,10 @@ Personajes al tope de nivel de la etapa (`lvOfStage(n-1)`, máx. 40), árbol gas
 | 46-48 | morado Nv40 + 30/55/85 % legendario (Nv41) | 4035-5090 |
 | 49 | dorado Nv44 completo | 7000 |
 | 50 (jefe) | dorado Nv48 completo (Nv50: ~90 %) | 10045 |
+| 51-52 | dorado Nv48 completo | 10100-10300 |
+| 53-56 | dorado Nv49 completo | 10600-11200 |
+| 57-60 (jefe 60) | dorado Nv50 completo (el máximo del juego) | 11700-12050 |
+`CLK` 51-60 calibrado con `escalera.js '{"cal":1,"n":300,"pc":0.65,"pd":0.5,"from":50,"to":60}'` (usar siempre pc .65 / pd .5 y `from` = la etapa anterior): 51 3,94 · 52 4,55 · 53 3,76 · 54 3,02 · 55 2,81 · 56 2,5 · 57 2,11 · 58 2,02 · 59 2,36 · 60J 1,99. Con todo dorado Nv50 y nivel 40 se ganan ~75 % las normales y ~60 % el jefe 60. Antes (CLK 3,9 plano) la 56-60 daba 0 % hasta con el máximo y el recomendado de la 60 (14.869) superaba el máximo posible (12.049).
 Etapa 30 (Bestia): equipo de Orin, ver `dificultad.md`.
 Comprobado: la etapa 49 con todo morado Nv40 se gana 0 %; el jefe 50 con dorado Nv44 6 %, Nv46 15 %, Nv48 68 %, Nv50 91 %.
 

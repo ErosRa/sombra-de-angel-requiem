@@ -23,7 +23,7 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     Cubil del Jabalí (Jabalí alfa, `req:20`): `eq` 18 / 38 / 52 (algo más difícil), SIN piedras, da ryo: 200/300/400/600/1500 = 3.000 (×4 = 12.000 Difícil; ×10 = 30.000 Pesadilla), colmillo del Jabalí alfa igual que arriba.
     PODER RECOMENDADO por dificultad (`recPow(eq)` de esa dificultad; el último combate es el más fuerte y usa esa etapa):
     Cubil de Nika: Normal 223 · Difícil 1.025 · Pesadilla 10.045.
-    Cubil del Jabalí: Normal 299 · Difícil 1.130 · Pesadilla 10.865.
+    Cubil del Jabalí: Normal 299 · Difícil 1.130 · Pesadilla 10.300.
     Cada una se abre al superar la anterior. Cura entre combates: 60 % / 40 % / 25 %. Los caídos NO reviven entre combates.
     NÚMEROS SIN SIMULAR: solo se comprobó que el flujo funciona en el navegador (grupos, jefes dobles, premios). El simulador no modela incursiones (`simulador.md`).
     PENDIENTE: pasar el simulador o probar jugando las `eq`, `INCOFF` y `ms`/`rg`; guarida de la Bestia; decidir si dan algo de experiencia.
