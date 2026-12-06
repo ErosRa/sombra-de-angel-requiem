@@ -7,7 +7,7 @@ function defaults(){return {
  ehpHits:function(L){return 5+Math.min(L,30)/4},
  eAtkF:function(lv,b){return P.EHIT*lvM(lv)*((P.early&&P.early[lv])||1)*Math.min(1,(lv+P.eRampBase)/P.eRamp)*(b?1.1:1)*(1+.5*Math.min(1,Math.max(0,(lv-10)/20)))/3},
  bossHp:K('BHP'),bossLv:2,SLAMK:.6,STUN:3,eRamp:19,eRampBase:4,hHp:1.1,midA:K('MIDA'),midH:K('MIDH'),lateA:K('LATEA'),lateH:K('LATEH'),lateRamp:3,valA:1,valH:1,early:K('EARLY'),bossLvZ:K('BLVZ'),bossHpN:K('BHPN'),bossAtkN:K('BATKN'),nHp:K('NHP'),nAtk:K('NATK'),itemBar:K('IBAR'),dropMul:1,afkReal:true,afkPet:1,pity:true,prisaT:K('HASTE_T'),reflN:K('RFLN'),shT:K('SH_T'),SHM:K('SHM'),RLM:K('RLM'),curaK:K('MGCURA'),iceT:K('ICE_T'),ICEM:K('ICEM'),focN:K('FOC_N'),focP:K('FOC_P'),focCD:K('FOC_CD'), CMDT:K('CMDT'), HASTE:K('HASTE'),HASTE_T:K('HASTE_T'),MGRARE:K('MGRARE'),treePlan:null,
- XLC:K('XLC'),UPG:50,UPGB:1.127,CLK:K('CLK'),CLKB:K('CLKB'),kLv:function(l){return 4.8+.4*l+(l>=30?P.XLC*(l-29)*(l-29):0)}, xpWin:function(L){return 10*L},
+ XLC:K('XLC'),UPG:30,UPGB:1.127,CLK:K('CLK'),CLKB:K('CLKB'),kLv:function(l){return 4.8+.4*l+(l>=30?P.XLC*(l-29)*(l-29):0)}, xpWin:function(L){return 10*L},
  petS:{lobo:K('PETS').lobo.s,jabali:K('PETS').jabali.s,alfa:K('PETS').alfa.s},
  petU:{n:[K('PETS').lobo.u,K('PETS').lobo.uh],b:[K('PETS').alfa.u,K('PETS').alfa.uh]}, PBASE:K('PBASE'),PB:{lobo:6,jabali:6,alfa:10},PSTEP:K('PSTEP'),
  FRP:K('FRP'),FRLV:K('FRLV'),GEMN:K('GEMN'),FCAP:K('FCAP'),

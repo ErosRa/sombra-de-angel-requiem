@@ -9,7 +9,7 @@ Notas del tema: `simulador.md`, `objetivos.md`. Detalle de sistemas: `docs/equip
 - Precios de objetos de Daren y de Orin: `·1,08^(etapa)`. El cupo diario completo de Daren ≈ 3,2 h de farmeo en cualquier etapa.
 
 ## Subir de nivel las piezas
-- Piedras `stoneL(l)=round(1+0,1·l+8·(l/50)^6)` (2 en el 10, 4 en el 30, 7 en el 40). Ryo `upCost`=`50·1,127^l`. (Simulador: `P.UPG`/`P.UPGB` para probar precios.)
+- Piedras `stoneL(l)=round(1+0,1·l+8·(l/50)^6)` (2 en el 10, 4 en el 30, 7 en el 40). Ryo `upCost`=`30·1,127^l`. (Simulador: `P.UPG`/`P.UPGB` para probar precios.)
 - Piedras: normales 12 % de drop, jefes 20 %.
 - Con estos valores (10 jugadores): etapa 40 día 7,6; etapa 50 día 19,4; en la 50 quedan ~5k de ryo y ~300 piedras (se usan las dos). Hasta la 50 lo que frena es la RAREZA (fabricar).
 
