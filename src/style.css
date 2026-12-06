@@ -361,16 +361,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .dot{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
 .stx{padding:6px 8px;border:1px solid #2c3a9a;border-radius:8px;background:#0a1250aa;font-size:17px}.stx>div{display:flex;gap:6px;padding:2px 0}.stx>div b{margin-left:auto;text-align:right}
 .stx>.pr{display:block}.stx>.pr b{display:block;margin:0 0 0 24px;text-align:left;font-weight:normal;color:#cfe0ff}
-/* Orin el Errante: se asoma desde detrás del muro de ruinas del fondo (ver WALLP en src/js/), mirando hacia los aliados (imagen girada), con un globo «Tss…» */
+/* Orin el Errante: se asoma desde detrás del muro de ruinas izquierdo del fondo (ver MURO en src/js/orin.js), mirando hacia el centro, con un globo «Tss…» */
 .wand{position:absolute;z-index:-2;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.wand::before{content:"";position:absolute;inset:-14px -4px -6px -22px}
-.wand .wf{display:block;width:100%;height:auto;transform:scaleX(-1);-webkit-mask-image:linear-gradient(#000 55%,transparent 97%);mask-image:linear-gradient(#000 55%,transparent 97%);filter:drop-shadow(0 0 5px #9a6bff);animation:wPeek .9s cubic-bezier(.2,.9,.3,1) forwards}
+.wand::before{content:"";position:absolute;inset:-14px -22px -6px -4px}
+.wand .wf{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 55%,transparent 97%);mask-image:linear-gradient(#000 55%,transparent 97%);filter:drop-shadow(0 0 5px #9a6bff);animation:wPeek .9s cubic-bezier(.2,.9,.3,1) forwards}
 .wand.out .wf{animation:wBack .45s ease-in forwards}
 .wwl{position:absolute;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
 .wb{position:absolute;left:-50px;top:-36px;padding:4px 10px;background:#f4eeff;color:#2a1450;border:2px solid #1a0f2e;border-radius:12px;font-size:21px;line-height:1.1;white-space:nowrap;animation:wPop 1.3s ease-in-out infinite 1s both;box-shadow:0 0 10px #b99aff}
 .wb::after{content:"";position:absolute;right:12px;bottom:-9px;border:6px solid transparent;border-top-color:#1a0f2e;border-bottom:0}
-@keyframes wPeek{from{transform:translateX(46%) scaleX(-1);opacity:.001}to{transform:translateX(0) scaleX(-1);opacity:1}}
-@keyframes wBack{from{transform:translateX(0) scaleX(-1);opacity:1}to{transform:translateX(46%) scaleX(-1);opacity:.001}}
+@keyframes wPeek{from{transform:translateX(-46%);opacity:.001}to{transform:translateX(0);opacity:1}}
+@keyframes wBack{from{transform:translateX(0);opacity:1}to{transform:translateX(-46%);opacity:.001}}
 @keyframes wPop{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.08);opacity:1}}
 .npcface img.orin,.npcmini img.orin,.npcface img.npcimg,.npcmini img.npcimg{image-rendering:auto}.qtut p{margin:6px 0}
 .rum{position:absolute;left:50%;top:8px;translate:-50% 0;max-width:94%;padding:2px 10px;border-radius:10px;background:#0b1470c0;border:1px solid #5a6af0;color:#cfd6ff;font-size:15px;white-space:nowrap;text-align:center;pointer-events:none;z-index:9;animation:rum 5.2s ease-in-out forwards}

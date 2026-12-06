@@ -88,24 +88,24 @@ function wandRoll(){ /* al empezar cada combate: ¿sale Orin? Sale casi al insta
  if(!p&&S.mt&&zoneIx(S.stage)===0&&!orinCdLeft()){p=ORIN_PX;ex=true} /* visita de paso */
  if(p&&Math.random()<p)wandR=setTimeout(function(){if(!hdn()&&!$("wand"))wandShow(ex)},500+Math.random()*900)
 }
-/* Orin se esconde detrás del MURO DE RUINAS del fondo de la Selva (zone_selva.jpg, a la derecha). Truco: encima de él se pone `orin_muro.webp`, un trozo del PROPIO fondo (región x 840-1375, y 230-650 de la imagen de 1375×768) en el que solo se ven los píxeles de «primer plano» (muro, raíces, piedras, hierba, tronco; se distinguen del cielo y los árboles lejanos, que son más morados) y el resto es transparente. Como es el mismo dibujo en la misma posición, no se nota, y Orin se ve por los huecos del cielo y queda tapado por lo demás. La posición se calcula igual que el fondo de la arena (cover, centrado abajo). Si se cambia el fondo de la Selva, rehacer `orin_muro.webp` (script: umbral b−g ≥ 21 = cielo, quitar islas pequeñas) y la posición (`ex`,`fy`). */
-var MURO={x:840,y:230,w:535,h:420};
+/* Orin se esconde detrás del MURO DE RUINAS del fondo de la Selva (zone_selva.jpg, a la izquierda). Truco: encima de él se pone `orin_muro_izq.webp`, un trozo del PROPIO fondo (región x 0-620, y 230-650 de la imagen de 1375×768) en el que solo se ven los píxeles de «primer plano» (muro, raíces, piedras, hierba, tronco; se distinguen del cielo y los árboles lejanos, que son más morados) y el resto es transparente. Como es el mismo dibujo en la misma posición, no se nota, y Orin se ve por los huecos del cielo y queda tapado por lo demás. La posición se calcula igual que el fondo de la arena (cover, centrado abajo). Si se cambia el fondo de la Selva, rehacer `orin_muro.webp` (script: umbral b−g ≥ 21 = cielo, quitar islas pequeñas) y la posición (`ex`,`fy`). */
+var MURO={x:0,y:230,w:620,h:420};
 function wandShow(ex){
  var a=$("arena");if(!a||zoneIx(S.stage)!==0||!a.style.backgroundImage)return;
  var W=a.offsetWidth,H=a.offsetHeight,sc=Math.max(W/1375,H/768),ox=(W-1375*sc)/2,oy=H-768*sc,
   X=function(x){return Math.round(x*sc+ox)},Y=function(y){return Math.round(y*sc+oy)},
-  ww=Math.round(220*sc),wh=Math.round(ww*364/340),wx=X(930),fy=Y(385),wst=S.stage,
+  ww=Math.round(220*sc),wh=Math.round(ww*364/340),wx=X(330),fy=Y(385),wst=S.stage,
   wl=document.createElement("div"),w=document.createElement("div");
  wl.className="wwl";wl.id="wwl";wl.style.backgroundImage='url("'+ORIN.m+'")';wl.style.left=(ox+MURO.x*sc)+"px";wl.style.top=(oy+MURO.y*sc)+"px";wl.style.width=(MURO.w*sc)+"px";wl.style.height=(MURO.h*sc)+"px";
- w.className="wand";w.id="wand";w.style.width=ww+"px";w.style.left=(wx-8-Math.round(.4*ww))+"px";w.style.top=(fy-Math.round(.35*wh))+"px";
- w.innerHTML=wandImg().replace('class="orin wf"','class="orin wf"').replace('class="orin"','class="orin wf"');
+ w.className="wand wizq";w.id="wand";w.style.width=ww+"px";w.style.left=(wx-8-Math.round(.4*ww))+"px";w.style.top=(fy-Math.round(.35*wh))+"px";
+ w.innerHTML=wandImg().replace('class="orin"','class="orin wf"');
  /* El globo «Tss…» va APARTE, por encima de todo (z-index 15): los enemigos grandes (araña, oso, Bestia) tapaban a Orin y no se le podía pulsar (2026-11-30). Pulsar el globo = pulsar a Orin. Además `.foe` ya no recibe toques (pointer-events:none) y los atraviesan hasta Orin. */
  var bb=document.createElement("div");bb.className="wb wb2";bb.id="wbb";bb.textContent="Tss…";bb.style.left=(parseFloat(w.style.left)-50)+"px";bb.style.top=(parseFloat(w.style.top)-36)+"px";
  function oc(e){e.stopPropagation();wandHide(true);wandTalk(wst,ex)}
  [w,bb].forEach(function(x){x.addEventListener("pointerdown",function(e){e.stopPropagation()});x.addEventListener("click",oc)});
  a.appendChild(w);a.appendChild(wl);a.appendChild(bb);
  /* P2 (2026-11-30): tras el «Tss…» el globo llama al jugador; se mantiene dentro de la arena. */
- function clampB(){var m=a.offsetWidth-bb.offsetWidth-4,l=parseFloat(bb.style.left);if(l>m)bb.style.left=Math.max(4,m)+"px"}
+ function clampB(){var m=a.offsetWidth-bb.offsetWidth-4,l=parseFloat(bb.style.left);if(l>m)bb.style.left=Math.max(4,m)+"px";else if(l<4)bb.style.left="4px"}
  clampB();setTimeout(function(){if(bb.parentNode){bb.textContent="¡Viajero, ven aquí!";clampB()}},1100);
  wandT=setTimeout(function(){wandHide();if(!S.mt&&S.stage===5)wandR=setTimeout(function(){if(!hdn()&&!S.mt&&!$("wand"))wandShow()},3000+Math.random()*3000)},10000);
 }
