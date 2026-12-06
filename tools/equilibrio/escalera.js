@@ -17,7 +17,7 @@ function mk(n,rar,plv,mix,fill){mix=mix||0;var LV=A.lv||Math.min(40,lvOfStage(n-
  G.gems=[];R.gemEquip(G);return G}
 function stock(){return{potion:8,ultra:2,panacea:1,elixir:1,antidote:3,phoenix:2}}
 function one(n,c){var G=mk(n,c[0],c[1],c[2],c[3]),g=R.gOf(G),it=stock(),hp=null,yb=null;
- if(A.chain!==0&&n>31){var r0=C.fight(g,n-1,{pc:PC,pd:PD,items:it,magic:null,hp:null,yb:null,spd:1,potAt:.3});yb=r0.yb;hp={};G.team.forEach(function(id){var x=r0.hp[id];hp[id]=x<=0?.3:Math.min(1,x+.25)})}
+ if(A.chain!==0&&n>FROM){var r0=C.fight(g,n-1,{pc:PC,pd:PD,items:it,magic:null,hp:null,yb:null,spd:1,potAt:.3});yb=r0.yb;hp={};G.team.forEach(function(id){var x=r0.hp[id];hp[id]=x<=0?.3:Math.min(1,x+.25)})}
  return C.fight(g,n,{pc:PC,pd:PD,items:it,magic:null,hp:hp,yb:yb,spd:1,potAt:.3}).win}
 
 var NAMES=["blanca","verde","azul","morada","dorada"];
@@ -31,7 +31,7 @@ if(A.lad){
  var T=require('./objetivo_equipo.js');
  function win(n,c){var w=0;for(var i=0;i<N;i++){if(one(n,c))w++}return Math.round(w/N*100)}
  console.log('etapa      objetivo      antes(-4)  objetivo  después(+4)');
- for(var n=FROM;n<=TO;n++){var f=C.foeStats(n),t=T[n],a=T[Math.max(31,n-4)],b=T[Math.min(50,n+4)];
+ for(var n=FROM;n<=TO;n++){var f=C.foeStats(n),t=T[n],a=T[Math.max(FROM,n-4)],b=T[Math.min(TO,n+4)];
   console.log(((n+(f.b?"J":" "))+" Nv"+f.lv+"      ").slice(0,12)+(NAMES[t[0]][0]+t[1]+(t[2]?"+"+t[2]:"")+"          ").slice(0,12)+(win(n,a)+"%        ").slice(0,11)+(win(n,t)+"%        ").slice(0,10)+win(n,b)+"%")}
 }
 

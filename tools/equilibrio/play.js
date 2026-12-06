@@ -11,7 +11,7 @@ function doFight(G,n,spd){
  var tm=R.fightTeam(G),g=R.gOf(G,tm);
  var r=C.fight(g,n,optFor(G,n,spd));G.clock+=r.t;G.active+=r.t;
  var f=C.foeOf(n);
- var gl=C.grpOf(n),gm=gl.length||1,gsh=C.grpR(n)/gm,gsd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(k){return k>=100?Object.assign({},f,{k:k-100}):Object.assign({},f,{b:false,k:k})};
+ var gl=C.grpOf(n),gm=gl.length||1,gsh=C.grpR(n)/gm,gsd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(k){return k>=100?Object.assign({},f,{k:k-100}):Object.assign({},f,{b:f.b&&!gl.length,k:k})};
  if(r.win){G.kills++;var gw=P.rew(n,f.b&&n>G.best);if(gm>1)gw=gm*Math.ceil(gw*gsh);G.gil+=gw;R.ac(G,"gilFight",gw);var nw=n>G.best;if(f.b&&nw){G.cry+=P.bossCry(n)}if(nw){G.best=n;if(PL.onBest)PL.onBest(G,n)}if(f.b&&nw){R.summon(G);tm=R.fightTeam(G);g.team=tm}R.qCount(G,n,1);(gl.length?gl:[f.k]).forEach(function(k,i){R.petKill(G,fk(k),1);R.dropWin(G,fk(k),nw&&f.b&&i===0,gsh,gsd)});R.giveXp(G,f,C.grpR(n),tm);
   G.hp={};G.yb=r.yb;var libre=n<=R.cp(G);tm.forEach(function(id){var x=r.hp[id];G.hp[id]=libre||x===undefined?1:x<=0?.3:Math.min(1,x+.25)})}
  else{G.hp=null;G.yb=r.yb}

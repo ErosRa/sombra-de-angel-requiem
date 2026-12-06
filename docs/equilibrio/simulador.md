@@ -32,7 +32,7 @@ Instrucciones de uso: `tools/equilibrio/LEEME.md`. Otras notas del tema: `objeti
 ## El jugador simulado
 - Invoca nada más ganar un jefe. Usa habilidades a mano en etapas nuevas (como si jugara atento); el bloqueo del automático no le afecta.
 - Equipo medio por etapa (40 jugadores): 11: 2 piezas (Orin, blancas) · 21: 6 · 30: 10 (4 blancas, 4 verdes, 2 azules, nv 18; +20 % atq/vida) · 41: 10 (nv 26; +16 % atq, +21 % vida) · 50: 10 (nv 28; 0,5 moradas y 0,6 legendarias; +42 % atq, +34 % vida). Mascota: pasiva +7 a +19 %.
-- Farmea a propósito (`play.js PL.farm`, `PL.powGate`=.8; `prog.js farmPlan`/`farmStage`; `wantRecipes` mira a los 3): desde la 30, si su poder de equipo no llega al 80 % del recomendado de la etapa siguiente, va a la etapa superada más alta que suelta el material que falta para la mejor receta y deja el AFK allí si aguanta. Fuera de eso solo mina entre sesiones y repite etapa tras caer 2 veces.
+- Farmeo: `farmPlan` elige la receta que antes se completa (kills esperadas; botín de jefe ÷40) y `farmStage` prefiere etapas normales. Combate activo suelta botín de jefe. Farmea a propósito (`play.js PL.farm`, `PL.powGate`=.8; `prog.js farmPlan`/`farmStage`; `wantRecipes` mira a los 3): desde la 30, si su poder de equipo no llega al 80 % del recomendado de la etapa siguiente, va a la etapa superada más alta que suelta el material que falta para la mejor receta y deja el AFK allí si aguanta. Fuera de eso solo mina entre sesiones y repite etapa tras caer 2 veces.
 - Reparte mal las piezas de Orin (casi todas a Kuro): queda por debajo del escenario ideal de `orin30.js`.
 
 ## NO modelado

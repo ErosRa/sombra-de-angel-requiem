@@ -23,6 +23,10 @@ Personajes al tope de nivel de la etapa (`lvOfStage(n-1)`, máx. 40), árbol gas
 Etapa 30 (Bestia): equipo de Orin, ver `dificultad.md`.
 Comprobado: la etapa 49 con todo morado Nv40 se gana 0 %; el jefe 50 con dorado Nv44 6 %, Nv46 15 %, Nv48 68 %, Nv50 91 %.
 
+## Selva 11-29 (misma idea)
+Equipo objetivo (`objetivo_equipo.js`): blanco Nv10 hasta la 15, verde Nv11-20 y algo de azul Nv21 hacia la 29; con pocos huecos llenos (30 % en la 11 → 42 % en la 29 ≈ las 13 piezas de Orin). `CLK` ahora vale desde la 11 (`clanK` actúa en n>10), uno por etapa: 11 1,3 · 12 1,2 · 15 1,2 · 20J 1,4 · 23 1,0 · 27 1,1 · 29 1,0. Los valores salen de la medida, rebajados a mano en 11-21 porque el jugador real lleva menos equipo que el objetivo. El poder recomendado sube suave: 11 159 · 15 223 · 20 352 · 25 476 · 29 545 · 30 550 (jefe 30 con Orin Nv 28-29: ~520-530; ver `dificultad.md`). 1-10: `PWREC` rehecho a ojo (nivel y árbol ya suman ~11 por nivel).
+Resultado con el jugador simulado (30 jugadores): 1-10 85 % · 11-20 60 % · 21-30 63 % a la 1.ª; jefe 10 59→96 %, jefe 20 75→95 %, jefe 30 11→79 % (a la 1.ª / preparado).
+
 ## Poder
 - Poder de pieza = `PWP[rareza]` × `lvF(nivel)` (`PWP`=[30,50,75,111,162]); sigue lo que dan sus estadísticas (la fórmula vieja nivel × rareza lineal valía de más lo morado y regalaba Nv bajos: el recomendado de la 50 era ~1.570 y el equipo dorado ya lo pasaba de sobra sin poder ganar).
 - Árbol (3 por punto), nivel (5 por nivel) y mascotas como antes. `recPow` tras la 50: ×1,04 por etapa.
