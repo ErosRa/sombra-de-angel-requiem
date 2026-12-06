@@ -20,6 +20,7 @@ Si la tarea es de la izquierda, ABRIR primero lo de la derecha (entero si es cor
 - Prompt de imágenes para Gemini → `docs/arte/enemigos_base.md` y `docs/arte/recortar.md` (plantilla).
 - Enemigo/jefe nuevo, o su ataque o efectos → `docs/arte/animaciones.md` (receta) y `docs/arte/enemigos_base.md`. El ataque NUNCA se deja genérico.
 - Recortar hojas → `docs/arte/recortar.md`. Rasgo o jefe → `docs/combate/rasgos.md`, `jefes.md` y `docs/progresion/clan_31_60.md`.
+- Lanzar el simulador (cualquier pasada) → `docs/equilibrio/simulador_rapido.md` (pautas para no tardar 1 h) y `simulador.md`.
 - Fórmula de combate o poder → `docs/equilibrio/simulador.md`. Tutorial → `docs/tutoriales.md`.
 Decirle al usuario, en una línea, qué notas se han abierto.
 

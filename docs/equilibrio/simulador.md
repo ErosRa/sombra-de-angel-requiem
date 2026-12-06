@@ -1,6 +1,6 @@
 # Simulador de equilibrio (`tools/equilibrio`)
 
-Instrucciones de uso: `tools/equilibrio/LEEME.md`. Otras notas del tema: `objetivos.md`, `dificultad.md`, `economia.md`, `magias.md`, `resultados.md`, `pendiente_equilibrio.md`.
+Instrucciones de uso: `tools/equilibrio/LEEME.md`. ANTES DE LANZARLO: `simulador_rapido.md`. Otras notas del tema: `objetivos.md`, `dificultad.md`, `economia.md`, `magias.md`, `resultados.md`, `pendiente_equilibrio.md`.
 
 ## Qué es
 - Copia en Node de las FÓRMULAS del juego: `core.js` (combate), `prog.js` (equipo, mascotas, misiones, farmeo), `tree.js` (las 3 redes de habilidades), `play.js` (jugador «normal»: 4 sesiones de 20 min al día, 60 % de críticos), `afkfn.js` (= `afkRate`).
