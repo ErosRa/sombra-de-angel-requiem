@@ -54,5 +54,6 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 
 ## Nube, git y pruebas
 - Probar: `python3 -m http.server 8080 -d src` (en PC: `serve.ps1`). No hace falta `build.ps1` salvo que pida el archivo único.
+- En la nube, AL EMPEZAR y sin comentarlo: `git fetch origin main` y poner el `main` local igual que `origin/main` (`git branch -f main origin/main`, o `git checkout -B main origin/main` si estás en él). El `main` local de una sesión nueva viene viejo; así no salta el aviso.
 - En la nube: al terminar, fusionar en `main` y subir SIN preguntar, y decir al principio de la respuesta si ya está en `main`. En el PC: `git pull` antes y PREGUNTAR antes de subir.
 - Web: https://erosra.github.io/sombra-de-angel-requiem/ (Pages sirve `src/`). No explicarle lo que tarda Pages en publicar. El artefacto de claude.ai ya no se mantiene.
