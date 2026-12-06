@@ -10,7 +10,7 @@ function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*
 function allyRed(id){return dred(st(id).def,curFoe().lv)}
 function foeRed(id){return dred(foeDef()*(TE().BRK>0?1-BRKD:1),S.own[id].lv||1)} /* TE().BRK>0 = defensa rota por el Golpe quebrantador: su defensa vale un 25 % (baja un 75 %) */
 /* Enemigos: coef. de defensa y de velocidad por tipo (k de foeOf; jefes aparte). Valores propios de cada bicho para darles personalidad. */
-var FDEF_N=[.4,.3,.5,.4,.5,.5,1.2,.6,.8,1.5,.3,1,.5],FDEF_B=[1.1,1,1.5,1,1.3,1.3,1,1],FVEL_N=[.9,1.15,1.12,1.2,.95,1.12,.88,1.05,1,.85,1,.8,1.15],FVEL_B=[1,.9,1.05,1.15,1,.92,1.15,1.2];
+var FDEF_N=[.4,.3,.5,.4,.5,.5,1.2,.6,.8,1.5,.3,.5],FDEF_B=[1.1,1,1.5,1,1.3,1.3,1,1],FVEL_N=[.9,1.15,1.12,1.2,.95,1.12,.88,1.05,1,.85,1,1.15],FVEL_B=[1,.9,1.05,1.15,1,.92,1.15,1.2];
 function foeDefAt(f,lv){return(f.v?1.2:f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+lv)}
 function foeVelOf(f){var b=f.v?1.1:f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1;return Math.max(VMIN,Math.min(VMAX,94*b))}
 function foeDef(){var f=curFoe();return foeDefAt(f,f.lv)}
