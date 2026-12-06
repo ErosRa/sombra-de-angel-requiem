@@ -21,7 +21,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   `pw` = peso de cada código sobre `petPct` (por defecto 1; segundo código ×0,5; Bestia ×1 y ×1; los jefes ÚNICOS (sin versión normal) deben ser algo más fuertes que los alfa, así que las próximas mascotas de jefe único llevan pb 10 y pw = [1,1]).
   `petBonus()` devuelve `{a,h,d,v,c,t}`; `st()` aplica `d`, `v` y `c` (y `stBreak` los enseña como «Mascota equipada (pasiva)»).
   Textos con `petTxt(k,s,corto)`.
-  Reparto: lobo a · jabalí h · lobo alfa ac · murciélago v · serpiente c · jabalí alfa hd · araña t · oso d · bestia ah.
+  Reparto: lobo a · jabalí h · lobo alfa ac · murciélago v · serpiente c · jabalí alfa hd · araña t · oso d · bestia ah · serpiente alfa ch (`pw` [1,.5], `pb` 10, `u` 6, `uh` 20; `PETDROP` `["b",1]`, dibujo `EN.serpiente_alfa`).
   Números base sin cambios (6 % normales, 10 % jefes, +2 por ★).
   Las subestadísticas (+3 ataque / +10 vida) NO se cambiaron.
   El simulador `tools/equilibrio` no conoce estas pasivas nuevas (pendiente cuando se reajusten las mascotas).

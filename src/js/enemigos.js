@@ -63,7 +63,7 @@ function autoT(){var best=-1,i,pr=function(e){var t=trOf(e.f);return t==="chupa"
  for(i=0;i<EL.length;i++)if(EL[i].hp>0&&(best<0||pr(EL[i])>pr(EL[best])||(pr(EL[i])===pr(EL[best])&&EL[i].hp<EL[best].hp)))best=i;TI=best<0?0:best}
 function preyTap(i){var e=EL[i];if(!e||e.hp<=0||vict||lose)return;PREY=PREY===e?null:e;autoT();render()}
 /* Efectos de rasgo al MORDER (después de dañar al aliado `id`, con `dd` de daño real): Chupasangre y Telaraña. El veneno fuerte va en `maybePoison`. */
-function trHit(id,dd){var e=TE(),t=trOf(e.f),el,h,b=null,p;
+function trHit(id,dd){var e=TE(),t=trOf(e.f),el,h,b=null,p;serpSqz(id);
  if(t==="chupa"&&dd>0){EL.forEach(function(o){if(o.hp>0&&(!b||o.hp/eMaxE(o)<b.hp/eMaxE(b)))b=o});
   if(b&&b.hp<eMaxE(b)){h=Math.min(eMaxE(b)-b.hp,dd*CHUPA);b.hp+=h;if(!hdn()){p=C(slotEl(EL.indexOf(b)));mk("fxp","+"+fmt(h),{x:p.x,y:Math.max(55,p.y-60)},"#7be08a",1000);A(slotEl(EL.indexOf(b)),[{filter:"none"},{filter:"brightness(1.8) saturate(1.5) hue-rotate(60deg)"},{filter:"none"}],500)}}}
  if(t==="cadena"&&alive(id)&&!(STN[id]>0)&&Math.random()<CADP){STN[id]=CADT;el=elOf(id);if(el&&!hdn()){p=C(el);mk("fxp",(ic("t_chain")||"⛓️")+" Aturdido",{x:p.x,y:p.y-60},"#ffe27a",1000)}log(CH[id][0]+" queda aturdido por la cadena.")}

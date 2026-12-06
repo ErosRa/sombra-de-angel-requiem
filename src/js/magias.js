@@ -191,6 +191,7 @@ function enemyTurn(ei){
  busy=true;ACTOR="e";var g=gen,foe=slotEl(ei);spdUpd();
  function done(){if(g===gen){busy=false;PVA=false;spdUpd()}}
  if(carTurn(ei,done))return; /* Disfraz del Carnicero: aún no ataca */
+ serpCons(); /* Constricción de la Serpiente alfa: cada 4.º ataque deja Aturdido al aliado */
  var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'&&(EL.length>1||Math.random()<HUNT1)?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid));if(TE().sur){TE().sur=false;if(!hdn()){var sq=C(slotEl(ei));mk("fxp","🗡️ ¡Por sorpresa!",{x:sq.x,y:Math.max(55,sq.y-85)},"#ffd0a0",1000)}} /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
  if(carMach()){var dn0=done,two=0;done=function(){if(two||g!==gen||vict||lose||!alive(vid)){dn0();return}two=1;EL[ei].x2=1;if(hdn()){dealAlly(vid,d,true);done();return}if(dg){dodgeArm(vic,700+EM[1]);ST(go,700)}else go()}} /* Machetazo: 2.º golpe seguido */
  if(hdn()){var b1=AH[vid]||0;dealAlly(vid,d,true);maybePoison(vid);trHit(vid,b1-(AH[vid]||0));rflDown();done();return}
