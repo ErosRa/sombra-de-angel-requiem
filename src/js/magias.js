@@ -192,17 +192,18 @@ function enemyTurn(ei){
  function done(){if(g===gen){busy=false;PVA=false;spdUpd()}}
  if(carTurn(ei,done))return; /* Disfraz del Carnicero: aún no ataca */
  var vic=(PVA&&al.filter(function(x){return +x.dataset.id===25})[0])||(trOf(TE().f)==='caza'&&(EL.length>1||Math.random()<HUNT1)?al.slice().sort(function(a,b){return AH[+a.dataset.id]/mhp(+a.dataset.id)-AH[+b.dataset.id]/mhp(+b.dataset.id)})[0]:al[Math.floor(Math.random()*al.length)]),vid=+vic.dataset.id,d=eAtk()*3*(1-allyRed(vid));if(TE().sur){TE().sur=false;if(!hdn()){var sq=C(slotEl(ei));mk("fxp","🗡️ ¡Por sorpresa!",{x:sq.x,y:Math.max(55,sq.y-85)},"#ffd0a0",1000)}} /* Provocar (PVA) manda sobre Cazador (el lobo muerde al aliado con menos vida) */
- if(carMach()){var dn0=done,two=0;done=function(){if(two||g!==gen||vict||lose||!alive(vid)){dn0();return}two=1;if(hdn()){dealAlly(vid,d,true);done();return}if(dg){dodgeArm(vic,950);ST(go,700)}else go()}} /* Machetazo: 2.º golpe seguido */
+ if(carMach()){var dn0=done,two=0;done=function(){if(two||g!==gen||vict||lose||!alive(vid)){dn0();return}two=1;EL[ei].x2=1;if(hdn()){dealAlly(vid,d,true);done();return}if(dg){dodgeArm(vic,700+EM[1]);ST(go,700)}else go()}} /* Machetazo: 2.º golpe seguido */
  if(hdn()){var b1=AH[vid]||0;dealAlly(vid,d,true);maybePoison(vid);trHit(vid,b1-(AH[vid]||0));rflDown();done();return}
  if(foe.dataset.v&&!TE().ult&&TE().hp/eMax()<=.3){eUltGo(done);return}
  var bw=foe.firstChild&&foe.firstChild.dataset&&foe.firstChild.dataset.sp==="bestia"&&!foe.dataset.v;
  if(bw){var rr=TE().hp/eMax(),nd=TE().slam<1&&rr<=.5?1:TE().slam<2&&rr<=.25?(TE().slam?2:1):0;if(nd){TE().slam=nd;slamGo(done);return}} /* Caída del cielo: 1.ª vez al 50 % de vida y 2.ª al 25 % */
  var isV=foe.dataset.v&&foe.firstChild&&foe.firstChild.tagName==="IMG";
  var dg=!!RFL[vid]&&!hdn();
+ var EM=emoT();
  function go(){
  if(g!==gen||vict||lose)return;
  foe.classList.add("act");
- var wi=foe.firstChild,esp=!isV&&wi&&wi.dataset&&wi.dataset.sp?EN[wi.dataset.sp]:null,dur=esp&&esp.dur||450; /* EN[x].dur/.hit/.dx (opcionales): duración del ataque, ms del golpe y avance en px (por defecto 450/250/110; la Bestia, 6 poses, es más larga) */
+ var wi=foe.firstChild,esp=!isV&&wi&&wi.dataset&&wi.dataset.sp?EN[wi.dataset.sp]:null,dur=esp&&esp.dur||EM[0]; /* EN[x].dur/.hit/.dx (opcionales): duración del ataque, ms del golpe y avance en px (por defecto 450/250/110; la Bestia, 6 poses, es más larga) */
  if(esp&&esp.chg){var jt=[],jn=Math.round(esp.chg/45),ji; /* EN[x].chg (ms, opcional): CARGA antes de atacar: se queda en la 1.ª pose (agachado) TEMBLANDO, cada vez más fuerte; luego ataca */
   for(ji=0;ji<=jn;ji++){var ja=ji%jn===0&&ji?0:1+3*ji/jn;jt.push({transform:"translate("+((ji%2?-1:1)*ja*(1+(ji%3)*.4)).toFixed(1)+"px,"+((ji%3-1)*ja*.5).toFixed(1)+"px)"})}
   A(wi,jt,esp.chg,{easing:"linear"})}
@@ -256,6 +257,7 @@ function enemyTurn(ei){
   else{A(foe,[{transform:"none"},{transform:"none",offset:Math.max(0,esp.hit-300)/dur},{transform:dxs,offset:H},{transform:dxs,offset:Math.min(.95,(esp.hit+150)/dur)},{transform:"none"}],dur);
    if(esp.dust0)ST(function(){var fr=foe.getBoundingClientRect(),ar=$("arena").getBoundingClientRect(),kk=(ar.width/$("arena").offsetWidth)||1;dustAt((fr.left-ar.left+fr.width*.6)/kk,(fr.bottom-ar.top)/kk-14,Math.round(6*esp.dust0),1.1*Math.sqrt(esp.dust0))},Math.max(0,esp.hit-300)); /* polvo al arrancar la embestida */
    if(esp.trl)ST(function(){trail(foe,0,300,esp.trl,12)},Math.max(0,esp.hit-300))}}
+ else if(emoAtk(foe,vic,g,dur)){}
  else{ /* ENEMIGOS SIN DIBUJOS DE ATAQUE (limo, llamarada, fantasma, jefes provisionales; 2026-12-01, pedido del usuario): embestida sencilla — se echa un poco atrás, se lanza HASTA el aliado atacado, golpea con un giro y vuelve — para que se vea quién ataca. Antes: `translateX(-nullpx)` (no se movía nada, porque `DXF` solo existe con dibujos de ataque). */
   var gp0=C(foe),gp1=C(vic),gdx=Math.max(50,Math.min(300,gp0.x-gp1.x-40)),gl="translate(-"+gdx+"px,0) scale(1.1) rotate(-5deg)",gk="translate(10px,0) scale(1.06,.9)";
   A(foe,[{transform:"none"},{transform:gk,offset:.2},{transform:gl,offset:.5,easing:"cubic-bezier(.2,.9,.3,1)"},{transform:"translate(-"+gdx+"px,0) scale(1.05) rotate(3deg)",offset:.62},{transform:"none"}],dur);
@@ -267,10 +269,10 @@ function enemyTurn(ei){
    if(esp.claw)clawFx(pw.x,pw.y,esp.claw);
    if(esp.push)A(vic,[{translate:"0 0"},{translate:esp.push+"px 0",offset:.3},{translate:"0 0"}],420,{easing:"ease-out"}); /* EN[x].push (px): el golpe EMPUJA al aliado hacia atrás (jabalí) */
    if(esp.wave){var fr2=foe.getBoundingClientRect(),ar2=$("arena").getBoundingClientRect(),k2=(ar2.width/$("arena").offsetWidth)||1,gy=(fr2.bottom-ar2.top)/k2-14,fx0=C(foe).x,nw=7; /* EN[x].wave: ONDA DE POLVO Y TIERRA por el suelo desde el enemigo hasta el aliado, con trocitos de tierra que saltan */
-    for(var wi2=0;wi2<=nw;wi2++)(function(q){ST(function(){var xx=fx0+(pw.x-fx0)*q/nw;dustAt(xx,gy,3,1.25);if(q%2===0)skDrops(xx,gy,"#7a5532",5,"blood")},q*55)})(wi2)}}}rflDown()},isV?330:(esp&&esp.hit||250)); /* EN[x].pow: el golpe es más potente (sacudida fuerte de la arena, anillo y destello rojos, vibración); no cambia el daño */
+    for(var wi2=0;wi2<=nw;wi2++)(function(q){ST(function(){var xx=fx0+(pw.x-fx0)*q/nw;dustAt(xx,gy,3,1.25);if(q%2===0)skDrops(xx,gy,"#7a5532",5,"blood")},q*55)})(wi2)}}}rflDown()},isV?330:(esp&&esp.hit||EM[1])); /* EN[x].pow: el golpe es más potente (sacudida fuerte de la arena, anillo y destello rojos, vibración); no cambia el daño */
  ST(function(){foe.classList.remove("act");done()},isV?780:dur+110);
  }
  var hsp=!isV&&foe.firstChild&&foe.firstChild.dataset&&foe.firstChild.dataset.sp?EN[foe.firstChild.dataset.sp]:null,HW=hsp&&hsp.howl||0;
  function go0(){if(!HW){go();return}howlFx(foe,hsp,g);ST(function(){if(g!==gen||vict||lose){delete foe.firstChild.dataset.atk;return}go()},HW)} /* EN[x].howl (ms): AULLIDO antes de atacar (lobo alfa): ondas desde la boca, aura y temblor */
- if(dg){var W=700,fsp=hsp;dodgeArm(vic,W+HW+(isV?330:(fsp&&fsp.hit||250)));ST(go0,W)}else go0(); /* el aro de esquiva se cierra en el momento del golpe de ESE enemigo (EN[x].hit) */
+ if(dg){var W=700,fsp=hsp;dodgeArm(vic,W+HW+(isV?330:(fsp&&fsp.hit||EM[1])));ST(go0,W)}else go0(); /* el aro de esquiva se cierra en el momento del golpe de ESE enemigo (EN[x].hit) */
 }

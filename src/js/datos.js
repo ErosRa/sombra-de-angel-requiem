@@ -69,7 +69,7 @@ var ESEQ=[0,1,2,3,2,1];
 function enAnim(){[0,1,2].forEach(function(i){var fo=i?$("foe"+i):$("foe"),e=EL[i],im=fo&&fo.firstChild;if(!e||!im||!im.dataset||!im.dataset.sp||im.dataset.atk)return;
  var u=EN[im.dataset.sp].i[ESEQ[Math.floor((GT()+i*170)/((EN[im.dataset.sp].ts||220)*(e.ICE>0?1/ICEM:1)))%ESEQ.length]];if(im.getAttribute("src")!==u)im.src=u})}
 function setFoe(){
- var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc()*(F.sz||1),ds=!!(TE()&&TE().dis),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc+"|"+ds,lbl=fLbl(ds?Object.assign({},F,{name:"Aldeano afligido"}):F);
+ var F=grpOn()&&EL[0].f||curFoe(),v=F.v,b=F.b,k=F.k,cyc=F.cyc,sc=($("arena").clientWidth>=480?10:7)*gsc()*(F.sz||1),ds=!!(TE()&&TE().mask),key=v+"|"+b+"|"+k+"|"+cyc+"|"+sc+"|"+ds,lbl=fLbl(ds?Object.assign({},F,{name:"Aldeano afligido"}):F);
  var f=$("foe");
  if(key===foeKey){var en=f.querySelector(".ename");if(en&&en.textContent!==lbl)en.textContent=lbl;return}foeKey=key;
  var im;f.dataset.v=v?"1":"";if(v){f.innerHTML='<img src="'+VIMG.idle+'" alt="Valerius">';im=f.firstChild;im.style.scale="-1 1"}else{var sp=enSp(k,b);f.innerHTML=sp?'<img src="'+sp.i[0]+'" alt="'+F.name+'" data-sp="'+enKey(k,b)+'">':enemyImg(k,b,ds);im=f.firstChild}
