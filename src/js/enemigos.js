@@ -33,7 +33,7 @@ var GRG=0,GN=1; /* GN = nº de enemigos con que empezó el combate (los Limitos 
 function foeLoot(){var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;petKill(TE().rw||1,TE().f);dropItems(false);dropFx();giveXp(SH());if(!hdn()){var p=C(TF());mk("fxp","+"+fmt(rg)+" oro",{x:p.x,y:Math.max(55,p.y-60)},"#ffd86b",900)}}
 function liveE(){return EL.filter(function(e){return e.hp>0})}
 /* RASGOS DE LOS ENEMIGOS NORMALES (2026-12-05; docs/combate/rasgos.md): `TRAIT[k]` = rasgo del enemigo normal de tipo k (no jefes, no Valerius, no incursiones); `TRI[rasgo]` = [emoji PROVISIONAL (apuntado en docs/arte/iconos.md), nombre, qué hace, cómo pararlo]. */
-var TRAIT={5:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia",0:"div",10:"compa",3:"cam"},DIVH=.35,DIVSZ=.6,CMPA=.2,CAMA=1.5,CMPN=0,CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
+var TRAIT={5:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia",0:"div",10:"compa",3:"cam"},DIVH=.35,DIVSZ=.6,CMPA=.2,CAMA=1.5,CAMN=2,CMPN=0,CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
 var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde al aliado con menos vida (en proporción); si va solo, solo la mitad de las veces.","Provocar de Lyra manda sobre él. Cura al que esté más flojo o derrótalo antes."],
  coraza:[ic("t_armor")||"🪨","Coraza de la manada","Mientras viva, los DEMÁS enemigos reciben un 30 % menos de daño.","Derrótalo el primero (o márcalo como presa): sus compañeros pierden la protección."],
  chupa:[ic("t_leech")||"🧛","Chupasangre","Al morder cura al enemigo con menos vida un 50 % del daño que hace.","Derrótalo el primero: sin él no hay curas."],
@@ -42,7 +42,7 @@ var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde al aliado con menos vida
  furia:[ic("t_fury")||"😡","Furia","Con menos del 50 % de vida se enfurece: +50 % de daño y +25 % de velocidad hasta que muere.","Acábalo rápido o aguanta con Provocar y pociones."],
  div:[ic("t_split")||"✂️","División","La primera vez que cae se parte en 2 Limitos pequeños (con el 35 % de su vida). Los Limitos no se vuelven a partir.","Golpes a varios o magias para acabar con los dos a la vez. Cuenta como una sola victoria."],
  compa:[ic("t_squad")||"📣","Compañerismo","Cada recluta que cae da un 20 % más de daño a los reclutas que quedan.","Bájalos a la vez o remata primero al más dañado."],
- cam:[ic("t_veil")||"🌫️","Camuflaje","Empieza camuflado: el primer golpe que recibe falla y su primer ataque es por sorpresa (+50 % de daño).","Gasta el camuflaje con un golpe flojo o un ataque básico antes de lanzar lo fuerte."]};
+ cam:[ic("t_veil")||"🌫️","Camuflaje","Empieza camuflado: los 2 primeros golpes que recibe fallan y su primer ataque es por sorpresa (+50 % de daño).","Gasta el camuflaje con 2 golpes flojos o ataques básicos antes de lanzar lo fuerte."]};
 function trOf(f){return f&&!INC&&!f.b&&!f.v&&!f.lm&&TRAIT[f.k]||""}
 function cz(e){return trOf(e.f)!=="coraza"&&EL.some(function(o){return o!==e&&o.hp>0&&trOf(o.f)==="coraza"})?CORAZA:1} /* Coraza de la manada: multiplicador de daño que recibe el enemigo `e` */
 /* DIVISIÓN del Limo: la 1.ª vez que cae se cambia por 2 Limitos (`lm`, tamaño DIVSZ, vida DIVH, mitad de premio `rw`); caben como mucho 3 enemigos vivos. Devuelve true si se partió. */
@@ -54,8 +54,8 @@ function splitFoe(d){var i,o,n,L,a;if(trOf(d.f)!=="div"||d.split)return false;d.
 /* COMPAÑERISMO del Recluta: +CMPA de daño por cada recluta caído (`CMPN`, se pone a 0 en cada combate). */
 function cmp(e){return trOf(e.f)==="compa"?1+CMPA*CMPN:1}
 function cmpFall(d){if(trOf(d.f)!=="compa")return;CMPN++;if(!hdn())liveE().forEach(function(e,i){if(trOf(e.f)==="compa"){var p=C(slotEl(EL.indexOf(e)));mk("fxp",(ic("t_squad")||"📣")+" ¡Por el compañero!",{x:p.x,y:Math.max(55,p.y-85-i*18)},"#ffb04a",1200)}})}
-/* CAMUFLAJE del Shinobi: `e.cam` = el 1.er golpe recibido falla (veneno y sangrado no cuentan); `e.sur` = su 1.er ataque hace CAMA. Devuelve true si el golpe falla. */
-function camMiss(){var e=TE();if(!e.cam)return false;e.cam=false;if(!hdn()){var p=C(TF());mk("fxp","💨 ¡Falla!",{x:p.x,y:Math.max(55,p.y-60)},"#e8f0ff",1000);mk("fxp",(ic("t_veil")||"🌫️")+" Camuflaje roto",{x:p.x,y:Math.max(55,p.y-85)},"#cfd6ff",1100);A(TF(),[{translate:"0 0"},{translate:"10px 0"},{translate:"0 0"}],240)}log(e.f.name+" esquiva el golpe: su camuflaje se rompe.");render();return true}
+/* CAMUFLAJE del Shinobi: `e.cam` = nº de golpes recibidos que aún fallan (`CAMN`) (veneno y sangrado no cuentan); `e.sur` = su 1.er ataque hace CAMA. Devuelve true si el golpe falla. */
+function camMiss(){var e=TE();if(!(e.cam>0))return false;e.cam--;if(!hdn()){var p=C(TF());mk("fxp","💨 ¡Falla!",{x:p.x,y:Math.max(55,p.y-60)},"#e8f0ff",1000);if(!e.cam)mk("fxp",(ic("t_veil")||"🌫️")+" Camuflaje roto",{x:p.x,y:Math.max(55,p.y-85)},"#cfd6ff",1100);A(TF(),[{translate:"0 0"},{translate:"10px 0"},{translate:"0 0"}],240)}log(e.f.name+" esquiva el golpe"+(e.cam?".":": su camuflaje se rompe."));render();return true}
 /* Objetivo automático de los ataques básicos y magias (2026-12-05): 1.º la PRESA marcada por el jugador (`PREY`, tocando al enemigo), si no 2.º el Chupasangre vivo, 3.º el de Coraza vivo y 4.º el de menos vida (empate: el primero). Antes: siempre el de menos vida. */
 function autoT(){var best=-1,i,pr=function(e){var t=trOf(e.f);return t==="chupa"?2:t==="coraza"?1:0};
  if(PREY&&PREY.hp>0&&EL.indexOf(PREY)>-1){TI=EL.indexOf(PREY);return}

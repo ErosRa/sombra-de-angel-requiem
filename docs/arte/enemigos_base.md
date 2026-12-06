@@ -17,7 +17,7 @@ Léelo al añadir o cambiar un enemigo animado (tabla `EN`, herramienta de hojas
   `enAnim()` (cada 60 ms, dentro de `heroAnim`) anima el reposo con `ESEQ`;
   en el ataque del enemigo se cambian las 4 poses de `a` a 0/90/220/360 ms mientras `dataset.atk` está puesto.
   La lista de etapas usa el primer fotograma.
-- `EN[x].vnsh` (Shinobi): ataque de DESAPARECER en humo (la pose 2 es solo humo) y aparecer junto al aliado en `hit`-120 ms; `hit` y `t` fijan el momento.
+- `EN[x].vnsh` (Shinobi): ataque de DESAPARECER en humo (la pose 2 es solo humo) y aparecer a la ESPALDA del aliado (dibujo girado) en `hit`-120 ms y volver a `hit`+330; `hit` y `t` fijan el momento.
 - Para otro enemigo: añadir entrada a `EN` y su `k` en `enKey`.
   Mismo tamaño de píxel para todos (`--alto` menor = animal más pequeño: lobo 82, jabalí 70).
   Si el ataque viene en PNG con transparencia (hecho con ChatGPT), la herramienta lo detecta sola: usar `--suave 1` para conservar el polvo semitransparente y `--atk-escala N` para igualar el tamaño con el reposo (jabalí 0.9).
