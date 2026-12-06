@@ -24,7 +24,7 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 - Medido con `orin30.js` (13 piezas de Orin repartidas entre los 3, Nv 26, árbol gastado, mascotas, críticos 85 %, 250 pruebas), jefe 30 a la 1.ª: 13 piezas a Nv 20 de media ≈ 67 % · 5 misiones ≈ 43 % · 3 misiones ≈ 19 % · sin Orin ≈ 14 %.
 - El equipo da poco en estadísticas planas (arma azul Nv 30 = +45 ataque sobre ~1.000): la diferencia total es un 10-20 % de ataque, así que no se puede hacer un muro más estricto sin subir lo que da el equipo.
 
-## Jefe y punto de control en la 35
+## Jefe y punto de control en la 35 (y en todo múltiplo de 5 del Clan)
 - Murciélago alfa: `bossAt`/`cpAt` en src/js/ y simulador; jefe `k`=6 (defensa 1, velocidad 1,15 como el Lobo alfa), nivel +4 (Clan), `BHPN[35]`=1,1 (con 1,0: 44 % a la 1.ª / 83 % preparado; con 1,25: 22 % / 79 %; elegido 1,1 ≈ 33 % / 81 %).
 - Botín: alas de murciélago (60 %) y sello (ZD.b 15 %). Mascota «Murciélago alfa» (`murcielago_alfa`, pasiva velocidad+ataque `va`, `pw` [1,.5], `g` aaha, 10 % de base como los jefes).
 - AFK en la 33-34: ~85-95 de acero cada 8 h con equipo verde/azul.

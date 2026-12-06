@@ -3,10 +3,10 @@
 Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última etapa.
 
 - Zonas: tabla `ZN` en src/js/ (nombre, nº de etapas `len` — 0 = sin fin —, fondo).
-  1) Selva de los Antiguos, etapas 1-30 (`zone_selva.jpg`; enemigos en `SELVA`; jefes de la 10 y de la 20 = Lobo alfa, jefe final de la 30 = Bestia invocada, ambos en pixel art provisional),
-  2) Clan Musaäshi desde la 31 (`zone_clan.jpg`; de momento reutiliza los enemigos viejos).
+  1) Selva de los Antiguos, etapas 1-30 (`zone_selva.jpg`; enemigos en `SELVA`; jefes de la 10 y de la 20 = Lobo alfa, jefe final de la 30 = Bestia invocada, ambos con sprite propio),
+  2) Clan Musaäshi desde la 31 (`zone_clan.jpg`; enemigos y jefes de cada etapa en `CLN`/`CLJ`, `src/js/clan_etapas.js`).
   `foeOf(n)` decide qué enemigo toca en cada etapa; `zoneIx(n)` en qué zona estás.
-  Para añadir zona: nueva entrada en `ZN` + enemigos en `NORMALS`/`BOSSES` y nombres en `FN_N`/`FN_B`.
+  Para añadir zona: nueva entrada en `ZN` + enemigos nuevos en `FN_N`/`FN_B` (nombres), `FDEF_*`/`FVEL_*`, `MD` y su dibujo (`enKey`/`EN` o emoji en `CLE_N`/`CLE_B`).
 - NPCs: la pestaña `tnpc` está oculta hasta llegar a la zona 2 (`S.npc`: activa también el Taller y la guía de Daren) o hasta conocer a Orin (`S.mt`).
   `NPCS` = lista de NPC (Daren padre, cara `daren_busto.png` vía `npcImg`; Orin), `QS` = misiones (de Daren: «Tu primera pieza forjada», un TUTORIAL DE CRAFTEO —`kind:"craft"`—: explica que desde el nivel 30 el equipo hay que fabricarlo, pide fabricar la Katana de colmillo en el Taller con materiales del Clan (`craft()` marca la misión cumplida) y da 1000 gil, 3 cristales y 1 pieza forjada de nivel 32 (anillo o pendientes); es su ÚNICA misión por ahora; la antigua «Cazador de la selva» se quitó y `legacyQ` paga a quien la tuviera sin recoger).
   Estado de misiones en `S.q`.
@@ -15,7 +15,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
   Cristales de jefes/Valerius solo la primera vez (`S.stage>S.best`).
 - TOCAR LA ETAPA SIGUIENTE EN EL MAPA (pedido del usuario): el mapa de etapas usa la misma regla que las flechas (`canGo`):
   además de las etapas hasta el último punto de control, se puede tocar la etapa justo después (p. ej. estás en la 30 con el punto de control de la 30 y tocas la 31).
-- PUNTOS DE CONTROL (etapa 5 = último lobo, y cada jefe: 10, 20, 30…; desde el TAMBIÉN la etapa 35 = Murciélago alfa, ver `docs/arte/jefes.md` y `docs/equilibrio/dificultad.md`; motivo: poder dejar farmeando (AFK y x2) el Acero del Clan, que cae desde la 31, sin esperar al jefe 40; `bossAt(n)` y `cpAt(n)`):
+- PUNTOS DE CONTROL (etapa 5 = último lobo, y cada jefe: 10, 20, 30… y, en el Clan, TODO múltiplo de 5: 35, 40, 45…; `bossAt(n)`, `cpAt(n)` y `cp()`; motivo de la 35: poder dejar farmeando (AFK y x2) el Acero del Clan sin esperar al jefe 40):
   `cp()` = último punto superado (`S.best>=35&&S.best<40?35:S.best>=10?floor(S.best/10)*10:S.best>=5?5:0`), `nxc()` = el siguiente.
   Al superar uno por primera vez sale un cartel «PUNTO DE CONTROL» (más largo que el de victoria, 4,2 s).
   El tramo actual es `cp()+1 … S.best+1`.
@@ -55,7 +55,7 @@ Léelo al tocar zonas, NPCs, puntos de control, viajar, el mapa o la última eta
 ## ÚLTIMA ETAPA = 60 (orden del usuario)
 El juego termina en la etapa 60 hasta que el usuario diga lo contrario.
 `LASTST=60` en `src/js/`: `nextStage()` no pasa de 60 (al ganar la 60 se repite con un aviso «próximamente»), `canGo`/`travel`/pruebas (`goStage`, botón Valerius) y `load()` lo respetan, y el mapa acaba en la 60 con una casilla «Próximamente».
-Para ampliar: subir `LASTST` y revisar los jefes y el ciclo del Clan (`CLK_N`).
+Para ampliar: subir `LASTST` y completar `CLN`/`CLJ` con las nuevas etapas.
 - PREMIOS Y MASCOTAS CON GRUPOS: `SH()` = `GRPR[n-1]/n` (pareja ×1,25, trío ×1,5 de oro y experiencia de la etapa repartidos entre los enemigos);
   el botín de materiales de cada enemigo (`matDrops` de SU tipo) sale con `SD()` = `GRPD` (×.6 pareja, ×.5 trío).
   Cada enemigo caído cuenta como una victoria contra SU tipo para las mascotas (`petKill(1,f)`, antes una por etapa con el enemigo de la etapa).

@@ -55,35 +55,11 @@ function pic(k,r){
  }
  return '<img class="px" alt="" src="'+SC[key]+'">';
 }
-var NORMALS=[
-{p:["......","......","..cccc",".caaaa","caaaaa","aaaeaa","aaapaa","aaaaaa","aaaamm","abbbbb",".bbbbb","......"],c:["#4ec06a","#27803f","#a8f0b8","#2a5a35"]},
-{p:["......","bb....","bbb..b","bbbbbb","bbbbba","bbbaea",".bbapa","..b.am","....aa","......","......","......"],c:["#8a6fd0","#4a3a80","#bba8ff","#ff5a5a"]},
-{p:["......",".bb...",".bab..",".baaaa","..aaaa","..aeaa","..apaa","..aacc","..accp","..aamm","...aaa","......"],c:["#9096b0","#4a4f68","#d0d4e8","#fff"]},
-{p:["....mm","...mmm","..baaa",".baaaa",".baaaa","baaeaa","baapaa","baaaaa",".baacc","..baac","...bbb","......"],c:["#ff6a1a","#8a1a0a","#ffd24a","#ffe680"]},
-{p:["......","..cccc",".caaaa","caaaaa","aaaaaa","aappaa","aappaa","aaaaaa","aaaapp","aaaaaa","a.aa.a","......"],c:["#e8f0ff","#9ab0e0","#ffffff","#111"]},
-{p:["bb....","bab...","baaaaa","baaaaa","aaeaaa","aapaaa","aaaccc","aacccc","aaccpp","baacmm","bbaaaa",".bbbbb"],c:["#8a93a3","#444b5a","#d6dbe6","#e0525a"]},
-{p:["......","bbbbbb","baaaaa","aaaaaa","aaeaaa","aapaaa","aaaccc","aaccpc","ammccc","baaccc","bbaaaa",".bbbbb"],c:["#8a5a3a","#4a2c1a","#e8d8a8","#f4ecd0"]},
-{p:["...bbb","..baaa",".baaaa","baaeaa","baapaa",".baaaa","..baam","...bam",".baaaa","bacaca","baaaaa",".bbbbb"],c:["#5aa04a","#2a5a2a","#c8e070","#e0405a"]},
-{p:["b.....","bb....",".bbbbb","..baaa",".baama","bbaaam","b.baaa","..bbaa",".b.baa","b..bba","....bb","......"],c:["#3a2a4e","#15101e","#c0a0ff","#ff4a4a"]},
-{p:["bbb...","bab...","baaaaa","baaaaa","aaeaaa","aapaaa","aaaccc","aacccc","aacppp","baaccc","bbaaaa","bbbbbb"],c:["#7a4a2a","#3a2210","#d0a070","#d0a070"]}];
-var BOSSES=[
-{p:[".m......",".mm.....","..mbbbbb","..baaaaa",".baaaaaa",".baaeaaa",".baapaaa",".baaaaaa","..bacccc","..baccpc","..baammm","...baaaa","....bbbb",".....bbb","......bb","........"],c:["#c0392b","#6a1a1a","#f0a060","#fff2b0"]},
-{p:["........","..bbbbbb",".baaaaaa",".baaaaaa",".baaeaaa",".baapaaa",".baaaaaa","..bbbbbb","bbaaaaaa","baaaaacc","baaaammm","baaaammm","baaaaaaa",".bbaaaaa","..baaaaa","..bbbbbb"],c:["#8a8f9a","#444a58","#c0c6d0","#ffb030"]},
-{p:["........","...bbbbb","..baaaaa",".baaaaaa",".baacaaa",".baaaaaa",".baaeaaa",".baapaaa",".baaaaaa","..baaamm","..bbaaaa",".b.baa.b","b..b.b.b","b.b..b.b","bb.b..b.",".b.b.b.."],c:["#7a3ad0","#3a1a70","#c8a0ff","#ff6ab0"]},
-{p:["bb......","bab.....","bab.....","baaaaaaa","baaaaaaa","baaaaaaa","baaeaaaa","baapaaaa","baaaaccc","baaacccc","baacccpp","baacceee","bbaaaaaa","bbbaaaaa",".bbbbbbb","..bb.bb."],c:["#5a6070","#262a36","#c8d0e0","#ffd24a"]},
-{p:["m.......","mm......","bmbbbbbb","baaaaaaa","baaaaaaa","baaaaamm","baaeaaaa","baapaaaa","baaaaaaa","baaaaccc","baacccpp","baaceeee","bbaaaaaa","bbmaaaaa",".bbbbbbb","..bb.bb."],c:["#4a2a6a","#1a0a2a","#b050ff","#ff3a8a"]}];
-function enemyImg(k,bs){
+function enemyImg(k,bs){ /* dibujo provisional: el emoji de CLE_N/CLE_B (clan_etapas.js) pintado en un canvas */
  var key=k+(bs?"b":"");
- if(!EC[key]){
-  var E=bs?BOSSES[k]:NORMALS[k],n=bs?16:12,cv=document.createElement("canvas");cv.width=cv.height=n+2;
-  var x=cv.getContext("2d");x.translate(1,1);
-  E.p.forEach(function(row,y){
-   var full=row+row.split("").reverse().join("");
-   for(var i=0;i<n;i++){var col={a:E.c[0],b:E.c[1],c:E.c[2],m:E.c[3],e:"#fff",p:"#111"}[full[i]];if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}}
-  });
-  EC[key]=fin(cv);
- }
- return '<img src="'+EC[key]+'" alt="enemigo" onerror="this.outerHTML=&quot;👾&quot;">';
+ if(!EC[key]){var cv=document.createElement("canvas"),x;cv.width=cv.height=96;x=cv.getContext("2d");x.font="76px sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.fillText((bs?CLE_B:CLE_N)[k]||"👾",48,52);EC[key]=cv.toDataURL()}
+ return '<img src="'+EC[key]+'" alt="enemigo">'
 }
 var foeKey="";
 function enKey(k,b){return b?(k===3?"alfa":k===4?"bestia":k===5?"jabali_alfa":k===6?"murcielago_alfa":null):(k===5||k===2)?"lobo":k===6?"jabali":k===1?"murcielago":k===7?"serpiente":k===8?"arana":k===9?"oso":k===0?"limo":k===10?"recluta":null}

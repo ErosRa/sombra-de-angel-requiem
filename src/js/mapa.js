@@ -1,9 +1,10 @@
 // Mapa de etapas. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
-var FN_N=["Limo","Murciélago","Lobo","Llamarada","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
-var LASTST=60 /* ÚLTIMA ETAPA del juego (orden del usuario, 2026-12-05: «el juego termina ahora mismo en las 60»; no hay más etapas hasta que él lo diga) */,SELVA=[5,6,1,7,8,9],CLK_N=[0,10,2,3,4];
+var FN_N=["Limo","Murciélago","Lobo de la noche roja","Shinobi musaäshi","Saqueador de Lunín","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta","Guerrero de la kusarigama","Shinobi antiguo","Musaäshi desaparecido","Guardia de Hikiïo","Gladiador de la coronación","Oscuro del Lobo"];
+var FN_B=["El Carnicero de Lunín","Serpiente alfa","Erik, hijo de Ivar","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa","El Senséi","Nika"];
+var LASTST=60 /* ÚLTIMA ETAPA del juego (orden del usuario, 2026-12-05: «el juego termina ahora mismo en las 60»; no hay más etapas hasta que él lo diga) */,SELVA=[5,6,1,7,8,9];
 function foeOf(n){var v=VAL_ON&&n%15===5,b=bossAt(n)&&!v,z=zoneIx(n),k,cyc=0;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
- else{var m=n-zoneStart(z);k=b?(n===35?6:(n/10-1)%3):CLK_N[Math.floor(m/5)%5];cyc=(b||v)?0:Math.floor(m/25)}
+ else k=b?(CLJ[n]||0):(CLN[n]||[0])[0];
  return{v:v,b:b,k:k,cyc:cyc,n:n,lv:Math.min(FLVMAX,lvOfStage(n)+(v?3:b?BLVZ[Math.min(z,BLVZ.length-1)]:0)),name:v?"Valerius":b?FN_B[k]:FN_N[k]}}
 var mapKey="",mapCells=[],mapUser=0,mapDrag=null;
 function mapIc(i,f){return f.v?'<img src="'+VIMG.idle+'" alt="" style="height:46px">':enSp(f.k,f.b)?'<img src="'+enSp(f.k,f.b).i[0]+'" alt="" class="'+(f.b?"big":"")+'" style="width:'+(f.b?66:44)+'px;height:'+(f.b?48:32)+'px;object-fit:contain">':enemyImg(f.k,f.b).replace("<img",'<img style="height:'+(f.b?40:32)+'px;filter:hue-rotate('+f.cyc*55+'deg)"')}

@@ -3,7 +3,7 @@
 Léelo al añadir o cambiar un enemigo animado (tabla `EN`, herramienta de hojas).
 
 ## Enemigos con animación (hechos: todos los de la Selva: lobo, jabalí, lobo alfa, murciélago, serpiente, araña, oso y Bestia invocada; faltan los de las zonas siguientes)
-- Estilo: pixel art detallado de Gemini, NO el cuadradito de 12×12 de `NORMALS` (esos son provisionales).
+- Estilo: pixel art detallado de Gemini, NO un emoji (los del Clan en `CLE_N`/`CLE_B` son provisionales).
   Se pide mirando a la izquierda, fondo blanco, y 2 hojas de 4 dibujos: reposo y ataque (la IA a veces dibuja el ataque mirando a la derecha: se gira con `--flip-ataque 1`).
 - Herramienta: `python3 tools/hoja_enemigo.py <nombre> reposo.jpg ataque.jpg [--flip-ataque 1] [--alto 82]` → `src/assets/img/<nombre>_i0..3.png` y `_a0..3.png` en lienzo común con pies abajo y paleta única.
   `--alto` = alto en píxeles de dibujo (menos = píxeles más gordos; el usuario quiere que se noten como en los personajes: 82 con el lobo).

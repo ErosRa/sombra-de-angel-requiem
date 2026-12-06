@@ -10,7 +10,7 @@ function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*
 function allyRed(id){return dred(st(id).def,curFoe().lv)}
 function foeRed(id){return dred(foeDef()*(TE().BRK>0?1-BRKD:1),S.own[id].lv||1)} /* TE().BRK>0 = defensa rota por el Golpe quebrantador: su defensa vale un 25 % (baja un 75 %) */
 /* Enemigos: coef. de defensa y de velocidad por tipo (k de foeOf; jefes aparte). Valores propios de cada bicho para darles personalidad. */
-var FDEF_N=[.4,.3,.5,.3,.6,.5,1.2,.6,.8,1.5,.3],FDEF_B=[1.3,2,1,1,1.3,1.3,1],FVEL_N=[.9,1.15,1.12,.9,1.1,1.12,.88,1.05,1,.85,1],FVEL_B=[1,.85,1,1.15,1,.92,1.15];
+var FDEF_N=[.4,.3,.5,.4,.3,.5,1.2,.6,.8,1.5,.3,.5,.8,.4,1.2,1,.5],FDEF_B=[1.1,1,1.5,1,1.3,1.3,1,1,1],FVEL_N=[.9,1.15,1.12,1.2,1.2,1.12,.88,1.05,1,.85,1,.95,.9,1.1,.88,.8,1.15],FVEL_B=[1,.9,1.05,1.15,1,.92,1.15,1,1.2];
 function foeDefAt(f,lv){return(f.v?1.2:f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+lv)}
 function foeVelOf(f){var b=f.v?1.1:f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1;return Math.max(VMIN,Math.min(VMAX,94*b))}
 function foeDef(){var f=curFoe();return foeDefAt(f,f.lv)}
@@ -26,8 +26,8 @@ function curFoe(){return INC?INC.f:(grpOn()&&TE().f)||foeOf(S.stage)} /* con var
 function val(){return !INC&&VAL_ON&&S.stage%15===5}
 function boss(){return INC?!!INC.f.b:(bossAt(S.stage)||val())}
 /* JEFE Y PUNTO DE CONTROL DE LA ETAPA 35 (2026-12-02, idea del usuario): el Murciélago alfa. Además de los jefes de cada 10 etapas, la 35 es jefe y punto de control, para poder dejar farmeando (AFK y x2) el Acero del Clan en el Clan sin esperar al jefe 40. `bossAt(n)` = ¿hay jefe?; `cpAt(n)` = ¿la etapa da punto de control? (5, 35 y cada 10). */
-function bossAt(n){return n%10===0||n===35}
-function cpAt(n){return n===5||n===35||n%10===0}
+function bossAt(n){return n%10===0||(n>30&&n%5===0)}
+function cpAt(n){return n===5||n%10===0||(n>30&&n%5===0)}
 var NHP=1.35,NATK=1.6,BHP=2.2,BLVZ=[2,4],BHPN={10:.9,20:2,30:1.5,35:1.1,40:1.2,50:1.3},BATKN={20:1.3,30:1.1}; /* 2026-12-04 (pedido del usuario: «subir dificultad hasta la 30»; el jefe 30 solo se vence bien con TODO el equipo de Orin): vida BHPN 10: .75→.9 · 20: 1,4→2 · 30: .65→1,5 y daño extra del jefe BATKN (nuevo; 20: 1,3 · 30: 1,1; en eAtkOf). Medido con tools/equilibrio/orin30.js (Nv 26, piezas de Orin a Nv 20 de media): jefe 30 con las 13 piezas de Orin ≈65 % a la primera, con 6 ≈18 %, sin Orin ≈10 %. */ /* jefes: nivel extra por zona (Selva +2, Clan +4) y retoque de vida por etapa (20 algo más duro, 30 más blando): equilibrio 2026-11-29 con tools/equilibrio */ /* enemigos normales: +35 % vida y +60 % ataque (equilibrio 2026-11-29: antes se ganaba el 95 % a la primera) */
 /* DIFICULTAD CON TRES PERSONAJES (2026-11-30, decisión del usuario): desde la etapa 11 los enemigos normales tienen más daño y vida (MID: etapas 11-30; LATE: 31+, el Clan, bastante más duro para que haya que farmear y fabricar equipo). Entra poco a poco entre la 11 y la 13. No toca jefes (van por BHPN) ni incursiones (usan etapas 4 y 10). */
 var MIDA=1.5,MIDH=1.3,LATEA=1.5,LATEH=1.25,LATER=3; /* LATER (2026-12-02, estudio de equilibrio): el extra del Clan (LATE) también entra poco a poco, de MID a LATE entre la 31 y la 33; antes entraba de golpe en la 31 y era un muro (29 % a la primera; ahora ~61 %) */

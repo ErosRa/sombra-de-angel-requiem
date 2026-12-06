@@ -20,22 +20,22 @@ var RB=K('RB'),RF=K('RF');
 var CH={24:["Valerius",4,"D"],25:["Lyra",4,"H"],26:["Héroe",4,"D"]};
 var CD0=K('CD0'),PC0=K('PC0'),VMIN=K('VMIN'),VMAX=K('VMAX'),RDEF=K('RDEF'),RVEL=K('RVEL');
 var FDEF_N=K('FDEF_N'),FDEF_B=K('FDEF_B'),FVEL_N=K('FVEL_N'),FVEL_B=K('FVEL_B');
-var SELVA=[5,6,1,7,8,9],FN_N=["Limo","Murciélago","Lobo","Bomba","Fantasma","Lobo","Jabalí","Serpiente","Araña","Oso","Recluta"],FN_B=["Dragón","Gólem","Kraken","Lobo alfa","Bestia invocada","Jabalí alfa","Murciélago alfa"];
+var SELVA=[5,6,1,7,8,9],FN_N=K('FN_N'),FN_B=K('FN_B'),CLN=K('CLN'),CLJ=K('CLJ'); // nombres y etapas del Clan: salen del juego (clan_etapas.js)
 function lvM(L){return Math.pow(1.1,L-1)}
 function lvOfStage(n){return Math.min(P.FLVMAX,n<=30?n:n<=50?30+Math.ceil((n-30)/2):40+(n-50))}
 function zoneIx(n){return n<=30?0:1}
-function bossAt(n){return n%10===0||n===35} // jefe cada 10 etapas y el Murciélago alfa en la 35 (src/js/ `bossAt`)
-function cpAt(n){return n===5||n===35||n%10===0} // etapas que dan punto de control
+function bossAt(n){return n%10===0||(n>30&&n%5===0)} // jefe cada 10 etapas y cada 5 en el Clan (src/js/ `bossAt`)
+function cpAt(n){return n===5||n%10===0||(n>30&&n%5===0)} // etapas que dan punto de control
 function foeOf(n){var b=bossAt(n),z=zoneIx(n),k;
  if(z===0)k=b?(n>=30?4:n>=20?5:3):SELVA[Math.floor((n-1)/5)%SELVA.length];
- else{var m=n-31;k=b?(n===35?6:(n/10-1)%3):[0,10,2,3,4][Math.floor(m/5)%5]}
+ else k=b?(CLJ[n]||0):(CLN[n]||[0])[0];
  var lv=Math.min(P.FLVMAX,lvOfStage(n)+(b?(P.bossLvZ?P.bossLvZ[Math.min(z,P.bossLvZ.length-1)]:P.bossLv):0));
  return{b:b,k:k,lv:lv,n:n,name:b?FN_B[k]:FN_N[k]}}
 function clanK(n){var T=P.CLK;if(!T||n<=30)return 1;var ks=Object.keys(T).map(Number).sort(function(a,b){return a-b}),i,k=T[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=T[a]+(T[b]-T[a])*(n-a)/(b-a);break}return k*(bossAt(n)&&P.CLKB?(P.CLKB[n]||1):1)} // FUERZA DEL CLAN (src/js/ `clanK`)
 /* ---------- GRUPOS Y RASGOS (2026-12-05, fase E; copia de src/js/ `GRPS`/`grpOf`/`TRAIT`/`grpEq`; comprobar.js lo vigila) ---------- */
 var GRPK=K('GRPK'),HUNT1=K('HUNT1'),GRPH=K('GRPH'),GRPA=K('GRPA'),GRPR=K('GRPR'),GRPD=K('GRPD'),GRPS=K('GRPS');
 var TRAIT=K('TRAIT'),CORAZA=K('CORAZA'),CHUPA=K('CHUPA'),VENF=K('VENF'),WEBN=K('WEBN'),FURH=K('FURH'),FURA=K('FURA'),FURV=K('FURV'),AFK_BAT=K('AFK_BAT'),AFK_JAB=K('AFK_JAB'),AFK_OSO=K('AFK_OSO'),AFK_VEN=K('AFK_VEN');
-function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30){f=foeOf(n);if(f.k===10&&!f.b)return[10,10,10]}return[]}
+function grpOf(n){if(P.noGrp)return[];var l=GRPS[n],f;if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30&&CLN[n]&&CLN[n].length>1&&!foeOf(n).b)return CLN[n].slice();return[]}
 function velN(k){return Math.max(VMIN,Math.min(VMAX,94*(FVEL_N[k]||1)))}
 function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;if(m<2)return{h:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=velN(foeOf(n).k);
  o=g.map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var p=function(k){return TRAIT[k]==="chupa"?2:TRAIT[k]==="coraza"?1:0};return p(y.k)-p(x.k)||x.i-y.i});
@@ -52,11 +52,11 @@ function foeStats(n){var f=foeOf(n);
  var ck=clanK(n);f.max*=ck;f.hit*=ck;if(f.b&&P.bossAtkN&&P.bossAtkN[n])f.hit*=P.bossAtkN[n];
  f.def=(f.b?FDEF_B[f.k]:FDEF_N[f.k])*(6+f.lv);
  f.vel=Math.max(VMIN,Math.min(VMAX,94*(f.b?(FVEL_B[f.k]||1)*1.14:FVEL_N[f.k]||1)));
- f.poison=(!f.b&&(f.k===4||f.k===7))||(f.b&&(f.k===2||f.k===4)); // 2026-12-05: en la Selva solo envenena la serpiente (k7) (antes también murciélago k1 y araña k8); copia de `poisoners()`
+ f.poison=(!f.b&&f.k===7)||(f.b&&f.k===4); // 2026-12-05: en la Selva solo envenena la serpiente (k7) (antes también murciélago k1 y araña k8); copia de `poisoners()`
  f.tr=f.b?'':(TRAIT[f.k]||''); // rasgo del enemigo normal (src/js/ `trOf`)
  return f}
 function foeGroup(n){var f=foeStats(n),g=grpOf(n),m=g.length; // lista de enemigos del combate (1 si va solo), cada uno con sus números (src/js/ `foeList` + `eMaxOf`/`eAtkOf` con gh/ga)
- if(!m)return[f];return g.map(function(k){var e=Object.assign({},f,{k:k,name:FN_N[k]});e.max=f.max*GRPH[m-1]*(GRPK[n]||1);e.hit=f.hit*GRPA[m-1]*(GRPK[n]||1);e.def=FDEF_N[k]*(6+f.lv);e.vel=velN(k);e.poison=k===4||k===7;e.tr=TRAIT[k]||'';return e})}
+ if(!m)return[f];return g.map(function(k){var e=Object.assign({},f,{k:k,name:FN_N[k]});e.max=f.max*GRPH[m-1]*(GRPK[n]||1);e.hit=f.hit*GRPA[m-1]*(GRPK[n]||1);e.def=FDEF_N[k]*(6+f.lv);e.vel=velN(k);e.poison=k===7;e.tr=TRAIT[k]||'';return e})}
 function dred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*L))}
 // G = estado de progreso: own{id:{lv}}, eq bonus, pets
 var TR0={a:0,h:0,d:0,v:0,c:0,pc:0,seg:0}; // bonificación del árbol de habilidades (tree.js); G.trB[id]
@@ -193,4 +193,4 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
  return{win:win,t:t,hp:hp,yb:yb,used:used,poisoned:team.filter(function(i){return A[i].PSN})}
 }
 module.exports={P:P,defaults:defaults,setP:function(o){Object.assign(P,o)},resetP:function(){var d=defaults();Object.keys(P).forEach(function(k){delete P[k]});Object.assign(P,d)},
- lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};
+ lvM:lvM,clanK:clanK,bossAt:bossAt,cpAt:cpAt,lvOfStage:lvOfStage,foeOf:foeOf,foeStats:foeStats,foeGroup:foeGroup,grpOf:grpOf,grpEq:grpEq,grpR:grpR,GR:{GRPK:GRPK,HUNT1:HUNT1,GRPH:GRPH,GRPA:GRPA,GRPR:GRPR,GRPD:GRPD,GRPS:GRPS,CLN:CLN,CLJ:CLJ,FN_N:FN_N,FN_B:FN_B,TRAIT:TRAIT,CORAZA:CORAZA,CHUPA:CHUPA,VENF:VENF,WEBN:WEBN,FURH:FURH,FURA:FURA,FURV:FURV,AFK_BAT:AFK_BAT,AFK_JAB:AFK_JAB,AFK_OSO:AFK_OSO,AFK_VEN:AFK_VEN},st:st,fight:fight,dred:dred,eqZero:eqZero,zoneIx:zoneIx,CH:CH};

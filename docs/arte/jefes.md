@@ -79,15 +79,8 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
 
 ## PLAN: JEFES «ALFA» DE LOS MONSTRUOS ANTIGUOS (idea del usuario,; NO implementado)
 Cada 10 etapas hay un jefe.
-Hoy: etapas 10 y 20 = Lobo alfa (el mismo, `k=3`), 30 = Bestia invocada (`k=4`), y desde el Clan (31+) los jefes eran PROVISIONALES: Dragón, Gólem y Kraken (`FN_B[0..2]`, dibujo pixel viejo; `k=(n/10-1)%3`).
-El usuario quiere que cada jefe sea el «ALFA» de uno de los monstruos, en el orden de los monstruos de la Selva, y que se borren del todo los provisionales:
-- Etapa 10: Lobo alfa (ya está).
-  Etapa 20: JABALÍ ALFA (HECHO el, ver arriba).
-  Etapa 30: Bestia invocada (se queda).
-  Etapa 40: MURCIÉLAGO ALFA.
-  Etapa 50: SERPIENTE ALFA («el siguiente tocaría…»; el orden es el de aparición en la Selva: lobo, jabalí, [bestia], murciélago, serpiente, araña, oso).
-- «Quita hasta el nivel 50 y ya está, no añadas nada más»: hacerlo SOLO hasta la etapa 50 (y borrar Dragón, Gólem y Kraken).
-  Hay que decidir qué pasa DESPUÉS de la 50 (no se ha pedido nada: probablemente repetir los alfas en ciclo, o dejarlo vacío) y confirmarlo con el usuario.
+Hoy: etapas 10 y 20 = Lobo alfa (`k=3`), 30 = Bestia invocada (`k=4`), 35 = Murciélago alfa (`k=6`) y los demás jefes del Clan (40, 45, 50, 55, 60) según `CLJ` (`docs/progresion/clan_31_60.md`; dibujo provisional en emoji, `CLE_B`).
+Dragón, Gólem y Kraken ya no existen.
 - Cómo se hace un alfa (receta del Lobo alfa): el MISMO sprite del monstruo recoloreado con un script (`tools/lobo_alfa.py`: pelaje negro azulado, ojos rojos…), `m`:1.3, `r`:16, resplandor violeta/rojo (`setFoe`, ya generalizado),
   nombre en `FN_B`, entradas en `enKey`, `EN`, drops de jefe `MD.b`, `FDEF_B`/`FVEL_B` y `BHPN`/`BLVZ` (vida/nivel de jefe por etapa; hoy `BHPN`: 10→0,75 · 20→1,25 · 30→0,62 · 40→0,9).
   Cada alfa NUEVO es TAMBIÉN una MASCOTA (regla del usuario: jefes 10 %, `u`:6/`uh`:20; de ataque o defensiva según su monstruo) y debe llevar sus efectos propios (ver «RECETA PARA ANIMACIONES NUEVAS»).

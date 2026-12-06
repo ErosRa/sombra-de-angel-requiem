@@ -16,7 +16,7 @@ Léelo al tocar los rasgos (Cazador, Coraza, Chupasangre…), sus iconos, la tar
   4. Serpiente «Veneno fuerte» ☣️: envenena SIEMPRE y `PSN[id]`=`VENF`=1,5: el tic de veneno del aliado (7 % de su vida) se multiplica por ese valor (`allyTurn`);
     Antídoto/Panacea lo borran igual (`PSN` se sigue usando como «verdadero/falso»).
     En la SELVA solo envenena la serpiente: `poisoners()` ya no incluye k1 (murciélago) ni k8 (araña);
-    la Llamarada y el Fantasma (k3/k4) y los jefes k2/k4 siguen igual (40 %).
+    el jefe k4 (Bestia) sigue igual (40 %).
   5. Araña «Telaraña» 🕸️: el aliado mordido queda ENREDADO: `WEB[id]`=`WEBN`=2;
     su barra de turno (`TGA`) carga a la mitad (`step`) y baja 1 en cada turno SUYO (`allyTurn`);
     no se acumula (vuelve a 2); se reinicia donde `PSN`/`STN`; la Panacea lo cura (`pickTarget`/`applyItem`);

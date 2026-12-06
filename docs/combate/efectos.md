@@ -2,8 +2,7 @@
 
 Léelo al tocar gestos de lanzar, efectos (hielo, aro crítico), escala de la arena o iconos de estado del enemigo.
 
-- ENEMIGOS SIN DIBUJOS DE ATAQUE (pedido del usuario: «el limo no tiene ninguna animación de ataque»): limo, llamarada,
-  fantasma y los jefes provisionales (Dragón, Gólem, Kraken) no tienen entrada en `EN`, así que `enemyTurn` usa la rama genérica (último `else` antes de `if(isV)`).
+- ENEMIGOS SIN DIBUJOS DE ATAQUE (pedido del usuario: «el limo no tiene ninguna animación de ataque»): limo y los enemigos y jefes nuevos del Clan (dibujo provisional en emoji) no tienen entrada en `EN`, así que `enemyTurn` usa la rama genérica (último `else` antes de `if(isV)`).
   Ahora: se echa atrás, embiste hasta el aliado atacado (distancia calculada con `C(foe)` y `C(vic)`, entre 50 y 300 px), golpea con un giro, levanta un poco de polvo y vuelve;
   el golpe sigue cayendo a los 250 ms.
   Es provisional hasta tener sus dibujos (entonces `EN` y la receta de `docs/arte/enemigos_base.md`).

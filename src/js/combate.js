@@ -207,7 +207,7 @@ function dealAlly(id,d,hid){
 }
 function healNow(id,h){var b=AH[id]||0;AH[id]=Math.min(mhp(id),b+h*hmul());return AH[id]-b}
 function anyHurt(){return team().some(function(i){return alive(i)&&AH[i]<mhp(i)*.97})}
-function poisoners(){var f=curFoe();return !f.v&&((!f.b&&(f.k===4||f.k===7))||(f.b&&(f.k===2||f.k===4)))}
+function poisoners(){var f=curFoe();return !f.v&&((!f.b&&f.k===7)||(f.b&&f.k===4))}
 /* TUTORIAL DE ESTADOS NEGATIVOS: la primera vez que envenenan a alguien el combate se pausa (tutPause) hasta cerrar la ventana. */
 var tutPause=false;
 /* TUTORIAL DE LA CARTA DEL PERSONAJE (2026-11-30, idea del usuario): al empezar, una carta GRANDE de ejemplo y un paso por barra (vida, turno, amarilla, experiencia) con la barra resaltada. `force` = repetirlo desde la pestaña Tutoriales. */
