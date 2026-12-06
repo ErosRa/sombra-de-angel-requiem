@@ -24,3 +24,5 @@ Código en `tools/` (python3 + Pillow + numpy):
 
 ## Al escribir prompts para la IA
 - NO pedir estelas blancas, remolinos ni líneas de movimiento en las hojas de personajes: sobre fondo blanco se borran o parten el dibujo (Carnicero, Kusarigama). Pedir poses limpias; los efectos los pone el juego.
+- PLANTILLA de prompt (cortos y copiables). Empezar SIEMPRE con «PIXEL ART detallado». Hoja de 4 dibujos del MISMO personaje, mirando a la DERECHA, SEPARADOS por un hueco ancho de fondo blanco (nada toca al vecino), mismo tamaño y pies a la misma altura, FONDO BLANCO liso, sin estelas ni efectos.
+  Reposo = ciclo de respiración (4 dibujos); ataque = 4 poses. Lanzas, coletas y capas largas se juntan con el dibujo vecino: pedirlas pegadas al cuerpo. Si aun así se juntan, pedir 2 filas de 2 dibujos.
