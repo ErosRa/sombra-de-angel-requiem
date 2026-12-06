@@ -43,6 +43,7 @@ var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde al aliado con menos vida
  div:[ic("t_split")||"✂️","División","La primera vez que cae se parte en 2 Limitos pequeños (con el 35 % de su vida). Los Limitos no se vuelven a partir.","Golpes a varios o magias para acabar con los dos a la vez. Cuenta como una sola victoria."],
  compa:[ic("t_squad")||"📣","Compañerismo","Cada recluta que cae da un 20 % más de daño a los reclutas que quedan.","Bájalos a la vez o remata primero al más dañado."],
  cam:[ic("t_veil")||"🌫️","Camuflaje","Empieza camuflado: los 2 primeros golpes que recibe fallan y su primer ataque es por sorpresa (+50 % de daño).","Gasta el camuflaje con 2 golpes flojos o ataques básicos antes de lanzar lo fuerte."],
+ serpa:["🐍","Serpiente alfa","Veneno fuerte. «Muda»: al bajar del 50 % de vida se quita todos sus estados y se cura un 15 % (una vez). «Constricción»: cada 4.º ataque deja Aturdido 1 turno a un aliado.","Guarda el hielo y el sangrado para después de la Muda. La Esquiva perfecta evita la Constricción y la Panacea quita el aturdimiento."],
  cadena:[ic("t_chain")||"⛓️","Cadena","Cada golpe de su cadena tiene un 35 % de dejar Aturdido al aliado: pierde su siguiente turno.","La Panacea quita el aturdimiento. Derrótalo pronto para que no encadene golpes."]};
 function trOf(f){return f&&!INC&&!f.b&&!f.v&&!f.lm&&TRAIT[f.k]||""}
 function cz(e){return trOf(e.f)!=="coraza"&&EL.some(function(o){return o!==e&&o.hp>0&&trOf(o.f)==="coraza"})?CORAZA:1} /* Coraza de la manada: multiplicador de daño que recibe el enemigo `e` */

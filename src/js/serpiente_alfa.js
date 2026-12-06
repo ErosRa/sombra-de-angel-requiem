@@ -8,7 +8,12 @@ function serpInit(e){e.mu=0;e.cn=0;e.cons=false;if(isSerp(e))ST(function(){if(e.
 /* Muda (se mira en cada tic): una sola vez, al llegar al 50 % se quita sus estados y recupera el 15 %. */
 function serpChk(){EL.forEach(function(e,i){if(!isSerp(e)||e.mu||e.hp<=0||vict||e.hp>eMaxE(e)*MUDH)return;
  e.mu=1;e.ICE=0;e.FB=[];e.FP=0;e.BRK=0;e.hp=Math.min(eMaxE(e),e.hp+eMaxE(e)*MUDR);
- serpSay(e,"🐍 ¡Muda de piel!","#9be07b",1600);if(!hdn())A(slotEl(i),[{filter:"none"},{filter:"brightness(2.2) saturate(.3)"},{filter:"none"}],650);
+ serpSay(e,"🐍 ¡Muda de piel!","#9be07b",2000);
+ if(!hdn()){var el=slotEl(i),im=el.firstChild,p=C(el),h0=eMaxE(e)*MUDR,k;
+  mk("fxp","+"+fmt(h0),{x:Math.min(p.x,$("arena").clientWidth-60),y:Math.max(55,p.y-45)},"#7be08a",1400);
+  if(im)A(im,[{scale:"1 1",filter:"brightness(1)"},{scale:"1.12 .9",filter:"brightness(3) saturate(.2)",offset:.25},{scale:".94 1.06",filter:"brightness(1.6)",offset:.6},{scale:"1 1",filter:"brightness(1)"}],900,{easing:"ease-out"});
+  for(k=0;k<3;k++)ST(function(){mk("ring","",{x:p.x,y:p.y},"#9be07b",600)},k*160);
+  skDrops(p.x,p.y,"#d8c8a0",14,"blood");A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],300);buzz([30,20,50])}
  log("¡La Serpiente alfa muda la piel: se cura y se libra de todo!")})}
 /* Constricción: al empezar su ataque, cada CONM-ésimo marca el golpe; si acierta (`serpSqz`, desde trHit) el aliado queda Aturdido. */
 function serpCons(){var e=TE();if(!isSerp(e))return;e.cons=false;e.cn=(e.cn||0)+1;if(e.cn%CONM)return;e.cons=true;serpSay(e,"🐍 ¡Constricción!","#c58bff",1100)}
