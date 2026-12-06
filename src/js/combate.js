@@ -81,69 +81,6 @@ function defShow(bk,st,ms){
  d.innerHTML='<div class="vt">DERROTA</div><div class="vs">Tu equipo ha caído…</div><div class="vr">'+(bk?'🚩 Vuelves al último punto de control<br>Reapareces en la etapa '+st:'Retrocedes a la etapa '+st+' para recuperarte')+'</div>';
  d.style.animationDuration=ms+"ms";$("arena").appendChild(d);syncAnim()
 }
-/* ===== INCURSIONES (2026-11-30, orden del usuario; detalle en docs/equipo/incursiones.md) =====
- Varios combates seguidos (4 enemigos + jefe) en una «guarida». El combate normal sigue siendo el mismo, pero el enemigo sale de `INC.f` (`curFoe()`) y no de la etapa: `win()`/`wipe()` se desvían a `incWin()`/`incWipe()`. Enemigos de NIVEL FIJO (no se adaptan al jugador: si ya eres muy fuerte, los destrozas). 3 dificultades (`DIFS`): Normal (para pasarla con el combate automático, sin objetos ni magias), Difícil (hay que usar alguna poción) y Pesadilla (exige usar bien todo). Las piedras de mejora se dan al ganar CADA combate (si cierras el juego o caes, te quedas con lo ganado). 2 entradas al día en total (`INC_DAY`), con anti-trampa del reloj (`incDay`). */
-var INC_DAY=2,
- DIFS=[{n:"Normal",dl:0,hp:.85,atk:.8,heal:.6,m:1,fang:.15},{n:"Difícil",dl:3,hp:1.15,atk:1.05,heal:.4,m:1.5,fang:.2},{n:"Pesadilla",dl:7,hp:1.6,atk:1.4,heal:.25,m:2,fang:.25}],
- INCS=[{id:"lobo",n:"Cubil de Nika",ic:"🐺",d:"Los lobos de la vieja selva guardan su cubil. Al fondo te espera su líder, el Lobo alfa.",req:10,zone:0,
-  seq:[{st:4,lv:7},{st:4,lv:8},{st:4,lv:9},{st:4,lv:10},{st:10}],rs:[2,3,3,4,6],rg:[30,35,40,50,200],fang:"colmillo_alfa"}];
-function incDay(){var n=new Date(Math.max(Date.now(),S.inc.mx||0));return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate()}
-function incLeft(){var o=S.inc;if(o.d!==incDay()){o.d=incDay();o.n=0}return Math.max(0,INC_DAY-o.n)}
-function incFoes(c,d){var D=DIFS[d];return c.seq.map(function(q){var f=Object.assign({},foeOf(q.st));f.lv=Math.min(FLVMAX,(q.lv||f.lv)+D.dl);f.xh=D.hp;f.xa=D.atk;return f})}
-function incStart(id,d){
- var c=INCS.filter(function(x){return x.id===id})[0];if(!c||INC||S.best<c.req||!team().length)return;
- if(d>(S.inc.u[id]||0)){log("Todavía no has desbloqueado esa dificultad.");return}
- if(!incLeft()){log("Hoy ya no te quedan entradas. Se renuevan a medianoche.");return}
- S.inc.n++;S.inc.mx=Math.max(S.inc.mx||0,Date.now());if(S.tutIncB===1)S.tutIncB=2;
- INC={id:id,c:c,dif:d,i:0,foes:incFoes(c,d),st:0,g:0,fang:0,zone:c.zone};INC.f=INC.foes[0];
- team().forEach(function(i){AH[i]=mhp(i);delete PSN[i];delete STN[i];delete WEB[i];delete CQ[i]});BF={};HT={};SHL={};FOT={};TE().ICE=0;
- dirty=true;save();goPanel("battle");spawn();log("Entras en «"+c.n+"» ("+DIFS[d].n+"). Combate 1 de "+INC.foes.length+".");render()}
-function incBanner(t,sub,rows,cls,ms){
- if($("p-battle").hidden)return;vHide();
- var d=document.createElement("div");d.id="vict";d.className="vict"+(cls?" "+cls:"");
- d.innerHTML='<div class="vt">'+t+'</div><div class="vs">'+sub+'</div>'+rows.map(function(r){return '<div class="vr" style="font-size:15px">'+r+'</div>'}).join("");
- d.style.animationDuration=ms+"ms";$("arena").appendChild(d);syncAnim()}
-function incWin(){
- var I=INC,D=DIFS[I.dif],last=I.i>=I.foes.length-1,n=Math.round(I.c.rs[I.i]*D.m),g=Math.round(I.c.rg[I.i]*D.m),rows;
- evt("win");fightClear();
- S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+n;S.gil+=g;I.st+=n;I.g+=g;rows=["+"+n+" 🌠 piedras de mejora · +"+fmt(g)+" ryo"];
- if(last){if(Math.random()<D.fang){S.mats[I.c.fang]=(S.mats[I.c.fang]||0)+1;I.fang++;rows.push("¡Botín raro: "+MAT[I.c.fang][1]+" "+MAT[I.c.fang][0]+"!")}
-  S.inc.u[I.id]=Math.max(S.inc.u[I.id]||0,Math.min(DIFS.length-1,I.dif+1));S.inc.done=S.inc.done||{};S.inc.done[I.id]=1;S.kills++}
- var ms=last?3600:1700;vict=Date.now()+ms;dirty=true;
- incBanner(last?"¡INCURSIÓN SUPERADA!":"¡COMBATE SUPERADO!","Combate "+(I.i+1)+" de "+I.foes.length,rows,"",ms);
- if(sumPending())ST(sumCheck,ms+300);
- victT=ST(last?function(){incEnd(true)}:incNext,ms)}
-function incNext(){
- var I=INC;if(!I)return;vict=0;I.i++;I.f=I.foes[I.i];
- team().forEach(function(id){var m=mhp(id);if((AH[id]||0)>0)AH[id]=Math.min(m,AH[id]+m*DIFS[I.dif].heal);delete PSN[id];delete STN[id];delete WEB[id]});
- spawn();render();log("Combate "+(I.i+1)+" de "+I.foes.length+".");
- var f=$("foe");if(f&&!$("p-battle").hidden)A(f,[{opacity:0,transform:"translateX(40px) scale(.9)"},{opacity:1,transform:"none"}],450)}
-function incWipe(){
- var I=INC;evt("wipe");fightClear();lose=1;log("Tu equipo cayó en la incursión.");
- incBanner("DERROTA","Tu equipo ha caído…",[I.st?"Te quedas con lo ganado: "+I.st+" 🌠":"No has conseguido nada esta vez."],"lose",LOSE_MS);
- var fo=$("foe");if(fo)fo.style.visibility="hidden";
- loseT=ST(function(){lose=0;vHide();incEnd(false)},LOSE_MS)}
-function incEnd(won,quit){
- var I=INC;if(!I)return;INC=null;vict=0;
- team().forEach(function(id){AH[id]=mhp(id);delete PSN[id];delete STN[id];delete WEB[id];delete CQ[id]});BF={};HT={};SHL={};FOT={};TE().ICE=0;
- dirty=true;save();spawn();render();
- popup('<h2>'+(won?"🏆 ¡Incursión superada!":quit?"🚪 Has abandonado la incursión":"💀 Incursión terminada")+'</h2><p><b>'+I.c.n+'</b> · '+DIFS[I.dif].n+'</p><ul><li>🌠 Piedras de mejora: <b>'+I.st+'</b></li><li>💰 Ryo: <b>'+fmt(I.g)+'</b></li>'+(I.fang?'<li>'+MAT[I.c.fang][1]+' '+MAT[I.c.fang][0]+': <b>'+I.fang+'</b></li>':'')+'</ul>'+(won&&I.dif<DIFS.length-1&&(S.inc.u[I.id]||0)===I.dif+1?'<p class="dim">¡Has desbloqueado la dificultad <b>'+DIFS[I.dif+1].n+'</b>!</p>':'')+'<p class="dim">Entradas que te quedan hoy: '+incLeft()+' de '+INC_DAY+'.</p>')}
-function incShow(){if(!S.tutIncB&&!(S.inc.n>0))S.tutIncB=1;dirty=true;popup('<h2>🏰 ¡Nuevas incursiones!</h2><p>Has derrotado al <b>Lobo alfa</b> y se abre el <b>Cubil de Nika</b>, tu primera incursión.</p><ul><li>Son <b>5 combates seguidos</b> (4 enemigos y un jefe).</li><li>Solo <b>2 entradas al día</b>, se renuevan a medianoche.</li><li>Dan <b>🌠 piedras de mejora</b>. Si caes, te quedas con lo ganado.</li><li>La <b>velocidad x2</b> no se puede usar la primera vez: se abre cuando superas la incursión entera.</li><li>Entre combates recuperas poca vida y <b>los caídos no reviven</b>.</li></ul><p class="dim">Al cerrar esta ventana te señalo el botón <b>Normal</b>: púlsalo para hacer tu primera incursión.</p>')}
-var incKey="";
-function renderInc(){
- var inb=$("tinca"),mp=$("map");if(inb)inb.hidden=!INC;if(mp)mp.style.display=INC?"none":"";
- if(INC){powKey="";$("stage").textContent="🏰 "+INC.c.n+" · "+DIFS[INC.dif].n+" · Combate "+(INC.i+1)+" de "+INC.foes.length+" · 🌠 "+INC.st;$("tprev").disabled=$("tnext").disabled=true}
- var t=$("tinc");if(t){t.hidden=S.best<10;t.classList.toggle("lk",false);t.classList.toggle("glow",S.tutIncB===1)}
- if(S.best>=10&&!S.tutInc){S.tutInc=1;dirty=true;guide("inc")}
- var pn=$("p-inc");if(!pn||pn.hidden)return;
- var key=JSON.stringify([S.best,S.inc,S.mats.piedra_mejora||0,!!INC,S.tutIncB,Math.floor(Date.now()/60000)]);if(key===incKey)return;incKey=key;
- var h='<h2>🏰 Incursiones</h2><div class="dim">Entradas de hoy: <b style="color:var(--gold)">'+incLeft()+' / '+INC_DAY+'</b> · se renuevan a medianoche · 🌠 Piedras: <b>'+(S.mats.piedra_mejora||0)+'</b></div>';
- INCS.forEach(function(c){
-  h+='<div class="up"><div><div style="color:var(--gold)">'+c.ic+' '+c.n+'</div><div class="dim">'+c.d+' 5 combates seguidos.</div></div><div class="sumrow">'+DIFS.map(function(D,d){
-   var ok=d<=(S.inc.u[c.id]||0),n=c.rs.reduce(function(a,b){return a+Math.round(b*D.m)},0);
-   return '<button class="btn'+(d===0&&S.tutIncB===1?" gd":"")+'" data-inc="'+c.id+'" data-d="'+d+'"'+(ok&&!INC&&incLeft()?"":" disabled")+'>'+(ok?"":"🔒 ")+D.n+' · 🌠 '+n+'</button>'}).join("")+'</div></div>'});
- h+='<div class="dim" style="margin-top:8px">Normal: se pasa con el combate automático. Difícil: usa alguna poción. Pesadilla: exige usar bien objetos, habilidades y magias. Cada dificultad se abre al superar la anterior. Entre combates recuperas poca vida y los caídos no reviven.</div>';
- pn.innerHTML=h}
 function wipe(){if(lose)return;if(INC)return incWipe();evt("wipe");if(sumPending()){sumAsked=false;ST(sumCheck,LOSE_MS+300)}fightClear();var bk=S.stage>cp();S.stage=bk?cp()+1:Math.max(1,S.stage-1);
  lose=1;log(bk?"Tu equipo cayó. Vuelves al punto de control: etapa "+S.stage+".":"Tu equipo cayó. Retrocedes una etapa para recuperarte.");defShow(bk,S.stage,LOSE_MS);var fo=$("foe");if(fo)fo.style.visibility="hidden"; /* sin enemigo mientras sale el cartel: su nombre ya sería el de la etapa nueva; spawn() lo vuelve a mostrar */
  loseT=ST(function(){lose=0;vHide();team().forEach(function(id){AH[id]=mhp(id);delete PSN[id];delete STN[id];delete WEB[id];delete CQ[id]});spawn();render()},LOSE_MS)}

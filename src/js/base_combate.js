@@ -22,9 +22,9 @@ function team(){return S.team.filter(function(i){return S.own[i]})}
 function tstats(){var a=0,h=0,rg=0;team().forEach(function(i){var s=st(i);a+=s.atk*bm(i);h+=s.hp;if(s.heal)rg+=s.hp*.02});return{atk:a,hp:h,rg:rg}}
 var VAL_ON=false; /* Valerius como enemigo/rival: desactivado (se reactivará más adelante como jefe final) */
 var INC=null; /* incursión en curso (null = juego normal); ver «INCURSIONES» más abajo */
-function curFoe(){return INC?INC.f:(grpOn()&&TE().f)||foeOf(S.stage)} /* con varios enemigos: el de TI (objetivo en turno de aliado, atacante en turno enemigo) */
+function curFoe(){return(grpOn()&&TE().f)||(INC?INC.f:foeOf(S.stage))} /* con varios enemigos: el de TI (objetivo en turno de aliado, atacante en turno enemigo) */
 function val(){return !INC&&VAL_ON&&S.stage%15===5}
-function boss(){return INC?!!INC.f.b:(bossAt(S.stage)||val())}
+function boss(){return INC?!!curFoe().b:(bossAt(S.stage)||val())}
 /* JEFE Y PUNTO DE CONTROL DE LA ETAPA 35 (2026-12-02, idea del usuario): el Murciélago alfa. Además de los jefes de cada 10 etapas, la 35 es jefe y punto de control, para poder dejar farmeando (AFK y x2) el Acero del Clan en el Clan sin esperar al jefe 40. `bossAt(n)` = ¿hay jefe?; `cpAt(n)` = ¿la etapa da punto de control? (5, 35 y cada 10). */
 function bossAt(n){return n>30?CLJ[n]!=null:n%10===0}
 function cpAt(n){return n===5||bossAt(n)}

@@ -9,7 +9,7 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 5. (APARCADO, no empezar hasta que el usuario lo diga) Mazmorras con armas y armaduras legendarias, épicas… y quizá recetas de gema.
 6. Aturdido: otras formas de curarlo además de la Panacea y que otros enemigos lo usen (`docs/combate/turnos.md`).
 7. Mejora de piezas: faltan las mejoras +I…+V en romanos solo para legendarias al nivel 50 (endgame) y otra piedra por tramos (preguntar cuáles). Ver `docs/equipo/niveles_y_piedras.md`.
-8. Incursiones: probar y ajustar la dificultad del Cubil de Nika jugando, y hacer las del Jabalí alfa y de la Bestia (más piedras). Ver `docs/equipo/incursiones.md`.
+8. Incursiones: pasar el simulador/probar jugando las dificultades de los cubiles de Nika y del Jabalí (`c.eq` en `INCS`), y hacer la de la Bestia. Ver `docs/equipo/incursiones.md`.
 9. Kaikías (protagonista del libro) como personaje jugable aparte de Kuro. Proponer antes de hacerlo.
 10. Fusionar gemas para subir de nivel las magias. Proponer ANTES: cuántas gemas, qué mejora cada nivel, nivel máximo, raras; luego simulador (`docs/equipo/magias_y_gemas.md`).
 11. Árbol de habilidades: diseñar las habilidades en gris (4 de Kuro, 5 de Valerius, 5 de Lyra); probar si los costes (1/2/6/10 puntos) convencen; que los acompañantes usen el automático con sus habilidades nuevas (`docs/combate/redes.md`).
@@ -24,8 +24,7 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 20. Compartir un objeto en el chat tocándolo (aparcado; la tarjeta del chat ya existe). Ver `docs/progresion/social.md`.
 21. Ver habilidades y magias del amigo en su perfil (aparcado; añadirlas a `frSnap`). Ver `docs/progresion/social.md`.
 22. Discord del juego y acceso anticipado: esperar el aviso del usuario; antes de abrir del todo, terminar el Clan y equilibrar sus jefes. Plan en `docs/progresion/social.md`, «DISCORD».
-23. Incursión del Jabalí que da ryo (como el Cubil de Nika) para ayudar a subir el equipo; por decidir ryo, entradas al día y dificultades (`docs/equipo/incursiones.md`).
-24. Equilibrio: arreglar el farmeo del jugador simulado en el Clan (Acero→Sello→moradas) y repasar días hasta la 50; ver `docs/equilibrio/pendiente_equilibrio.md` y `escalera_equipo.md`.
-25. PLAN DEL CLAN (etapas 31-60): enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik; el jefe 60 es Erik con un Shinobi y un Kusarigama). Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1-F5 hechas; falta F7 (equilibrio hasta la 60); falta repetir la hoja de ataque del Carnicero sin estela (hoy 3 poses) y las hojas del Shinobi; lo que falta y los prompts listos, en orden: `docs/progresion/clan_prompts.md`.
-26. Retomar la «noche roja» del Clan (apartada): Oscuro del Lobo, Lobo de la noche roja y Nika como jefe 60. Ver «Apartado» en `docs/progresion/clan_31_60.md`.
+23. Equilibrio: arreglar el farmeo del jugador simulado en el Clan (Acero→Sello→moradas) y repasar días hasta la 50; ver `docs/equilibrio/pendiente_equilibrio.md` y `escalera_equipo.md`.
+24. PLAN DEL CLAN (etapas 31-60): enemigos y jefes del libro (Carnicero de Lunín, Serpiente alfa, Erik; el jefe 60 es Erik con un Shinobi y un Kusarigama). Diseño, estado y fases para Sonnet en `docs/progresion/clan_31_60.md`. F1-F5 hechas; falta F7 (equilibrio hasta la 60); falta repetir la hoja de ataque del Carnicero sin estela (hoy 3 poses) y las hojas del Shinobi; lo que falta y los prompts listos, en orden: `docs/progresion/clan_prompts.md`.
+25. Retomar la «noche roja» del Clan (apartada): Oscuro del Lobo, Lobo de la noche roja y Nika como jefe 60. Ver «Apartado» en `docs/progresion/clan_31_60.md`.
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.

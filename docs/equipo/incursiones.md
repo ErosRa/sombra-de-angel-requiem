@@ -6,27 +6,26 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     TUTORIAL: al derrotar al Lobo alfa (`S.best>=10`, también a quien ya lo había hecho) la pestaña Incursiones se ilumina (`guide("inc")`),
     al entrar sale `incShow` y después se señala el botón «Normal» con «👆 Empieza aquí» (`S.tutIncB`: 1 señalando, 2 hecho al empezar la primera incursión; `tapHint` + clase `gd`).
     El usuario eligió el formato «B» (varios combates seguidos + jefe final; las otras eran A jefe único y C torre sin fin).
-    Código en src/js/, bloque «INCURSIONES» justo antes de `wipe()`: `INC` (incursión en curso, null en el juego normal), `curFoe()` (el enemigo actual: `INC.f` o `foeOf(S.stage)`; sustituye a `foeOf(S.stage)` en el combate),
-    `win()`/`wipe()` se desvían a `incWin()`/`incWipe()`, `incStart`, `incNext`, `incEnd`, `renderInc` (pestaña Batalla → «Incursiones», `p-inc`, visible con `S.best>=10`),
-    botón «Abandonar incursión» (`#tinca`), tutorial `guide("inc")`/`incShow` y entrada en Tutoriales.
-    `eMaxOf`/`eAtkOf` multiplican por `f.xh`/`f.xa` (dificultad).
-    Durante una incursión no se puede viajar, no hay AFK, ni guardado del combate, ni Orin; ni XP ni mascotas.
-    NO se guarda la incursión en curso: si cierras el juego, la entrada ya está gastada y te quedas con lo ganado (las piedras se dan al ganar CADA combate).
-    Entradas: `INC_DAY`=2/día en total (`S.inc` = {d día, n usadas, mx reloj máximo visto, u dificultad desbloqueada por guarida});
+    Código en `src/js/incursiones.js` (cargado tras `combate.js`): `INC` (incursión en curso, null en el juego normal; `INC.l` = lista de enemigos del combate actual, `INC.f` = el primero), `curFoe()` (con grupo, el enemigo objetivo/atacante; solo: `INC.f`),
+    `foeList()` devuelve `INC.l`, `foeLoot()` no hace nada en una incursión, `win()`/`wipe()` se desvían a `incWin()`/`incWipe()`, `incStart`, `incNext`, `incEnd`, `renderInc` (pestaña Batalla → «Incursiones», `p-inc`, visible con `S.best>=10`; cada cubil sale al derrotar a su jefe: `c.req`),
+    botón «Abandonar incursión» (`#tinca`), tutorial `guide("inc")`/`incShow` (Cubil de Nika) y aviso `incShow2` (Cubil del Jabalí, `S.tutInc2`, con `S.best>=20`).
+    Durante una incursión no se puede viajar, no hay AFK, ni guardado del combate, ni Orin; ni XP, ni mascotas, ni rasgos de enemigos normales (`trOf`).
+    NO se guarda la incursión en curso: si cierras el juego, la entrada ya está gastada y te quedas con lo ganado (el botín se da al ganar CADA combate).
+    Entradas: `INC_DAY`=2/día EN TOTAL entre todos los cubiles (`S.inc` = {d día, n usadas, mx reloj máximo visto, u dificultad desbloqueada por cubil});
     `incDay()` usa max(ahora, mx) para que retrasar el reloj no renueve.
-    `INCS` = guaridas; `DIFS` = dificultades.
-    ENEMIGOS DE NIVEL FIJO (idea del usuario: no se adaptan al jugador; si eres muy fuerte, los destrozas y te da lo mismo; las guaridas de después serán de más nivel y darán más).
-    Cubil de Nika: 4 lobos de Nv 7, 8, 9 y 10 + Lobo alfa (el de la etapa 10, Nv 12);
-    piedras 2, 3, 3, 4 y 6 (=18 en Normal; ×1,5 Difícil = 28; ×2 Pesadilla = 36), ryo 30/35/40/50/200 (×multiplicador), colmillo del alfa 15 %/20 %/25 % solo al vencer al jefe.
+    `INCS` = cubiles; `DIFS` = dificultades (nombre, cura entre combates, prob. del colmillo).
+    FUERZA DE LOS ENEMIGOS (pedido del usuario, 2026-12-06): cada dificultad copia la fuerza de una ETAPA, `c.eq[dificultad]`; el combate i usa la etapa `eq+INCOFF[i]` (-4,-3,-2,-1,0).
+    `incFoe` crea el enemigo con `n`=esa etapa y `lv`=`lvOfStage` (+`BLVZ` si es jefe), así vida y daño salen de las MISMAS fórmulas que la etapa (`lateK`, `clanK`, jefe `BHP`).
+    Sigue siendo nivel fijo: no se adaptan al jugador (idea del usuario; las guaridas de después serán más fuertes y darán más).
+    GRUPOS: `c.seq` = un combate por entrada con la lista de tipos (`k`; ≥100 = jefe de `FN_B`); vida y daño por enemigo con `GRPH`/`GRPA` como en las etapas. Premio fijo por combate (no depende del grupo).
+    Orden de los dos cubiles: 1 enemigo, 2, 3, 1 jefe alfa, 2 jefes alfa (el último combate).
+    Cubil de Nika (Lobo alfa, `req:10`): `eq` 15 / 35 / 50 (mitad de la Selva / principio del Clan / fin del Clan); piedras 2, 3, 3, 4, 6 (=18; ×1,5 Difícil; ×2 Pesadilla; `ms`), ryo 30/35/40/50/200 (×`ms`), colmillo del Lobo alfa 15/20/25 % al vencer el último combate.
+    Cubil del Jabalí (Jabalí alfa, `req:20`): `eq` 18 / 38 / 52 (algo más difícil), SIN piedras, da ryo: 200/300/400/600/1500 = 3.000 (×4 = 12.000 Difícil; ×10 = 30.000 Pesadilla), colmillo del Jabalí alfa igual que arriba.
     DIFICULTADES (idea del usuario): Normal = se pasa con el combate automático sin objetos ni magias y se puede hacer nada más desbloquearla;
     Difícil = hay que usar alguna poción; Pesadilla = exige usar bien objetos, habilidades y magias, y no debe poder hacerse justo al desbloquear la incursión.
-    Cada una se abre al superar la anterior.
-    Hoy: Normal vida ×0,85, ataque ×0,8, +0 niveles, cura entre combates 60 %; Difícil ×1,15 / ×1,05, +3 niveles, 40 %; Pesadilla ×1,6 / ×1,4, +7 niveles, 25 %.
-    Los caídos NO reviven entre combates.
-    NÚMEROS SIN SIMULAR (el usuario pidió no simular de momento): se comprobó solo que el flujo funciona (con un protagonista de Nv 30 se pasa la Normal en ~85 s: 18 piedras; con uno de Nv 18 sin equipo y sin tocar nada cayó en el jefe; con Nv 10 sin equipo cae en el primer combate, igual que en las etapas normales).
-    Hay que probar y ajustar las dificultades jugando.
-    Objetivo del usuario de piedras al día: unas 35 con Normal (2 entradas × 18), sin contar las de los monstruos (el usuario dijo también «12 en normal está bien»: contradicción resuelta con 18; si prefiere 12 basta cambiar `rs` en `INCS`).
-    PENDIENTE: guaridas del Jabalí alfa y de la Bestia (darán más piedras), ajustar dificultades, decidir si dan algo de experiencia.
+    Cada una se abre al superar la anterior. Cura entre combates: 60 % / 40 % / 25 %. Los caídos NO reviven entre combates.
+    NÚMEROS SIN SIMULAR: solo se comprobó que el flujo funciona en el navegador (grupos, jefes dobles, premios). El simulador no modela incursiones (`simulador.md`).
+    PENDIENTE: pasar el simulador o probar jugando las `eq`, `INCOFF` y `ms`/`rg`; guarida de la Bestia; decidir si dan algo de experiencia.
     VELOCIDAD x2 (orden del usuario): la PRIMERA vez que haces una incursión no se puede usar;
     se abre cuando la superas entera una vez (`S.inc.done[id]`, o `S.inc.u[id]>0` en partidas anteriores) y entonces vale en todas sus dificultades;
     `fastOk()` decide (en etapas normales sigue siendo `canLoop()`);

@@ -27,12 +27,12 @@ function grpEq(n){var g=grpOf(n),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;var f0=fo
  if(g.some(function(k){return TRAIT[k]==="furia"}))a*=AFK_OSO;if(g.some(function(k){return TRAIT[k]==="veneno"||TRAIT[k]==="tela"}))a*=AFK_VEN;
  return{h:h,a:a}}
 function grpR(n){var m=grpOf(n).length;return m?GRPR[m-1]:1} /* premio de ryo/experiencia por victoria de la etapa n (×GRPR si hay grupo); AFK */
-function foeList(){if(INC)return[INC.f];var f=foeOf(S.stage),g=grpOf(S.stage),n=g.length,L=g.length?g.map(function(k){return grpFoe(f,k,GRPH[n-1]*(GRPK[S.stage]||1),GRPA[n-1]*(GRPK[S.stage]||1))}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
+function foeList(){if(INC)return INC.l.slice();var f=foeOf(S.stage),g=grpOf(S.stage),n=g.length,L=g.length?g.map(function(k){return grpFoe(f,k,GRPH[n-1]*(GRPK[S.stage]||1),GRPA[n-1]*(GRPK[S.stage]||1))}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}
 function SH(){var n=GN;return(GRPR[n-1]||GRPR[2])/n*(TE().rw||1)} /* parte del premio de la etapa que da cada enemigo de un grupo (ryo, experiencia y objetos): pareja 1,25/2, trío 1,5/3 (antes 1/n). Materiales: `SD()` */
 function SD(){return(GRPD[GN-1]||GRPD[2])*(TE().rw||1)}
 var GRG=0,GN=1; /* GN = nº de enemigos con que empezó el combate (los Limitos de la División no cambian el premio); `e.rw` = parte del premio de un Limito (.5) */
-function foeLoot(){var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;petKill(TE().rw||1,TE().f);dropItems(false);dropFx();giveXp(SH());if(!hdn()){var p=C(TF());mk("fxp","+"+fmt(rg)+" ryo",{x:p.x,y:Math.max(55,p.y-60)},"#ffd86b",900)}}
+function foeLoot(){if(INC)return;var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;petKill(TE().rw||1,TE().f);dropItems(false);dropFx();giveXp(SH());if(!hdn()){var p=C(TF());mk("fxp","+"+fmt(rg)+" ryo",{x:p.x,y:Math.max(55,p.y-60)},"#ffd86b",900)}}
 function liveE(){return EL.filter(function(e){return e.hp>0})}
 /* RASGOS DE LOS ENEMIGOS NORMALES (2026-12-05; docs/combate/rasgos.md): `TRAIT[k]` = rasgo del enemigo normal de tipo k (no jefes, no Valerius, no incursiones); `TRI[rasgo]` = [emoji PROVISIONAL (apuntado en docs/arte/iconos.md), nombre, qué hace, cómo pararlo]. */
 var TRAIT={5:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia",0:"div",10:"compa",3:"cam",4:"cadena"},CADP=.35,CADT=1,DIVH=.35,DIVSZ=.6,CMPA=.2,CAMA=1.5,CAMN=2,CMPN=0,CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
