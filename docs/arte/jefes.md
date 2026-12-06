@@ -79,7 +79,7 @@ Léelo al tocar la Bestia invocada, su Caída del cielo o los jefes alfa.
 
 - SERPIENTE ALFA (jefe y punto de control de la etapa 45, clave `serpiente_alfa`): como los demás alfa, la Serpiente normal RECOLOREADA con `python3 tools/serpiente_alfa.py`
   (escamas violeta casi negro, vientre dorado, ojos rojos si se detectan) → `serpiente_alfa_i0..3/_a0..3.png`, `m`:1.45, `r`:16, aura pulsante de alfa (`setFoe` reconoce claves acabadas en «alfa»).
-  `EN.serpiente_alfa` copia la Serpiente (muelle `sq` y mordisco) con efectos violeta; su ataque propio queda por elegir. Sin imagen nueva de IA.
+  `EN.serpiente_alfa` copia la Serpiente con efectos violeta; ataque propio «enroscarse y apretar» (`coil`, ver `docs/combate/jefes.md`), elegido entre 3 propuestas. Sin imagen nueva de IA.
 
 ## PLAN: JEFES «ALFA» DE LOS MONSTRUOS ANTIGUOS (idea del usuario,; NO implementado)
 Cada 10 etapas hay un jefe.

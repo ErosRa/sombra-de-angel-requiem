@@ -2,7 +2,7 @@
 var MUDH=.5,MUDR=.15,CONM=4,CONT=1; /* Muda: al bajar del 50 % de vida se quita sus estados y recupera el 15 % (1 vez); Constricción: cada 4 ataques, Aturdido CONT turnos al aliado */
 function isSerpF(f){return!INC&&!!f&&!!f.b&&!f.v&&f.k===1}
 function isSerp(e){return!!e&&isSerpF(e.f)}
-function serpSay(e,txt,col,ms){if(hdn())return;var p=C(slotEl(EL.indexOf(e)));mk("fxp",txt,{x:p.x,y:Math.max(55,p.y-85)},col,ms||1300)}
+function serpSay(e,txt,col,ms){if(hdn())return;var p=C(slotEl(EL.indexOf(e)));mk("fxp",txt,{x:Math.min(p.x,$("arena").clientWidth-75),y:Math.max(55,p.y-85)},col,ms||1300)}
 /* Al empezar el combate: dice su frase en un globo. */
 function serpInit(e){e.mu=0;e.cn=0;e.cons=false;if(isSerp(e))ST(function(){if(e.hp>0&&!vict&&!hdn())globo(slotEl(EL.indexOf(e)),SERF.ent,2600)},700)}
 /* Muda (se mira en cada tic): una sola vez, al llegar al 50 % se quita sus estados y recupera el 15 %. */
