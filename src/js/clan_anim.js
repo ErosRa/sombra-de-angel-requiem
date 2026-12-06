@@ -16,7 +16,7 @@ function emoAtk(foe,vic,g,dur){var k=emoKind(),e=TE(),H,p0,p1,gdx,hit;if(!k)retu
   ST(function(){if(g!==gen)return;e.mask=false;foeKey="";setFoe();var fr=foe.getBoundingClientRect(),ar=$("arena").getBoundingClientRect(),kk=(ar.width/$("arena").offsetWidth)||1,c=C(foe);
    dustAt(c.x,(fr.bottom-ar.top)/kk-14,10,1.5);mk("fxp","👒",{x:c.x+10,y:Math.max(45,c.y-80)},"#ffe2b0",1000);
    var wn=foe.firstChild,sa=EN.carnicero.a;if(wn){wn.dataset.atk=1;[[0,0],[1,150],[2,410],[3,650]].forEach(function(q){ST(function(){if(g===gen&&wn.isConnected)wn.src=sa[q[0]]},q[1])});ST(function(){delete wn.dataset.atk},dur-550)}
-   carSay(e,"🎭 ¡Era él!","#ff4a3a",1500);log("¡Era él! "+CARF.rev);A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],300);buzz([30,20,40])},550)}
+   carSay(e,"🎭 ¡Era él!","#ff4a3a",1500);ST(function(){if(g===gen)globo(foe,CARF.rev,2000)},700);log("¡Era él! "+CARF.rev);A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],300);buzz([30,20,40])},550)}
  A(foe,lunge,dur);
  ST(function(){if(g!==gen)return;var q=C(vic),a=x2?40:-40,bg="linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0))";
   emoBar(q.x,q.y,a,86,5,bg,360,0);skDrops(q.x,q.y,"#b01818",8,"blood");buzz([25,15,35])},hit);

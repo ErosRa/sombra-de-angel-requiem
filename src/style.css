@@ -671,3 +671,7 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 .mn .mnum{margin-bottom:4px}
 .mn.new{background:radial-gradient(ellipse 48% 10px at 50% 63px,rgba(255,160,60,.9),rgba(255,120,30,.4) 55%,transparent 100%)}
 .foe.air::after{display:none} /* los voladores en grupo no llevan sombra en el suelo (2026-12-05) */
+
+/* globo de diálogo (globo.js) */
+.arena .dlg{position:absolute;z-index:14;width:max-content;max-width:190px;padding:8px 12px;background:#fff6ee;color:#2a1a10;border:3px solid #2a0a06;border-radius:14px;font-size:17px;line-height:1.15;text-align:center;box-shadow:0 2px 8px #0008;pointer-events:none;transform:translateX(-50%)}
+.arena .dlg::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:#2a0a06;border-bottom:0}
