@@ -33,7 +33,7 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  piedra_mejora:["Piedra de Ascensión","🌠",0,2,"Piedra de mejora: se utiliza para mejorar el equipo. La sueltan todos los monstruos, pero en poca cantidad."],
  esquirla:["Esquirla arcana","🔷",0,2,"Fragmento de energía cristalizada."],
  colmillo_alfa:["Colmillo del Lobo alfa","🌙",500,3,"Muy raro. Solo lo suelta el Lobo alfa."],colmillo_jabali_alfa:["Colmillo del Jabalí alfa","🐗",500,3,"Muy raro. Solo lo suelta el Jabalí alfa."],ala_murcielago_alfa:["Ala de murciélago alfa","🦇",500,3,"Muy rara. Solo la suelta el Murciélago alfa."],nucleo_bestia:["Núcleo de la Bestia","💠",1200,4,"Rarísimo. Solo lo suelta la Bestia invocada."],
- escama_dragon:["Joya del Carnicero","🐉",600,3,"Épica. La suelta el Carnicero de Lunín."],
+ escama_dragon:["Joya del Carnicero","💎",600,3,"Épica. La suelta el Carnicero de Lunín."],
  acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 50 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 50 de Acero del Clan."]},
  MATK=Object.keys(MAT),
  /* Drops por enemigo (clave = k de foeOf): [material, probabilidad por victoria]. n = normales, b = jefes. */
@@ -65,11 +65,11 @@ RCP.push(["casco_clan",{ore:12,cuero_jabali:5,ala_murcielago:3,acero_clan:10}],[
  ["baston_roble",{wood:20,ore:8}],["baston_colmillo",{ore:20,wood:15,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["baston_bestia",{ala_murcielago_alfa:2,ala_murcielago:30,nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}]);
 /* MADERA EN LAS RECETAS (2026-12-01, pedido del usuario; antes la madera solo se vendía): mangos de las armas y armazón de la ropa. Las joyas (anillos, colgantes, pendientes) no llevan. */
 /* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Joya del Carnicero (jefe 40, 5 %), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
-EQ.yelmo_dragon=["Yelmo de escamas de dragón","casco","🪖",4,40];
-EQ.coraza_dragon=["Coraza del Dragón","peto","🛡️",4,40];
-EQ.grebas_dragon=["Grebas del Dragón","piernas","🦿",4,40];
+EQ.yelmo_dragon=["Yelmo de escamas de Drackan","casco","🪖",4,40];
+EQ.coraza_dragon=["Coraza de Drackan","peto","🛡️",4,40];
+EQ.grebas_dragon=["Grebas de Drackan","piernas","🦿",4,40];
 EQ.botas_ala=["Botas del Ala Negra","botas","👢",4,40];
-EQ.guanteletes_dragon=["Guanteletes del Dragón","guantes","🧤",4,40];
+EQ.guanteletes_dragon=["Guanteletes de Drackan","guantes","🧤",4,40];
 EQ.anillo_caido=["Anillo del Ángel Caído","anillo","💍",4,40];
 EQ.colgante_requiem=["Colgante del Réquiem","colgante","📿",4,40];
 EQ.pend_sombra=["Pendientes de Sombra","pendientes","✨",4,40];

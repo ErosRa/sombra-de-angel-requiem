@@ -21,7 +21,7 @@ Léelo al tocar el set del Clan, legendarias, mejora de rareza o recetas legenda
   - Hay que decidir (preguntar al usuario antes de hacerlo): nombres de las armas de tier 2, si el mismo sistema sirve para armaduras y joyas legendarias, qué otros materiales piden,
     si funciona con espadas y bastones (el bastón legendario de Lyra), y la interacción con «Destruir sobrantes» (las legendarias ya están excluidas de destruir en bloque, ver «DESTRUIR EQUIPO SOBRANTE»).
 - LEGENDARIAS DEL PROTAGONISTA (pedido del usuario: en la etapa 50 hay que llevar al protagonista todo legendario).
-  Nombres PROVISIONALES (puestos por Claude): Yelmo de escamas de dragón, Coraza del Dragón, Grebas del Dragón, Botas del Ala Negra, Guanteletes del Dragón,
+  Nombres PROVISIONALES (puestos por Claude, lore: Drackan, el rey demonio del libro): Yelmo de escamas de Drackan, Coraza de Drackan, Grebas de Drackan, Botas del Ala Negra, Guanteletes de Drackan,
   Anillo del Ángel Caído, Colgante del Réquiem, Pendientes de Sombra (con la katana Rompecráneos ya hay pieza legendaria en todos los huecos).
   Recetas con Joya del Carnicero (1-3), materiales de los jefes alfa/Bestia, Acero (25-40) y Sellos del Clan (2-3), mineral y madera; usan el icono de su tipo.
   La Joya del Carnicero (jefe 40) cae al 5 % (épica, rara).
