@@ -21,3 +21,6 @@ Código en `tools/` (python3 + Pillow + numpy):
 - Revisar siempre el resultado ampliado sobre fondo AZUL y sobre fondo OSCURO (el aro blanco solo se ve bien sobre oscuro).
   Queda algún defecto pequeño en el pelo; es normal.
 - Recordar: imagen cambiada = NOMBRE NUEVO (ver más arriba, caché).
+
+## Al escribir prompts para la IA
+- NO pedir estelas blancas, remolinos ni líneas de movimiento en las hojas de personajes: sobre fondo blanco se borran o parten el dibujo (Carnicero, Kusarigama). Pedir poses limpias; los efectos los pone el juego.
