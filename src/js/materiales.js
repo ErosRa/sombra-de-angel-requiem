@@ -33,12 +33,12 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  piedra_mejora:["Piedra de Ascensión","🌠",0,2,"Piedra de mejora: se utiliza para mejorar el equipo. La sueltan todos los monstruos, pero en poca cantidad."],
  esquirla:["Esquirla arcana","🔷",0,2,"Fragmento de energía cristalizada."],
  colmillo_alfa:["Colmillo del Lobo alfa","🌙",500,3,"Muy raro. Solo lo suelta el Lobo alfa."],colmillo_jabali_alfa:["Colmillo del Jabalí alfa","🐗",500,3,"Muy raro. Solo lo suelta el Jabalí alfa."],ala_murcielago_alfa:["Ala de murciélago alfa","🦇",500,3,"Muy rara. Solo la suelta el Murciélago alfa."],nucleo_bestia:["Núcleo de la Bestia","💠",1200,4,"Rarísimo. Solo lo suelta la Bestia invocada."],
- escama_dragon:["Escama de dragón","🐉",600,3,"Rara. La suelta el Carnicero de Lunín."],
+ escama_dragon:["Joya del Carnicero","💎",600,3,"Épica. La suelta el Carnicero de Lunín."],
  acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 50 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 50 de Acero del Clan."]},
  MATK=Object.keys(MAT),
  /* Drops por enemigo (clave = k de foeOf): [material, probabilidad por victoria]. n = normales, b = jefes. */
  MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],11:[["polvora",.3],["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]],10:[["cinta_recluta",.3]],3:[["tela_camuflaje",.3]],4:[["eslabon_cadena",.3]]},
-  b:{0:[["escama_dragon",.25]],3:[["colmillo_alfa",.05],["colmillo_lobo",.6],["piel_lobo",.5]],5:[["colmillo_jabali_alfa",.05],["colmillo_jabali",.6],["cuero_jabali",.5]],4:[["nucleo_bestia",.04],["garra_oso",.5],["cuero_jabali",.5]],6:[["ala_murcielago_alfa",.05],["ala_murcielago",.6]],1:[["escama_serpiente",.6]]}}, /* jefe 6 = Murciélago alfa (etapa 35): Ala de murciélago alfa (material propio, 5 %, como los otros alfa) + alas normales */
+  b:{0:[["escama_dragon",.05]],3:[["colmillo_alfa",.05],["colmillo_lobo",.6],["piel_lobo",.5]],5:[["colmillo_jabali_alfa",.05],["colmillo_jabali",.6],["cuero_jabali",.5]],4:[["nucleo_bestia",.04],["garra_oso",.5],["cuero_jabali",.5]],6:[["ala_murcielago_alfa",.05],["ala_murcielago",.6]],1:[["escama_serpiente",.6]]}}, /* jefe 6 = Murciélago alfa (etapa 35): Ala de murciélago alfa (material propio, 5 %, como los otros alfa) + alas normales */
  /* Drops extra SOLO en la zona 2 en adelante (enemigos de nivel > 30). Con ellos se fabrican las piezas azules, moradas y legendarias (nivel de armamento > 30). */
  ZD={n:[["acero_clan",.25]],b:[["acero_clan",.25],["sello_clan",.05]]}, /* 2026-12-04 (pedido del usuario): los jefes del Clan (también los alfa) sueltan TAMBIÉN Acero del Clan, igual que los normales (antes solo Sello); Sello bajado de 15 % a 5 %, igual que el objeto propio de cada alfa */
  /* Recetas: [pieza, {material:cantidad}] agrupadas por tipo. Craftear es instantáneo. */
@@ -64,15 +64,15 @@ RCP.push(["casco_clan",{ore:12,cuero_jabali:5,ala_murcielago:3,acero_clan:10}],[
  ["baston_alfa",{ore:30,wood:25,ala_murcielago_alfa:1,colmillo_alfa:2,colmillo_lobo:6,piel_lobo:4,acero_clan:20,sello_clan:1}],["grebas_jabali_alfa",{colmillo_jabali_alfa:1,cuero_jabali:8,ore:24,acero_clan:15,sello_clan:1}],["botas_lobo_alfa",{colmillo_alfa:1,piel_lobo:8,ore:18,acero_clan:15,sello_clan:1}],["guantes_lobo_alfa",{colmillo_alfa:1,piel_lobo:6,ala_murcielago:4,ore:18,acero_clan:15,sello_clan:1}],["anillo_onix",{colmillo_alfa:1,ore:14,gel_limo:4,seda_arana:3,acero_clan:15,sello_clan:1}],["pend_opalo",{colmillo_jabali_alfa:1,ala_murcielago:6,garra_oso:4,ore:14,acero_clan:15,sello_clan:1}],
  ["baston_roble",{wood:20,ore:8}],["baston_colmillo",{ore:20,wood:15,colmillo_lobo:8,colmillo_jabali:4,acero_clan:10}],["baston_bestia",{ala_murcielago_alfa:2,ala_murcielago:30,nucleo_bestia:2,colmillo_alfa:3,ore:120,garra_oso:30,colmillo_lobo:40,piel_lobo:30,colmillo_jabali:30,cuero_jabali:30,acero_clan:60,sello_clan:3}]);
 /* MADERA EN LAS RECETAS (2026-12-01, pedido del usuario; antes la madera solo se vendía): mangos de las armas y armazón de la ropa. Las joyas (anillos, colgantes, pendientes) no llevan. */
-/* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Escama de dragón (jefe 40; su botín subió del 5 % al 25 % para esto), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
-EQ.yelmo_dragon=["Yelmo de escamas de dragón","casco","🪖",4,40];
-EQ.coraza_dragon=["Coraza del Dragón","peto","🛡️",4,40];
-EQ.grebas_dragon=["Grebas del Dragón","piernas","🦿",4,40];
-EQ.botas_ala=["Botas del Ala Negra","botas","👢",4,40];
-EQ.guanteletes_dragon=["Guanteletes del Dragón","guantes","🧤",4,40];
-EQ.anillo_caido=["Anillo del Ángel Caído","anillo","💍",4,40];
-EQ.colgante_requiem=["Colgante del Réquiem","colgante","📿",4,40];
-EQ.pend_sombra=["Pendientes de Sombra","pendientes","✨",4,40];
+/* LEGENDARIAS DEL PROTAGONISTA (2026-12-02, pedido del usuario: «para la etapa 50 el protagonista full legendario»; nombres PROVISIONALES puestos por Claude, el usuario los cambiará): las 8 piezas que faltaban (casco, peto, piernas, botas, guantes, anillo, colgante, pendientes); se hacen con Joya del Carnicero (jefe 40, 5 %), materiales de los jefes alfa, Acero y Sellos del Clan. Usan el icono de su tipo de pieza. */
+EQ.yelmo_dragon=["Casco del viento blanco","casco","🪖",4,40];
+EQ.coraza_dragon=["Coraza del viento blanco","peto","🛡️",4,40];
+EQ.grebas_dragon=["Grebas del viento blanco","piernas","🦿",4,40];
+EQ.botas_ala=["Botas del viento blanco","botas","👢",4,40];
+EQ.guanteletes_dragon=["Puños del viento blanco","guantes","🧤",4,40];
+EQ.anillo_caido=["Anillo del juramento","anillo","💍",4,40];
+EQ.colgante_requiem=["Colgante del juramento","colgante","📿",4,40];
+EQ.pend_sombra=["Pendiente de juramento","pendientes","✨",4,40];
 RCP.push.apply(RCP,[["yelmo_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,cuero_jabali:40,ore:120,acero_clan:60,sello_clan:2}],["coraza_dragon",{escama_dragon:3,colmillo_jabali_alfa:2,cuero_jabali:50,ore:150,acero_clan:60,sello_clan:3}],["grebas_dragon",{escama_dragon:2,colmillo_jabali_alfa:1,piel_lobo:40,ore:120,acero_clan:60,sello_clan:2}],["botas_ala",{escama_dragon:2,ala_murcielago_alfa:2,ala_murcielago:50,ore:105,acero_clan:60,sello_clan:2}],["guanteletes_dragon",{escama_dragon:2,colmillo_alfa:2,piel_lobo:40,ore:105,acero_clan:60,sello_clan:2}],["anillo_caido",{escama_dragon:1,colmillo_alfa:2,seda_arana:30,ore:75,acero_clan:60,sello_clan:2}],["colgante_requiem",{escama_dragon:1,nucleo_bestia:1,ala_murcielago_alfa:1,gel_limo:40,ore:75,acero_clan:60,sello_clan:2}],["pend_sombra",{escama_dragon:1,ala_murcielago_alfa:1,garra_oso:30,ore:75,acero_clan:60,sello_clan:2}]]);
 var WOODC={f30_arma:12,f30_casco:6,f30_peto:6,f30_piernas:6,f30_botas:6,f30_guantes:6,katana_colmillo:15,katana_alfa:25,filo_bestia:120,baston_bestia:120,yelmo_dragon:45,coraza_dragon:60,grebas_dragon:45,botas_ala:45,guanteletes_dragon:45,peto_jabali_alfa:10,yelmo_jabali_alfa:10,grebas_clan:10,botas_clan:10,guantes_clan:10,casco_clan:10,peto_clan:10,grebas_jabali_alfa:10,botas_lobo_alfa:10,guantes_lobo_alfa:10};
 RCP.forEach(function(r){if(WOODC[r[0]])r[1].wood=WOODC[r[0]]});

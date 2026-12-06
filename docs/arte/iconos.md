@@ -19,7 +19,7 @@ Reusar la hoja 1 como referencia de estilo al pedir las otras dos.
   27 Ultra poción, 28 Panacea, 29 Elixir, 30 Antídoto, 31 Pluma de fénix, 32 estado Veneno, 33 estado Sangrado, 34 estado Aturdido, 35 estado Provocado, 36 estado Escudo activo.
 - HOJA 3, MATERIALES Y EQUIPO: 1 madera, 2 mineral, 3 colmillo de lobo, 4 piel de lobo, 5 colmillo de jabalí, 6 cuero de jabalí, 7 ala de murciélago, 8 escama de serpiente,
   9 seda de araña, 10 garra de oso, 11 gel de limo, 12 ceniza ardiente, 13 ectoplasma, 14 piedra de Ascensión, 15 esquirla arcana, 16 colmillo del Lobo alfa, 17 colmillo del Jabalí alfa,
-  18 núcleo de la Bestia, 19 escama de dragón, 20 y 21 (núcleo de gólem y tentáculo de kraken: quitados del juego), 22 acero del Clan, 23 sello del Clan, 24 arma (katana), 25 casco, 26 peto, 27 grebas,
+  18 núcleo de la Bestia, 19 Joya del Carnicero, 20 y 21 (núcleo de gólem y tentáculo de kraken: quitados del juego), 22 acero del Clan, 23 sello del Clan, 24 arma (katana), 25 casco, 26 peto, 27 grebas,
   28 botas, 29 guantes, 30 anillo, 31 colgante, 32 pendientes, 33 hueco de gema vacío, 34 gema de magia, 35 mejora de pieza (subir de nivel), 36 vender (monedas en una mano).
 
 ### ICONOS NUEVOS PENDIENTES (se rellena SOLO desde aquí, a partir de las 3 hojas de arriba)

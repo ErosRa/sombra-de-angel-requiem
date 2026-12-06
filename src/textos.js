@@ -84,7 +84,7 @@ var VERNOTES=[
  "Subir del nivel 30 al 40 cuesta bastante más; antes del 30, algo menos.",
  "La etapa 40 pide varias piezas moradas y la 50, el protagonista entero en legendario.",
  {"h":"🛡️ Equipo y Taller"},
- "8 piezas legendarias nuevas para el protagonista (nombres provisionales). La Escama de dragón cae mucho más.",
+ "8 piezas legendarias nuevas para el protagonista (nombres provisionales). Se consiguen con Joyas del Carnicero (jefe 40).",
  "Mejorar piezas pide menos oro. Las piedras de mejora caen el doble y su coste sube nivel a nivel (mucho cerca del 50).",
  "Las recetas ya no piden materiales de enemigos que todavía no has visto (por ejemplo, los guantes verdes ya no piden Ceniza ardiente).",
  "El Murciélago alfa (etapa 35) suelta su propio material, el Ala de murciélago alfa.",

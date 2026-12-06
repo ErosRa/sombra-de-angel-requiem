@@ -21,15 +21,15 @@ Léelo al tocar el set del Clan, legendarias, mejora de rareza o recetas legenda
   - Hay que decidir (preguntar al usuario antes de hacerlo): nombres de las armas de tier 2, si el mismo sistema sirve para armaduras y joyas legendarias, qué otros materiales piden,
     si funciona con espadas y bastones (el bastón legendario de Lyra), y la interacción con «Destruir sobrantes» (las legendarias ya están excluidas de destruir en bloque, ver «DESTRUIR EQUIPO SOBRANTE»).
 - LEGENDARIAS DEL PROTAGONISTA (pedido del usuario: en la etapa 50 hay que llevar al protagonista todo legendario).
-  Nombres PROVISIONALES (puestos por Claude): Yelmo de escamas de dragón, Coraza del Dragón, Grebas del Dragón, Botas del Ala Negra, Guanteletes del Dragón,
-  Anillo del Ángel Caído, Colgante del Réquiem, Pendientes de Sombra (con la katana Rompecráneos ya hay pieza legendaria en todos los huecos).
-  Recetas con Escama de dragón (1-3), materiales de los jefes alfa/Bestia, Acero (25-40) y Sellos del Clan (2-3), mineral y madera; usan el icono de su tipo.
-  La Escama de dragón (jefe 40) pasa del 5 % al 25 % de botín.
+  Nombres PROVISIONALES (puestos por Claude, lore de los musaäshi): Casco del viento blanco, Coraza del viento blanco, Grebas del viento blanco, Botas del viento blanco, Puños del viento blanco,
+  Anillo del juramento, Colgante del juramento, Pendiente de juramento (con la katana Rompecráneos ya hay pieza legendaria en todos los huecos).
+  Recetas con Joya del Carnicero (1-3), materiales de los jefes alfa/Bestia, Acero (25-40) y Sellos del Clan (2-3), mineral y madera; usan el icono de su tipo.
+  La Joya del Carnicero (jefe 40) cae al 5 % (épica, rara).
 - RECETAS LEGENDARIAS MÁS BARATAS EN PIEZAS PEQUEÑAS Y MÁS CARAS EN FARMEO (pedido del usuario: muchas más piezas pequeñas, madera y drops de monstruos normales; vale para TODO el equipo legendario).
   Ahora: Rompecráneos y Cetro de Demon piden 120 mineral, 120 madera, 100 acero, 30 garras de oso, 40 colmillos de lobo, 30 pieles de lobo, 30 colmillos de jabalí, 30 cueros de jabalí (el Cetro además 30 alas de murciélago);
   armaduras legendarias: piezas pequeñas x5, mineral x3, acero x2,5, madera x3;
   joyas legendarias: piezas pequeñas x5, mineral x3, acero x2,5 (sin madera, como antes).
-  Los materiales raros (escama de dragón, núcleo, colmillos y alas de alfa, sellos) NO cambian.
+  Los materiales raros (Joya del Carnicero, núcleo, colmillos y alas de alfa, sellos) NO cambian.
   Copiado a `tools/equilibrio/prog.js` (simulador sin ejecutar).
   AJUSTE POSTERIOR (mismo día, a petición del usuario): el acero del Clan de TODAS las legendarias baja a 60 por pieza, porque el acero solo cae en el Clan (25 % por enemigo) y es el cuello de botella.
 - DEFENSA LEGENDARIA NERFEADA (pedido del usuario: un set legendario a Nv 50 volvía al personaje demasiado tanque).
