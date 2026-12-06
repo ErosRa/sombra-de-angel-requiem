@@ -135,11 +135,13 @@ function critLate(w){
  impact("lunge","#ffd870","✦",extra);showCrit(extra);
  if(TE().hp<=0&&!vict)foeDown();render();
 }
+var tapEat=0; /* hora del último toque gastado en un aro: el clic que le sigue no marca presa */
 function critTap(){
  if(vict||lose||hdn())return;
- if(TCW){tutCritTap();return}
- if(DG.win&&!DG.win.used){dodgeTap();return}
+ if(TCW){tapEat=performance.now();tutCritTap();return}
+ if(DG.win&&!DG.win.used){tapEat=performance.now();dodgeTap();return}
  var n=performance.now(),w=CR.win;
+ if(w&&!w.used)tapEat=n;
  if(!w||w.used||w.tapped||n<CR.lock)return;
  if(n>=w.t-230&&n<=w.t+140){
   if(n<=w.t)w.tapped=true;else if(CR.last&&CR.last.w===w)critLate(w);

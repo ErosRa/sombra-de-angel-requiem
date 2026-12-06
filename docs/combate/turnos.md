@@ -57,3 +57,5 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   Sale una vez por llegada (`FRW` se rearma al estar en una etapa superada); no sale en incursiones.
   Pendiente: no salta al viajar desde el mapa a la etapa nueva (solo al avanzar).
 - CERRAR EL MENÚ DE HABILIDADES/OBJETOS TOCANDO FUERA (pedido del usuario): un `click` en fase de captura sobre `document` (junto a `cmdClick`) llama a `closeCmd()` si el toque no cae dentro de `#cmd` ni de `#team` (tocar otra carta sigue siendo cosa de `partyClick`).
+
+- TOQUE SOBRE UN ENEMIGO: con el menú en «escoger enemigo» (`cmdStep===5`) el cierre al pulsar fuera NO salta si el toque cae en un `.foe`; el clic que sigue a un toque gastado en un aro (crítico o esquiva, `tapEat` en `xp_gestos.js`) no marca presa (700 ms).

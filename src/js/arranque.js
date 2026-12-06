@@ -40,7 +40,7 @@ function init(){
 
  $("p-inc").addEventListener("click",function(e){var b=e.target.closest("button[data-inc]");if(b&&!b.disabled)incStart(b.dataset.inc,+b.dataset.d)});$("tinca").onclick=function(){askConfirm("¿Abandonar la incursión?","Se acaba esta incursión y la entrada de hoy se pierde. Te quedas con lo ganado hasta ahora.","Abandonar",function(){if(INC)incEnd(false,true)})};
  $("arena").addEventListener("pointerdown",critTap);
- $("arena").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".sb[data-tr]");if(t){trCard(t.dataset.tr,t);return}var f=e.target.closest&&e.target.closest(".foe");if(!f||f.classList.contains("ghost"))return;var i=f.id==="foe"?0:+f.id.slice(3);if(cmdFor!==null&&cmdStep===5)pickEnemy(i);else if(EL.length>1&&!tutPause&&cmdFor===null)preyTap(i)}); /* tocar un enemigo: elegir objetivo de una habilidad o, si no, marcarlo/desmarcarlo como PRESA */
+ $("arena").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".sb[data-tr]");if(t){trCard(t.dataset.tr,t);return}var f=e.target.closest&&e.target.closest(".foe");if(!f||f.classList.contains("ghost"))return;var i=f.id==="foe"?0:+f.id.slice(3);if(cmdFor!==null&&cmdStep===5)pickEnemy(i);else if(EL.length>1&&!tutPause&&cmdFor===null&&performance.now()-tapEat>700)preyTap(i)}); /* tocar un enemigo: elegir objetivo de una habilidad o, si no, marcarlo/desmarcarlo como PRESA */
  document.addEventListener("click",function(e){var c=$("trc");if(c&&!c.contains(e.target)&&!(e.target.closest&&e.target.closest(".sb[data-tr]")))c.remove()},true); /* la tarjeta de rasgo se cierra pulsando fuera */
  var tm=$("team");tm.addEventListener("pointerdown",partyDown);tm.addEventListener("pointermove",partyMove);tm.addEventListener("pointerup",partyUp);tm.addEventListener("pointercancel",partyUp);tm.addEventListener("contextmenu",function(e){e.preventDefault()});
  $("petl").addEventListener("click",function(e){var b=e.target.closest("[data-pe]");if(b)return petEquip(b.dataset.pe);b=e.target.closest("[data-pi]");if(b)petInfo(b.dataset.pi)});
@@ -49,7 +49,7 @@ function init(){
  $("sc").onclick=function(){if(S.cry>=3){S.cry-=3;S.tutSum=1;doPull(1)}};
  $("team").addEventListener("click",partyClick);$("cmd").addEventListener("click",cmdClick);
  /* Pulsar FUERA del menú de habilidades/objetos lo cierra (2026-12-04, pedido del usuario; antes solo con la ✕). En fase de captura para mirar el toque antes de que el menú se repinte. Tocar una carta del equipo no cierra: la gestiona partyClick. */
- document.addEventListener("click",function(e){if(cmdFor===null)return;var t=e.target;if(t.closest&&(t.closest("#cmd")||t.closest("#team")))return;closeCmd()},true);
+ document.addEventListener("click",function(e){if(cmdFor===null)return;var t=e.target;if(t.closest&&(t.closest("#cmd")||t.closest("#team")||(cmdStep===5&&t.closest(".foe"))))return;closeCmd()},true);
  /* Tarjetas flotantes de la Mochila (equipar/quitar pieza, `#eqd.pop`) y del árbol de Habilidades (desbloquear nodo, `.skc`): también se cierran pulsando fuera (2026-12-04, pedido del usuario). Se dejan fuera los toques sobre la propia tarjeta, las piezas/huecos (cambian la selección) y, en el árbol, los botones y los nodos; tras arrastrar el árbol (`trMoved`) no cuenta. */
  document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(invSel&&(invSel.k==="bag"||invSel.k==="slot")&&!t.closest("#eqd,#eqg,#bgq")){invSel=null;renderInv();return}
