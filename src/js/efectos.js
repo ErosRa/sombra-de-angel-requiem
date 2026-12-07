@@ -7,7 +7,7 @@ K.fxp=K.dmg;
 K.ring=[{transform:"scale(.3)",opacity:.9},{transform:"scale(2.2)",opacity:0}];
 K.arc=[{transform:"rotate(-35deg) scaleX(.2)",opacity:1},{transform:"rotate(15deg) scaleX(1)",opacity:1,offset:.5},{transform:"rotate(30deg) scaleX(1.1)",opacity:0}];
 K.skill=[{transform:"translateY(0)",opacity:1},{transform:"translateY(-24px)",opacity:0}];
-var TCW=null,BSPD=1,VSLOW=.001,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
+var TCW=null,BSPD=1,VSLOW=.35,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
 function GT(){var n=Date.now();GTv+=(n-GTl)*SPD;GTl=n;return GTv}
 /* RELOJ DEL COMBATE: ST guarda cada temporizador (TM) con el tiempo de juego que le queda para poder frenarlo o acelerarlo A MITAD (setSpd). Cancelar con STC(id), nunca con clearTimeout. SPD = ritmo visual (BSPD x1/x2, y x VSLOW con el menú de órdenes abierto); BSPD = ritmo de las barras (ver tick). */
 function ST(f,ms){var id=++TMN;TM[id]={f:f,rem:ms||0};tmArm(id);return id}
