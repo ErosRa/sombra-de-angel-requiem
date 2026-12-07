@@ -62,6 +62,10 @@ function orinMigra(){var n=0;QS.forEach(function(q){
  S.orin3=1;if(n){invKey="";RFMSG="Orin te manda "+n+" pieza"+(n>1?"s":"")+" más por tus misiones: míralas en la mochila."}}
 /* Objetos de curar que da una misión de Orin: q.it = {id:cantidad}. */
 function itTxt(it){return Object.keys(it||{}).map(function(k){return it[k]+" "+ITEMS[k].n}).join(", ")}
+/* Partidas con misiones ya cobradas antes de que dieran objetos: se les dan los de cada misión cobrada (una vez; marca S.orin4). */
+function orinMigraIt(){var t={};QS.forEach(function(q){if(q.it&&qs(q).st===3)Object.keys(q.it).forEach(function(k){t[k]=(t[k]||0)+q.it[k]})});
+ S.orin4=1;if(Object.keys(t).length){Object.keys(t).forEach(function(k){S.items[k]=(S.items[k]||0)+t[k]});
+  RFMSG=(RFMSG?RFMSG+" ":"")+"Orin te manda objetos por tus misiones: "+itTxt(t)+"."}}
 function qClaim(q){var o=qs(q);if(o.st!==2)return;o.st=3;S.gil+=q.gil;S.cry+=q.cry;invKey="";var got=[],i;Object.keys(q.it||{}).forEach(function(k){S.items[k]=(S.items[k]||0)+q.it[k]});if((q.tier!==undefined||q.rw)&&!S.unl.eqp){S.unl.eqp=1;S.tutEq=1;S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+3;guide("eqp")}
  if(q.tier!==undefined){qPick(q.tier,q.pcs||1).forEach(function(ty){var id="q"+q.tier+"_"+ty;S.bag.push(rollPiece(id));got.push(EQ[id][0]+" (Nv "+EQ[id][4]+")")})}
  else if(q.rw){var id3=q.rw[Math.floor(Math.random()*q.rw.length)];S.bag.push(rollPiece(id3));got.push(EQ[id3][0]+" (Nv "+EQ[id3][4]+")")}

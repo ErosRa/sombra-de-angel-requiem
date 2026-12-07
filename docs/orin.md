@@ -30,3 +30,4 @@ Campo `it` de cada misión de `QS` (orin.js): `{objeto:cantidad}`; `qClaim` los 
 - Misión 1: 10 Poción, 3 Ultra poción, 3 Antídoto, 1 Pluma de fénix. 2: 10 Poción, 4 Ultra poción, 3 Antídoto, 2 Panacea, 2 Pluma de fénix.
 - 3: 8 Poción, 6 Ultra poción, 3 Antídoto, 2 Panacea, 3 Pluma de fénix. 4: 8 Poción, 6 Ultra poción, 2 Panacea, 1 Elixir, 3 Pluma de fénix.
 - 5: 6 Ultra poción, 2 Panacea, 2 Elixir, 3 Pluma de fénix. 6: 10 Poción, 8 Ultra poción, 3 Panacea, 3 Elixir, 3 Pluma de fénix.
+- Partidas antiguas: `orinMigraIt()` (desde `load()` si el guardado no tiene `S.orin4`) suma los objetos de todas las misiones ya cobradas (st 3) y avisa con `RFMSG`. En `fresh()` `orin4` vale 1.
