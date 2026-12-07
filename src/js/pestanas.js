@@ -172,7 +172,7 @@ function treeHtml(id){
  h+='<div class="skc'+(on?" on":"")+'"><div class="skt"><span class="ski"'+(hk?' style="border-color:'+hk.col+'"':"")+'>'+(hk?hk.ic:N.ic)+'</span><b>'+(hk?hk.n:N.t)+'</b></div><div class="dim">'+(hk?hk.d:N.d)+'</div><div class="sko">'+(N.id==="c"?"":N.kind==="z"?"Habilidad · próximamente":sk?"Habilidad · cuesta "+N.cost+" puntos":N.kind==="b"?"Cuesta "+N.cost+" puntos":"")+'</div>';
  if(N.kind==="z")h+='<div class="sko">🔒 Todavía no se puede desbloquear.</div>';
  else if(N.id!=="c"){if(on)h+='<div class="sko">✔ Desbloqueado</div>'+(sk?(eqs.indexOf(N.sk)>-1?'<button class="btn" data-a="tqs" data-k="'+N.sk+'">Quitar de las equipadas</button>':eqs.length<TREQ?'<button class="btn" data-a="tqe" data-k="'+N.sk+'">Equipar ('+eqs.length+'/'+TREQ+')</button>':'<div class="sko">Ya llevas '+TREQ+' equipadas: quita una (toca su hueco de arriba) para equipar esta.</div>'):"");else if(trCan(id,N.id))h+='<button class="btn" data-a="tunl" data-k="'+N.id+'">Desbloquear ('+N.cost+' '+(N.cost>1?"puntos":"punto")+')</button>';else if(trAvail(id,N.id)&&trNeed(id,N.id))h+='<div class="sko">🔒 '+trNeed(id,N.id)+'</div>';else if(trAvail(id,N.id))h+='<div class="sko">Te faltan '+(N.cost-pts)+' punto'+(N.cost-pts>1?"s":"")+'.</div>';else{var pp=trPath(id,N.id);if(!pp||!pp.length)h+='<div class="sko">Bloqueado: no hay camino hasta este nodo.</div>';else if(trNeed(id,N.id))h+='<div class="sko">🔒 '+trNeed(id,N.id)+'</div>';else{var pc=trCost(id,pp);h+='<div class="sko">Está lejos: para llegar hay que desbloquear antes '+(pp.length-1)+' nodo'+(pp.length>2?"s":"")+' del camino. En total '+pc+' punto'+(pc>1?"s":"")+'.</div>'+(pts>=pc?'<button class="btn" data-a="tgo" data-k="'+N.id+'">Desbloquear el camino ('+pc+' puntos)</button>':'<div class="sko">⚠ No llegas hasta aquí: te faltan '+(pc-pts)+' puntos.</div>'+(pts>0?'<button class="btn" data-a="tgo" data-k="'+N.id+'">Acercarme todo lo posible ('+pts+' '+(pts>1?"puntos":"punto")+')</button>':''))}}}
- return tail.replace('<div class="trv" id="trv">','<div class="trh"><div class="trv" id="trv">')+(skNode!=="c"?h.replace('<div class="skt">','<button class="tcl" data-a="tclose" aria-label="Cerrar">✕</button><div class="skt">')+'</div>':"")+'</div>'}
+ return tail.replace('<div class="trv" id="trv">','<div class="trh"><div class="trv" id="trv">')+(skNode!=="c"?h.replace('<div class="skt">','<button class="tcl" data-a="tclose" aria-label="Cerrar">✕</button><div class="skt">')+'<div class="skmr" aria-hidden="true">▼ Desliza para ver más ▼</div></div>':"")+'</div>'}
 /* El apartado de gemas está en gris y bloqueado hasta tener la primera gema (2026-11-30): esquirlas → fusionarlas → tutorial → gema → tutorial de magias. Sin pistas de dónde salen las esquirlas (es un secreto). */
 function gemUnl(){return S.gems.length>0||S.tutGem>=1}
 function gemBlock(id){
@@ -193,9 +193,11 @@ function renderSk(){
  var h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+CH[id][0]+'<small> · Nv '+lv+'</small></div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+=treeHtml(id);
  h+=autoBlock(id);
- $("skbody").innerHTML=h;
+ $("skbody").innerHTML=h;skMore();
  if(TRG[id]){var t2=$("trv");if(t2){if(trSL===null){t2.scrollLeft=trW/2*trZ-t2.clientWidth/2;t2.scrollTop=trW/2*trZ-t2.clientHeight/2}else{t2.scrollLeft=trSL;t2.scrollTop=trST}}}
 }
+function skMore(){var c=document.querySelector(".trh>.skc"),m=c&&c.querySelector(".skmr");if(m)m.style.visibility=c.scrollHeight>c.clientHeight+4&&c.scrollTop+c.clientHeight<c.scrollHeight-6?"visible":"hidden"} /* aviso «Desliza para ver más» en la tarjeta del nodo cuando hay más contenido abajo (el botón de desbloquear puede quedar fuera de la vista) */
+document.addEventListener("scroll",function(e){if(e.target.classList&&e.target.classList.contains("skc"))skMore()},true);
 /* PESTAÑA «MAGIAS» (2026-12-01, pedido del usuario): las gemas de magia tienen su propia pestaña en Personajes (antes eran un apartado al final de Habilidades, difícil de encontrar). Mismo selector ◀ ▶ de personaje; `gemBlock(id)` pinta huecos y gemas. Más adelante: fusionar gemas para subir de nivel, etc. */
 function renderMg(){
  if($("p-mg").hidden)return;

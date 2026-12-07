@@ -577,7 +577,9 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 .pc.ko .vp{display:none}.pc.ko .kox{display:block}
 
 /* Tarjeta de info de la red de habilidades: flota sobre la red (2026-12-02) */
-.trh{position:relative}.trh>.skc{position:absolute;left:8px;right:8px;top:8px;z-index:5;max-height:62%;overflow:auto;background:#0a1250f5;margin:0;box-shadow:0 4px 14px #000a}.tcl{position:absolute;right:6px;top:6px;z-index:6;width:30px;height:30px;border:1px solid #3b4bb8;border-radius:6px;background:#060c3a;color:#fff;font-size:16px;cursor:pointer}.trh>.skc .skt{padding-right:34px}
+.trh{position:relative}.trh>.skc{position:absolute;left:8px;right:8px;top:8px;z-index:5;max-height:62%;overflow:auto;background:#0a1250f5;margin:0;box-shadow:0 4px 14px #000a}.trh>.skc{scrollbar-width:thin;scrollbar-color:var(--gold) #060c3a}.trh>.skc::-webkit-scrollbar{width:9px}.trh>.skc::-webkit-scrollbar-thumb{background:var(--gold);border-radius:5px}.trh>.skc::-webkit-scrollbar-track{background:#060c3a}
+.skmr{position:sticky;bottom:0;height:28px;margin-top:-28px;padding-top:8px;box-sizing:border-box;text-align:center;font-size:14px;font-weight:bold;color:var(--gold);background:linear-gradient(#0a125000,#0a1250f5 70%);pointer-events:none;visibility:hidden}
+.tcl{position:absolute;right:6px;top:6px;z-index:6;width:30px;height:30px;border:1px solid #3b4bb8;border-radius:6px;background:#060c3a;color:#fff;font-size:16px;cursor:pointer}.trh>.skc .skt{padding-right:34px}
 /* TARJETA FLOTANTE DE LA MOCHILA (2026-12-02): al tocar una pieza, sus datos y botones salen encima de la pantalla (arriba si tocaste abajo y al revés) para no bajar a buscarlos. */
 #p-eq .invd.pop{position:fixed;left:50%;transform:translateX(-50%);z-index:60;width:min(94vw,440px);max-height:46vh;overflow:auto;margin:0;border-color:#ffd870;box-shadow:0 4px 24px #000c;padding-right:34px}
 #p-eq .invd.pop.pt{top:8px}#p-eq .invd.pop.pb{bottom:76px}

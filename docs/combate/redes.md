@@ -4,6 +4,7 @@ Léelo al tocar el árbol de habilidades, sus nodos, puntos, equipadas o al crea
 
 - INFO DEL NODO SOBRE LA RED (pedido del usuario): ahora, al tocar un nodo, la tarjeta sale flotando dentro de la red (`.trh>.skc`, arriba del recuadro de la red, en `treeHtml`), con una ✕ (`data-a="tclose"`) que la cierra.
   El nodo central (Inicio) no abre tarjeta.
+  Si la tarjeta es larga y hay que deslizarla, sale abajo «▼ Desliza para ver más ▼» (`.skmr`, `skMore()`; se oculta al llegar al final) y la barra de desplazamiento es dorada y más ancha, para que se vea el botón de desbloquear que queda fuera de la vista.
 - RED DE HABILIDADES DE KURO, VERSIÓN 2 (pedido del usuario: «más intrincada, más laberíntica, el doble de nodos, 2 puntos por nivel, 7 habilidades repartidas y solo 4 equipadas»).
   Ahora: `TRN` (nodos), `TRE` (aristas), `TRA` (vecinos), `S.tr[26]` = nodos desbloqueados, `S.tq[26]` = habilidades EQUIPADAS.
   12 brazos × 7 anillos = 84 nodos + centro.
