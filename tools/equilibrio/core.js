@@ -3,7 +3,7 @@
 var K=require('./datos.js').K; // tablas y números: salen del src/js/ REAL (ver datos.js); aquí solo quedan las FÓRMULAS
 var P = {}; // parámetros modificables (para probar propuestas)
 function defaults(){return {
- LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
+ LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),SHFLY:K('SHFLY'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
  ehpHits:function(L){return 5+Math.min(L,30)/4},
  eAtkF:function(lv,b){return P.EHIT*lvM(lv)*((P.early&&P.early[lv])||1)*Math.min(1,(lv+P.eRampBase)/P.eRamp)*(b?1.1:1)*(1+.5*Math.min(1,Math.max(0,(lv-10)/20)))/3},
  bossHp:K('BHP'),bossLv:2,SLAMK:.6,STUN:3,eRamp:19,eRampBase:4,hHp:1.1,midA:K('MIDA'),midH:K('MIDH'),lateA:K('LATEA'),lateH:K('LATEH'),lateRamp:3,valA:1,valH:1,early:K('EARLY'),bossLvZ:K('BLVZ'),bossHpN:K('BHPN'),bossAtkN:K('BATKN'),nHp:K('NHP'),nAtk:K('NATK'),itemBar:K('IBAR'),dropMul:1,afkReal:true,afkPet:1,pity:true,prisaT:K('HASTE_T'),reflN:K('RFLN'),shT:K('SH_T'),SHM:K('SHM'),RLM:K('RLM'),curaK:K('MGCURA'),iceT:K('ICE_T'),ICEM:K('ICEM'),focN:K('FOC_N'),focP:K('FOC_P'),focCD:K('FOC_CD'), CMDT:K('CMDT'), HASTE:K('HASTE'),HASTE_T:K('HASTE_T'),MGRARE:K('MGRARE'),treePlan:null,
@@ -189,7 +189,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    var raw=a.s.atk*3*bm(a);
    if(pk==='bleed'){dmg(T,raw*(1-fr(a,T)));if(T.FB.length>=4)T.FB.shift();T.FB.push({t:3,d:raw*.5});dur=1.95}
    else if(pk==='venom'){dmg(T,raw*(1-fr(a,T)));T.FP=5;dur=1.95}
-   else if(pk==='shadow'){dmg(T,raw*P.SHDM);dur=1.25} // Sombras: ×1,8 que IGNORA la defensa
+   else if(pk==='shadow'){dmg(T,raw*P.SHDM*((T.f.k===1&&!T.f.b)||(T.f.k===6&&T.f.b)?P.SHFLY:1));dur=1.25} // Sombras: ×2,1 que IGNORA la defensa (×1,35 más a voladores)
    else if(pk==='ult'){dmg(T,a.s.atk*P.ULTM*bm(a)*(1-fr(a,T)));dur=4.45}
    else if(pk==='cross'){dmg(T,raw*P.XRM*(1-fr(a,T)));if(T.hp>0)T.BRK=P.BRT;dur=1.61} // Golpe quebrantador: la defensa del enemigo baja un 75 % (BRK = turnos enemigos que quedan)
    else if(pk==='bless'){al().forEach(function(x){x.BF=3+(x.id===25?1:0)});dur=2.25}

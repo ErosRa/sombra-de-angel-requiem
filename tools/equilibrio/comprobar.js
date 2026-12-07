@@ -14,6 +14,7 @@ function near(nombre,a,b,tol){n++;tol=tol||1e-6;if(!(Math.abs(a-b)<=tol*Math.max
  ['PBASE','PBASE'],['PSTEP','PSTEP'],['DROPS','DROPS']].forEach(function(x){eq('número '+x[0]+' (simulador: P.'+x[1]+')',G(x[0]),P[x[1]])});
 eq('SHM del juego = Escudo de luz (.7)',G('SHM'),P.SHM);
 eq('Sombras (SHDM del juego; SHM es el del escudo)',G('typeof SHDM==="number"?SHDM:"no existe SHDM"'),P.SHDM);
+eq('Sombras contra voladores (SHFLY)',G('typeof SHFLY==="number"?SHFLY:"no existe SHFLY"'),P.SHFLY);
 eq('prisa: segundos (HASTE_T)',G('HASTE_T'),P.prisaT);
 eq('barra: turnos de ayuda BUFT',G('BUFT'),3);
 eq('kLv(10)',G('kLv(10)'),P.kLv(10));eq('kLv(35)',G('kLv(35)'),P.kLv(35));eq('XLC',G('XLC'),P.XLC);eq('CLK',G('CLK'),P.CLK);eq('CLKB',G('CLKB'),P.CLKB);eq('PWREC',G('PWREC'),R.PWREC);eq('PWP',G('PWP'),R.PWP);eq('TRPW',G('TRPW'),R.TRPW);eq('LVPW',G('LVPW'),R.LVPW);for(var pn=1;pn<=60;pn++)eq('recPow('+pn+')',G('recPow('+pn+')'),R.recPow(pn));

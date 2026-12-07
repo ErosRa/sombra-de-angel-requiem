@@ -10,7 +10,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   Estados del ENEMIGO: `FB` = sangrados (cada uno {t turnos, d daño}; dura 3, daño 0,5× golpe, se acumula hasta 4) y `FP` = turnos de veneno (5; 3% de la vida máxima por turno, mitad en jefes/Valerius; ataque enemigo −10% en `eAtk`).
   Se aplican al empezar cada turno del enemigo (`foeDots`), se reinician en `spawn()` y se guardan en `fightSave`.
   Números de equilibrio sin afinar con simulaciones.
-- SOMBRAS (Kuro, 3 puntos): daño ×`SHDM`=1,8 (ARREGLO: antes la constante se llamaba `SHM`, igual que el Escudo de luz (`SHM`=.7); como la del escudo se ejecuta después, Sombras hacía ×0,7 en vez de ×1,8; lo destapó `tools/equilibrio/comprobar.js`) del ataque que IGNORA la defensa del enemigo (no pasa por `foeRed`), gasta la barra amarilla entera (2 segmentos).
+- SOMBRAS (Kuro, 3 puntos): daño ×`SHDM`=2,1 (×`SHFLY`=1,35 más contra voladores: murciélago y murciélago alfa; ARREGLO: antes la constante se llamaba `SHM`, igual que el Escudo de luz (`SHM`=.7); como la del escudo se ejecuta después, Sombras hacía ×0,7 en vez de ×1,8; lo destapó `tools/equilibrio/comprobar.js`) del ataque que IGNORA la defensa del enemigo (no pasa por `foeRed`), gasta la barra amarilla entera (2 segmentos).
   Animación solo con código (`shadowGo`): Kuro se esfuma en humo oscuro (opacidad a 0 de 200 a 900 ms), un rastro de sombra cruza hasta el enemigo, dos tajos cruzados y Kuro reaparece en su sitio.
   Números sin simular.
 - ANIMACIÓN DE LAS HABILIDADES DEL PROTAGONISTA: `leonRun(...,o)` con `o={pre,col,hue,k}`: antes de correr se queda `pre`=620 ms CARGANDO en la pose de espada en alto (`atkF(2)`) con temblor,
