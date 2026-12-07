@@ -127,7 +127,8 @@ function slowFx(on){
  });
 }
 var slowOn=false;
-function tenseFx(){var w=cmdFor!==null;$("aw").classList.toggle("tense",w);allyEls().forEach(function(x){x.classList.toggle("sel",w&&+x.dataset.id===cmdFor)})} /* temblor de tensión con el menú abierto */
+var CHPS=[[18,12],[78,30],[35,48],[65,6],[8,38],[88,55]]; /* chispas del aliado elegido: [izq %, abajo %] */
+function tenseFx(){var w=cmdFor!==null;$("aw").classList.toggle("tense",w);allyEls().forEach(function(x){var s=w&&+x.dataset.id===cmdFor;x.classList.toggle("sel",s);var c=x.querySelector(".chp");if(s&&!c)x.insertAdjacentHTML("beforeend",CHPS.map(function(q,i){return "<i class=\"chp\" style=\"left:"+q[0]+"%;bottom:"+q[1]+"%;animation-delay:"+i*.27+"s\"></i>"}).join(""));else if(!s&&c)[].slice.call(x.querySelectorAll(".chp")).forEach(function(q){q.remove()})})} /* temblor de tensión con el menú abierto */
 /* Franja con la vida y la barra amarilla de los aliados, arriba del menú (las cartas quedan ocultas debajo) */
 function cmdStrip(pick){return '<div class="cst">'+team().map(function(i){var ok=cmdIt==="phoenix"?!alive(i):alive(i),tg=pick?'button':'div';return '<'+tg+' class="cs1'+(pick?' pk':'')+'"'+(pick?' data-a="tg" data-t="'+i+'"'+(ok?'':' disabled'):'')+' data-id="'+i+'"><b>'+esc(CH[i][0].split(" ")[0])+' <span class="cst2"></span></b><div class="chb"><i></i></div><span class="cpt"></span><div class="ycb"><i></i></div></'+tg+'>'}).join("")+'</div>'}
 function updStrip(){
