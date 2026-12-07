@@ -15,7 +15,7 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - Estadísticas: bloques y secciones plegables.
 - Ficha de mascota: botín en casillas con icono y %, ✕ arriba, botón Equipar/Quitar en la lista.
 - Taller (se queda con la lista de recetas desplegables de siempre; al usuario le gustan más así): el texto de arriba es una línea + «ℹ️ Más información» plegable (`crHelp`).
-- Habilidades y Magias: «Poder del árbol», «Cómo se usa», «Automático», «Cómo funcionan las gemas» y la descripción de cada gema van plegados (`skOpen`, `data-tg`, `tgClick` en `pestanas.js`); el árbol es más alto (460 px).
+- Habilidades: orden = puntos, Equipadas (con «ℹ️ Cómo se usa» al lado), «Automático» plegado justo bajo las equipadas, zoom, árbol y «Poder del árbol» SIEMPRE desplegado debajo del árbol (si ya está al final no hace falta plegarlo). Magias: «Cómo funcionan las gemas» y la descripción de cada gema van plegados (`skOpen`, `data-tg`, `tgClick` en `pestanas.js`); el árbol es más alto (460 px).
 - ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)
