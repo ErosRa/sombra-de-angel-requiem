@@ -31,12 +31,12 @@ var APP={5:1,8:1,12:1,16:1,20:1,25:1,30:1},ORIN_END=30,ORIN_CD=2*3600*1000,ORIN_
 var QS=[{id:"tut1",npc:0,kind:"craft",item:"katana_colmillo",rw:["anillo_plata","pend_jade"],n:"Tu primera pieza forjada",gil:1000,cry:3,
   d:"<p>Escucha, joven: a partir del nivel 30 ya no encontrarás equipo por ahí. <b>Tendrás que fabricártelo</b> en el Taller 🔨. Pero lo que forjes será mucho mejor que cualquier cosa que te den por encargo.</p><p><b>Paso 1:</b> consigue los materiales. Los enemigos los sueltan al azar al ganar. Para esta katana necesitas <b>Acero del Clan 🔩</b>, que solo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31).</p><p><b>Paso 2:</b> abre el Taller, toca la <b>Katana de colmillo</b> para ver lo que pide y pulsa «Fabricar». El botón ℹ️ te enseña qué stats al azar pueden salirle.</p><p><b>Paso 3:</b> vuelve conmigo y te daré <b>otra pieza forjada de más de nivel 30</b>, para que ya tengas dos.</p>"},
  /* Cadena de Orin: cada una pide la anterior; da `pcs` piezas al azar (de cualquier hueco) del escalón `tier` de QT (nivel de armamento y rareza). */
- {id:"err1",npc:1,at:5,dv:8,n:"Ojos atentos",d:"Los lobos de la selva vigilan a quien camina sin cuidado. Derrota a 5 enemigos en la Selva y te daré con qué protegerte.",goal:5,zone:0,gil:200,cry:0,tier:0,pcs:3},
- {id:"err2",npc:1,req:"err1",at:8,dv:12,n:"Colmillos y sombras",d:"Hay demasiadas bestias en la espesura. Derrota a 10 enemigos en la Selva.",goal:10,zone:0,gil:400,cry:0,tier:1,pcs:3},
- {id:"err3",npc:1,req:"err2",at:12,dv:16,n:"El rastro del lobo",d:"Sigue el rastro y acaba con 15 enemigos de la Selva. El bosque te lo agradecerá.",goal:15,zone:0,gil:700,cry:1,tier:2,pcs:3},
- {id:"err4",npc:1,req:"err3",at:16,dv:20,n:"Cazador paciente",d:"Quien aguanta, gana. Derrota a 25 enemigos de la Selva.",goal:25,zone:0,gil:1200,cry:2,tier:3,pcs:3},
- {id:"err5",npc:1,req:"err4",at:20,dv:25,n:"Susurros del bosque",d:"Los árboles hablan de ti. Derrota a 35 enemigos de la Selva y te daré algo de lo bueno.",goal:35,zone:0,gil:2000,cry:2,tier:4,pcs:3},
- {id:"err6",npc:1,req:"err5",at:25,dv:30,n:"El pacto del Errante",d:"La última prueba. Derrota a 50 enemigos de la Selva y te daré lo mejor que tengo.",goal:50,zone:0,gil:3500,cry:3,tier:5,pcs:3}];
+ {id:"err1",npc:1,at:5,dv:8,n:"Ojos atentos",d:"Los lobos de la selva vigilan a quien camina sin cuidado. Derrota a 5 enemigos en la Selva y te daré con qué protegerte.",goal:5,zone:0,gil:200,cry:0,tier:0,pcs:3,it:{potion:10,antidote:3}},
+ {id:"err2",npc:1,req:"err1",at:8,dv:12,n:"Colmillos y sombras",d:"Hay demasiadas bestias en la espesura. Derrota a 10 enemigos en la Selva.",goal:10,zone:0,gil:400,cry:0,tier:1,pcs:3,it:{potion:10,antidote:3,panacea:2}},
+ {id:"err3",npc:1,req:"err2",at:12,dv:16,n:"El rastro del lobo",d:"Sigue el rastro y acaba con 15 enemigos de la Selva. El bosque te lo agradecerá.",goal:15,zone:0,gil:700,cry:1,tier:2,pcs:3,it:{potion:8,ultra:4,antidote:3,panacea:2,phoenix:1}},
+ {id:"err4",npc:1,req:"err3",at:16,dv:20,n:"Cazador paciente",d:"Quien aguanta, gana. Derrota a 25 enemigos de la Selva.",goal:25,zone:0,gil:1200,cry:2,tier:3,pcs:3,it:{potion:8,ultra:5,panacea:2,elixir:1,phoenix:2}},
+ {id:"err5",npc:1,req:"err4",at:20,dv:25,n:"Susurros del bosque",d:"Los árboles hablan de ti. Derrota a 35 enemigos de la Selva y te daré algo de lo bueno.",goal:35,zone:0,gil:2000,cry:2,tier:4,pcs:3,it:{ultra:6,panacea:2,elixir:2,phoenix:2}},
+ {id:"err6",npc:1,req:"err5",at:25,dv:30,n:"El pacto del Errante",d:"La última prueba. Derrota a 50 enemigos de la Selva y te daré lo mejor que tengo.",goal:50,zone:0,gil:3500,cry:3,tier:5,pcs:3,it:{potion:10,ultra:8,panacea:3,elixir:3,phoenix:3}}];
 /* Etapa MÍNIMA para que cuenten las victorias de cada misión de Orin (decisión del usuario, 2026-11-29): así no se pueden hacer farmeando los enemigos más flojos. */
 var QMS={err1:5,err2:8,err3:12,err4:16,err5:20,err6:25};
 QS.forEach(function(q){if(QMS[q.id])q.ms=QMS[q.id]});
@@ -60,11 +60,13 @@ function qPick(tier,n){
 function orinMigra(){var n=0;QS.forEach(function(q){
  if(q.tier!==undefined&&q.id!=="err6"&&qs(q).st===3){qPick(q.tier,1).forEach(function(ty){S.bag.push(rollPiece("q"+q.tier+"_"+ty));n++})}});
  S.orin3=1;if(n){invKey="";RFMSG="Orin te manda "+n+" pieza"+(n>1?"s":"")+" más por tus misiones: míralas en la mochila."}}
-function qClaim(q){var o=qs(q);if(o.st!==2)return;o.st=3;S.gil+=q.gil;S.cry+=q.cry;invKey="";var got=[],i;if((q.tier!==undefined||q.rw)&&!S.unl.eqp){S.unl.eqp=1;S.tutEq=1;S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+3;guide("eqp")}
+/* Objetos de curar que da una misión de Orin: q.it = {id:cantidad}. */
+function itTxt(it){return Object.keys(it||{}).map(function(k){return it[k]+" "+ITEMS[k].n}).join(", ")}
+function qClaim(q){var o=qs(q);if(o.st!==2)return;o.st=3;S.gil+=q.gil;S.cry+=q.cry;invKey="";var got=[],i;Object.keys(q.it||{}).forEach(function(k){S.items[k]=(S.items[k]||0)+q.it[k]});if((q.tier!==undefined||q.rw)&&!S.unl.eqp){S.unl.eqp=1;S.tutEq=1;S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+3;guide("eqp")}
  if(q.tier!==undefined){qPick(q.tier,q.pcs||1).forEach(function(ty){var id="q"+q.tier+"_"+ty;S.bag.push(rollPiece(id));got.push(EQ[id][0]+" (Nv "+EQ[id][4]+")")})}
  else if(q.rw){var id3=q.rw[Math.floor(Math.random()*q.rw.length)];S.bag.push(rollPiece(id3));got.push(EQ[id3][0]+" (Nv "+EQ[id3][4]+")")}
  else{var ids=Object.keys(EQ).filter(function(k){return EQ[k][4]<=QLVMAX&&!EQ[k][5]&&!CRAFTED[k]}),id2=ids[Math.floor(Math.random()*ids.length)];S.bag.push(rollPiece(id2));got.push(EQ[id2][0])}
- o.got=got.join(", ");log("Misión completada: +"+fmt(q.gil)+" ryo"+(q.cry?", +"+q.cry+" cristales":"")+" y "+o.got+".")}
+ o.got=got.join(", ");log("Misión completada: +"+fmt(q.gil)+" ryo"+(q.cry?", +"+q.cry+" cristales":"")+(q.it?", "+itTxt(q.it):"")+" y "+o.got+".")}
 /* Daren padre: imagen de Gemini (daren_busto.png). */
 function npcImg(){return '<img class="npcimg" src="'+DAREN.b+'" alt="Daren padre">'}
 /* Orin: imágenes de Gemini (orin_asoma = medio cuerpo que asoma en combate; orin_busto = busto de frente para el diálogo y la ficha). */
@@ -220,7 +222,7 @@ function updNpc(){
  var n=NPCS[npcOpen];$("npcshop").hidden=npcTab!=="shop";$("npcquest").hidden=npcTab!=="quest";
  var h="";QS.forEach(function(q){if(q.npc!==npcOpen)return;var o=qs(q);
   if(q.kind==="craft"){h+=craftQBox(q,o);return}
-  h+='<div class="qbox"><b style="color:var(--gold)">📜 '+q.n+'</b><div class="dim">'+q.d+'</div><div class="bar"><i style="width:'+(o.n/q.goal*100)+'%;background:var(--hp)"></i></div><div class="dim">Progreso: '+o.n+' / '+q.goal+'</div><div class="dim">Recompensa: '+fmt(q.gil)+' ryo · '+q.cry+' cristales · 1 pieza de equipo al azar</div>'+
+  h+='<div class="qbox"><b style="color:var(--gold)">📜 '+q.n+'</b><div class="dim">'+q.d+'</div><div class="bar"><i style="width:'+(o.n/q.goal*100)+'%;background:var(--hp)"></i></div><div class="dim">Progreso: '+o.n+' / '+q.goal+'</div><div class="dim">Recompensa: '+fmt(q.gil)+' ryo · '+q.cry+' cristales'+(q.it?' · '+itTxt(q.it):'')+' · '+(q.pcs||1)+' piezas de equipo al azar</div>'+
   (o.st===0?'<div class="sumrow"><button class="btn" data-q="acc" data-id="'+q.id+'">Aceptar misión</button></div>':o.st===1?'<div class="sumrow"><button class="btn" data-q="go" data-id="'+q.id+'">Viajar a la Selva</button></div><div class="dim">Se combate en la pestaña Batalla. También puedes usar ◀ ▶ y «Repetir etapa» allí. Con el juego cerrado o en segundo plano también cuenta (a la mitad de velocidad), pero solo en etapas ya superadas.</div>':o.st===2?'<div class="sumrow"><button class="btn" data-q="claim" data-id="'+q.id+'">Recoger recompensa</button></div>':'<div class="dim" style="color:#7be07b">✔ Completada · recibiste '+(o.got||"")+'</div>')+'</div>'});
  $("npcquest").innerHTML=h;
 }
