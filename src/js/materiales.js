@@ -100,13 +100,15 @@ RCP.push.apply(RCP,[
 var WOODC={f30_arma:12,f30_casco:6,f30_peto:6,f30_piernas:6,f30_botas:6,f30_guantes:6}; /* solo las verdes; las demás llevan su madera noble en la receta */
 RCP.forEach(function(r){if(WOODC[r[0]])r[1].wood=WOODC[r[0]]});
 /* Sustituir emojis por iconos propios en los datos (solo si hay icono) */
+function eqIcons(){Object.keys(EQ).forEach(function(k){var i=ic(/^baston_/.test(k)?"eq_staff":EQIC[EQ[k][1]]);if(i)EQ[k][2]=i})} /* iconos propios de las piezas; se repite tras crear las piezas sueltas `dr*` */
+var EQIC={};
 (function(){
  var M={wood:"wood",ore:"ore",colmillo_lobo:"fang_wolf",piel_lobo:"pelt_wolf",colmillo_jabali:"fang_boar",cuero_jabali:"hide_boar",ala_murcielago:"wing_bat",escama_serpiente:"scale_snake",seda_arana:"silk_spider",garra_oso:"claw_bear",gel_limo:"gel_slime",polvora:"ash",ectoplasma:"ecto",piedra_mejora:"ascstone",esquirla:"shard",colmillo_alfa:"fang_alpha",colmillo_jabali_alfa:"fang_boar_alpha",nucleo_bestia:"core_beast",escama_dragon:"scale_dragon",ala_murcielago_alfa:"wing_bat_alpha",acero_clan:"steel_clan",sello_clan:"seal_clan"};
  Object.keys(M).forEach(function(k){if(MAT[k])MAT[k][1]=ic(M[k])||MAT[k][1]});
  var G={escudo:"shield",relampago:"lightning",hielo:"ice",foco:"focus",prisa:"haste",reflejos:"reflect",cura:"cure"}; /* reflejos: icono nuevo de la hoja 4 (2026-12-05; el de la hoja 2 era una bota) */
  Object.keys(G).forEach(function(k){if(MG[k])MG[k].ic=ic(G[k])||MG[k].ic});
  var T={arma:"eq_weapon",casco:"eq_helm",peto:"eq_chest",piernas:"eq_legs",botas:"eq_boots",guantes:"eq_gloves",anillo:"eq_ring",colgante:"eq_pendant",pendientes:"eq_earrings"};
- Object.keys(EQ).forEach(function(k){var i=ic(/^baston_/.test(k)?"eq_staff":T[EQ[k][1]]);if(i)EQ[k][2]=i}); /* los bastones usan su propio icono (hoja 4, 2026-12-05); antes: emoji ⚕️ provisional */
+ EQIC=T;eqIcons();
  SLOTS.forEach(function(d){var i=ic(T[d[0].replace(/\d/,"")]);if(i)d[2]=i});})();
 /* NIVEL MÁXIMO POR RAREZA (orden del usuario, 2026-11-30): RLV[rareza]=[mínimo,máximo]. Blanca 1-10, verde 11-20, azul 21-30, morada 31-40, legendaria 41-50. Las piezas que se fabrican (o vienen de una recompensa fija) nacen en el MÍNIMO de su rareza y luego subirán hasta el máximo (sistema de subida: PENDIENTE). Las demás se quedan dentro del rango. CRAFTED = ids fabricables/de recompensa fija: no salen como botín al azar de las misiones. */
 var RLV=[[1,10],[11,20],[21,30],[31,40],[41,50]],CRAFTED={};
@@ -116,6 +118,7 @@ Object.keys(EQ).forEach(function(k){var e=EQ[k],r=RLV[e[3]];e[4]=!e[5]&&CRAFTED[
 /* PIEZAS SUELTAS POR LOS ENEMIGOS (2026-12-04, pedido del usuario: «para que no todo tenga que ser crafteado y poder romper las que no quiera y sacar más piedras»). Probabilidad POR VICTORIA `PZD[zona]` = [rareza, prob.]: Selva (etapas 1-30) verde .3 % y azul .06 %; Clan (31+) morada .05 %; jefes ×`PZB`=5. Solo cuando ya se ha abierto el equipo (`S.unl.eqp`, que abre la primera misión de Orin). Nacen en el NIVEL MÍNIMO de su rareza (como las fabricadas) con plantillas genéricas `dr<rareza>_<tipo>` / `baston_dr<rareza>` (EQ[id][5]=2: no entran en el sorteo de recompensas de misiones). Combate: `pzDrops`; sin conexión: `pzBulk` (dentro de `matBulk`). Simulador: `PZD`/`PZB` en prog.js. */
 var PZD={0:[[1,.003],[2,.0006]],1:[[1,.003],[2,.0006],[3,.0005]]},PZB=2,PZN=0,PZT=[["arma","Katana","🗡️","f"],["baston","Bastón","⚕️","m"],["casco","Casco","🪖","m"],["peto","Peto","🥋","m"],["piernas","Pantalones","👖","mp"],["botas","Botas","🥾","fp"],["guantes","Guantes","🧤","mp"],["anillo","Anillo","💍","m"],["colgante","Colgante","📿","m"],["pendientes","Pendientes","✨","mp"]],PZA={1:"reforzad",2:"templad"};
 [1,2,3].forEach(function(r){PZT.forEach(function(t){var g=t[3],ad=r===3?"excelente"+(g.length>1?"s":""):PZA[r]+(g==="f"?"a":g==="m"?"o":g==="fp"?"as":"os");EQ[(t[0]==="baston"?"baston_dr"+r:"dr"+r+"_"+t[0])]=[t[1]+" "+ad,t[0]==="baston"?"arma":t[0],t[2],r,RLV[r][0],2]})});
+eqIcons();
 function pzId(r){var t=PZT[Math.floor(Math.random()*PZT.length)][0];return t==="baston"?"baston_dr"+r:"dr"+r+"_"+t}
 function pzDrops(b){var o=[];if(!S.unl.eqp)return o;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){if(Math.random()<d[1]*(b?PZB:1)*SH())o.push(pzId(d[0]))});return o}
 function pzBulk(k,b,mul){if(!S.unl.eqp)return 0;var n=0;(PZD[zoneIx(S.stage)]||[]).forEach(function(d){var p=d[1]*(b?PZB:1)*(mul||1),c=0,i;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)c++}else c=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));for(i=0;i<c;i++){S.bag.push(rollPiece(pzId(d[0]),RLV[d[0]][0]));n++}});PZN+=n;return n}
