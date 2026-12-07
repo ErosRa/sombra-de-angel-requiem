@@ -96,10 +96,11 @@ function trUnlock(id,n){
  var N=TRG[id].N[n];if(!trCan(id,n))return;(S.tr[id]=S.tr[id]||[]).push(n);if(N.kind==="k"&&eqSk(id).length<TREQ)S.tq[id]=eqSk(id).concat([N.sk]);dirty=true;skKey="";mgKey="";initHP();
  log(CH[id][0]+" desbloquea "+(N.kind==="k"?skInfo(id,N.sk).n:N.t)+".");save();render()}
 function trCost(id,p){var c=0;p.forEach(function(n){c+=TRG[id].N[n].cost});return c}
-function trGo(id,n){ /* CAMINO RÁPIDO (2026-12-04, pedido del usuario): desbloquea de golpe todos los nodos que faltan hasta `n` por el camino más corto (`trPath`) si llegan los puntos */
- var p=trPath(id,n),N=TRG[id].N[n];if(!p||!p.length||trNeed(id,n)||trPts(id)<trCost(id,p))return;
- p.forEach(function(x){(S.tr[id]=S.tr[id]||[]).push(x)});if(N.kind==="k"&&eqSk(id).length<TREQ)S.tq[id]=eqSk(id).concat([N.sk]);dirty=true;skKey="";mgKey="";initHP();
- log(CH[id][0]+" desbloquea "+(N.kind==="k"?skInfo(id,N.sk).n:N.t)+" ("+p.length+" nodos, "+trCost(id,p)+" puntos).");save();render()}
+function trGo(id,n){ /* CAMINO RÁPIDO: desbloquea el camino más corto hasta `n`; si no llegan los puntos, avanza lo máximo posible (parcial) */
+ var p=trPath(id,n),N=TRG[id].N[n],pts=trPts(id),full,done=[],c=0;if(!p||!p.length||trNeed(id,n))return;
+ p.forEach(function(x){var k=TRG[id].N[x].cost;if(c+k<=pts&&done.length===p.indexOf(x)){c+=k;done.push(x)}});if(!done.length)return;full=done.length===p.length;
+ done.forEach(function(x){(S.tr[id]=S.tr[id]||[]).push(x)});if(full&&N.kind==="k"&&eqSk(id).length<TREQ)S.tq[id]=eqSk(id).concat([N.sk]);dirty=true;skKey="";mgKey="";initHP();
+ log(full?CH[id][0]+" desbloquea "+(N.kind==="k"?skInfo(id,N.sk).n:N.t)+" ("+p.length+" nodos, "+c+" puntos).":CH[id][0]+" avanza "+done.length+" nodos hacia "+(N.kind==="k"?skInfo(id,N.sk).n:N.t)+" (faltan "+(p.length-done.length)+" nodos).");save();render()}
 function trReset(id){S.tr[id]=[];S.tq[id]=[];if(CQ[id]&&CQ[id].t==="skill")delete CQ[id];dirty=true;skKey="";mgKey="";initHP();log("Árbol de "+CH[id][0]+" restablecido: recuperas todos los puntos.");save();render()}
 function trPath(id,k){ /* camino más corto del centro a la habilidad k pasando solo por nodos pequeños; devuelve los nodos que faltan por desbloquear (o null) */
  var G=TRG[id],prev={c:null},q=["c"],path=[],m,x;

@@ -70,7 +70,7 @@ Léelo al tocar el árbol de habilidades, sus nodos, puntos, equipadas o al crea
   Estructura: `.trw` (mide 1200×zoom, para que el scroll cuadre) > `.trc` (1200 px, `transform:scale`).
   `trZoomAt(z,x,y)` mantiene fijo el punto bajo el cursor.
 - CAMINO RÁPIDO EN LAS REDES (pedido del usuario; QoL): al tocar un nodo lejano (no pegado a uno desbloqueado) la tarjeta ya no dice solo «Bloqueado»: avisa de cuántos nodos del camino hay que desbloquear antes y del total de puntos,
-  y si llegan sale el botón «Desbloquear el camino» (`trGo`, usa `trPath`, el camino más corto por nodos pequeños) o, si no, «No tienes puntos suficientes (te faltan N)».
+  y si llegan sale el botón «Desbloquear el camino» (`trGo`, usa `trPath`, el camino más corto por nodos pequeños) o, si no llegan, avisa «No llegas hasta aquí: te faltan N puntos» y el botón «Acercarme todo lo posible (P puntos)» (mismo `trGo`) desbloquea desde el centro tantos nodos del camino como permitan los puntos (la habilidad final solo si llega el camino entero).
   Si el nodo tiene requisito (`trNeed`, Revivir) manda el requisito.
 - HUECOS DE HABILIDADES EQUIPADAS (pedido del usuario): en Habilidades, los 4 huecos de «Equipadas» ahora se tocan.
   Hueco libre (＋ «elegir», solo si hay desbloqueadas sin equipar) → `skPick` abre la lista de desbloqueadas y al tocar una se equipa;
