@@ -72,3 +72,9 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   «Mis prioridades»: hasta `AUMAX`=3 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
   se miran de arriba abajo y manda la primera que se cumple y se puede usar;
   si ninguna, guarda la barra.
+- LUZ SANADORA (Lyra, pedido del usuario): `LSK.heal`, código en `src/js/lyra_cura.js`; en su red ocupa el hueco `"3_4"` (18 puntos con el camino).
+  Gasta 2 segmentos (coste normal, `skCost`=1). Al lanzarla `LYH`=`LYHT`+1 (el turno del lanzamiento cuenta; se descuenta en `done` de Lyra): dura 3 turnos suyos.
+  Mientras dura: `lyHeal()` (su cura básica) x `LYHM`(3) = más o menos el 50 % de la vida de cada aliado en los 3 turnos (la cura base ronda el 6 % de la vida por turno);
+  pociones, ultrapociones (`applyItem`) y magia Cura (`magias.js`) de CUALQUIER aliado x `LYHP`(1,4) vía `lhPot()`. No se puede relanzar mientras dura (`auCan`).
+  Automático: la lanza si algún aliado baja del 60 % (`auPick`, antes que Bendición). Se guarda con la pelea (`lh`). Insignia 💖 en los aliados (`stOf`).
+  PENDIENTE: el simulador (`tools/equilibrio`) aún no la usa; icono propio `lyheal` (💖 provisional, apuntado en `docs/arte/iconos.md`).

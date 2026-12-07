@@ -81,7 +81,7 @@ function iceFx(){
 function castMagicFx(id,m,done,tg){
  var el=elOf(id);
  if(m==="cura"){ /* CURA (2026-12-04): magia normal (1 segmento); cura MGCURA de la vida máxima al aliado ELEGIDO (como las pociones; si ya no sirve, el vivo con menos vida en proporción; puede ser el propio lanzador) */
-  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*MGCURA*hmul())-AH[ct]);
+  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*MGCURA*hmul()*lhPot())-AH[ct]);
   AH[ct]+=cg;log(CH[id][0]+" lanza Cura sobre "+CH[ct][0]+": +"+fmt(cg)+" de vida.");
   var cte=elOf(ct);if(hdn()||!el||!cte){done();return}
   actFx(el,900);var cc=C(el),ctp=C(cte);mk("skill",(ic("cure")||"💚")+" Cura",{x:Math.max(70,cc.x),y:cc.y-85},"#7be0a0",1400);

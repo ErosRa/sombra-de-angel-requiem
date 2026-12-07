@@ -26,7 +26,7 @@ Reusar la hoja 1 como referencia de estilo al pedir las otras dos.
 Regla (orden del usuario): cada habilidad, objeto, material, magia, estado, nodo, pestaña, etc. NUEVO que necesite su propio icono se apunta aquí EN EL MOMENTO, y mientras tanto usa un emoji PROVISIONAL (anotado entre paréntesis).
 Cuando haya 32 pendientes (casi una hoja, el usuario lo cambió de 36 a 32 el), AVISAR al usuario y darle el prompt (misma parte común que las hojas 1-3, ver arriba).
 Al implementarse, borrarlos de esta lista y de este apartado.
-Pendientes ahora (18/32): Pergamino del Minero, 4 rasgos, habilidad «Espada sísmica» de Valerius (🌋 provisional, `ic("quake")`: espada clavada en el suelo con grietas), 2 habilidades de jefe, 3 materiales y 7 materiales nobles (los de abajo).
+Pendientes ahora (19/32): habilidad «Luz sanadora» de Lyra (💖 provisional, `ic("lyheal")`: manos de Lyra con un corazón de luz), Pergamino del Minero, 4 rasgos, habilidad «Espada sísmica» de Valerius (🌋 provisional, `ic("quake")`: espada clavada en el suelo con grietas), 2 habilidades de jefe, 3 materiales y 7 materiales nobles (los de abajo).
 Pergamino del Minero (📜 provisional, que el automático cambia por el icono de misión `ic_quest`; Mochila → Objetos y botón en Farmeo): un pergamino atado con cinta morada y un pico/cristal (el del Leñador ya tiene el suyo, `ic_scroll_wood`).
 - Rasgo «División» ✂️ (Limo, `t_split`): tijeras o un limo partido en dos.
 - Rasgo «Compañerismo» 📣 (Recluta, `t_squad`): megáfono o puño con cinta.

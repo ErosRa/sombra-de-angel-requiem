@@ -17,7 +17,7 @@ function askConfirm(title,msg,yes,cb){
 }
 function resetAll(){
  STC(victT);vHide();vict=0;
- S=fresh();S.verSeen=VERSION;fkey="";fsKey={};AH={};YB={};TGA={};PSN={};STN={};WEB={};CQ={};TGE=0;BF={};HT={};SHL={};FOT={};TE().ICE=0;PROV=0;TE().BRK=0;PVA=false;REVU=false;busy=false;gen++;lastRes=[];cmdFor=null;partyKey="";arenaKey="";mapKey="";mapCur=0;
+ S=fresh();S.verSeen=VERSION;fkey="";fsKey={};AH={};YB={};TGA={};PSN={};STN={};WEB={};CQ={};TGE=0;BF={};HT={};SHL={};FOT={};TE().ICE=0;PROV=0;LYH=0;TE().BRK=0;PVA=false;REVU=false;busy=false;gen++;lastRes=[];cmdFor=null;partyKey="";arenaKey="";mapKey="";mapCur=0;
  try{localStorage.removeItem("crystal-chronicles")}catch(e){}
  S.gift=1;giftStart();dirty=true;initHP();spawn();closeCmd();$("log").innerHTML="";
  var bt=document.querySelector('.tab[data-p="battle"]');if(bt)bt.click();

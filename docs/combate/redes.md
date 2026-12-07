@@ -111,3 +111,4 @@ Léelo al tocar el árbol de habilidades, sus nodos, puntos, equipadas o al crea
   Con 80 puntos a Nv 40 no llegas a todo: los fuertes se alcanzan tarde.
   Si sigue corto, subir `TRDV` (60 → 252 en total); si sobra, bajarlo.
   Números a ojo.
+- Red de Lyra: el hueco `"3_4"` (antes «Próximamente 2») es ahora `heal` (Luz sanadora, ver `habilidades.md`).

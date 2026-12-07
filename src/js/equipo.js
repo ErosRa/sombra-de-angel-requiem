@@ -69,7 +69,7 @@ function EQM(id){if(id===26||id===undefined)return S.eq;return S.eqc[id]||(S.eqc
 function shn(id){return CH[id][0].split(" ")[0]}
 function giveStaff(){if(!S.own[25])return;var m=EQM(25);if(m.arma)return;if(S.bag.some(function(p){return wcl(p.t)==="baston"&&EQ[p.t][1]==="arma"}))return;m.arma=rollPiece("baston_ent")}
 function eqScore(id){id=id===undefined?26:id;var s=st(id),L=foeOf(S.stage).lv;return s.atk*(id===25?1+s.sa/100:1+s.cr/100*(1+s.cd/100))*s.hp/(1-dred(s.def,L))*s.vel}
-function lyHeal(){var s=st(25);return s.atk*LYK*(1+s.sa/100)} /* lo que cura Lyra a CADA aliado en una cura (la Plegaria curativa es su ataque básico, repartido en 3 pulsos) */
+function lyHeal(){var s=st(25);return s.atk*LYK*(1+s.sa/100)*(LYH>0?LYHM:1)} /* lo que cura Lyra a CADA aliado en una cura (la Plegaria curativa es su ataque básico, repartido en 3 pulsos) */
 function eqBetter(p,id){if(id===undefined)return EQC.some(function(c){return S.own[c]&&canUse(c,p)&&eqBetter(p,c)});
  var m=EQM(id),ty=EQ[p.t][1],ss=ty==="anillo"?["anillo1","anillo2"]:[ty],base=eqScore(id),r=false;
  ss.forEach(function(k){var o=m[k];m[k]=p;var v=eqScore(id);if(o)m[k]=o;else delete m[k];if(v>base*1.0005)r=true});return r}

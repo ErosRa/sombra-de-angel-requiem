@@ -63,14 +63,14 @@ function fightClear(){try{localStorage.removeItem(FK)}catch(e){}}
 function fightSave(force){if(clNoSave){fightClear();return}
  var n=Date.now();if(!force&&n-fsT<400)return;fsT=n;
  try{if(INC||vict||lose||S.stage<=cp()||!team().length){localStorage.removeItem(FK);return}
-  localStorage.setItem(FK,JSON.stringify({st:S.stage,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0}))}catch(e){}
+  localStorage.setItem(FK,JSON.stringify({st:S.stage,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,lh:LYH,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0}))}catch(e){}
 }
 function fightRestore(){
  try{var r=localStorage.getItem(FK);if(!r)return;var d=JSON.parse(r);
   if(!d||d.st!==S.stage||S.stage<=cp()||d.tm!==team().join(","))return;
   var ids=team();if(!ids.some(function(i){return (d.ah[i]||0)>0}))return;
   ids.forEach(function(i){AH[i]=Math.max(0,Math.min(mhp(i),+d.ah[i]||0));if(d.yb&&d.yb[i]!==undefined)YB[i]=Math.min(ybMax(i),+d.yb[i]||0);if(d.ps&&d.ps[i])PSN[i]=+d.ps[i]>1?VENF:true;if(d.sn&&d.sn[i]>0)STN[i]=Math.min(9,+d.sn[i]||0)});
-  if(!d.gp){TE().hp=Math.max(1,Math.min(eMax(),+d.eh||eMax()));TE().FB=(d.fb||[]).filter(function(b){return b&&b.t>0&&b.d>0}).slice(0,4).map(function(b){return{t:Math.min(3,+b.t),d:+b.d}});TE().FP=Math.max(0,Math.min(5,+d.fp||0));TE().BRK=Math.max(0,Math.min(BRT,+d.bk||0))} /* con un GRUPO (gp) solo se guardan los aliados: los enemigos reaparecen enteros */PROV=Math.max(0,Math.min(PRT,+d.pv||0));REVU=!!d.rv;BF={};if(d.bt)ids.forEach(function(i){BF[i]=Math.max(0,Math.min(BUFT+1,+d.bt[i]||0))});
+  if(!d.gp){TE().hp=Math.max(1,Math.min(eMax(),+d.eh||eMax()));TE().FB=(d.fb||[]).filter(function(b){return b&&b.t>0&&b.d>0}).slice(0,4).map(function(b){return{t:Math.min(3,+b.t),d:+b.d}});TE().FP=Math.max(0,Math.min(5,+d.fp||0));TE().BRK=Math.max(0,Math.min(BRT,+d.bk||0))} /* con un GRUPO (gp) solo se guardan los aliados: los enemigos reaparecen enteros */PROV=Math.max(0,Math.min(PRT,+d.pv||0));LYH=Math.max(0,Math.min(LYHT+1,+d.lh||0));REVU=!!d.rv;BF={};if(d.bt)ids.forEach(function(i){BF[i]=Math.max(0,Math.min(BUFT+1,+d.bt[i]||0))});
  }catch(e){}
 }
 /* DERROTA (2026-11-30): al caer los tres, el combate se queda quieto `LOSE_MS` con el cartel (`defShow`) y los personajes arrodillados; la etapa nueva se fija en el acto (así recargar no sirve para esquivar la caída) pero la curación y el nuevo enemigo llegan al acabar el cartel. */
@@ -139,7 +139,7 @@ function dealAlly(id,d,hid){
  if(!alive(id))return;if(SHL[id]>0)d=d*SHM;if(id===25&&PVA)d*=PRRED;AH[id]=Math.max(0,AH[id]-d);
  var el=elOf(id);
  if(!hid&&el){hurtAlly(el);var p=C(el);mk("dmg r","-"+fmt(d),{x:p.x,y:p.y-40},null,800)}
- if(AH[id]<=0){if(id===25){PROV=0;PVA=false}delete CQ[id];delete PSN[id];delete STN[id];delete WEB[id];log(CH[id][0]+" ha caído.");if(!team().some(alive))wipe()}
+ if(AH[id]<=0){if(id===25){PROV=0;PVA=false;LYH=0}delete CQ[id];delete PSN[id];delete STN[id];delete WEB[id];log(CH[id][0]+" ha caído.");if(!team().some(alive))wipe()}
  render();
 }
 function healNow(id,h){var b=AH[id]||0;AH[id]=Math.min(mhp(id),b+h*hmul());return AH[id]-b}
@@ -177,7 +177,7 @@ function maybePoison(id){var vf=trOf(curFoe())==="veneno"||isSerpF(curFoe()); /*
  if(alive(id)&&(!PSN[id]||(vf&&PSN[id]<VENF))&&poisoners()&&(vf||Math.random()<.4)){PSN[id]=vf?VENF:true;if(!S.tutPsn){S.tutPsn=1;dirty=true;ST(psnTut,1100)}var el=elOf(id);if(el&&!hdn()){var p=C(el);mk("fxp","☠ Veneno",{x:p.x,y:p.y-60},"#c070ff",1000)}log(CH[id][0]+" ha sido envenenado.")}}
 function allyTurn(id){
  TGA[id]=0;busy=true;ACTOR=id;var g=gen,sk=skl(id);if(WEB[id]>0)WEB[id]--; /* Telaraña: cada turno suyo baja 1 */
- function done(){if(g===gen){busy=false;if(BF[id]>0)BF[id]--;if(FOT[id]>0)FOT[id]--}}
+ function done(){if(g===gen){busy=false;if(BF[id]>0)BF[id]--;if(id===25&&LYH>0)LYH--;if(FOT[id]>0)FOT[id]--}}
  if(dthTick(id)){ST(function(){if(g===gen)busy=false;render()},500);return} /* Muerte (Erik): cuenta atrás de sus turnos */
  if(PSN[id]){var pd=Math.max(1,Math.floor(mhp(id)*.07*(PSN[id]>1?PSN[id]:1))),pe=elOf(id);AH[id]=Math.max(1,AH[id]-pd);if(pe&&!hdn()){var pp=C(pe);mk("dmg r","☠ -"+fmt(pd),{x:pp.x,y:pp.y-40},"#c070ff",800);A(pe,[{filter:"none"},{filter:"hue-rotate(80deg) brightness(1.3)"},{filter:"none"}],500)}}
  if(STN[id]>0){STN[id]--;var se=elOf(id); /* ATURDIDO: pierde su turno (se gasta 1 de sus turnos de aturdimiento); sus barras siguen cargando y se conservan */
@@ -191,7 +191,7 @@ function allyTurn(id){
  if(act==="item"){useItem(id,q,done);return}
  if(act==="magic"&&q&&magics(id).indexOf(q.m)<0)act="atk";
  if(act==="magic"){YB[id]=Math.max(0,(YB[id]||0)-mgBar(q.m));castMagic(id,q.m,done,q.tg);return}
- if(act==="skill"&&sk){if(id===HID&&HTUT&&HMODE==="s")HUSED=1;YB[id]=Math.max(0,(YB[id]||0)-skCost(id,pk));if(id===24)pk=vKey(pk);if(id===25)pk=lKey(pk);if(pk==="rev"&&revCan(id))revive(id,done);else if(pk==="rev"){YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}else if(pk==="prov"&&provOk(id))provoke(id,done);else if(pk==="cross"&&crossOk(id))crossCut(id,done);else if(pk==="quake"){if(quakeOk(id))quakeGo(id,done);else{YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}}else useSkill(id,done,pk);return}
+ if(act==="skill"&&sk){if(id===HID&&HTUT&&HMODE==="s")HUSED=1;YB[id]=Math.max(0,(YB[id]||0)-skCost(id,pk));if(id===24)pk=vKey(pk);if(id===25)pk=lKey(pk);if(pk==="rev"&&revCan(id))revive(id,done);else if(pk==="rev"){YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}else if(pk==="prov"&&provOk(id))provoke(id,done);else if(pk==="heal"&&lhOk(id))lyraHealBuff(id,done);else if(pk==="cross"&&crossOk(id))crossCut(id,done);else if(pk==="quake"){if(quakeOk(id))quakeGo(id,done);else{YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}}else useSkill(id,done,pk);return}
  basicAttack(id,done);
 }
 function actFx(el,ms){el.classList.add("act");ST(function(){el.classList.remove("act")},ms)}
@@ -293,8 +293,8 @@ function pickTarget(k){
 function validT(k,t){return k==="phoenix"?(S.own[t]&&!alive(t)&&!DTX[t]):(S.own[t]&&alive(t))}
 function applyItem(k,t){
  var m=mhp(t),b=AH[t]||0;
- if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul());
- else if(k==="ultra")AH[t]=Math.min(m,b+m*.8*hmul());
+ if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul()*lhPot());
+ else if(k==="ultra")AH[t]=Math.min(m,b+m*.8*hmul()*lhPot());
  else if(k==="elixir"){AH[t]=m;YB[t]=ybMax(t)}
  else if(k==="antidote"||k==="panacea"){delete PSN[t];if(k==="panacea"){delete STN[t];delete WEB[t]}}
  else if(k==="phoenix"){AH[t]=Math.ceil(m*.3);TGA[t]=0}
