@@ -5,7 +5,7 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 ## Enemigos normales y jefes
 - Normales: `NHP`=1,35 de vida, `NATK`=1,6 de ataque.
 - Jefes: `BHP`=2,2; nivel extra por zona `BLVZ`=[2,4] (Selva +2, Clan +4).
-- Vida del jefe por etapa `BHPN`={10:.9, 20:2, 30:2.4, 35:1.1, 40:1.2, 50:1.3}.
+- Vida del jefe por etapa `BHPN`={10:.9, 20:1.7, 30:2.4, 35:1.1, 40:1.2, 50:1.3}.
 - Daño extra del jefe `BATKN` (en `eAtkOf`; simulador `bossAtkN`): 20: 1,3 · 30: 1,25.
 - `ULTM`=15 (ataque final de Valerius): a 22 casi mataba de un golpe a un enemigo de su nivel.
 - `PWREC[30]`=520 (las 13 piezas de Orin a Nv 20 de media y personajes Nv 28: poder medio ~520); `PWREC` +8 % desde la etapa 10 por las mascotas (a ojo, sin recalibrar).
