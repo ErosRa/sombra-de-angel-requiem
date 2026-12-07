@@ -69,10 +69,13 @@ NO convierte los ambiguos (⚡ 🧪 🔥 🔵 ✨ ★ ☆ 👆 ➕ ↺ flechas�
 No toca `<option>`, `<textarea>`, `<script>`, `<style>` ni atributos (`title`, `aria-label`).
 Para añadir un icono nuevo a este sistema: entrada en `IC` (sprites.js) y en `EMI`.
 - CANDADO EN CSS: el candado de los menús bloqueados lo dibuja el CSS (`.tab.lk .ti::after`, `.crsub.lk::after`, `.bgt.lk::after`, `.mn.lock::after`), no el texto, así que el cambio automático de emojis NO lo tocaba y seguía siendo el emoji 🔒.
-  Ahora esas reglas usan `background:url(assets/img/ic_lock.webp)`.
+  Esas reglas usan `background:url(assets/img/ic_lock4.webp)` (igual que `IC.lock` en sprites.js).
   OJO: `build.ps1` mete el CSS dentro del HTML único; si el usuario pide `dist/`, comprobar que esa ruta de imagen del CSS también se incrusta (hoy solo se sabe que lo hace con las de HTML/JS).
   Cualquier otro icono dibujado con `content:"emoji"` en CSS necesita el mismo cambio a mano.
 - RECORTE REPETIDO: el interior del arco del CANDADO, el centro del ENGRANAJE y el hueco entre dedos de la HUELLA seguían con fondo blanco;
-  se recortaron otra vez con `FORCE` ampliado (`lock`, `more`, `pet`; mínimo 60 px en el candado para no quitar los brillos del arco) y se guardaron con NOMBRE NUEVO (`ic_lock2.webp`, `ic_more2.webp`, `ic_pet2.webp`, por la caché).
+  se recortaron otra vez con `FORCE` ampliado (`lock`, `more`, `pet`; mínimo 60 px en el candado para no quitar los brillos del arco) y se guardaron con NOMBRE NUEVO (`ic_more2.webp`, `ic_pet2.webp`, por la caché).
   Si otro icono muestra blanco encerrado, añadirlo a `FORCE` y repetir el recorte.
 - CANDADO EN LOS BOTONES DE BATALLA (pregunta del usuario): «Auto habilidades», «Repetir etapa» y «Velocidad x2» bloqueados ahora ponen el candado NUEVO directamente con `LKI()` (imagen `IC.lock`), en vez de escribir el emoji 🔒 y esperar al cambio automático.
+- CANDADO, REGRESIÓN (2026-12-07): reapareció el candado con el hueco del arco en BLANCO opaco. El historial de git está aplastado y no dice cuándo volvió.
+  Arreglo: relleno del blanco encerrado del arco → `ic_lock4.webp` (nombre nuevo; ya no queda ningún otro `ic_lock*`). Al recortar hojas de iconos, NO regenerar `lock`
+  sin `FORCE`, y tras cualquier recorte mirar el candado sobre fondo de color: el arco debe verse transparente. Si se cambia, NOMBRE NUEVO y actualizar style.css (3 sitios) y sprites.js.
