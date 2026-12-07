@@ -115,8 +115,7 @@ var chwO=null,chUnread=0;
 function chwOpen(){return chwO===null?window.innerWidth>=1100:chwO}
 function chwOn(){var w=$("chw");return !!w&&!w.hidden}
 function chSeen(){return chVis()||(chwOn()&&chwOpen())}
-function chwBadge(){var u=$("chwu");if(!u)return;u.hidden=!chUnread||chwOpen();u.textContent=chUnread>9?"9+":chUnread;chLit()}
-function chLit(){var t=tabEl("chat"),b=$("chwb");if(b)b.classList.toggle("glow",chUnread>0);if(t){t.classList.toggle("glow",chUnread>0);syncNav()}} /* iconos del chat iluminados mientras haya mensajes sin leer (pestaña, grupo Social y botón flotante) */
+function chwBadge(){var u=$("chwu");if(!u)return;u.hidden=!chUnread||chwOpen();u.textContent=chUnread>9?"9+":chUnread}
 function chwShow(){var w=$("chw"),pb=$("p-battle");if(!w||!pb)return;var on=!!CU&&!pb.hidden;w.hidden=!on;if(!on)return;var o=chwOpen();$("chwp").hidden=!o;$("chwb").hidden=o;if(o){chUnread=0;chUI();var l=$("cwl");if(l)l.scrollTop=l.scrollHeight}chwBadge()}
 function chwSet(o){chwO=o;try{localStorage.setItem("cc-chw",o?"1":"0")}catch(e){}chwShow();if(o)chLoad()}
 function chwClick(e){var b=e.target.closest("[data-cw]");if(!b)return;var k=b.dataset.cw;if(k==="tog")chwSet(!chwOpen());else if(k==="big")goPanel("chat")}
