@@ -27,5 +27,6 @@ Cada enemigo muerto cuenta 1 (también los de un grupo: `foeLoot` en `enemigos.j
 
 ## OBJETOS DE CURAR COMO RECOMPENSA
 Campo `it` de cada misión de `QS` (orin.js): `{objeto:cantidad}`; `qClaim` los suma a `S.items` (sin tope diario) y salen en el texto de recompensa y en el registro (`itTxt`).
-- Misión 1: 10 Poción, 3 Antídoto. 2: 10 Poción, 3 Antídoto, 2 Panacea. 3: 8 Poción, 4 Ultra poción, 3 Antídoto, 2 Panacea, 1 Pluma de fénix.
-- 4: 8 Poción, 5 Ultra poción, 2 Panacea, 1 Elixir, 2 Pluma de fénix. 5: 6 Ultra poción, 2 Panacea, 2 Elixir, 2 Pluma de fénix. 6: 10 Poción, 8 Ultra poción, 3 Panacea, 3 Elixir, 3 Pluma de fénix.
+- Misión 1: 10 Poción, 3 Ultra poción, 3 Antídoto, 1 Pluma de fénix. 2: 10 Poción, 4 Ultra poción, 3 Antídoto, 2 Panacea, 2 Pluma de fénix.
+- 3: 8 Poción, 6 Ultra poción, 3 Antídoto, 2 Panacea, 3 Pluma de fénix. 4: 8 Poción, 6 Ultra poción, 2 Panacea, 1 Elixir, 3 Pluma de fénix.
+- 5: 6 Ultra poción, 2 Panacea, 2 Elixir, 3 Pluma de fénix. 6: 10 Poción, 8 Ultra poción, 3 Panacea, 3 Elixir, 3 Pluma de fénix.
