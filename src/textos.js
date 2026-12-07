@@ -26,6 +26,7 @@ var VERNOTES=[
  "Las misiones de Orin son más fáciles y cada enemigo de un grupo cuenta. Hay puntos de control en las etapas 8, 12, 16 y 25, donde Orin sale por primera vez.",
  "El poder recomendado de las etapas 1-30 ahora es el del equipo de Orin al máximo. El Jabalí alfa (etapa 20) tiene un 15 % menos de vida.",
  "Al vencer a la Bestia sale un cartel de gracias de Orin, y el paso a la etapa 31 es seguro.",
+ "La Bestia invocada es más suave: 15 % menos de vida y 10 % menos de daño. Orin te regala 2 plumas de fénix en su aviso antes del combate (a quien ya lo vio, le llegan a la mochila).",
  {"h":"⚔️ Combate y habilidades"},
  "Menú de habilidades: el tiempo se para de verdad, con aspecto de cámara lenta. El aliado elegido lleva chispitas doradas y los demás tiemblan de tensión.",
  "Sombras: daño x3 y el doble contra voladores, con anticipación, estela, dos tajos y humo final.",

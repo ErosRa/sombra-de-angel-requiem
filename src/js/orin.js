@@ -145,11 +145,13 @@ function wandTalk(st,ex){
  document.body.appendChild(o);wandView(o,first);render();
 }
 /* CINEMÁTICA DE ORIN ANTES DE LA BESTIA (2026-11-30, pedida por el usuario): la primera vez que se va a pasar a la etapa 30, ventana con el busto de Orin que avisa de la Bestia invocada; «Siguiente»/«Aceptar» y empieza el combate. Estados en S.cineB: 0 = no vista, 1 = vista (falta el rugido largo), 2 = todo visto (en los siguientes combates solo un rugido corto). */
-var CINE_B=["Tss… Detente un momento, viajero. Esta selva tiene una historia oscura: aquí se libraron innumerables batallas entre demonios y deganos. Miles de guerreros y civiles murieron bajo estos árboles.","Cuenta la leyenda que, para que los deganos pudieran huir, el rey de Dega invocó a un monstruo catastrófico. Una bestia que camina, corre, salta y vuela. Con garras y colmillos, capaz de matar a un hombre en un abrir y cerrar de ojos.","Y más adelante, viajero, la encontrarás. Ve con mucho ojo."];
+var CINE_B=["Tss… Detente un momento, viajero. Esta selva tiene una historia oscura: aquí se libraron innumerables batallas entre demonios y deganos. Miles de guerreros y civiles murieron bajo estos árboles.","Cuenta la leyenda que, para que los deganos pudieran huir, el rey de Dega invocó a un monstruo catastrófico. Una bestia que camina, corre, salta y vuela. Con garras y colmillos, capaz de matar a un hombre en un abrir y cerrar de ojos.","Y más adelante, viajero, la encontrarás. Ve con mucho ojo. Toma, te regalo 2 plumas de fénix: te harán falta."];
+/* Regalo de Orin antes de la Bestia: 2 plumas de fénix, una sola vez (marca S.plumB). */
+function plumasBestia(){if(S.plumB)return;S.plumB=1;S.items.phoenix=(S.items.phoenix||0)+2;dirty=true}
 function orinCine(cb){
  tutPause=true;var o=document.createElement("div"),n=0;o.className="ovl";
  function paint(){var last=n===CINE_B.length-1;o.innerHTML='<div class="win"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>'+(S.mt?"Orin · El Errante":"Un encapuchado")+'</b><div>'+CINE_B[n]+'</div></div></div><div class="sumrow"><button class="btn" data-a="n">'+(last?"Aceptar":"Siguiente ▶")+'</button></div></div>'}
- paint();o.addEventListener("click",function(e){if(!e.target.closest("button"))return;if(n<CINE_B.length-1){n++;paint()}else{o.remove();tutPause=false;cb()}});
+ paint();o.addEventListener("click",function(e){if(!e.target.closest("button"))return;if(n<CINE_B.length-1){n++;paint()}else{o.remove();tutPause=false;plumasBestia();cb()}});
  document.body.appendChild(o);var w=o.firstChild;if(w)A(w,[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],380)}
 /* RUGIDO DE LA BESTIA: ondas desde la boca (EN[x].mouth = {x,y} en px del lienzo), sacudida de la arena, pulso del cuerpo y vibración; big = rugido largo con globo de texto. */
 function roarFx(big){

@@ -5,8 +5,8 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 ## Enemigos normales y jefes
 - Normales: `NHP`=1,35 de vida, `NATK`=1,6 de ataque.
 - Jefes: `BHP`=2,2; nivel extra por zona `BLVZ`=[2,4] (Selva +2, Clan +4).
-- Vida del jefe por etapa `BHPN`={10:.9, 20:1.7, 30:2.4, 35:1.1, 40:1.2, 50:1.3}.
-- Daño extra del jefe `BATKN` (en `eAtkOf`; simulador `bossAtkN`): 20: 1,3 · 30: 1,25.
+- Vida del jefe por etapa `BHPN`={10:.9, 20:1.7, 30:2.04, 35:1.1, 40:1.2, 50:1.3}.
+- Daño extra del jefe `BATKN` (en `eAtkOf`; simulador `bossAtkN`): 20: 1,3 · 30: 1,125.
 - `ULTM`=15 (ataque final de Valerius): a 22 casi mataba de un golpe a un enemigo de su nivel.
 - `PWREC[30]`=520 (las 13 piezas de Orin a Nv 20 de media y personajes Nv 28: poder medio ~520); `PWREC` +8 % desde la etapa 10 por las mascotas (a ojo, sin recalibrar).
 
@@ -45,4 +45,4 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 - Sombras hacía ×0,7 en vez de ×1,8 por una constante repetida con el escudo; ahora `SHDM`.
 
 ## Jefe 30 medido otra vez (2026-12-06, `orin30.js`, mascotas de jugador normal, críticos 65 %)
-Con BHPN 2,4 y daño 1,25 a la 1.ª, 13 piezas de Orin (6 misiones): Nv 28 ≈ 56 % (todo en el protagonista 62 %) · Nv 29 ≈ 82 %. Sin Orin: Nv 28 ≈ 14 %, Nv 29 ≈ 42 %. Nv 26 ≈ 5-10 %. Antes (1,5 y 1,1) con Nv 28 se ganaba 95-99 % hasta sin Orin: el nivel mandaba y el equipo no. Repartir las piezas parejo o concentrarlas casi no cambia (al principio concentrar va igual o mejor).
+(Medidas con BHPN 2,4 y daño 1,25, antes del retoque a 2,04 y 1,125.) Con BHPN 2,4 y daño 1,25 a la 1.ª, 13 piezas de Orin (6 misiones): Nv 28 ≈ 56 % (todo en el protagonista 62 %) · Nv 29 ≈ 82 %. Sin Orin: Nv 28 ≈ 14 %, Nv 29 ≈ 42 %. Nv 26 ≈ 5-10 %. Antes (1,5 y 1,1) con Nv 28 se ganaba 95-99 % hasta sin Orin: el nivel mandaba y el equipo no. Repartir las piezas parejo o concentrarlas casi no cambia (al principio concentrar va igual o mejor).
