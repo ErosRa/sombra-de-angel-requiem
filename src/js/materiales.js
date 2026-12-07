@@ -165,22 +165,39 @@ function sellClick(e){
  if(q){var mx=Math.max(1,sellMax(k,mer)),v=q.dataset.sq==="max"?mx:sellQty(k,mer)+(+q.dataset.sq);sellQ[k]=Math.max(1,Math.min(mx,v));sellRowUpd(r,true);return""}
  if(s)return sellMat(k,sellQty(k,mer),mer);return""}
 function sellInput(e){var i=e.target.closest("input[data-sin]");if(!i)return;var r=i.closest("[data-sm]"),k=i.dataset.sin,v=Math.floor(+i.value);if(v>0)sellQ[k]=Math.min(Math.max(1,sellMax(k,r.dataset.mer)),v);sellRowUpd(r,false)}
-var crKey="",crCat="arma",crSub="arma",crOpen="",crInfo="",
+var crKey="",crCat="arma",crSub="arma",crOpen="",crInfo="",crHelp=false,
  CRC=[["arma","Armas",ic("eq_weapon")||"🗡️",[["arma","Espadas"],["baston","Bastones"]]],["ropa","Ropa",ic("eq_chest")||"🥋",[["casco","Casco"],["peto","Peto"],["piernas","Piernas"],["botas","Botas"],["guantes","Guantes"]]],["joy","Joyería",ic("eq_ring")||"💍",[["anillo","Anillos"],["colgante","Colgantes"],["pendientes","Pendientes"]]]];
 function crAny(types){return RCP.some(function(rc){return types.indexOf(tk(rc[0]))>-1&&canCraft(rc[1])})}
+function crHave(id){return S.bag.filter(function(p){return p.t===id}).length+Object.keys(S.eq).filter(function(k){return S.eq[k].t===id}).length}
+function crOv(on){var o=$("crov");if(!on){if(o)o.remove();return null}
+ if(!o){o=document.createElement("div");o.id="crov";o.className="ovl";o.addEventListener("click",function(e){if(e.target===o){crOpen="";crInfo="";crKey="";render();return}crClick(e)});document.body.appendChild(o)}return o}
+/* Ficha de una receta: materiales como casillas «tengo/necesito», acciones y Fabricar; ✕ arriba (docs/interfaz/mejoras_ui.md) */
+function crFicha(id){var e=EQ[id],rc=RCP.filter(function(x){return x[0]===id})[0],cost=rc[1],ok=canCraft(cost),have=crHave(id),inf=crInfo===id;
+ return '<div class="win long" style="--c:var(--r'+e[3]+')"><button class="xcl" data-cx="1" aria-label="Cerrar">✕</button><h2><span class="ci">'+e[2]+'</span> <span style="color:var(--r'+e[3]+')">'+e[0]+'</span></h2>'
+  +'<p class="dim" style="text-align:center">'+RN[e[3]]+(have?' · tienes ×'+have:'')+'</p><div class="stx">'+tplTxt(id)+'</div>'
+  +'<h3>Materiales</h3><div class="crmg">'+Object.keys(cost).map(function(m){var q=S.mats[m]||0;return '<div class="crmc '+(q>=cost[m]?"ok":"no")+'">'+(ic(m)||MAT[m][1])+'<b>'+q+'/'+cost[m]+'</b><small>'+MAT[m][0]+'</small></div>'}).join("")+'</div>'
+  +(crRefine(cost)?'<div class="sumrow" style="justify-content:center">'+crRefine(cost)+'</div>':'')
+  +(crShort(cost,"wood")||crShort(cost,"ore")?'<div class="sumrow" style="justify-content:center">'+(crShort(cost,"wood")?'<button class="btn" data-go="farm">🪓 Ir a talar</button>':'')+(crShort(cost,"ore")?'<button class="btn" data-go="farm">⛏ Ir a minar</button>':'')+'</div>':'')
+  +((S.mats.sello_clan||0)<(cost.sello_clan||0)?'<div class="sumrow" style="justify-content:center"><button class="btn" data-sf="1"'+((S.mats.acero_clan||0)>=SFUSE?"":" disabled")+'>📜 Fundir '+SFUSE+' acero → 1 sello ('+(S.mats.acero_clan||0)+'/'+SFUSE+')</button></div>':'')
+  +'<button class="btn crfab" data-c="'+id+'"'+(ok?"":" disabled")+'>Fabricar</button>'
+  +'<h3 class="stt" data-ci="'+id+'">'+(inf?"▾ ":"▸ ")+'Stats al azar: probabilidades</h3>'+(inf?'<div class="crp">'+probTxt(id)+'</div>':'')+'</div>'}
+function crClick(e){var t=e.target.closest("[data-ct]"),u=e.target.closest("[data-cs]"),b=e.target.closest("button[data-c]"),o=e.target.closest("[data-co]"),f=e.target.closest("[data-ci]"),gf=e.target.closest("button[data-go]"),sf=e.target.closest("button[data-sf]"),rf=e.target.closest("button[data-rf]"),x=e.target.closest("[data-cx]"),hp=e.target.closest("[data-ch]");
+ if(rf){if(!rf.disabled)refine(rf.dataset.rf,+rf.dataset.n)}else if(sf){if(!sf.disabled)sealFuse(false)}else if(gf){crOpen="";crKey="";render();goPanel(gf.dataset.go)}
+ else if(x){crOpen="";crInfo="";crKey="";render()}else if(o){crOpen=o.dataset.co;crKey="";render()}else if(f){crInfo=crInfo===f.dataset.ci?"":f.dataset.ci;crKey="";render()}
+ else if(hp){crHelp=!crHelp;crKey="";render()}else if(t){crCat=t.dataset.ct;crSub="";crKey="";render()}else if(u){crSub=u.dataset.cs;crKey="";render()}else if(b&&!b.disabled)craft(b.dataset.c)}
 function renderCraft(){
- var pc=$("p-craft");if(pc.hidden)return;
- var key=JSON.stringify([S.mats,S.bag,S.eq,S.eqc,crCat,crSub,crOpen,crInfo]);if(key===crKey)return;crKey=key;
+ var pc=$("p-craft");if(pc.hidden){crOv(false);return}
+ var key=JSON.stringify([S.mats,S.bag,S.eq,S.eqc,crCat,crSub,crOpen,crInfo,crHelp]);if(key===crKey)return;crKey=key;
  var cat=CRC.filter(function(c){return c[0]===crCat})[0]||CRC[0];if(!cat[3].some(function(x){return x[0]===crSub}))crSub=cat[3][0][0];
- var h='<p class="dim">Fabrica equipo con los materiales que consigues. Los de enemigos caen al azar al ganar (también en AFK); los de jefes son raros. Lo que sobre se vende a Daren (NPCs) u Orin. Lo fabricado va a la pestaña Mochila. Un punto verde ● avisa de que puedes fabricar algo ahí.</p>';
+ var h='<p class="dim">Toca una pieza para ver lo que cuesta y fabricarla. <b class="crd">●</b> = ya puedes fabricarla. <span class="crhb" data-ch="1">'+(crHelp?"▾":"▸")+' ℹ️ Cómo funciona</span></p>'
+  +(crHelp?'<div class="stx">Los materiales de enemigos caen al azar al ganar (también en AFK); los de jefes son raros. Lo que sobre se vende a Daren (NPCs) u Orin. Lo fabricado va a la pestaña Mochila.</div>':"");
  h+='<div class="crtabs">'+CRC.map(function(c){var ty=[];c[3].forEach(function(x){ty.push(x[0])});return '<button class="crtab'+(c[0]===cat[0]?" on":"")+'" data-ct="'+c[0]+'"><span class="ci">'+c[2]+'</span><span>'+c[1]+(crAny(ty)?' <b class="crd">●</b>':'')+'</span></button>'}).join("")+'</div>';
  if(cat[3].length>1)h+='<div class="crsubs">'+cat[3].map(function(x){return '<button class="crsub'+(x[0]===crSub?" on":"")+'" data-cs="'+x[0]+'">'+x[1]+(crAny([x[0]])?' <b class="crd">●</b>':'')+'</button>'}).join("")+'</div>';
- var n=0;
- RCP.slice().sort(function(a,b){return EQ[a[0]][4]-EQ[b[0]][4]||EQ[a[0]][3]-EQ[b[0]][3]}).forEach(function(rc){var id=rc[0],e=EQ[id],cost=rc[1];if(tk(id)!==crSub)return;n++;var ok=canCraft(cost),have=S.bag.filter(function(p){return p.t===id}).length+Object.keys(S.eq).filter(function(k){return S.eq[k].t===id}).length;
-  var op=crOpen===id,inf=crInfo===id;
-  h+='<div class="crc'+(op?" open":"")+'" style="--c:var(--r'+e[3]+')"><div class="crt"><button class="crh" data-co="'+id+'"><span class="ci">'+e[2]+'</span><div class="crw"><b style="color:var(--r'+e[3]+')">'+e[0]+'</b> <span class="dim">'+RN[e[3]]+(have?' · tienes ×'+have:'')+'</span><div>'+tplTxt(id)+'</div></div>'+(ok?'<b class="crd">●</b>':'')+'<span class="crcv">'+(op?"▴":"▾")+'</span></button><button class="cri'+(inf?" on":"")+'" data-ci="'+id+'" title="Probabilidades de las stats al azar" aria-label="Probabilidades">ℹ️</button></div>'+
-   (inf?'<div class="crp">'+probTxt(id)+'</div>':'')+
-   (op?'<div class="crm">'+Object.keys(cost).map(function(m){var q=S.mats[m]||0;return '<span class="'+(q>=cost[m]?"ok":"no")+'">'+MAT[m][1]+' '+MAT[m][0]+' '+q+'/'+cost[m]+'</span>'}).join("")+'</div>'+(crRefine(cost)?'<div class="sumrow" style="justify-content:center">'+crRefine(cost)+'</div>':'')+(crShort(cost,"wood")||crShort(cost,"ore")?'<div class="sumrow" style="justify-content:center">'+(crShort(cost,"wood")?'<button class="btn" data-go="farm">🪓 Ir a talar</button>':'')+(crShort(cost,"ore")?'<button class="btn" data-go="farm">⛏ Ir a minar</button>':'')+'</div>':'')+((S.mats.sello_clan||0)<(cost.sello_clan||0)?'<div class="sumrow" style="justify-content:center"><button class="btn" data-sf="1"'+((S.mats.acero_clan||0)>=SFUSE?"":" disabled")+'>📜 Fundir '+SFUSE+' acero → 1 sello ('+(S.mats.acero_clan||0)+'/'+SFUSE+')</button></div>':'')+'<button class="btn" data-c="'+id+'"'+(ok?"":" disabled")+'>Fabricar</button>':'')+'</div>'});
- if(!n)h+='<p class="dim">Aún no hay recetas aquí.</p>';
+ var n=0,g="";
+ RCP.slice().sort(function(a,b){return EQ[a[0]][4]-EQ[b[0]][4]||EQ[a[0]][3]-EQ[b[0]][3]}).forEach(function(rc){var id=rc[0],e=EQ[id];if(tk(id)!==crSub)return;n++;var hv=crHave(id);
+  g+='<button class="crq" data-co="'+id+'" style="--c:var(--r'+e[3]+')">'+(canCraft(rc[1])?'<b class="crd crdq">●</b>':'')+(hv?'<span class="crn">×'+hv+'</span>':'')+'<span class="ci">'+e[2]+'</span><span class="crnm">'+e[0]+'</span><small>Nv '+e[4]+'</small></button>'});
+ h+=n?'<div class="crg">'+g+'</div>':'<p class="dim">Aún no hay recetas aquí.</p>';
  $("crb").innerHTML=h;
+ var rcOk=crOpen&&RCP.some(function(x){return x[0]===crOpen}),ov=crOv(!!rcOk);if(ov)ov.innerHTML=crFicha(crOpen)
 }
+
