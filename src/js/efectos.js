@@ -7,7 +7,7 @@ K.fxp=K.dmg;
 K.ring=[{transform:"scale(.3)",opacity:.9},{transform:"scale(2.2)",opacity:0}];
 K.arc=[{transform:"rotate(-35deg) scaleX(.2)",opacity:1},{transform:"rotate(15deg) scaleX(1)",opacity:1,offset:.5},{transform:"rotate(30deg) scaleX(1.1)",opacity:0}];
 K.skill=[{transform:"translateY(0)",opacity:1},{transform:"translateY(-24px)",opacity:0}];
-var TCW=null,BSPD=1,VSLOW=.35,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
+var TCW=null,BSPD=1,VSLOW=.001,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
 function GT(){var n=Date.now();GTv+=(n-GTl)*SPD;GTl=n;return GTv}
 /* RELOJ DEL COMBATE: ST guarda cada temporizador (TM) con el tiempo de juego que le queda para poder frenarlo o acelerarlo A MITAD (setSpd). Cancelar con STC(id), nunca con clearTimeout. SPD = ritmo visual (BSPD x1/x2, y x VSLOW con el menú de órdenes abierto); BSPD = ritmo de las barras (ver tick). */
 function ST(f,ms){var id=++TMN;TM[id]={f:f,rem:ms||0};tmArm(id);return id}
@@ -16,7 +16,7 @@ function STC(id){var o=TM[id];if(o){clearTimeout(o.h);delete TM[id]}}
 function setSpd(v){if(v===SPD)return;GT();var old=SPD,n=Date.now(),p=performance.now(),ks=Object.keys(TM);ks.forEach(function(id){var o=TM[id];clearTimeout(o.h);o.rem=Math.max(0,o.rem-(n-o.at)*old)});SPD=v;ks.forEach(tmArm);[CR.win,DG.win,TCW].forEach(function(w){if(w&&w.t>p)w.t=p+(w.t-p)*old/v});syncAnim()} /* las ventanas de crítico, esquiva y tutorial se mueven con el golpe */
 function inArena(e){return !!(e&&e.closest&&!e.closest('.nospd')&&(e.closest('#aw')||!e.closest('.panel')))} /* .nospd = ventana que NO debe ir a velocidad x2 aunque cuelgue del body (2026-12-04: perfil de un amigo/ranking, `frView`; antes sus personajes se movían a x2 si tenías la velocidad x2 puesta) */
 function clk(e){return inArena(e)?GT():Date.now()}
-function syncAnim(){if(SPD===1&&!spdOn)return;document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.target,v=!t||inArena(t)?SPD:1;if(a.playbackRate!==v)a.playbackRate=v});spdOn=SPD!==1}
+function syncAnim(){if(SPD===1&&!spdOn)return;document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.target,v=!t||inArena(t)?SPD:1,ef=a.effect,tm=v<.01&&ef&&ef.getComputedTiming&&ef.getComputedTiming();if(tm&&tm.iterations===Infinity)v=.15;if(a.playbackRate!==v)a.playbackRate=v});spdOn=SPD!==1}
 function fastOk(){return INC?!!((S.inc.done&&S.inc.done[INC.id])||(S.inc.u[INC.id]||0)>0):canLoop()} /* velocidad x2: en etapas libres; en una incursión, solo cuando ya la has superado una vez entera (2026-11-30) */
 function spdUpd(){if(S.fast&&!INC&&!canLoop()){S.fast=false;log("Velocidad x2 desactivada: este tramo aún no está superado.")}BSPD=(S.fast&&fastOk())?2:1;setSpd(BSPD*(cmdFor!==null&&!hdn()?VSLOW:1)*(busy&&ACTOR==="e"&&EL[0].ICE>0&&!hdn()?ICEM:1))} /* con HIELO el ataque del enemigo se ve en cámara lenta (ICEM = .5; 2026-12-04): se frena todo el combate (animaciones y temporizadores) mientras él actúa; las barras y el reloj del hielo usan BSPD, no SPD, así que no cambian */
 function A(el,kf,ms,o){try{var a=el.animate(kf,Object.assign({duration:ms,easing:"ease-out"},o||{}));if(SPD!==1)a.playbackRate=SPD;return a}catch(e){}}
