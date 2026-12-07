@@ -76,7 +76,7 @@ function frDet(c,sel){var p=sel&&c.eq.filter(function(q){return q.s===sel})[0],s
  return p?'<span><b style="color:var(--r'+(p.r|0)+')">'+esc(p.n)+'</b> <span class="dim">Nv '+(p.l|0)+'</span><br>'+esc(p.t)+'</span>':(sl?'<span>'+sl[2]+' '+sl[1]+': vacío</span>':'<span>Toca una pieza para ver sus datos.</span>')}
 function frView(id,kind,nick){var x=frL.filter(function(y){return y.id===id})[0]||(nick?{nick:nick}:null);if(!x||!CU)return;var o=document.createElement("div"),d=null,ci=0,sl="";o.className="ovl nospd";
  o.innerHTML='<div class="win long"><h2>'+esc(x.nick)+chTag(id)+'</h2><p class="dim">Cargando…</p></div>';
- function draw(){var h='<h2>'+esc(x.nick)+chTag(id)+'</h2>';
+ function draw(){var h='<button class="xcl" data-v="x" aria-label="Cerrar">✕</button><h2>'+esc(x.nick)+chTag(id)+'</h2>';
   if(!d){h+='<p class="dim">Todavía no hay datos de este jugador: tiene que abrir el juego con la versión nueva y haber entrado con su cuenta (y, si no es tu amigo, no estar oculto del ranking).</p>'}
   else{h+='<p class="dim">Etapa '+(d.stage|0)+' (máx. '+(d.best|0)+')</p><div class="bgtabs"><button class="bgt'+(kind==="c"?" on":"")+'" data-v="tc">👤 Personajes</button><button class="bgt'+(kind==="p"?" on":"")+'" data-v="tp">🐾 Mascotas</button></div>';
    if(kind==="c"){var cs=d.cs||[];if(ci>=cs.length)ci=0;
@@ -87,7 +87,7 @@ function frView(id,kind,nick){var x=frL.filter(function(y){return y.id===id})[0]
    else{var ps=(d.ps||[]).filter(function(q){return PETS[q.k]}).sort(function(a,b){return (b.e|0)-(a.e|0)||b.s-a.s});
     h+=ps.length?'<p class="dim">Desbloqueadas: '+ps.length+'</p>'+ps.map(function(q){var P=PETS[q.k],i,st="";for(i=0;i<P.s.length;i++)st+=i<q.s?"★":"☆";
      return '<div class="frr'+(q.e?" tap":"")+'" style="'+(q.e?"border-color:var(--gold)":"")+'"><span style="display:flex;align-items:center;gap:8px">'+(EN[q.k]?'<img src="'+EN[q.k].i[0]+'" alt="" style="width:44px;height:44px;object-fit:contain">':"")+'<span><b>'+esc(P.n)+'</b> '+st+' <span class="dim">Nv '+(q.lv|0)+'</span>'+(q.e?' ⭐ <b>Equipada</b>':"")+'<br><small class="dim">'+esc(q.p||"")+((q.a||q.h)?" · Sub: "+(q.a?"+"+q.a+" ataque":"")+(q.a&&q.h?" y ":"")+(q.h?"+"+q.h+" vida":""):"")+'</small></span></span></div>'}).join(""):'<p class="dim">No tiene mascotas desbloqueadas.</p>'}}
-  h+='<div class="sumrow" style="justify-content:center"><button class="btn" data-v="back">◀ Volver</button><button class="btn" data-v="x">Cerrar</button></div>';
+  h+='<div class="sumrow" style="justify-content:center"><button class="btn" data-v="back">◀ Volver</button></div>';
   o.firstChild.innerHTML=h}
  o.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b){if(e.target===o)o.remove();return}var k=b.dataset.v;
   if(k==="x")o.remove();else if(k==="back"){o.remove();if(frL.some(function(y){return y.id===id}))frCard(id);else rkCard(id)}else if(k==="tc"){kind="c";draw()}else if(k==="tp"){kind="p";draw()}else if(k.indexOf("c:")===0){ci=+k.slice(2);sl="";draw()}
