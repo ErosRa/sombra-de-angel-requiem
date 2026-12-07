@@ -200,15 +200,35 @@ function lyraSolo(){return !team().some(function(i){return i!==25&&alive(i)})}
 var SHDM=2.1,SHFLY=1.35; /* Sombras: ×2,1; ×1,35 extra contra voladores (murciélago y murciélago alfa) */
 function shMul(){var f=TE().f;return SHDM*(f&&((f.k===1&&!f.b)||(f.k===6&&f.b))?SHFLY:1)}
 function shadowGo(el,from,to,dmg,col,done){
- actFx(el,1400);dust(el,8);skAura(from.x,from.y,150,190,"#6a4ad0",600,.8);skDrops(from.x,from.y+30,col,10,"ember",1.2);buzz(15);
- el.style.transition="opacity .2s";el.style.opacity="0";
- var ang=Math.atan2(to.y-from.y,to.x-from.x)*180/Math.PI,len=Math.hypot(to.x-from.x,to.y-from.y);
- ST(function(){if(!el.isConnected)return;skGash(from.x,from.y,ang,len,col,0,10);skGash(from.x,from.y+8,ang,len*.9,"#ffffff",40,3);dust(el,4)},200);
- ST(function(){skAura(to.x,to.y,190,150,"#7a5af0",620,.85);skRing(to.x,to.y+34,2,col,600);skDrops(to.x,to.y,col,10,"ember",1.2)},430);
- ST(function(){skGash(to.x,to.y,-35,150,col,0,8);skGash(to.x,to.y,35,150,"#ffffff",60,5);sparks(to.x,to.y,10,col);hitFoe(dmg,"dash",col,"🌑",true);foeKnock(14);buzz(30)},560);
- ST(function(){if(!el.isConnected)return;el.style.opacity="";skRing(from.x,from.y+34,1.6,col,500);dust(el,6)},900);
- ST(function(){el.style.transition=""},1200);
- ST(done,1250)}
+ var fly=shMul()>SHDM,ang=Math.atan2(to.y-from.y,to.x-from.x)*180/Math.PI,len=Math.hypot(to.x-from.x,to.y-from.y),dk,k;
+ actFx(el,1700);buzz(10);
+ /* 0-320: se agacha, se oscurece y tiembla; una mancha de sombra crece bajo sus pies */
+ dk=A(el,[{filter:"none"},{filter:"brightness(.25) saturate(.6)"}],320,{fill:"forwards"});
+ A(el,[{translate:"0 0"},{translate:"-2px 0"},{translate:"2px 0"},{translate:"-3px 0"},{translate:"3px 0"},{translate:"0 0"}],320);
+ skAura(from.x,from.y+30,170,46,"#2a1670",420,.8);skDrops(from.x,from.y+30,"#6a4ad0",6,"ember",.9);
+ /* 320: se esfuma en humo; la arena se oscurece un momento */
+ ST(function(){if(!el.isConnected)return;dust(el,10);skAura(from.x,from.y,150,190,"#6a4ad0",600,.8);skDrops(from.x,from.y+30,col,10,"ember",1.2);buzz(15);
+  el.style.transition="opacity .15s";el.style.opacity="0";if(dk)dk.cancel();
+  var dm=fxEl("skd",0,0,"left:0;top:0;margin:0;width:100%;height:100%;background:#0a0420;pointer-events:none");
+  fxGo(dm,[{opacity:0},{opacity:.4,offset:.25},{opacity:.4,offset:.7},{opacity:0}],1000)},320);
+ /* 340-520: estela de humo oscuro de Kuro al enemigo */
+ for(k=1;k<=5;k++)(function(k){ST(function(){var f=k/6;skAura(from.x+(to.x-from.x)*f,from.y+(to.y-from.y)*f,90,80,"#5a3ab0",420,.7)},300+k*38)})(k);
+ ST(function(){skGash(from.x,from.y,ang,len,col,0,10);skGash(from.x,from.y+8,ang,len*.9,"#ffffff",40,3)},340);
+ /* 560: primer tajo, medio (sin número) */
+ ST(function(){skAura(to.x,to.y,170,130,"#7a5af0",520,.8);skGash(to.x,to.y,-35,150,col,0,8);sparks(to.x,to.y,6,col);foeKnock(7);buzz(18);
+  A($("arena"),[{translate:"0 0"},{translate:"-4px 2px"},{translate:"4px -2px"},{translate:"0 0"}],200)},560);
+ /* 560-740: pausa corta, todo queda «congelado» un instante; 740: segundo tajo, el fuerte (aquí va el daño) */
+ ST(function(){skAura(to.x,to.y,230,170,"#9a7bff",650,.9);skRing(to.x,to.y+34,2.2,col,640);skGash(to.x,to.y,35,170,"#ffffff",0,6);skGash(to.x,to.y,-12,150,col,50,9);
+  sparks(to.x,to.y,14,col);skDrops(to.x,to.y,col,12,"ember",1.2);
+  hitFoe(dmg,"dash",col,"🌑",true);foeKnock(22);buzz([40,30,25]);
+  A($("arena"),[{translate:"0 0"},{translate:"-8px 4px"},{translate:"8px -4px"},{translate:"-5px 3px"},{translate:"3px -1px"},{translate:"0 0"}],320);
+  if(fly){skAura(to.x,to.y,300,240,"#c8a0ff",500,.9);skRing(to.x,to.y,3,"#c8a0ff",520);A(TF(),[{translate:"0 0"},{translate:"0 16px"},{translate:"0 0"}],420);
+   mk("fxp","🌑 +35 %",{x:to.x,y:Math.max(55,to.y-75)},"#c8a0ff",1000)}},740);
+ /* 1000-1500: la sombra se disipa hacia arriba desde el enemigo; Kuro reaparece en su sitio */
+ ST(function(){for(k=0;k<4;k++)skAura(to.x+(k-1.5)*14,to.y-k*18,80,90,"#3a2380",700,.6);skDrops(to.x,to.y,"#6a4ad0",12,"ember",1.4)},1000);
+ ST(function(){if(!el.isConnected)return;el.style.opacity="";skRing(from.x,from.y+34,1.6,col,500);dust(el,6);skAura(from.x,from.y+30,150,40,"#2a1670",400,.7)},1250);
+ ST(function(){el.style.transition=""},1500);
+ ST(done,1700)}
 function basicAttack(id,done,skk){
  var el=elOf(id),foe=TF(),s=st(id),raw=s.atk*3*bm(id),base=raw*(1-foeRed(id));curAtk=id;
  /* LYRA SOLA (2026-11-30): si es la única viva del equipo su turno de ataque básico NO cura, para que el combate no se atasque (ella no hace daño). Sí puede usar objetos (p. ej. Pluma de fénix para revivir) y magias; el automático no gasta su barra en la Bendición. */

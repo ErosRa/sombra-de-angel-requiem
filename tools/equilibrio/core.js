@@ -189,7 +189,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    var raw=a.s.atk*3*bm(a);
    if(pk==='bleed'){dmg(T,raw*(1-fr(a,T)));if(T.FB.length>=4)T.FB.shift();T.FB.push({t:3,d:raw*.5});dur=1.95}
    else if(pk==='venom'){dmg(T,raw*(1-fr(a,T)));T.FP=5;dur=1.95}
-   else if(pk==='shadow'){dmg(T,raw*P.SHDM*((T.f.k===1&&!T.f.b)||(T.f.k===6&&T.f.b)?P.SHFLY:1));dur=1.25} // Sombras: ×2,1 que IGNORA la defensa (×1,35 más a voladores)
+   else if(pk==='shadow'){dmg(T,raw*P.SHDM*((T.f.k===1&&!T.f.b)||(T.f.k===6&&T.f.b)?P.SHFLY:1));dur=1.7} // Sombras: ×2,1 que IGNORA la defensa (×1,35 más a voladores)
    else if(pk==='ult'){dmg(T,a.s.atk*P.ULTM*bm(a)*(1-fr(a,T)));dur=4.45}
    else if(pk==='cross'){dmg(T,raw*P.XRM*(1-fr(a,T)));if(T.hp>0)T.BRK=P.BRT;dur=1.61} // Golpe quebrantador: la defensa del enemigo baja un 75 % (BRK = turnos enemigos que quedan)
    else if(pk==='bless'){al().forEach(function(x){x.BF=3+(x.id===25?1:0)});dur=2.25}
