@@ -1,6 +1,6 @@
 # Progresión: Arena (PvP online, combates automáticos)
 
-Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla) y `src/js/arena.js` (equipos y fotos).
+Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla), `src/js/arena.js` (equipos, fotos y servidor) y `src/js/arena_ui.js` (pantalla y repetición).
 
 ## Etapas
 1. HECHA: combate sin pantalla + equipos de defensa/ataque con foto y automático propio. Probado en local (`node tools/arena_prueba.js [nivel] [combates]`).
@@ -8,8 +8,8 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
    y probado como jugador (guardar y leer; datos de prueba borrados).
 3. HECHA: rivales, ataque, puntos y repetición (servidor). SQL añadido al mismo `docs/supabase_arena.sql` (migración `arena_etapa3`) y función del servidor `arena-combate` desplegada,
    todo por Claude con el conector. Probada la cadena paso a paso con dos cuentas (rivales → preparar → simular → cerrar → historial del defensor; datos borrados).
-   NO probada la llamada a la función desde el juego (este contenedor no llega a Supabase): se prueba al hacer la pantalla.
-4. Pantalla «Arena» (grupo Social, ⚔️ provisional) y avisos al defensor.
+4. HECHA: pantalla «Arena» (ver abajo). Probada en el navegador con un servidor de mentira; la llamada real a `arena-combate` desde el juego
+   no se ha podido probar desde la nube de Claude (no llega a Supabase): la prueba el usuario con su cuenta.
 
 ## Equipos (`S.ar`)
 - `S.ar.d` = DEFENSA (la que encuentran los rivales), `S.ar.a` = ATAQUE. Cada uno: `t` personajes (máx. 3; vacío = el equipo de la partida), `pet` mascota ("" = la equipada),
@@ -58,10 +58,24 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 
 ## Decidido para las etapas 2-4
 - Puntos de Arena (inicio 1000), 3 rivales (más fácil / parecido / más difícil) con 🔄, 5 ataques al día con recarga, mismo rival máx. 2 veces al día para puntos.
-- Amigos: SÍ se puede luchar; dan la mitad de puntos y no cuentan para el tope de repetidos; salen en una lista «Amigos» arriba.
+- Amigos: SÍ se puede luchar; dan la mitad de puntos y también cuentan para el tope de 2 al día; salen en una lista «Amigos» arriba.
 - Pocos jugadores: rellenar con los que haya; mensaje corto si no hay nadie. Atacar a cualquier nivel (constante; pendiente de confirmar).
 - Antitrampas: el servidor manda (exento, banned, antigüedad, etapa 30 con `profiles.best`); valida las fotos con `market_keys`; sin objetos reales.
   Propuesta: que el servidor vuelva a simular el combate con `arena_sim.js` (función de Supabase en el servidor, «edge function») para que el teléfono no pueda inventarse el resultado.
 
+## Pantalla (`arena_ui.js`)
+- Pestaña «Arena» 🏟️ (provisional) en el grupo Social; candado hasta superar la etapa 30 (`LKT.arena`, `S.unl.arena`). Al abrirla, `arnLoad()` pide puntos, rivales e historial.
+- Arriba: 🏅 puntos, ⚔️ ataques x/5 y ⏳ tiempo para el siguiente, 🔄.
+- Desplegables «🛡️ Defensa» y «⚔️ Ataque»: elegir hasta 3 personajes (botones), mascota (lista), «📋 Copiar el automático de la partida» y, en la defensa,
+  «⬆️ Actualizar defensa» con punto rojo (`arnDot`: sin foto, sin subir o distinta de como está el equipo ahora). El automático propio NO se edita aquí:
+  se ajusta en Habilidades y se copia con el botón.
+- «📜 Combates»: historial (punto rojo en los no vistos); tocar uno abre su repetición (`arnGet` → `arnPlay`).
+- Listas «🤝 Amigos» y «⚔️ Rivales»: tocar una fila abre la ficha (`arnCard`: equipo, puntos en juego, «⚔️ Atacar»; ✕ y se cierra pulsando fuera).
+- Repetición (`arnPlay`): barras de vida de los dos bandos, línea con lo que pasa (icono por acción `ARIC`), x2 y «⏭️ Saltar», y al final victoria/derrota y puntos.
+  Se dibuja con el registro del servidor (`log`): cada curación lleva su objetivo, también la plegaria de Lyra (una entrada por aliado).
+- Avisos al defensor: `arnPoll` (cada 3 min, desde `frPush`) mira el historial; si hay defensas nuevas, la pestaña brilla y sale un mensaje en el registro.
+  Al abrir «Combates» o ver la repetición, `arena_visto` las marca como vistas.
+
 ## Más adelante (no en la 1.ª versión)
+- Editar el automático propio de cada equipo dentro de la Arena (hoy se copia el de la partida).
 - Temporadas de 2 semanas, ligas Bronce/Plata/Oro/Diamante/Leyenda y premios (por decidir con el usuario).

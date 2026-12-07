@@ -755,3 +755,13 @@ h3.dsp{margin:10px 0 6px}
 .shgo{width:100%;padding:10px;border-radius:10px;border:2px solid var(--gold);background:linear-gradient(180deg,#e0a52a,#a8680f);color:#1a1a40;font:inherit;font-size:19px;font-weight:bold}
 .shgo.sell{background:linear-gradient(180deg,#3fe08a,#1c9a55)}.shgo:disabled{opacity:.5;filter:grayscale(.6)}
 .shm{margin:6px 0;padding:5px 8px;border-radius:8px;background:#0a1250;border:1px solid #3b4bb8;font-size:14px;color:var(--gold)}.shem,.shhint{text-align:center;margin:12px 0}
+/* Arena */
+.rdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b3b;vertical-align:middle}
+.arhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:18px;margin:4px 0}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.arch .btn{min-height:44px}#p-arena .btn.on{border-color:var(--gold);color:var(--gold)}
+#p-arena select{font:inherit;color:var(--txt);background:#050a40;border:2px solid #5a6af0;border-radius:6px;padding:4px 6px;margin-left:6px;max-width:220px}
+#p-arena h3{margin:10px 0 4px}.arg{color:#6fe58a}.arr{color:#ff7a7a}
+.arrp{max-width:420px;width:100%}.arvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.arf{margin:6px 0;font-size:14px}.arf.ko{opacity:.45}.arf .arv{font-size:13px}
+.arbar{height:10px;border-radius:5px;background:#1a1f50;border:1px solid #3a4ad0;overflow:hidden}.arbar i{display:block;height:100%;background:#4ad16a;transition:width .25s}
+.arsd+.arsd .arbar i{background:#e0504a}.arlg{min-height:3.2em;margin:8px 0}

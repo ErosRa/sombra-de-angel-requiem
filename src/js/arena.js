@@ -41,7 +41,7 @@ function arnUp(cb){var f=S.ar.d.f;if(!SB||!CU||!f){if(cb)cb("Entra con tu cuenta
   if(!e&&S.ar.d.f===f){S.ar.d.up=1;dirty=true;save()}if(cb)cb(e)},function(){arnBusy=false;if(cb)cb("Sin conexión con la nube")})}
 function arnMine(cb){if(!SB||!CU){if(cb)cb(null);return}
  SB.rpc("arena_mia").then(function(r){if(!r.error)arnSt=r.data;if(cb)cb(r.error?null:arnSt)},function(){if(cb)cb(null)})}
-function arnSync(){if(S.ar&&S.ar.d.f&&!S.ar.d.up&&!arnBusy&&(S.best|0)>=ARMIN)arnUp()}
+function arnSync(){if(S.ar&&S.ar.d.f&&!S.ar.d.up&&!arnBusy&&(S.best|0)>=ARMIN)arnUp();arnPoll()}
 /* combate de prueba en local: tu equipo de ataque contra una foto (por defecto, tu propia defensa) */
 function arnTest(B,seed){var A=arnSnap("a");return arnSim(A,B||S.ar.d.f||arnSnap("d"),arnK(),seed||1)}
 /* RIVALES, ATAQUE Y REPETICIONES. El combate oficial lo hace el servidor (función «arena-combate», con la misma copia de arena_sim.js):

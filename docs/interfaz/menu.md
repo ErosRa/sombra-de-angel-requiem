@@ -12,11 +12,11 @@ Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `e
 
 ## Menús bloqueados (desbloqueo progresivo)
 - Los menús sin desbloquear salen en GRIS con 🔒 (clase `lk` en el `.tab` original; `syncNav` la copia a los botones de grupo y subpestañas; un grupo está bloqueado si todas sus pestañas lo están). Al tocarlos sale `lockMsg` con la pista (`LKT`).
-- Estado `S.unl` = {bag, eqp, sk, pet, farm, craft, mg, mkt}:
+- Estado `S.unl` = {bag, eqp, sk, pet, farm, craft, mg, mkt, arena}:
   - Mochila (`eq`) = primer botín (`dropItems`, aviso `bagShow`).
   - Estadísticas y el muñeco/apartado «⚔️ Equipo» de la Mochila (gris con `.lkeq`) = primera pieza de equipo (`unlCheck`, o la primera de Orin en `qClaim` con el tutorial de equipar).
   - Habilidades = protagonista Nv 5. Mascotas = primera mascota (`petShow`). Farmeo = primer punto de control (`cpTut`). Taller = llegar al Clan/Daren (`S.npc`).
-  - Magias (`S.unl.mg`, `gemUnl()`, pista `LKT.mg`) = primera gema. Mercado (`S.unl.mkt`) = jefe de la etapa 30 superado.
+  - Magias (`S.unl.mg`, `gemUnl()`, pista `LKT.mg`) = primera gema. Mercado (`S.unl.mkt`) = jefe de la etapa 30 superado. Arena (`S.unl.arena`, grupo Social) = lo mismo.
 - `unlMigrate()` abre lo que una partida vieja ya tenía (y marca los tutoriales como vistos).
 - Añadir un menú bloqueable: entrada en `LKT` + condición en `unlCheck` (o en el evento que lo abre).
 - El Taller no tiene recetas de nivel 5/10 (las da Orin): solo las de nivel 30 de la Selva (`F30`) y las azules+ del Clan; las plantillas `EQ` viejas se conservan para las piezas ya fabricadas.

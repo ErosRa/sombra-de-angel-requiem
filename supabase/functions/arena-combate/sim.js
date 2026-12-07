@@ -117,7 +117,7 @@ function arnSim(A,B,K,seed){
   return .5}
  function basic(a,T){var S0=SD[a.sd],d,cr,h=0;
   if(a.id===25){if(solo(a)){L("nada",a.i,-1);return .3}if(!al(a.sd).some(function(f){return f.hp/f.mx<.97})){a.TG=.55;return 0}
-   d=a.s.a*K.LYK*(1+(a.s.sa||0)/100)*(S0.lyh>0?K.LYHM:1)*S0.hr;al(a.sd).forEach(function(f){h+=heal(f,d)});L("plegaria",a.i,-1,h);return 2.35}
+   d=a.s.a*K.LYK*(1+(a.s.sa||0)/100)*(S0.lyh>0?K.LYHM:1)*S0.hr;al(a.sd).forEach(function(f){var x=heal(f,d);h+=x;L("plegaria",a.i,f.i,x)});return 2.35}
   d=a.s.a*3*K.DMG*bm(a)*(a.FP>0?.9:1)*(1-red(T,a));cr=R()*100<a.s.p;if(cr)d+=d*.55*a.s.c/100;
   L("atk",a.i,T.i,hurt(T,d),cr);return(a.id===26?1.33:.76)+(cr?.43:0)}
  function turn(a){var S0=SD[a.sd],dot=0,T,w,m,s,dur=0,pvd=SD[1-a.sd].pv>0;a.TG=0;ACT=a.i;n++;
