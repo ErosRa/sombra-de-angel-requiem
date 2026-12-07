@@ -9,6 +9,7 @@
 <meta property="og:image" content="https://erosra.github.io/sombra-de-angel-requiem/src/assets/img/logo_sombra_requiem.webp">
 <link rel="icon" type="image/png" href="assets/img/icono_64.png">
 <link rel="apple-touch-icon" href="assets/img/icono_180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css?v=381">
 </head>
@@ -25,13 +26,17 @@ function msg(q){var d=document.getElementById("spmsg");if(d)d.textContent=q}
 function fade(){var v=m?m.volume:0,iv=setInterval(function(){v-=.05;if(m&&v>0)m.volume=v;else{clearInterval(iv);if(m){m.pause();m=null}}},100)}
 function enter(){if(st===2)return;st=2;e.classList.add("out");fade();setTimeout(function(){e.remove()},700)}
 function btn(a,l,c){return'<button class="btn'+(c?" "+c:"")+'" data-a="'+a+'">'+l+'</button>'}
+var dp=null;window.addEventListener("beforeinstallprompt",function(ev){ev.preventDefault();dp=ev;if(st===1&&!M.hidden&&M.querySelector('[data-a="go"]'))view("main")});
+function inst(){return!(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)}
+function ios(){return/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function view(n){var s=saved(),h="",G0=window.CCtitulo,ses=G0&&G0.sesion?G0.sesion():"";
- if(n==="main")h=btn("go",s?"Continuar":"Comenzar")+(s?'<div class="dim spi">'+esc(s.hero)+" · etapa "+(s.stage|0)+"</div>"+btn("new","Nueva partida"):"")+btn("load","Cargar partida")+(ses?'<div class="dim spi">☁ Conectado como '+esc(ses)+'</div>':btn("login","Iniciar sesión (nube)"))+btn("opt","Opciones");
+ if(n==="main")h=btn("go",s?"Continuar":"Comenzar")+(s?'<div class="dim spi">'+esc(s.hero)+" · etapa "+(s.stage|0)+"</div>"+btn("new","Nueva partida"):"")+btn("load","Cargar partida")+(ses?'<div class="dim spi">☁ Conectado como '+esc(ses)+'</div>':btn("login","Iniciar sesión (nube)"))+btn("opt","Opciones")+(inst()?btn("acc","Crear acceso directo"):"");
  else if(n==="login")h='<p class="spw">Entra con tu cuenta para guardar tu partida en la nube y seguir jugando en otro dispositivo. Es opcional.</p>'+btn("lgd","Entrar con Discord")+btn("lgg","Entrar con Google")+btn("back","Volver")+'<div class="dim spm" id="spmsg"></div><p class="dim spi"><a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a> · <a href="condiciones.html" target="_blank" rel="noopener">Condiciones</a></p>';
  else if(n==="new")h='<p class="spw">⚠ Esto va a sobrescribir los datos de tu partida anterior: se borrará la partida anterior y no se puede deshacer. ¿Estás seguro? Te recomiendo copiar antes el código de tu partida.</p>'+btn("copy","Copiar mi partida")+btn("newyes","Sí, empezar de nuevo","red")+btn("back","Cancelar")+'<div class="dim spm" id="spmsg"></div>';
  else if(n==="load")h='<p class="spw">Pega aquí el código de tu partida (se copia en Más → Partida → Copiar partida).</p><textarea id="spt" class="spt" rows="4" spellcheck="false" autocomplete="off"></textarea>'+btn("loadyes","Cargar")+btn("back","Volver")+'<div class="dim spm" id="spmsg"></div>';
  else if(n==="loadc")h='<p class="spw">⚠ Esta partida sustituirá la que hay en este dispositivo (etapa '+((saved()||{}).stage|0)+" por la etapa "+pend.stage+'). No se puede deshacer. Te recomiendo copiar antes el código de la actual.</p>'+btn("copy","Copiar la actual")+btn("loadgo","Sí, cargar","red")+btn("back","Cancelar")+'<div class="dim spm" id="spmsg"></div>';
  else if(n==="opt")h='<label class="spo">Música <input type="range" id="spv" min="0" max="100" value="'+O.vol+'"></label><label class="spo"><input type="checkbox" id="spq"'+(O.mute?" checked":"")+'> Silenciar la música</label>'+btn("don","♥ Apoyar el juego")+btn("back","Volver");
+ else if(n==="acc")h='<p class="spw">'+(ios()?"En iPhone o iPad: toca el botón Compartir (el cuadrado con la flecha hacia arriba, abajo en Safari) y elige «Añadir a pantalla de inicio».":"Si no sale el aviso de instalar, abre el menú del navegador (⋮) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».")+'</p>'+btn("back","Volver");
  else if(n==="don")h='<p class="spw">Las donaciones todavía no están disponibles. ¡Gracias de corazón por querer apoyar el juego!</p>'+btn("opt","Volver");
  M.innerHTML=h;M.hidden=false}
 function copyCode(){var G=window.CCtitulo;if(!G){msg("El juego aún está cargando; espera un momento y vuelve a probar.");return}var c=G.codigo();
@@ -43,6 +48,7 @@ function act(a){var G=window.CCtitulo;
  else if(a==="new"||a==="load"||a==="opt"||a==="don")view(a);
  else if(a==="login")view("login");
  else if(a==="lgd"||a==="lgg"){if(!G||!G.entrar||!G.entrar(a==="lgd"?"discord":"google"))msg("La nube no está disponible ahora. Espera un momento y vuelve a probar.")}
+ else if(a==="acc"){if(dp){var q=dp;dp=null;q.prompt();q.userChoice.then(function(){view("main")},function(){})}else view("acc")}
  else if(a==="copy")copyCode();
  else if(a==="newyes"){if(!G){msg("El juego aún está cargando; espera un momento y vuelve a probar.");return}G.nueva();enter()}
  else if(a==="loadyes"){if(!G){msg("El juego aún está cargando; espera un momento y vuelve a probar.");return}var c=document.getElementById("spt").value,r=G.leer(c);if(!r){msg("Ese código no es válido. Cópialo entero desde Más → Partida → Copiar partida.");return}if(saved()){pend={c:c,stage:r.stage};view("loadc")}else G.cargar(c)}
