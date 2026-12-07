@@ -114,7 +114,7 @@ function auCan(id,s){if(id===25)s=lKey(s)||s;if(s==="rev")return revCan(id)&&ybM
  if(id===25)return!lyraSolo()&&!team().every(function(i){return !alive(i)||BF[i]>1});if(id===26){var k=kKey(s);return k!==null&&!(k==="venom"&&TE().FP>1)}return true}
 /* qué lanza el automático en este turno: "" / "prov", o null = nada */
 function auPick(id){var a=auCfg(id),i,r;
- if(a.m!=="mine"){if(auCan(id,"rev")&&(YB[id]||0)>=1.5)return"rev";if(auCan(id,"prov")&&AH[id]>mhp(id)*.5&&allyUnder(id,.5))return"prov";if(id===25)return auCan(id,"heal")&&allyUnder(id,.6)?"heal":lSk().indexOf("bless")>-1&&auCan(id,"bless")?"bless":null;if(id===24&&auCan(id,"quake")&&vSk().indexOf("quake")>-1)return(YB[id]||0)>=1.5?"quake":null;return auCan(id,"")?(id===26?kKey(""):""):null}
+ if(a.m!=="mine")return iaSkill(id);
  for(i=0;i<a.r.length;i++){r=a.r[i];if(!auCond(id,r.c))continue;if(r.s==="hold")return null;if(auCan(id,r.s))return r.s}
  return null}
 function auName(id,s){return s==="hold"?"Guardar la barra":(!s)?"La que elija el juego":skName(id,s)}
@@ -124,7 +124,7 @@ function autoBlock(id){
  if(!skl(id))return h+'<div class="dim">Se podrá configurar cuando tenga una habilidad.</div></div>';
  var a=auCfg(id),mine=a.m==="mine";
  h+='<div class="aum"><button class="btn'+(mine?"":" on")+'" data-au="smart">Inteligente</button><button class="btn'+(mine?" on":"")+'" data-au="mine">Mis prioridades</button></div>';
- if(!mine)h+='<div class="dim">'+(id===25?(provOk(id)?"Lyra provoca si un compañero baja de media vida y ella está por encima; si no, lanza la Bendición cuando se acaba.":"Lanza la Bendición cuando se acaba."):"Lanza su habilidad en cuanto la barra amarilla está llena.")+'</div>';
+ if(!mine)h+='<div class="dim">'+(id===25?(provOk(id)?"Lyra provoca si un compañero baja de media vida y ella está por encima; si no, lanza la Bendición cuando se acaba.":"Lanza la Bendición cuando se acaba."):"Piensa según la pelea: ahorra barra si el enemigo está casi vencido, cambia de habilidad según el enemigo y protege a los que están en apuros.")+'</div>';
  else{h+='<div class="dim">Se miran de arriba abajo: se lanza la primera que se cumpla.</div>';
   var sks=[""].concat(eqSk(id),["hold"]);
   a.r.forEach(function(r,i){h+='<div class="aur"><div class="aurh"><b>'+(i+1)+'.º</b><button class="btn" data-au="up" data-i="'+i+'" aria-label="Subir"'+(i?"":" disabled")+'>▲</button><button class="btn" data-au="down" data-i="'+i+'" aria-label="Bajar"'+(i<a.r.length-1?"":" disabled")+'>▼</button><button class="btn" data-au="del" data-i="'+i+'" aria-label="Quitar">✕</button></div>'+
@@ -193,7 +193,7 @@ function gemBlock(id){
 function renderSk(){
  if($("p-sk").hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(skSel)<0){skSel=ids[0];skNode="c"}
- var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.aui,S.aum,S.items,S.tq,S.trNew,skOpen]);if(key===skKey)return;skKey=key;
+ var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.aui,S.aum,S.aiw,S.items,S.tq,S.trNew,skOpen]);if(key===skKey)return;skKey=key;
  var tv=$("trv");if(tv){trSL=tv.scrollLeft;trST=tv.scrollTop}
  var h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+CH[id][0]+'<small> · Nv '+lv+'</small></div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+=treeHtml(id);
@@ -216,7 +216,7 @@ function mgClick(e){if(tgClick(e))return;
  if(b.dataset.a==="prev")mgSel=ids[(i+ids.length-1)%ids.length];else if(b.dataset.a==="next")mgSel=ids[(i+1)%ids.length];
  mgKey="";render()}
 function skClick(e){if(tgClick(e))return;
- var am=e.target.closest("button[data-am]");if(am){aumClick(am);return}var ai=e.target.closest("button[data-ai]");if(ai){auiClick(ai);return}var au=e.target.closest("button[data-au]");if(au){if(!au.disabled)auClick(au);return}
+ var aw=e.target.closest("button[data-aw]");if(aw){iaClick(aw);return}var am=e.target.closest("button[data-am]");if(am){aumClick(am);return}var ai=e.target.closest("button[data-ai]");if(ai){auiClick(ai);return}var au=e.target.closest("button[data-au]");if(au){if(!au.disabled)auClick(au);return}
  var nb=e.target.closest("button[data-n]");if(nb){skNode=nb.dataset.n;skKey="";mgKey="";render();return}
  var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,ids=skIds(),i=ids.indexOf(skSel);
  if(a==="prev"){skSel=ids[(i+ids.length-1)%ids.length];skNode="c";trSL=null}

@@ -15,11 +15,11 @@ function aumOn(m,c){var ids=team().filter(alive),F=curFoe(),f=TE().hp/eMax();
  if(m==="prisa")return!ids.some(function(i){return HT[i]>0});
  return true}
 /* magia que lanzaría el automático para `id` ahora: clave o null */
-function auMagic(id){var l=magics(id),i,m,c;if(id===25&&alive(25)&&auCan(25,"rev"))return null;
+function auMagic(id){if(iaMode("m")==="smart")return iaMagic(id);var l=magics(id),i,m,c;if(id===25&&alive(25)&&auCan(25,"rev"))return null;
  for(i=0;i<AUMG.length;i++){m=AUMG[i];if(l.indexOf(m)<0)continue;c=aumCfg(m);if(!c.on||(YB[id]||0)<mgBar(m))continue;if(aumOn(m,c.c))return m}
  return null}
 function aumBlock(){
- var h='<h3 class="skl dsp'+(skOpen.aum?" open":"")+'" data-tg="aum">✨ Magias automáticas</h3>';if(!skOpen.aum)return h;h+='<div class="stx aub">';
+ var h='<h3 class="skl dsp'+(skOpen.aum?" open":"")+'" data-tg="aum">✨ Magias automáticas</h3>';if(!skOpen.aum)return h;h+='<div class="stx aub">'+iaModes("m","Cura si hay peligro; Escudo y Hielo ante golpes fuertes o jefes; Prisa en peleas largas; Relámpago si no quita la barra a una habilidad. Reflejos y Foco, a mano.");if(iaMode("m")==="smart")return h+'</div>';
  AUMG.forEach(function(m){var c=aumCfg(m);
   h+='<div class="aur"><div class="aurh"><span>'+MG[m].ic+'</span><b>'+MG[m].n+'</b><button class="btn'+(c.on?" on":"")+'" data-am="'+m+'">'+(c.on?"Sí":"No")+'</button></div>';
   if(c.on)h+='<label>Cuándo<select data-amsel="'+m+'">'+AUMD[m].o.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===c.c?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>';

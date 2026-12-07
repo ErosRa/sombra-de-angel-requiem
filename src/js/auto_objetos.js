@@ -7,7 +7,7 @@ function auiCfg(k){var c=S.aui&&S.aui[k],d=AUID[k],o={on:d.on,t:d.t,r:d.r};if(c)
 function auiEdit(k){S.aui=S.aui||{};return S.aui[k]=auiCfg(k)}
 function auiBad(i){return PSN[i]||STN[i]>0||WEB[i]>0}
 /* objeto que usaría el automático ahora: {k,t} o null */
-function auItem(){var ids=team().filter(alive),k,c,i,r,low,sum;
+function auItem(id0){if(iaMode("i")==="smart")return iaItem(id0);var ids=team().filter(alive),k,c,i,r,low,sum;
  for(i=0;i<AUIO.length;i++){k=AUIO[i];c=auiCfg(k);if(!c.on||(S.items[k]||0)<=c.r)continue;
   if(k==="phoenix"){if(alive(25)&&auCan(25,"rev"))continue;var d=pickTarget(k);if(d!==null&&d!==undefined)return{k:k,t:d};continue}
   if(k==="antidote"){var p=ids.filter(function(x){return PSN[x]});if(p.length)return{k:k,t:p[0]};continue}
@@ -17,7 +17,7 @@ function auItem(){var ids=team().filter(alive),k,c,i,r,low,sum;
  return null}
 /* Apartado «🎒 Objetos» dentro de Automático */
 function auiBlock(){
- var h='<h3 class="skl dsp'+(skOpen.aui?" open":"")+'" data-tg="aui">🎒 Objetos automáticos</h3>';if(!skOpen.aui)return h;h+='<div class="stx aub">';
+ var h='<h3 class="skl dsp'+(skOpen.aui?" open":"")+'" data-tg="aui">🎒 Objetos automáticos</h3>';if(!skOpen.aui)return h;h+='<div class="stx aub">'+iaModes("i","Cura con poción cuando un aliado está en apuros; guarda Ultra poción y Elixir para emergencias; quita estados y revive con Fénix si Lyra no puede. No gasta si el enemigo está casi vencido.");if(iaMode("i")==="smart")return h+'</div>';
  AUIO.slice().reverse().forEach(function(k){var c=auiCfg(k),d=AUID[k];
   h+='<div class="aur"><div class="aurh"><span>'+ITEMS[k].i+'</span><b>'+ITEMS[k].n+' <small class="dim">×'+(S.items[k]||0)+'</small></b><button class="btn'+(c.on?" on":"")+'" data-ai="'+k+'" data-ak="on">'+(c.on?"Sí":"No")+'</button></div>';
   if(c.on){h+='<div class="dim">'+AUITX[k]+'</div>';

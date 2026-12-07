@@ -56,8 +56,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   el resto de tiempos van +`P`.
   Se desbloquea en la red de Valerius.
   No sale si el enemigo muere con el primer corte (no hay nada que romper).
-  El automático «Inteligente» de Valerius sigue lanzando solo el Ataque final;
-  el Golpe quebrantador solo lo usa el automático en «Mis prioridades» (`auCan(id,"cross")` exige `BRK<=0`) o a mano.
+  El automático «Inteligente» lo usa contra jefes (o enemigos con defensa >10 %) si `BRK<=0`; en «Mis prioridades» (`auCan(id,"cross")` exige `BRK<=0`) o a mano también.
   Estado visible en el enemigo: 💢 con los turnos (emoji provisional).
   Números a ojo, sin simulador.
 - ETIQUETAS DE SEGMENTOS (pedido del usuario): cada habilidad, magia y objeto muestra SU coste en segmentos de barra amarilla (`segTag(n)`, ahora dibuja de 1 a 4 casillas; habrá habilidades de 3 y 4 segmentos cuando la barra crezca).
@@ -67,8 +66,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   Dentro de Habilidades hay SIEMPRE dos huecos: la primera (Kuro antes del Nv 5 o sin elegir: candado con la explicación) y la segunda (Lyra: Provocar, o «🔒 Provocar · Nivel 10»; Kuro y Valerius: sus habilidades equipadas de la red, o «🔒 Equipa/Desbloquea una habilidad»).
   Al diseñar una habilidad nueva, rellenar su hueco.
 - MODO AUTOMÁTICO POR PERSONAJE (pedido del usuario; `S.au[id]={m,r}`, `auPick`): en Personajes → Habilidades, apartado «🤖 Automático» (`autoBlock`).
-  «Inteligente» (por defecto): Lyra provoca si un compañero baja de media vida y ella está por encima, y si no, bendice cuando a alguien le queda 1 turno o menos;
-  los demás lanzan su habilidad al llenarse la barra.
+  «Inteligente» (por defecto): decide la IA de `src/js/auto_ia.js` (`iaSkill`); reglas en `docs/combate/auto_ia.md`.
   «Mis prioridades»: hasta `AUMAX`=5 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
   se miran de arriba abajo y manda la primera que se cumple y se puede usar;
   si ninguna, guarda la barra.
@@ -88,3 +86,4 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   Lyra no lanza magia automática si puede revivir (`auCan(25,"rev")`).
 - CONDICIONES DE «MIS PRIORIDADES» (`AUC` en `pestanas.js`, evaluadas en `auCond`): vida de compañeros / propia / del enemigo, jefe, barra llena (`full`), compañero envenenado (`psn`) o aturdido/atrapado (`stn`),
   compañero caído (`down`), solo un compañero vivo (`alone`), sin Escudo de luz (`nosh`), sin Provocar (`nopv`), sin Luz sanadora (`nolh`), 2+ enemigos (`manyf`), un solo enemigo (`lastf`), enemigo sin veneno (`nofp`).
+- IA «INTELIGENTE» de habilidades, objetos y magias: `docs/combate/auto_ia.md`.

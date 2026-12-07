@@ -186,7 +186,7 @@ function allyTurn(id){
  if(S.auto&&!S.tutAuto&&!autoOk()&&sk&&(YB[id]||0)>=1&&!document.querySelector(".ovl")){S.tutAuto=1;dirty=true;autoLockPop()} /* aviso una sola vez a quien jugaba en automático */
  var q=CQ[id],act="atk",pk="",ai,am;
  if(q&&qReady(id,q)){delete CQ[id];act=q.t;pk=q.s||""}
- else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR&&(ai=auItem())){act="item";q={t:"item",i:ai.k,tg:ai.t}} /* objetos automáticos */
+ else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR&&(ai=auItem(id))){act="item";q={t:"item",i:ai.k,tg:ai.t}} /* objetos automáticos */
  else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR&&(am=auMagic(id))){act="magic";q={t:"magic",m:am}} /* magias automáticas */
  else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR){var ap=auPick(id);if(ap!==null&&(YB[id]||0)>=skCost(id,ap)){act="skill";pk=ap}} /* modo automático (Inteligente o Mis prioridades) */
  if(q&&q.et&&EL.indexOf(q.et)>-1&&q.et.hp>0)TI=EL.indexOf(q.et);else autoT(); /* ataques básicos: solos al enemigo de menos vida; habilidades de un objetivo: al que escogió el jugador (`et`) */
