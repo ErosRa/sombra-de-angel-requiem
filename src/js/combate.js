@@ -85,7 +85,7 @@ function wipe(){if(lose)return;if(INC)return incWipe();evt("wipe");if(sumPending
  lose=1;log(bk?"Tu equipo cayó. Vuelves al punto de control: etapa "+S.stage+".":"Tu equipo cayó. Retrocedes una etapa para recuperarte.");defShow(bk,S.stage,LOSE_MS);var fo=$("foe");if(fo)fo.style.visibility="hidden"; /* sin enemigo mientras sale el cartel: su nombre ya sería el de la etapa nueva; spawn() lo vuelve a mostrar */
  loseT=ST(function(){lose=0;vHide();team().forEach(function(id){AH[id]=mhp(id);delete PSN[id];delete STN[id];delete WEB[id];delete CQ[id]});spawn();render()},LOSE_MS)}
 var SLOW=.02; /* barras con el menú de órdenes abierto (antes .08: con las barras sin pausa se hacía corto; 2026-12-01) */
-function tick(dt){if(vict||lose||tutPause||TCW)return;if(!team().length)return;step((cmdFor!==null?dt*SLOW:dt)*BSPD)}
+function tick(dt){if(vict||lose||tutPause||TCW)return;if(cmdFor!==null&&!hdn())return; /* menú abierto con la Batalla visible: todo parado */if(!team().length)return;step((cmdFor!==null?dt*SLOW:dt)*BSPD)}
 function step(dt){
  var ids=team();if(!ids.length)return;
  initHP();

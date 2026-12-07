@@ -2,7 +2,7 @@
 
 Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la cámara lenta, la derrota o el aturdimiento.
 
-- Combate por turnos con barras de turno (`TGA`, `TGE`), barra amarilla de habilidad (`YB`), menú de comandos que ralentiza el tiempo (`SLOW`) que se puede abrir AUNQUE la barra amarilla no esté cargada:
+- Combate por turnos con barras de turno (`TGA`, `TGE`), barra amarilla de habilidad (`YB`), menú de comandos que PARA el combate que se puede abrir AUNQUE la barra amarilla no esté cargada:
   la acción elegida queda en cola (`CQ`) y se usa sola en el primer turno con la barra llena (tocar la carta de nuevo la cancela).
   El menú (`#cmd`) se dibuja ENCIMA de las cartas (contenedor `.tmw`, anclado abajo y creciendo hacia arriba, objetos en 2 columnas) para no tener que bajar la pantalla y seguir viendo la arena.
   El giro de carta se probó y se QUITÓ (al usuario le mareaba); ahora al tocar una carta hace efecto de botón (`pressFx`: se hunde y vibra 120 ms antes de abrir).
@@ -19,8 +19,8 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   Las ventanas que deben ir siempre a velocidad normal llevan la clase `nospd`, que `inArena` excluye (también en `clk` y `syncAnim`).
   Hoy la usa el perfil de un amigo o del ranking (`frView`): antes, con la velocidad x2 puesta, sus personajes se movían a x2.
   Cualquier ventana nueva con personajes animados que no sea del combate debe llevar `nospd`.
-- CÁMARA LENTA VISUAL (pedido del usuario): con el menú de órdenes abierto (y la Batalla visible) `SPD` = x1/x2 × `VSLOW`=.35, así las animaciones y golpes se ven lentos;
-  las barras van con `SLOW`=.02, 50 veces más lentas (usan `BSPD`).
+- PAUSA CON EL MENÚ (pedido del usuario): con el menú de órdenes abierto y la Batalla visible el combate queda PARADO: `tick` no avanza (ni barras ni turnos nuevos) y `SPD` = x1/x2 × `VSLOW`=.001 (animaciones y temporizadores congelados, un ataque a medias se detiene).
+  Con la Batalla oculta y el menú abierto las barras siguen con `SLOW`=.02.
   Para poder cambiar a mitad de un ataque, `ST` es un temporizador propio reprogramable (`TM`, `setSpd`); cancelar con `STC`, nunca `clearTimeout`.
   Las ventanas de crítico/esquiva/tutorial se desplazan igual.
 - BARRAS SIN PAUSA (el usuario eligió esta opción para un combate más rápido): las barras de turno (`TGA`, `TGE`) siguen llenándose mientras otro actúa;
