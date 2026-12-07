@@ -172,7 +172,7 @@ function renderCraft(){
  var pc=$("p-craft");if(pc.hidden)return;
  var key=JSON.stringify([S.mats,S.bag,S.eq,S.eqc,crCat,crSub,crOpen,crInfo,crHelp]);if(key===crKey)return;crKey=key;
  var cat=CRC.filter(function(c){return c[0]===crCat})[0]||CRC[0];if(!cat[3].some(function(x){return x[0]===crSub}))crSub=cat[3][0][0];
- var h='<p class="dim">Toca una receta para fabricarla. <b class="crd">●</b> = ya puedes. <button class="crhb" data-ch="1">'+(crHelp?"▾":"▸")+' ℹ️ Más información</button></p>'
+ var h='<p class="dim">Toca una receta para fabricarla. <b class="crd">●</b> = ya puedes. <button class="dsp pill'+(crHelp?" open":"")+'" data-ch="1">ℹ️ Más información</button></p>'
   +(crHelp?'<div class="stx">Fabrica equipo con los materiales que consigues. Los de enemigos caen al azar al ganar (también en AFK); los de jefes son raros. Lo que sobre se vende a Daren (NPCs) u Orin. Lo fabricado va a la pestaña Mochila. El punto verde ● avisa de que puedes fabricar algo ahí.</div>':"");
  h+='<div class="crtabs">'+CRC.map(function(c){var ty=[];c[3].forEach(function(x){ty.push(x[0])});return '<button class="crtab'+(c[0]===cat[0]?" on":"")+'" data-ct="'+c[0]+'"><span class="ci">'+c[2]+'</span><span>'+c[1]+(crAny(ty)?' <b class="crd">●</b>':'')+'</span></button>'}).join("")+'</div>';
  if(cat[3].length>1)h+='<div class="crsubs">'+cat[3].map(function(x){return '<button class="crsub'+(x[0]===crSub?" on":"")+'" data-cs="'+x[0]+'">'+x[1]+(crAny([x[0]])?' <b class="crd">●</b>':'')+'</button>'}).join("")+'</div>';
