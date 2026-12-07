@@ -49,7 +49,7 @@ function updBadges(){allyEls().forEach(function(el){var id=+el.dataset.id;putBad
   en=el.querySelector(".ename");if(en){en.style.marginTop="";if(k){ra=ar.getBoundingClientRect();rc=c.getBoundingClientRect();re=en.getBoundingClientRect();if(re.bottom>rc.top-1)en.style.marginTop=-Math.max(0,Math.min(re.bottom-rc.top+1,re.top-ra.top-2))+"px"}}} /* el cartel de nombre sube por encima de la fila de iconos (sin salirse de la arena) */
  icyEdge()} /* enemigos muy altos (oso, 2026-12-03): si los iconos no caben encima de la cabeza (se salían por arriba de la arena y se cortaban), bajan lo justo para quedar dentro */
 /* ---- Pestaña Estadísticas: desglose de ataque y vida de cada personaje (misma fórmula que st()) ---- */
-var stSel=26,stKey="",ROLN={B:"Equilibrado",T:"Tanque",D:"Dañador",H:"Sanador"};
+var stSel=26,stKey="",stOpen={},ROLN={B:"Equilibrado",T:"Tanque",D:"Dañador",H:"Sanador"};
 function stBreak(id){
  var o=S.own[id],c=CH[id],m=lvM(o.lv||1),f=RF[c[3]],b=RB[c[2]],q=eqBonus(id),pb=petBonus(),ps=petSub(),tr=trBonus(id),out={};
  [["a",0],["h",1]].forEach(function(z){var k=z[0],base=b[z[1]]*f[z[1]],A1=base*m,pf=k==="a"?ps.a:ps.h,eq=A1*q[k]+(k==="a"?q.fa:q.fh),sub=A1+eq+pf+tr[k];
@@ -66,15 +66,16 @@ function stBreak(id){
 function stBlock(ic,name,d,suf,txt){suf=suf||"";
  var seg=[["Base","#6f7fd8",d.base],["Nivel","#4aa8ff",d.lv],["Equipo","#38d27a",d.eq],["Mascotas (subestadística)","#ff9a4a",d.pet],["Mascota equipada (pasiva)","#b070ff",d.pas],["Árbol de habilidades","#e0c040",d.tree]],
   tot=d.tot||1,pc=function(x){return Math.round(x*1000)/10};
- var h='<div class="stb"><div class="sth"><span>'+ic+' '+name+'</span><b>'+fmt(d.tot)+suf+'</b></div><div class="stbar">'+seg.map(function(x){return x[2]>0?'<i style="width:'+(x[2]/tot*100)+'%;background:'+x[1]+'" title="'+x[0]+'"></i>':""}).join("")+'</div><div class="stl">';
- seg.forEach(function(x,i){if(!(x[2]>0))return;var ex=i===2&&d.eqp?" <small>(+"+pc(d.eqp)+"%)</small>":i===4&&d.pasp?" <small>(+"+pc(d.pasp)+"%)</small>":"";
+ var op=stOpen[name],h='<div class="stb"><div class="sth" data-tg="'+name+'"><span>'+(op?"▾ ":"▸ ")+ic+' '+name+'</span><b>'+fmt(d.tot)+suf+'</b></div><div class="stbar">'+seg.map(function(x){return x[2]>0?'<i style="width:'+(x[2]/tot*100)+'%;background:'+x[1]+'" title="'+x[0]+'"></i>':""}).join("")+'</div>'+(op?'<div class="stl">':"");
+ if(op)seg.forEach(function(x,i){if(!(x[2]>0))return;var ex=i===2&&d.eqp?" <small>(+"+pc(d.eqp)+"%)</small>":i===4&&d.pasp?" <small>(+"+pc(d.pasp)+"%)</small>":"";
   h+='<div><span class="dot" style="background:'+x[1]+'"></span>'+x[0]+ex+'<b>'+(i===0?"":x[2]<0?"":"+")+fmt(x[2])+suf+'</b></div>'});
- return h+'</div>'+(txt?'<div class="dim" style="margin-top:4px">'+txt+'</div>':"")+'</div>';
+ return h+(op?'</div>'+(txt?'<div class="dim" style="margin-top:4px">'+txt+'</div>':""):"")+'</div>';
 }
+function stSec(n){return '<h3 class="skl stt" data-tg="'+n+'">'+(stOpen[n]?"▾ ":"▸ ")+n+'</h3>'}
 function renderStats(){
  var pn=$("p-stats");if(pn.hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(stSel)<0)stSel=ids[0];
- var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage,S.kills]);if(key===stKey)return;stKey=key;
+ var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage,S.kills,stOpen]);if(key===stKey)return;stKey=key;
  var c=CH[id],B=stBreak(id),fl=foeOf(S.stage),h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+esc(c[0])+'</div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+='<div class="stp" style="--c:var(--r'+c[2]+')"><div class="stf">'+art(id,"p")+'</div><div class="sti"><div class="stn">'+esc(c[0])+'</div><div>Nivel <b>'+(o.lv||1)+'</b>'+((o.lv||1)>=lvMax()?' <small>(tope)</small>':"")+'</div><div class="dim">'+RN[c[2]]+' · '+ROLN[c[3]]+'</div><div class="dim">'+(id===26?"Protagonista":"Copias: "+(o.n||1))+'</div></div></div>';
  var xlv=o.lv||1,xmx=lvMax(o),xnd=xpNeed(xlv),xnow=Math.floor(o.xp||0);
@@ -86,13 +87,13 @@ function renderStats(){
  if(id===24||id===26)h+=stBlock(ic("crit"),"Prob. de crítico",B.p,"%","Cada ataque normal tiene un <b>"+Math.round(B.p.tot)+" %</b> de que aparezca el aro del crítico. Si lo aciertas, el golpe hace más daño; si lo fallas, nada.");
  if(id===24||id===26)h+=stBlock(ic("critdmg"),"Daño crítico",B.c,"%","Un crítico hace x<b>"+(1+B.c.tot/100).toFixed(2)+"</b> de daño.");
  if(BF[id]>0)h+='<div class="stx">✨ Bendición activa (+30 % ataque, '+BF[id]+' turnos): en combate el ataque es <b>'+fmt(B.a.tot*1.3)+'</b></div>';
- {var eqm=EQM(id),eqs=Object.keys(eqm).map(function(k){var p=eqm[k],e=p&&EQ[p.t];return e?'<div>'+e[2]+' '+e[0]+' <b>'+eqStat(p)+'</b></div>':""}).join("");h+='<h3 class="skl">Equipo puesto</h3><div class="stx">'+(eqs||'<span class="dim">Sin equipo. Fabrica piezas en el Taller.</span>')+'</div>'}
+ {var eqm=EQM(id),eqs=Object.keys(eqm).map(function(k){var p=eqm[k],e=p&&EQ[p.t];return e?'<div>'+e[2]+' '+e[0]+' <b>'+eqStat(p)+'</b></div>':""}).join("");h+=stSec("Equipo puesto")+(stOpen["Equipo puesto"]?'<div class="stx">'+(eqs||'<span class="dim">Sin equipo. Fabrica piezas en el Taller.</span>')+'</div>':"")}
  var pk=PKEYS.filter(function(k){return S.pets[k]&&petStars(k,S.pets[k].n)>0}),pe=petEqd();
- h+='<h3 class="skl">Mascotas</h3><div class="stx">'+(pk.length?pk.map(function(k){var ss=petSubTxt(k),eqd=k===pe;return '<div class="pr">🐾 '+PETS[k].n+' <small>Nv '+(S.pets[k].lv||1)+'</small>'+(eqd?' <small>(equipada)</small>':"")+'<b>'+(ss?ss:"")+(eqd?(ss?" · ":"")+"pasiva "+petTxt(k,petStars(k,S.pets[k].n)):"")+'</b></div>'}).join(""):'<span class="dim">Aún no tienes mascotas.</span>')+'</div>';
- h+='<h3 class="skl">General</h3><div class="stx">⚔️ Victorias: <b>'+fmt(S.kills)+'</b></div>';
+ h+=stSec("Mascotas")+(stOpen["Mascotas"]?'<div class="stx">'+(pk.length?pk.map(function(k){var ss=petSubTxt(k),eqd=k===pe;return '<div class="pr">🐾 '+PETS[k].n+' <small>Nv '+(S.pets[k].lv||1)+'</small>'+(eqd?' <small>(equipada)</small>':"")+'<b>'+(ss?ss:"")+(eqd?(ss?" · ":"")+"pasiva "+petTxt(k,petStars(k,S.pets[k].n)):"")+'</b></div>'}).join(""):'<span class="dim">Aún no tienes mascotas.</span>')+'</div>':"");
+ h+=stSec("General")+(stOpen["General"]?'<div class="stx">⚔️ Victorias: <b>'+fmt(S.kills)+'</b></div>':"");
  $("stbody").innerHTML=h;
 }
-function stClick(e){var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(stSel);stSel=ids[(i+(b.dataset.a==="prev"?ids.length-1:1))%ids.length];stKey="";render()}
+function stClick(e){var t=e.target.closest("[data-tg]");if(t){var n=t.dataset.tg;stOpen[n]=!stOpen[n];stKey="";render();return}var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(stSel);stSel=ids[(i+(b.dataset.a==="prev"?ids.length-1:1))%ids.length];stKey="";render()}
 /* ---- Pestaña Habilidades ---- */
 var trScrG="",skSel=26,skKey="",mgSel=26,mgKey="",skAsked=false;
 /* MODO AUTOMÁTICO POR PERSONAJE (2026-12-01, pedido del usuario): S.au[id]={m:"smart"|"mine",r:[{c:condición,s:habilidad}]}. "smart" = el juego decide; "mine" = se miran las reglas de arriba abajo y manda la primera que se cumpla y se pueda usar; si ninguna, se guarda la barra. s: "" = la primera habilidad, "prov" = Provocar, "hold" = guardar la barra. */

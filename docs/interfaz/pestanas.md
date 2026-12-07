@@ -6,6 +6,7 @@ Otras notas: `menu.md`, `pruebas.md`, `tutoriales_guiados.md`.
 - Desglose de ATAQUE y PV de cada personaje con ◀ ▶ (base por rareza y rol, nivel, equipo, subestadísticas de mascotas, pasiva de la mascota equipada), barra apilada de colores, lista del equipo puesto y de las mascotas.
 - Un bloque por estadística: ataque, vida, defensa, velocidad y, solo para el protagonista y Valerius, prob. de crítico y daño crítico.
 - `stBreak` repite la fórmula de `st()` (si cambias una, cambia la otra; el total coincide con `st`). La Mochila también muestra «Ataque total / PV total» (`#invb`). Estadística nueva: añadirla a `stBreak` y a un `stBlock`.
+- Cada bloque (Ataque, Vida, Defensa…) y las secciones Equipo puesto, Mascotas y General vienen plegados: se ve el nombre y la barra, y se despliega el desglose tocando el título (`stOpen`, `data-tg`).
 - Bloque «⭐ Experiencia» (`renderStats`): barra grande `.xbar.xlg`, «X / Y (Z %) · te faltan N para el nivel M».
 - Bloque «General» al final: victorias.
 
