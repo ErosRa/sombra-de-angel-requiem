@@ -3,7 +3,7 @@
 var K=require('./datos.js').K; // tablas y números: salen del src/js/ REAL (ver datos.js); aquí solo quedan las FÓRMULAS
 var P = {}; // parámetros modificables (para probar propuestas)
 function defaults(){return {
- LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),SHFLY:K('SHFLY'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
+ LVMAX:K('LVMAX'),HIT_REF:K('HIT_REF'),EHIT:K('EHIT'),LYK:K('LYK'),ULTM:K('ULTM'),SHDM:K('SHDM'),SHFLY:K('SHFLY'),QKM:K('QKM'),QKS:K('QKS'),XRM:K('XRM'),BRT:K('BRT'),BRKD:K('BRKD'),PRT:K('PRT'),PRRED:K('PRRED'),FLVMAX:K('FLVMAX'),AFK_SLOW:K('AFK_SLOW'),
  ehpHits:function(L){return 5+Math.min(L,30)/4},
  eAtkF:function(lv,b){return P.EHIT*lvM(lv)*((P.early&&P.early[lv])||1)*Math.min(1,(lv+P.eRampBase)/P.eRamp)*(b?1.1:1)*(1+.5*Math.min(1,Math.max(0,(lv-10)/20)))/3},
  bossHp:K('BHP'),bossLv:2,SLAMK:.6,STUN:3,eRamp:19,eRampBase:4,hHp:1.1,midA:K('MIDA'),midH:K('MIDH'),lateA:K('LATEA'),lateH:K('LATEH'),lateRamp:3,valA:1,valH:1,early:K('EARLY'),bossLvZ:K('BLVZ'),bossHpN:K('BHPN'),bossAtkN:K('BATKN'),nHp:K('NHP'),nAtk:K('NATK'),itemBar:K('IBAR'),dropMul:1,afkReal:true,afkPet:1,pity:true,prisaT:K('HASTE_T'),reflN:K('RFLN'),shT:K('SH_T'),SHM:K('SHM'),RLM:K('RLM'),curaK:K('MGCURA'),iceT:K('ICE_T'),ICEM:K('ICEM'),focN:K('FOC_N'),focP:K('FOC_P'),focCD:K('FOC_CD'), CMDT:K('CMDT'), HASTE:K('HASTE'),HASTE_T:K('HASTE_T'),MGRARE:K('MGRARE'),treePlan:null,
@@ -93,13 +93,14 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
   E.forEach(function(e){if(e.hp>0&&(!best||pr(e)>pr(best)||(pr(e)===pr(best)&&e.hp<best.hp)))best=e});return best||E[0]}
  function fr(a,e){return dred(e.f.def*(e.BRK>0?1-P.BRKD:1),G.own[a.id].lv)} // defensa del enemigo (rota por el Golpe quebrantador: baja un 75 %)
  function eq(id){if(G.tq&&G.tq[id])return G.tq[id];return id===26?(opt.skill?[opt.skill]:[]):id===24?['ult']:id===25?(G.own[25].lv>=10?['bless','prov']:['bless']):[]} // habilidades EQUIPADAS (máx. 4); sin G.tq (scripts sueltos como magias.js) = lo que traía el juego antes del árbol
- function skCost(id,s){return(s==='cross'||s==='prov'||s==='bleed'||s==='venom')?P.itemBar:1} // Golpe quebrantador, Provocar, sangrado y veneno: 1 segmento; el resto, la barra entera
+ function skCost(id,s){if(s==='quake')return 1.5;return(s==='cross'||s==='prov'||s==='bleed'||s==='venom')?P.itemBar:1} // Golpe quebrantador, Provocar, sangrado y veneno: 1 segmento; el resto, la barra entera
  function lyraSolo(){return !al().some(function(x){return x.id!==25})}
  function autoSkill(a,T){ // lo que lanzaría el combate AUTOMÁTICO «Inteligente» del juego (auPick/auCan/kKey/vKey/lKey)
   var l=eq(a.id),i;
   if(a.id===26){var o=f.b?['venom','shadow','bleed']:['bleed','shadow','venom'];o=o.filter(function(k){return l.indexOf(k)>-1});
    for(i=0;i<o.length;i++)if(!(o[i]==='venom'&&T.FP>1))return o[i];return null}
-  if(a.id===24){if(opt.vCross&&l.indexOf('cross')>-1&&T.BRK<=0&&a.YB<1)return 'cross'; // opción: jugador que usa el Golpe quebrantador a mano
+  if(a.id===24){if(l.indexOf('quake')>-1&&a.ym>=1.5&&E.filter(function(e){return e.hp>0&&!((e.f.k===1&&!e.f.b)||(e.f.k===6&&e.f.b))}).length>=2)return a.YB>=1.5?'quake':null; // Inteligente: con 2+ terrestres espera a los 3 segmentos
+   if(opt.vCross&&l.indexOf('cross')>-1&&T.BRK<=0&&a.YB<1)return 'cross'; // opción: jugador que usa el Golpe quebrantador a mano
    var vk=l.indexOf('ult')>-1?'ult':l[0]||null;return vk&&!(vk==='cross'&&T.BRK>0)?vk:null}
   if(a.id===25){if(l.indexOf('prov')>-1&&PV<=0&&!lyraSolo()&&a.hp/a.s.hp>.5&&al().some(function(x){return x.id!==25&&x.hp/x.s.hp<.5}))return 'prov';
    return l.indexOf('bless')>-1&&!lyraSolo()&&!al().every(function(x){return x.BF>1})?'bless':null}
@@ -190,6 +191,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
    if(pk==='bleed'){dmg(T,raw*(1-fr(a,T)));if(T.FB.length>=4)T.FB.shift();T.FB.push({t:3,d:raw*.5});dur=1.95}
    else if(pk==='venom'){dmg(T,raw*(1-fr(a,T)));T.FP=5;dur=1.95}
    else if(pk==='shadow'){dmg(T,raw*P.SHDM*((T.f.k===1&&!T.f.b)||(T.f.k===6&&T.f.b)?P.SHFLY:1));dur=1.7} // Sombras: ×2,1 que IGNORA la defensa (×1,35 más a voladores)
+   else if(pk==='quake'){E.forEach(function(e){if(e.hp>0&&!((e.f.k===1&&!e.f.b)||(e.f.k===6&&e.f.b))){dmg(e,raw*P.QKM*(1-fr(a,e)));e.tg-=P.QKS}});dur=2.35} // Espada sísmica: a cada enemigo terrestre
    else if(pk==='ult'){dmg(T,a.s.atk*P.ULTM*bm(a)*(1-fr(a,T)));dur=4.45}
    else if(pk==='cross'){dmg(T,raw*P.XRM*(1-fr(a,T)));if(T.hp>0)T.BRK=P.BRT;dur=1.61} // Golpe quebrantador: la defensa del enemigo baja un 75 % (BRK = turnos enemigos que quedan)
    else if(pk==='bless'){al().forEach(function(x){x.BF=3+(x.id===25?1:0)});dur=2.25}

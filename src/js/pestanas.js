@@ -105,11 +105,11 @@ function auCond(id,c){var me=AH[id]/mhp(id),f=TE().hp/eMax(),F=curFoe(),n=+c.rep
  if(c.indexOf("ally")===0)return allyUnder(id,n);if(c.indexOf("flt")===0)return f<n;if(c.indexOf("fgt")===0)return f>n;return false}
 /* Kuro: kKey(s) = habilidad que se lanzaría con la orden `s` ("" = la elige el juego: jefe → veneno, Sombras, sangrado; enemigo normal → sangrado, Sombras, veneno; salta la que no sirve ahora, p. ej. veneno ya puesto) */
 function kKey(s){var l=kuroSk();if(s&&l.indexOf(s)>-1)return s;var f=curFoe(),o=(f.b||f.v)?["venom","shadow","bleed"]:["bleed","shadow","venom"],i;o=o.filter(function(k){return l.indexOf(k)>-1});for(i=0;i<o.length;i++)if(!(o[i]==="venom"&&TE().FP>1))return o[i];return o[0]||null}
-function auCan(id,s){if(id===25)s=lKey(s)||s;if(s==="rev")return revCan(id)&&ybMax(id)>=1.5;if(s==="prov")return provOk(id)&&PROV<=0&&!lyraSolo();if(id===24){var vk=vKey(s);return vk!==null&&!(vk==="cross"&&TE().BRK>0)}var sk=skl(id);if(!sk)return false;
+function auCan(id,s){if(id===25)s=lKey(s)||s;if(s==="rev")return revCan(id)&&ybMax(id)>=1.5;if(s==="prov")return provOk(id)&&PROV<=0&&!lyraSolo();if(id===24){var vk=vKey(s);return vk!==null&&!(vk==="cross"&&TE().BRK>0)&&(vk!=="quake"||(quakeOk(id)&&ybMax(id)>=1.5))}var sk=skl(id);if(!sk)return false;
  if(id===25)return!lyraSolo()&&!team().every(function(i){return !alive(i)||BF[i]>1});if(id===26){var k=kKey(s);return k!==null&&!(k==="venom"&&TE().FP>1)}return true}
 /* qué lanza el automático en este turno: "" / "prov", o null = nada */
 function auPick(id){var a=auCfg(id),i,r;
- if(a.m!=="mine"){if(auCan(id,"rev")&&(YB[id]||0)>=1.5)return"rev";if(auCan(id,"prov")&&AH[id]>mhp(id)*.5&&allyUnder(id,.5))return"prov";if(id===25)return lSk().indexOf("bless")>-1&&auCan(id,"bless")?"bless":null;return auCan(id,"")?(id===26?kKey(""):""):null}
+ if(a.m!=="mine"){if(auCan(id,"rev")&&(YB[id]||0)>=1.5)return"rev";if(auCan(id,"prov")&&AH[id]>mhp(id)*.5&&allyUnder(id,.5))return"prov";if(id===25)return lSk().indexOf("bless")>-1&&auCan(id,"bless")?"bless":null;if(id===24&&auCan(id,"quake")&&vSk().indexOf("quake")>-1)return(YB[id]||0)>=1.5?"quake":null;return auCan(id,"")?(id===26?kKey(""):""):null}
  for(i=0;i<a.r.length;i++){r=a.r[i];if(!auCond(id,r.c))continue;if(r.s==="hold")return null;if(auCan(id,r.s))return r.s}
  return null}
 function auName(id,s){return s==="hold"?"Guardar la barra":(!s)?"La que elija el juego":skName(id,s)}

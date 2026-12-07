@@ -191,14 +191,14 @@ function allyTurn(id){
  if(act==="item"){useItem(id,q,done);return}
  if(act==="magic"&&q&&magics(id).indexOf(q.m)<0)act="atk";
  if(act==="magic"){YB[id]=Math.max(0,(YB[id]||0)-mgBar(q.m));castMagic(id,q.m,done,q.tg);return}
- if(act==="skill"&&sk){if(id===HID&&HTUT&&HMODE==="s")HUSED=1;YB[id]=Math.max(0,(YB[id]||0)-skCost(id,pk));if(id===24)pk=vKey(pk);if(id===25)pk=lKey(pk);if(pk==="rev"&&revCan(id))revive(id,done);else if(pk==="rev"){YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}else if(pk==="prov"&&provOk(id))provoke(id,done);else if(pk==="cross"&&crossOk(id))crossCut(id,done);else useSkill(id,done,pk);return}
+ if(act==="skill"&&sk){if(id===HID&&HTUT&&HMODE==="s")HUSED=1;YB[id]=Math.max(0,(YB[id]||0)-skCost(id,pk));if(id===24)pk=vKey(pk);if(id===25)pk=lKey(pk);if(pk==="rev"&&revCan(id))revive(id,done);else if(pk==="rev"){YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}else if(pk==="prov"&&provOk(id))provoke(id,done);else if(pk==="cross"&&crossOk(id))crossCut(id,done);else if(pk==="quake"){if(quakeOk(id))quakeGo(id,done);else{YB[id]=(YB[id]||0)+skCost(id,pk);basicAttack(id,done)}}else useSkill(id,done,pk);return}
  basicAttack(id,done);
 }
 function actFx(el,ms){el.classList.add("act");ST(function(){el.classList.remove("act")},ms)}
 function lyraSolo(){return !team().some(function(i){return i!==25&&alive(i)})}
 /* SOMBRAS (Kuro; 2026-12-01): daño ×SHDM que IGNORA la defensa del enemigo (ARREGLO 2026-12-02: antes se llamaba SHM, igual que el Escudo de luz (SHM=.7, más abajo), y como esa línea se ejecuta después, Sombras hacía ×0,7 en vez de ×1,8; se descubrió al comprobar el juego con el simulador). Animación solo con código: Kuro se esfuma en humo oscuro, un rastro de sombra cruza hasta el enemigo, dos tajos cruzados y Kuro reaparece en su sitio. */
 var SHDM=2.1,SHFLY=1.35; /* Sombras: ×2,1; ×1,35 extra contra voladores (murciélago y murciélago alfa) */
-function shMul(){var f=TE().f;return SHDM*(f&&((f.k===1&&!f.b)||(f.k===6&&f.b))?SHFLY:1)}
+function shMul(){return SHDM*(foeAir(TE())?SHFLY:1)}
 function shadowGo(el,from,to,dmg,col,done){
  var fly=shMul()>SHDM,ang=Math.atan2(to.y-from.y,to.x-from.x)*180/Math.PI,len=Math.hypot(to.x-from.x,to.y-from.y),dk,k;
  actFx(el,1700);buzz(10);
