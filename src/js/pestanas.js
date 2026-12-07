@@ -132,7 +132,7 @@ function auClick(b){var id=skSel,k=b.dataset.au,i=+b.dataset.i,a=auEdit(id),t;
  if(k==="smart"||k==="mine")a.m=k;else if(k==="add"&&a.r.length<AUMAX)a.r.push({c:"always",s:""});else if(k==="del")a.r.splice(i,1);
  else{var j=k==="up"?i-1:i+1;if(a.r[i]&&a.r[j]){t=a.r[i];a.r[i]=a.r[j];a.r[j]=t}}
  dirty=true;save();skKey="";mgKey="";render()}
-function auChange(e){var s=e.target.closest("select[data-ausel]");if(!s)return;var a=auEdit(skSel),r=a.r[+s.dataset.i];if(!r)return;r[s.dataset.ausel]=s.value;dirty=true;save();skKey="";mgKey="";render()}
+function auChange(e){if(auiChange(e))return;var s=e.target.closest("select[data-ausel]");if(!s)return;var a=auEdit(skSel),r=a.r[+s.dataset.i];if(!r)return;r[s.dataset.ausel]=s.value;dirty=true;save();skKey="";mgKey="";render()}
 function skPending(){return !!S.own[26]&&(S.own[26].lv||1)>=5&&!kuroLearned().length}
 function skIds(){return Object.keys(S.own).map(Number).sort(function(a,b){return a===26?-1:b===26?1:a-b})}
 var skNode="c"; /* nodo seleccionado de la red (ver `treeHtml`) */
@@ -163,7 +163,7 @@ function treeHtml(id){
  trW=W;var eqs=eqSk(id),lrn=trLearned(id);
  var bo=trBonus(id),bl=["a","h","d","pc","c","v"].filter(function(s){return bo[s]>0}).map(function(s){return '<span class="trb">'+TRSTAT[s][1]+' +'+trN(Math.round(bo[s]*10)/10)+' '+TRSTAT[s][0]+'</span>'});if(bo.seg)bl.push('<span class="trb">'+ic("barnode")+' +'+bo.seg+' segmento'+(bo.seg>1?"s":"")+' de barra amarilla</span>');
  var trsH='<div class="trs"><b>✨ Poder del árbol</b><div>'+(bl.length?bl.join(""):'<span class="dim">Todavía nada: desbloquea nodos pequeños para ganar estadísticas.</span>')+'</div><div class="dim">Habilidades despertadas: '+(lrn.length?lrn.map(function(k){return skInfo(id,k).ic+' '+skInfo(id,k).n}).join(" · "):"ninguna todavía")+'</div></div>';
- h+='<div class="tre"><span>🎯 Equipadas <b>'+eqs.length+'/'+TREQ+'</b> <button class="dsp pill'+(skOpen.uso?" open":"")+'" data-tg="uso">ℹ️ Cómo se usa</button></span>'+[0,1,2,3].map(function(i){var k=eqs[i];return k?'<button class="tqs on" data-a="tqc" data-k="'+k+'" aria-label="Quitar '+skInfo(id,k).n+'" style="border-color:'+skInfo(id,k).col+'"><span>'+skInfo(id,k).ic+'</span><small>'+skInfo(id,k).n+'</small></button>':(lrn.length>eqs.length?'<button class="tqs free" data-a="tpk" aria-label="Elegir una habilidad"><span>＋</span><small>elegir</small></button>':'<button class="tqs" disabled><span>·</span><small>vacío</small></button>')}).join("")+'</div>'+(skOpen.uso?'<div class="stx" style="font-size:15px">Toca un hueco libre (＋) para elegir una de tus habilidades desbloqueadas; toca una equipada para quitarla. Las habilidades que desbloqueas se equipan solas si hay hueco.<br>Arrastra para moverte; pellizca, usa la rueda del ratón o la barra para acercar y alejar. Toca un nodo para ver qué da.</div>':"")+autoBlock(id);
+ h+='<div class="tre"><span>🎯 Equipadas <b>'+eqs.length+'/'+TREQ+'</b> <button class="dsp pill'+(skOpen.uso?" open":"")+'" data-tg="uso">ℹ️ Cómo se usa</button></span>'+[0,1,2,3].map(function(i){var k=eqs[i];return k?'<button class="tqs on" data-a="tqc" data-k="'+k+'" aria-label="Quitar '+skInfo(id,k).n+'" style="border-color:'+skInfo(id,k).col+'"><span>'+skInfo(id,k).ic+'</span><small>'+skInfo(id,k).n+'</small></button>':(lrn.length>eqs.length?'<button class="tqs free" data-a="tpk" aria-label="Elegir una habilidad"><span>＋</span><small>elegir</small></button>':'<button class="tqs" disabled><span>·</span><small>vacío</small></button>')}).join("")+'</div>'+(skOpen.uso?'<div class="stx" style="font-size:15px">Toca un hueco libre (＋) para elegir una de tus habilidades desbloqueadas; toca una equipada para quitarla. Las habilidades que desbloqueas se equipan solas si hay hueco.<br>Arrastra para moverte; pellizca, usa la rueda del ratón o la barra para acercar y alejar. Toca un nodo para ver qué da.</div>':"")+autoBlock(id)+auiBlock();
  var cut=h.length;h+='<div class="trz"><button class="btn" data-a="tzm" aria-label="Alejar">−</button><input type="range" id="trzr" min="25" max="150" value="'+Math.round(trZ*100)+'" aria-label="Zoom"><button class="btn" data-a="tzp" aria-label="Acercar">+</button><span class="dim" id="trzl">'+Math.round(trZ*100)+' %</span><button class="btn" data-a="tzf">Ver todo</button></div><div class="trv" id="trv"><div class="trw" id="trw" style="width:'+W*trZ+'px;height:'+W*trZ+'px"><div class="trc" style="width:'+W+'px;height:'+W+'px;transform:scale('+trZ+')"><svg viewBox="0 0 '+W+' '+W+'">'+g.E.map(function(e){var A1=g.N[e[0]],B1=g.N[e[1]],on=(e[0]==="c"||trHas(id,e[0]))&&(e[1]==="c"||trHas(id,e[1]));return '<line class="'+(on?"on":"")+'" x1="'+A1.x+'" y1="'+A1.y+'" x2="'+B1.x+'" y2="'+B1.y+'"/>'}).join("")+'</svg>';
  Object.keys(g.N).forEach(function(k){var N=g.N[k],on=k==="c"||trHas(id,k),can=trCan(id,k),near=!on&&trAvail(id,k)&&!can&&!trNeed(id,k),sk=N.kind==="k",ic=sk?skInfo(id,N.sk).ic:N.ic;
   h+='<button class="tn2 '+N.kind+(sk&&eqs.indexOf(N.sk)>-1?" eqd":"")+(on?" on":can?" can":near?" near":"")+(k===skNode?" sel":"")+'" style="left:'+N.x+'px;top:'+N.y+'px" data-n="'+k+'" aria-label="'+(sk?skInfo(id,N.sk).n:N.t)+'"><span>'+ic+'</span>'+(N.cost>1?'<small>'+N.cost+'</small>':'')+'</button>'});
@@ -189,7 +189,7 @@ function gemBlock(id){
 function renderSk(){
  if($("p-sk").hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(skSel)<0){skSel=ids[0];skNode="c"}
- var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.tq,S.trNew,skOpen]);if(key===skKey)return;skKey=key;
+ var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.aui,S.items,S.tq,S.trNew,skOpen]);if(key===skKey)return;skKey=key;
  var tv=$("trv");if(tv){trSL=tv.scrollLeft;trST=tv.scrollTop}
  var h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+CH[id][0]+'<small> · Nv '+lv+'</small></div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+=treeHtml(id);
@@ -212,7 +212,7 @@ function mgClick(e){if(tgClick(e))return;
  if(b.dataset.a==="prev")mgSel=ids[(i+ids.length-1)%ids.length];else if(b.dataset.a==="next")mgSel=ids[(i+1)%ids.length];
  mgKey="";render()}
 function skClick(e){if(tgClick(e))return;
- var au=e.target.closest("button[data-au]");if(au){if(!au.disabled)auClick(au);return}
+ var ai=e.target.closest("button[data-ai]");if(ai){auiClick(ai);return}var au=e.target.closest("button[data-au]");if(au){if(!au.disabled)auClick(au);return}
  var nb=e.target.closest("button[data-n]");if(nb){skNode=nb.dataset.n;skKey="";mgKey="";render();return}
  var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,ids=skIds(),i=ids.indexOf(skSel);
  if(a==="prev"){skSel=ids[(i+ids.length-1)%ids.length];skNode="c";trSL=null}

@@ -78,3 +78,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   pociones, ultrapociones (`applyItem`) y magia Cura (`magias.js`) de CUALQUIER aliado x `LYHP`(1,4) vía `lhPot()`. No se puede relanzar mientras dura (`auCan`).
   Automático: la lanza si algún aliado baja del 60 % (`auPick`, antes que Bendición). Se guarda con la pelea (`lh`). Insignia 💖 en los aliados (`stOf`).
   PENDIENTE: el simulador (`tools/equilibrio`) aún no la usa; icono propio `lyheal` (💖 provisional, apuntado en `docs/arte/iconos.md`).
+- OBJETOS AUTOMÁTICOS (`src/js/auto_objetos.js`, `S.aui[k]={on,t,r}`): en Personajes → Habilidades, apartado «🎒 Objetos automáticos» (`auiBlock`), común a todos los personajes.
+  Por objeto: interruptor Sí/No, umbral de vida (Poción 40 %, Ultra poción 25 %, Elixir: media del equipo 30 %) y «Guardar al menos N» en la mochila.
+  Antídoto: aliado envenenado. Panacea: 2+ aliados con estado malo. Pluma de fénix: aliado caído (no si Lyra puede revivir).
+  Solo Poción viene activada por defecto. `auItem()` se mira en `combate.js` ANTES que `auPick`, con la barra llena del actor (gasta `IBAR` como un objeto a mano) y solo si `autoOk()`.

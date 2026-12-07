@@ -184,8 +184,9 @@ function allyTurn(id){
   if(se&&!hdn()){var sp=C(se);mk("fxp","💫 Aturdido",{x:sp.x,y:sp.y-70},"#ffe27a",900);A(se,[{translate:"0 0"},{translate:"-4px 0"},{translate:"4px 0"},{translate:"-3px 0"},{translate:"0 0"}],420)}
   ST(function(){if(g===gen)busy=false;render()},420);return}
  if(S.auto&&!S.tutAuto&&!autoOk()&&sk&&(YB[id]||0)>=1&&!document.querySelector(".ovl")){S.tutAuto=1;dirty=true;autoLockPop()} /* aviso una sola vez a quien jugaba en automático */
- var q=CQ[id],act="atk",pk="";
+ var q=CQ[id],act="atk",pk="",ai;
  if(q&&qReady(id,q)){delete CQ[id];act=q.t;pk=q.s||""}
+ else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR&&(ai=auItem())){act="item";q={t:"item",i:ai.k,tg:ai.t}} /* objetos automáticos */
  else if(S.auto&&autoOk()&&(YB[id]||0)>=IBAR){var ap=auPick(id);if(ap!==null&&(YB[id]||0)>=skCost(id,ap)){act="skill";pk=ap}} /* modo automático (Inteligente o Mis prioridades) */
  if(q&&q.et&&EL.indexOf(q.et)>-1&&q.et.hp>0)TI=EL.indexOf(q.et);else autoT(); /* ataques básicos: solos al enemigo de menos vida; habilidades de un objetivo: al que escogió el jugador (`et`) */
  if(act==="item"){useItem(id,q,done);return}
