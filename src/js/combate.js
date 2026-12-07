@@ -47,7 +47,7 @@ function win(){if(vict)return;if(INC)return incWin();evt("win");fightClear();
  S.best=Math.max(S.best,S.stage);qCount(1);petKill(TE().rw||1,TE().f);
  var dr=dropItems(nw&&boss());dropFx();giveXp(SH());
  var cpn=nw&&cpAt(S.stage),dur=cpn?4200:1800;
- vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);victT=ST(cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+(S.stage+1)+".");
+ vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);var go=cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage;var g1=go;if(nw&&S.stage===30&&!S.finSel)go=function(){S.finSel=1;S.loop=false;S.lpR=0;dirty=true;selvaFin(g1)}; /* primera vez que cae la Bestia: cartel de gracias y paso seguro a la etapa 31 */ victT=ST(go,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+(S.stage+1)+".");
 }
 function nextStage(){
  if(S.stage===29&&!S.cineB){orinCine(function(){S.cineB=1;dirty=true;nextStage()});return} /* primera vez: cinemática de Orin ANTES de saltar a la etapa 30 (la Bestia); `vict` sigue puesto, así que el combate está en pausa */

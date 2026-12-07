@@ -126,11 +126,11 @@ var ORP={"wood":2, "ore":3, "colmillo_lobo":6, "piel_lobo":5, "colmillo_jabali":
 function orinPrice(m){return Math.ceil(ORP[m]*ORIN_MULT[MAT[m][3]]*Math.pow(1.08,Math.max(0,S.best-1)))}
 function orinTalkLine(){var L=(S.orinWho?["(Orin se ajusta la capucha, nervioso.) Lo que te conté de mis cuernos… ni una palabra a nadie, ¿eh?","Gracias por guardar mi secreto, viajero. No todos lo habrían hecho.","A veces echo de menos el clan. Pero la selva no pregunta de dónde vienes."]:[]).concat([S.npc?"¿Objetos como pociones? Ya diste con Daren, ¿no? Buen tipo, aunque cobra caro por las plumas de fénix.":"¿Buscas objetos, como pociones y esas cosas? Yo no vendo de eso. Pero sé de un comerciante que los vende más adelante… Si no recuerdo mal, se llama Daren o algo así. Lo encontrarás cuando llegues más lejos.","Yo solo vendo materiales de la selva. Los comunes son baratos; los raros, como el colmillo del lobo alfa, cuestan una fortuna. Cuesta mucho conseguirlos, ¿sabes?","Si prefieres farmearlos tú mismo, repite etapas ya superadas. Cada enemigo suelta lo suyo.","Los árboles hablan, viajero. Dicen que vas por buen camino."]);return L[ORLN++%L.length]}
 function wandTalk(st,ex){
- var first=!S.mt,o=document.createElement("div");tutPause=true; /* P1: el combate se para mientras dura su ventana */ o.className="ovl";o.dataset.st=st;if(ex)o.dataset.ex="1";S.orinT=Date.now();dirty=true;
+ var first=!S.mt,o=document.createElement("div");tutPause=true;FRZ=true;spdUpd(); /* el combate se congela del todo (barras, golpes y efectos a medias) mientras dura su ventana */ o.className="ovl nospd";o.dataset.st=st;if(ex)o.dataset.ex="1";S.orinT=Date.now();dirty=true;
  if(first){S.mt=1;S.npcSeen=0;dirty=true;o.dataset.fm="1";log("Has conocido a Orin, el Errante. Búscalo en la pestaña NPCs: allí verás en qué etapas puede aparecer.")}
  o.addEventListener("input",sellInput);o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.w;
   if(b.dataset.sq||b.dataset.ss){var sm=sellClick(e);if(sm)o.dataset.msg=sm;wandView(o);return}
-  if(a==="x"){o.remove();tutPause=false;if(o.dataset.fm)guide("orin");render();return}
+  if(a==="x"){o.remove();tutPause=false;FRZ=false;spdUpd();if(o.dataset.fm)guide("orin");render();return}
   var z=wandBiz(st,!!o.dataset.ex);
   if(a==="shop"){o.dataset.mode="shop";o.dataset.msg=""}
   else if(a==="talk"){o.dataset.mode="talk";if(orinDone()&&!S.orinWho&&!o.dataset.sp){o.dataset.sp="1";o.dataset.line="Has cumplido hasta el último de mis encargos… Pocos llegan tan lejos, viajero. (Orin te observa en silencio unos instantes.)"}else o.dataset.line=orinTalkLine()}

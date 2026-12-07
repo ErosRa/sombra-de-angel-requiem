@@ -256,3 +256,5 @@ var VERNOTES=[
  "Nueva pestaña «Novedades» con la versión, estas notas y los derechos de autor."
 ]}
 ];
+
+var FIN_SELVA={t:"¡Has vencido a la Bestia invocada!",p:["Gracias por jugar y haber llegado hasta aquí: has superado el tutorial con éxito.","Ahora es cuando empiezan las cosas de verdad.","Más adelante te espera Daren, en la pestaña NPCs: ve a hablar con él."],b:"Continuar"};

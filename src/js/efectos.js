@@ -7,7 +7,7 @@ K.fxp=K.dmg;
 K.ring=[{transform:"scale(.3)",opacity:.9},{transform:"scale(2.2)",opacity:0}];
 K.arc=[{transform:"rotate(-35deg) scaleX(.2)",opacity:1},{transform:"rotate(15deg) scaleX(1)",opacity:1,offset:.5},{transform:"rotate(30deg) scaleX(1.1)",opacity:0}];
 K.skill=[{transform:"translateY(0)",opacity:1},{transform:"translateY(-24px)",opacity:0}];
-var TCW=null,BSPD=1,VSLOW=.001,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
+var TCW=null,FRZ=false,BSPD=1,VSLOW=.001,TM={},TMN=0,SPD=1,spdOn=false,GTv=0,GTl=Date.now();
 var ITv=0,ITl=Date.now();
 function IT(){var n=Date.now();ITv+=(n-ITl)*(SPD<.01?.15:SPD);ITl=n;return ITv} /* reloj de las poses de reposo: con el tiempo parado (menú) sigue lento */
 function clkI(e){return inArena(e)?IT():Date.now()}
@@ -21,7 +21,7 @@ function inArena(e){return !!(e&&e.closest&&!e.closest('.nospd')&&(e.closest('#a
 function clk(e){return inArena(e)?GT():Date.now()}
 function syncAnim(){if(SPD===1&&!spdOn)return;document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.target,v=!t||inArena(t)?SPD:1,ef=a.effect,tm=v<.01&&!(a.animationName&&a.animationName.indexOf("tens")===0)&&ef&&ef.getComputedTiming&&ef.getComputedTiming();if(a.animationName&&a.animationName.indexOf("tens")===0)v=1;else if(tm&&tm.iterations===Infinity)v=.15;if(a.playbackRate!==v)a.playbackRate=v});spdOn=SPD!==1}
 function fastOk(){return INC?!!((S.inc.done&&S.inc.done[INC.id])||(S.inc.u[INC.id]||0)>0):canLoop()} /* velocidad x2: en etapas libres; en una incursión, solo cuando ya la has superado una vez entera (2026-11-30) */
-function spdUpd(){if(S.fast&&!INC&&!canLoop()){S.fast=false;log("Velocidad x2 desactivada: este tramo aún no está superado.")}BSPD=(S.fast&&fastOk())?2:1;setSpd(BSPD*(cmdFor!==null&&!hdn()?VSLOW:1)*(busy&&ACTOR==="e"&&EL[0].ICE>0&&!hdn()?ICEM:1))} /* con HIELO el ataque del enemigo se ve en cámara lenta (ICEM = .5; 2026-12-04): se frena todo el combate (animaciones y temporizadores) mientras él actúa; las barras y el reloj del hielo usan BSPD, no SPD, así que no cambian */
+function spdUpd(){if(S.fast&&!INC&&!canLoop()){S.fast=false;log("Velocidad x2 desactivada: este tramo aún no está superado.")}BSPD=(S.fast&&fastOk())?2:1;setSpd(BSPD*(FRZ||cmdFor!==null&&!hdn()?VSLOW:1)*(busy&&ACTOR==="e"&&EL[0].ICE>0&&!hdn()?ICEM:1))} /* con HIELO el ataque del enemigo se ve en cámara lenta (ICEM = .5; 2026-12-04): se frena todo el combate (animaciones y temporizadores) mientras él actúa; las barras y el reloj del hielo usan BSPD, no SPD, así que no cambian */
 function A(el,kf,ms,o){try{var a=el.animate(kf,Object.assign({duration:ms,easing:"ease-out"},o||{}));if(SPD!==1)a.playbackRate=SPD;return a}catch(e){}}
 function bob(el,ms){A(el,[{transform:"translateY(0)"},{transform:"translateY(-5px)"}],ms,{iterations:Infinity,direction:"alternate",easing:"ease-in-out"})}
 function KF(k,d){
