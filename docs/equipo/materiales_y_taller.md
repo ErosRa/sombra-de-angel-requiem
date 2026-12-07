@@ -83,7 +83,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   Icono 🔨 provisional (ver `docs/arte/iconos.md`).
 - PIEZAS SUELTAS POR LOS ENEMIGOS (pedido del usuario: «que no todo tenga que ser crafteado y poder romper las que no quiera para sacar más piedras»): antes ningún enemigo soltaba piezas.
   Ahora, por victoria, `PZD`: Selva (1-30) verde 0,3 % y azul 0,06 %;
-  Clan (31+) las MISMAS verde y azul MÁS morada 0,05 %; jefes ×`PZB`=3 (y en el AFK el jefe del bucle también).
+  Clan (31+) las MISMAS verde y azul MÁS morada 0,05 %; jefes ×`PZB`=2 (y en el AFK el jefe del bucle también).
   Solo si ya está abierto el equipo (`S.unl.eqp`).
   Nacen en el NIVEL MÍNIMO de su rareza con plantillas genéricas `dr<rareza>_<tipo>` y `baston_dr<rareza>` (nombres «Casco reforzado/templado/excelente», `EQ[id][5]=2` para que no entren en el sorteo de recompensas de misiones).
   Combate: `pzDrops` en `dropItems` (sale en el aviso de botín);

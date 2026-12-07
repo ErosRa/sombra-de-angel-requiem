@@ -8,7 +8,7 @@ var EQ={},QT=K('QT'),RCP=K('RCP');
 (function(g){Object.keys(g).forEach(function(k){var a=g[k];EQ[k]=[/^baston_/.test(k)?'baston':a[1],a[3],a[4],a[5]?1:0]})})(K('EQ'));
 /* Nivel máximo por rareza (copia de src/js/): lo fabricado nace en el mínimo; lo demás se queda dentro del rango. */
 var RLV=K('RLV'),CRAFTED={};
-// PIEZAS SUELTAS POR LOS ENEMIGOS (copia de src/js/ `PZD`/`PZB`/`pzDrops`, 2026-12-04): verde .3 % y azul .06 % en la Selva, morada .05 % en el Clan, jefes ×3 (`PZB`); nacen en el nivel mínimo de su rareza. El juego exige `S.unl.eqp` (primera misión de Orin entregada, etapa 8): aquí `G.best>=8`.
+// PIEZAS SUELTAS POR LOS ENEMIGOS (copia de src/js/ `PZD`/`PZB`/`pzDrops`, 2026-12-04): verde .3 % y azul .06 % en la Selva, morada .05 % en el Clan, jefes ×2 (`PZB`); nacen en el nivel mínimo de su rareza. El juego exige `S.unl.eqp` (primera misión de Orin entregada, etapa 8): aquí `G.best>=8`.
 var PZD=K('PZD'),PZB=K('PZB'),PZTY=['arma','baston','casco','peto','piernas','botas','guantes','anillo','colgante','pendientes'];
 function pzId(r){var t=PZTY[Math.floor(Math.random()*PZTY.length)];return t==='baston'?'baston_dr'+r:'dr'+r+'_'+t}
 function pzDrop(G,f,k,mul){if(G.best<8||f.v)return;(PZD[C.zoneIx(f.n)]||[]).forEach(function(d){var p=d[1]*(f.b?PZB:1)*(mul||1),c=k===1?(Math.random()<p?1:0):binom(k,p),i;for(i=0;i<c;i++)G.bag.push(rollPiece(pzId(d[0])))})}
