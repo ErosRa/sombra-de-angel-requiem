@@ -93,7 +93,7 @@ function fight(G,n,opt){var hmul=1+((G.petB&&G.petB.r)||0); /* pasiva del Limo: 
   E.forEach(function(e){if(e.hp>0&&(!best||pr(e)>pr(best)||(pr(e)===pr(best)&&e.hp<best.hp)))best=e});return best||E[0]}
  function fr(a,e){return dred(e.f.def*(e.BRK>0?1-P.BRKD:1),G.own[a.id].lv)} // defensa del enemigo (rota por el Golpe quebrantador: baja un 75 %)
  function eq(id){if(G.tq&&G.tq[id])return G.tq[id];return id===26?(opt.skill?[opt.skill]:[]):id===24?['ult']:id===25?(G.own[25].lv>=10?['bless','prov']:['bless']):[]} // habilidades EQUIPADAS (máx. 4); sin G.tq (scripts sueltos como magias.js) = lo que traía el juego antes del árbol
- function skCost(id,s){return(s==='cross'||s==='prov')?P.itemBar:1} // Golpe quebrantador y Provocar: 1 segmento; el resto, la barra entera
+ function skCost(id,s){return(s==='cross'||s==='prov'||s==='bleed'||s==='venom')?P.itemBar:1} // Golpe quebrantador, Provocar, sangrado y veneno: 1 segmento; el resto, la barra entera
  function lyraSolo(){return !al().some(function(x){return x.id!==25})}
  function autoSkill(a,T){ // lo que lanzaría el combate AUTOMÁTICO «Inteligente» del juego (auPick/auCan/kKey/vKey/lKey)
   var l=eq(a.id),i;
