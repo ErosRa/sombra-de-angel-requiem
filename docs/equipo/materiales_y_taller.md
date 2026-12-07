@@ -8,6 +8,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   `MD` = drops por enemigo (`n` normales / `b` jefes, por `k` de `foeOf`; probabilidad por victoria: comunes ~25-30 %, jefes raros 4-5 %, jefes alfa/Bestia colmillo_alfa 5 % y nucleo_bestia 4 %),
   `matDrops(f)`, `matBulk(k)` (drops del AFK), `dropItems()` los tira en cada victoria.
   `RCP` = recetas del Taller (pestaña `p-craft`, `renderCraft`, `craft(id)`): instantáneo, la pieza va a `S.bag`.
+  Mochila → Materiales: el grupo «Recolección» incluye madera, mineral, esquirla y todos los nobles de `NOB` (los nobles solo si tienes alguno; `nobKeys`, `matGroups`).
   Taller: texto de arriba en una línea y ayuda plegable «Más información» (`crHelp`).
   El Taller se divide en pestañas (`CRC`: Armas / Ropa / Joyería) y subpestañas (Ropa: casco, peto, piernas, botas, guantes; Joyería: anillos, colgantes, pendientes; Armas: solo «Arma principal», sin subapartados todavía), con un punto verde ● si hay algo fabricable.
   Nuevo hueco de equipo «arma» (`SLOTS`, `.sl-arma`) con 5 katanas (entrenamiento, hierro, colmillo, alfa, Rompecráneos).

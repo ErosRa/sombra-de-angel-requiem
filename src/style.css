@@ -722,3 +722,8 @@ h3.dsp{margin:10px 0 6px}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.pcell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid #3b4bb8;border-radius:8px;background:#0a1250aa;cursor:pointer}
 .pcell>img{height:56px;max-width:100%;object-fit:contain;image-rendering:pixelated;filter:brightness(0);opacity:.55}.pcell small{font-size:13px;color:#aab6ff}
 .pcell small img{height:14px;width:14px;vertical-align:-2px}
+/* ficha de pieza: la ✕ no se mueve al deslizar (el scroll es del contenido, no de la ventana) */
+#p-eq .invd.pop{max-height:none;overflow:visible}
+.invsc{display:grid;gap:6px;justify-items:stretch;max-height:calc(50vh - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
+#p-eq .invd.pop .invsc>b:first-of-type{font-size:24px;line-height:1.1}
+.eqch{display:flex;flex-wrap:wrap;gap:6px}.eqch .stx{padding:4px 8px;font-size:17px}.eqch .ic{width:20px;height:20px;vertical-align:-4px}
