@@ -87,7 +87,7 @@ function eqStep(){
  if(S.tutEq!==1){var up=usl&&EQM(26)[usl],uc=up&&upCost(up);
   if(!up||up.l>=RLV[EQ[up.t][3]][1]||(S.mats.piedra_mejora||0)<uc.s||S.gil<uc.g){S.tutUp=2;dirty=true;fHint(null);return}}
  if(document.querySelector(".ovl")){fHint(null);return}
- var el=null,tx="",q=function(c){return document.querySelector(c)};
+ var el=null,tx="",q=function(c){var a=document.querySelectorAll(c),i;for(i=0;i<a.length;i++)if(a[i].offsetParent!==null)return a[i];return a[0]||null};
  if(S.tutEq!==1&&!$("p-eq").hidden&&invChar===26){
   if(invSel&&invSel.k==="slot"&&invSel.s===usl){el=q('#eqd button[data-a="up"]');tx="Toca «Subir de nivel»"}
   else{el=q('#p-eq button.slot[data-s="'+usl+'"]');tx="Toca la pieza equipada"}}

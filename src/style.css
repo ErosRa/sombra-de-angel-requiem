@@ -727,3 +727,5 @@ h3.dsp{margin:10px 0 6px}
 .invsc{display:grid;gap:6px;justify-items:stretch;max-height:calc(50vh - 20px);overflow:auto;-webkit-overflow-scrolling:touch}
 #p-eq .invd.pop .invsc>b:first-of-type{font-size:24px;line-height:1.1}
 .eqch{display:flex;flex-wrap:wrap;gap:6px}.eqch .stx{padding:4px 8px;font-size:17px}.eqch .ic{width:20px;height:20px;vertical-align:-4px}
+.eqstrip .slot{position:relative}
+.eqstrip .slot{position:relative;left:auto;right:auto;top:auto;bottom:auto}

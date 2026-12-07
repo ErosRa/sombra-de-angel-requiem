@@ -12,6 +12,8 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - ✕ FIJA: si la ficha puede deslizarse, la ✕ va fuera de la zona que desliza (zona interior con `overflow:auto`), para poder cerrar desde cualquier punto.
 - Cerrar fácil: las fichas de consulta llevan una ✕ fija arriba a la derecha (clase `.xcl`, siempre visible aunque se deslice) y se cierran también pulsando fuera. `popup(html,go,out,1)` (4.º parámetro) lo activa y quita «Entendido».
 - EXCEPCIÓN, TUTORIALES SIN ✕ (decisión del usuario, 2026-12-07): los tutoriales, las cinemáticas y los avisos de «has desbloqueado…» NO llevan ✕ ni se cierran pulsando fuera: llevan solo «Entendido» abajo, porque el jugador tiene que leerlos enteros y bajar hasta el final para entender el juego. Si una ventana nueva es un tutorial, usar `popup(html,go)` normal (sin 4.º parámetro).
+- TUTORIALES (revisar SIEMPRE al cambiar una pantalla): las guías buscan elementos por selector y los textos explican pasos. Dónde mirar: `eqStep` en `xp_gestos.js` (equipar/subir de nivel: usa `#p-eq button.slot[data-s]`, `.bgt[data-bc]`, `#eqd button[data-a]`, `#bgq button[data-b]`; elige el elemento VISIBLE porque el muñeco puede estar plegado), `tapHint` en `tutoriales.js` (gema: `#mgbody button[data-ge]`; habilidades: `#trv button[data-n]`, `.skc button[data-a=tgo|tunl]`), `GD` y las ventanas `xShow` (textos) y `TUTS` en `src/textos.js`. Si un elemento se duplica o se esconde, el selector debe seguir encontrando el que se ve.
+- Casillas de la tira de la Mochila (`.eqstrip .slot`): son `position:relative` con `left/top:auto` para que el número de nivel (`.clv`, absoluto) quede dentro de su casilla.
 - Probar siempre a 420 px de ancho con el dedo (casillas de al menos ~44 px).
 
 ## Hecho
