@@ -8,7 +8,7 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - Cada casilla tocable debe enseñar algo NUEVO (un ejemplo, un nombre completo), nunca repetir lo que ya se ve. Si lleva un % o un número, una frase corta explica qué significa («probabilidad de que caiga cada vez que ganas»).
 - Acciones a la vista: lo que se hace a menudo (equipar/quitar, usar) es un botón en la propia fila de la lista, no dentro de una ficha de info.
 - Cerrar fácil: las fichas de consulta llevan una ✕ fija arriba a la derecha (clase `.xcl`, siempre visible aunque se deslice) y se cierran también pulsando fuera. `popup(html,go,out,1)` (4.º parámetro) lo activa y quita «Entendido».
-- Excepción: tutoriales, cinemáticas y avisos de «has desbloqueado…» mantienen «Entendido» abajo (hay que leerlos enteros). No ponerles ✕.
+- EXCEPCIÓN, TUTORIALES SIN ✕ (decisión del usuario, 2026-12-07): los tutoriales, las cinemáticas y los avisos de «has desbloqueado…» NO llevan ✕ ni se cierran pulsando fuera: llevan solo «Entendido» abajo, porque el jugador tiene que leerlos enteros y bajar hasta el final para entender el juego. Si una ventana nueva es un tutorial, usar `popup(html,go)` normal (sin 4.º parámetro).
 - Probar siempre a 420 px de ancho con el dedo (casillas de al menos ~44 px).
 
 ## Hecho
