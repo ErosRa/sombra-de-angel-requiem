@@ -8,6 +8,8 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   El giro de carta se probó y se QUITÓ (al usuario le mareaba); ahora al tocar una carta hace efecto de botón (`pressFx`: se hunde y vibra 120 ms antes de abrir).
   Mientras el menú está abierto las cartas se ocultan (`.tmw.cm`, menú opaco) y el menú lleva arriba una franja con la vida y la barra amarilla de cada aliado (`cmdStrip`/`updStrip`, se actualiza en vivo).
   Al elegir objetivo de un objeto, esas mismas tarjetas son los botones («escoge un aliado»; `cmdStrip(true)`, deshabilitadas si no es válido: Pluma de fénix solo en caídos, el resto solo en vivos), críticos tocando el aro dorado (`critTap`).
+- TENSIÓN CON EL MENÚ ABIERTO (pedido del usuario): `tenseFx()` pone `.tense` en `#aw` y `.sel` en el aliado que va a actuar (`cmdFor`); CSS `tens`/`tensf`/`tensg`:
+  los aliados tiemblan flojito (el elegido más rápido y con el suelo dorado latiendo; los demás algo apagados), los enemigos casi nada. `syncAnim` y `slowFx` respetan las animaciones `tens*` (van a velocidad real).
 - VELOCIDAD x2 (botón `tspd`, `S.fast`; solo en etapas libres, `canLoop()`; `spdUpd()` en cada `render()` la apaga sola en un tramo sin superar y fija `SPD` = 1 o 2).
   Todo lo del combate usa `SPD`: `tick` multiplica el tiempo, `A()` pone `playbackRate=SPD` a las animaciones, `syncAnim()` (cada 60 ms en `heroAnim`) hace lo mismo con las animaciones CSS, y `ST(f,ms)` = `setTimeout(f,ms/SPD)`.
   REGLA: en código de combate/efectos usar SIEMPRE `ST(...)` en vez de `setTimeout(...)` y `A(...)` para animar (no `el.animate` directo), y `GT()` (reloj de juego) en vez de `Date.now()` para animar fotogramas.

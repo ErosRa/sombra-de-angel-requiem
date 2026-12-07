@@ -23,7 +23,7 @@ function updParty(){
  });
  allyEls().forEach(function(x){var k=!alive(+x.dataset.id),was=x._k;x._k=k;x.classList.toggle("ko",k);if(k&&was===false)koFall(x)});
  if(cmdFor!==null&&(!alive(cmdFor)||CQ[cmdFor]))closeCmd();
-if(cmdFor!==null)updStrip();
+if(cmdFor!==null){updStrip();tenseFx()}
  $("etg").style.width=Math.max(0,Math.min(100,EL[0].tg*100))+"%";
  $("auto").innerHTML=autoOk()?"Auto habilidades: "+(S.auto?"SÍ":"NO"):LKI("Auto habilidades ");
  var bl=team().filter(function(i){return BF[i]>0}).map(function(i){return CH[i][0]+" "+BF[i]}).join(", ");bl=bl?"Bendición celestial +30% ataque (turnos: "+bl+")":"";

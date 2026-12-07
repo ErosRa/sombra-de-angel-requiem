@@ -123,10 +123,11 @@ function slowFx(on){
  var aw=$("aw"),ar=$("arena");aw.classList.toggle("slowmo",on);
  document.getAnimations().forEach(function(a){
   var ef=a.effect,tg=ef&&ef.target,t=ef&&ef.getComputedTiming&&ef.getComputedTiming();
-  if(tg&&t&&t.iterations===Infinity&&ar.contains(tg)&&a.updatePlaybackRate)a.updatePlaybackRate(on?.12:1);
+  if(tg&&t&&t.iterations===Infinity&&ar.contains(tg)&&a.updatePlaybackRate&&!(a.animationName&&a.animationName.indexOf("tens")===0))a.updatePlaybackRate(on?.12:1);
  });
 }
 var slowOn=false;
+function tenseFx(){var w=cmdFor!==null;$("aw").classList.toggle("tense",w);allyEls().forEach(function(x){x.classList.toggle("sel",w&&+x.dataset.id===cmdFor)})} /* temblor de tensión con el menú abierto */
 /* Franja con la vida y la barra amarilla de los aliados, arriba del menú (las cartas quedan ocultas debajo) */
 function cmdStrip(pick){return '<div class="cst">'+team().map(function(i){var ok=cmdIt==="phoenix"?!alive(i):alive(i),tg=pick?'button':'div';return '<'+tg+' class="cs1'+(pick?' pk':'')+'"'+(pick?' data-a="tg" data-t="'+i+'"'+(ok?'':' disabled'):'')+' data-id="'+i+'"><b>'+esc(CH[i][0].split(" ")[0])+' <span class="cst2"></span></b><div class="chb"><i></i></div><span class="cpt"></span><div class="ycb"><i></i></div></'+tg+'>'}).join("")+'</div>'}
 function updStrip(){
@@ -143,7 +144,7 @@ function segTag(n){var s="";for(var i=0;i<n;i++)s+='<i class="on"></i>';return '
 function renderCmd(){renderCmd0();if(HTUT)healStep()}
 function renderCmd0(){
  var c=$("cmd"),want=cmdFor!==null;
- if(want!==slowOn){slowOn=want;slowFx(want)}
+ if(want!==slowOn){slowOn=want;slowFx(want)}tenseFx();
  c.parentNode.classList.toggle("cm",want);$("arena").classList.toggle("pick",want&&cmdStep===5);
  if(cmdFor===null){c.hidden=true;c.innerHTML="";return}
  c.hidden=false;var id=cmdFor,sk=skl(id),h='<div class="ct">'+CH[id][0]+((YB[id]||0)>=1?' · barra amarilla cargada':' · se usará al cargar la barra')+'</div>'+(cmdStep===2?'':cmdStrip(false));
