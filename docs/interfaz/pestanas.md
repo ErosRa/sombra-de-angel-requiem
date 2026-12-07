@@ -25,3 +25,4 @@ Otras notas: `menu.md`, `pruebas.md`, `tutoriales_guiados.md`.
 ## Partida
 - Exportar/importar la partida como código de texto `CCI1:` + base64 del JSON de `S` (`svExport`, `svImport`, `svCode()`). Al importar se sustituye `S`, se guarda y se recarga la página para que `load()` migre los campos.
 - Poder de equipo (`powShow`) y la ficha de otro jugador (`frView`) llevan ✕ arriba (`popup` con 4.º parámetro `x`); ver `mejoras_ui.md`.
+- Habilidades y Magias: bloques plegables con `skOpen` (poder del árbol, ayuda de uso, Automático, ayuda de gemas, descripción de cada gema).

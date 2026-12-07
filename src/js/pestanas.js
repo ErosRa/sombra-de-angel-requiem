@@ -49,7 +49,7 @@ function updBadges(){allyEls().forEach(function(el){var id=+el.dataset.id;putBad
   en=el.querySelector(".ename");if(en){en.style.marginTop="";if(k){ra=ar.getBoundingClientRect();rc=c.getBoundingClientRect();re=en.getBoundingClientRect();if(re.bottom>rc.top-1)en.style.marginTop=-Math.max(0,Math.min(re.bottom-rc.top+1,re.top-ra.top-2))+"px"}}} /* el cartel de nombre sube por encima de la fila de iconos (sin salirse de la arena) */
  icyEdge()} /* enemigos muy altos (oso, 2026-12-03): si los iconos no caben encima de la cabeza (se salían por arriba de la arena y se cortaban), bajan lo justo para quedar dentro */
 /* ---- Pestaña Estadísticas: desglose de ataque y vida de cada personaje (misma fórmula que st()) ---- */
-var stSel=26,stKey="",stOpen={},ROLN={B:"Equilibrado",T:"Tanque",D:"Dañador",H:"Sanador"};
+var stSel=26,stKey="",stOpen={},skOpen={},ROLN={B:"Equilibrado",T:"Tanque",D:"Dañador",H:"Sanador"};
 function stBreak(id){
  var o=S.own[id],c=CH[id],m=lvM(o.lv||1),f=RF[c[3]],b=RB[c[2]],q=eqBonus(id),pb=petBonus(),ps=petSub(),tr=trBonus(id),out={};
  [["a",0],["h",1]].forEach(function(z){var k=z[0],base=b[z[1]]*f[z[1]],A1=base*m,pf=k==="a"?ps.a:ps.h,eq=A1*q[k]+(k==="a"?q.fa:q.fh),sub=A1+eq+pf+tr[k];
@@ -116,7 +116,7 @@ function auPick(id){var a=auCfg(id),i,r;
 function auName(id,s){return s==="hold"?"Guardar la barra":(!s)?"La que elija el juego":skName(id,s)}
 /* Apartado «Automático» de Personajes → Habilidades */
 function autoBlock(id){
- var h='<h3 class="skl">🤖 Automático</h3><div class="stx aub">';
+ var h='<h3 class="skl stt" data-tg="auto">'+(skOpen.auto?"▾ ":"▸ ")+'🤖 Automático</h3>';if(!skOpen.auto)return h;h+='<div class="stx aub">';
  if(!skl(id))return h+'<div class="dim">Se podrá configurar cuando tenga una habilidad.</div></div>';
  var a=auCfg(id),mine=a.m==="mine";
  h+='<div class="aum"><button class="btn'+(mine?"":" on")+'" data-au="smart">Inteligente</button><button class="btn'+(mine?" on":"")+'" data-au="mine">Mis prioridades</button></div>';
@@ -162,9 +162,10 @@ function treeHtml(id){
  if(S.trNew&&id===26)h+='<div class="skc"><div class="dim">🔄 <b>El árbol ha cambiado:</b> ahora es más grande, ganas '+TRPL+' puntos por nivel y solo puedes llevar '+TREQ+' habilidades equipadas. Se te han devuelto los puntos; he vuelto a desbloquear lo que tenías si te llegaban.</div><button class="btn" data-a="trok">Entendido</button></div>';
  trW=W;var eqs=eqSk(id),lrn=trLearned(id);
  var bo=trBonus(id),bl=["a","h","d","pc","c","v"].filter(function(s){return bo[s]>0}).map(function(s){return '<span class="trb">'+TRSTAT[s][1]+' +'+trN(Math.round(bo[s]*10)/10)+' '+TRSTAT[s][0]+'</span>'});if(bo.seg)bl.push('<span class="trb">'+ic("barnode")+' +'+bo.seg+' segmento'+(bo.seg>1?"s":"")+' de barra amarilla</span>');
- h+='<div class="trs"><b>✨ Poder del árbol</b><div>'+(bl.length?bl.join(""):'<span class="dim">Todavía nada: desbloquea nodos pequeños para ganar estadísticas.</span>')+'</div><div class="dim">Habilidades despertadas: '+(lrn.length?lrn.map(function(k){return skInfo(id,k).ic+' '+skInfo(id,k).n}).join(" · "):"ninguna todavía")+'</div></div>';
- h+='<div class="tre"><span>🎯 Equipadas <b>'+eqs.length+'/'+TREQ+'</b></span>'+[0,1,2,3].map(function(i){var k=eqs[i];return k?'<button class="tqs on" data-a="tqc" data-k="'+k+'" aria-label="Quitar '+skInfo(id,k).n+'" style="border-color:'+skInfo(id,k).col+'"><span>'+skInfo(id,k).ic+'</span><small>'+skInfo(id,k).n+'</small></button>':(lrn.length>eqs.length?'<button class="tqs free" data-a="tpk" aria-label="Elegir una habilidad"><span>＋</span><small>elegir</small></button>':'<button class="tqs" disabled><span>·</span><small>vacío</small></button>')}).join("")+'</div><div class="dim" style="font-size:15px">Toca un hueco libre (＋) para elegir una de tus habilidades desbloqueadas; toca una equipada para quitarla. Las habilidades que desbloqueas se equipan solas si hay hueco.</div>';
- var cut=h.length;h+='<div class="trz"><button class="btn" data-a="tzm" aria-label="Alejar">−</button><input type="range" id="trzr" min="25" max="150" value="'+Math.round(trZ*100)+'" aria-label="Zoom"><button class="btn" data-a="tzp" aria-label="Acercar">+</button><span class="dim" id="trzl">'+Math.round(trZ*100)+' %</span><button class="btn" data-a="tzf">Ver todo</button></div><div class="dim" style="font-size:15px">Arrastra para moverte; pellizca, usa la rueda del ratón o la barra para acercar y alejar. Toca un nodo para ver qué da.</div><div class="trv" id="trv"><div class="trw" id="trw" style="width:'+W*trZ+'px;height:'+W*trZ+'px"><div class="trc" style="width:'+W+'px;height:'+W+'px;transform:scale('+trZ+')"><svg viewBox="0 0 '+W+' '+W+'">'+g.E.map(function(e){var A1=g.N[e[0]],B1=g.N[e[1]],on=(e[0]==="c"||trHas(id,e[0]))&&(e[1]==="c"||trHas(id,e[1]));return '<line class="'+(on?"on":"")+'" x1="'+A1.x+'" y1="'+A1.y+'" x2="'+B1.x+'" y2="'+B1.y+'"/>'}).join("")+'</svg>';
+ if(!skOpen.poder)h+='<div class="trs" data-tg="poder"><b>▸ ✨ Poder del árbol</b> <span class="dim">· '+(lrn.length?lrn.length+(lrn.length>1?" despertadas":" despertada"):"ninguna despertada")+'</span></div>';
+ else h+='<div class="trs" data-tg="poder"><b>▾ ✨ Poder del árbol</b><div>'+(bl.length?bl.join(""):'<span class="dim">Todavía nada: desbloquea nodos pequeños para ganar estadísticas.</span>')+'</div><div class="dim">Habilidades despertadas: '+(lrn.length?lrn.map(function(k){return skInfo(id,k).ic+' '+skInfo(id,k).n}).join(" · "):"ninguna todavía")+'</div></div>';
+ h+='<div class="tre"><span>🎯 Equipadas <b>'+eqs.length+'/'+TREQ+'</b></span>'+[0,1,2,3].map(function(i){var k=eqs[i];return k?'<button class="tqs on" data-a="tqc" data-k="'+k+'" aria-label="Quitar '+skInfo(id,k).n+'" style="border-color:'+skInfo(id,k).col+'"><span>'+skInfo(id,k).ic+'</span><small>'+skInfo(id,k).n+'</small></button>':(lrn.length>eqs.length?'<button class="tqs free" data-a="tpk" aria-label="Elegir una habilidad"><span>＋</span><small>elegir</small></button>':'<button class="tqs" disabled><span>·</span><small>vacío</small></button>')}).join("")+'</div>';
+ var cut=h.length;h+='<div class="trz"><button class="btn" data-a="tzm" aria-label="Alejar">−</button><input type="range" id="trzr" min="25" max="150" value="'+Math.round(trZ*100)+'" aria-label="Zoom"><button class="btn" data-a="tzp" aria-label="Acercar">+</button><span class="dim" id="trzl">'+Math.round(trZ*100)+' %</span><button class="btn" data-a="tzf">Ver todo</button></div><div class="dim" data-tg="uso" style="font-size:15px;cursor:pointer;margin:4px 0">'+(skOpen.uso?"▾":"▸")+' ℹ️ Cómo se usa</div>'+(skOpen.uso?'<div class="stx" style="font-size:15px">Toca un hueco libre (＋) para elegir una de tus habilidades desbloqueadas; toca una equipada para quitarla. Las habilidades que desbloqueas se equipan solas si hay hueco.<br>Arrastra para moverte; pellizca, usa la rueda del ratón o la barra para acercar y alejar. Toca un nodo para ver qué da.</div>':"")+'<div class="trv" id="trv"><div class="trw" id="trw" style="width:'+W*trZ+'px;height:'+W*trZ+'px"><div class="trc" style="width:'+W+'px;height:'+W+'px;transform:scale('+trZ+')"><svg viewBox="0 0 '+W+' '+W+'">'+g.E.map(function(e){var A1=g.N[e[0]],B1=g.N[e[1]],on=(e[0]==="c"||trHas(id,e[0]))&&(e[1]==="c"||trHas(id,e[1]));return '<line class="'+(on?"on":"")+'" x1="'+A1.x+'" y1="'+A1.y+'" x2="'+B1.x+'" y2="'+B1.y+'"/>'}).join("")+'</svg>';
  Object.keys(g.N).forEach(function(k){var N=g.N[k],on=k==="c"||trHas(id,k),can=trCan(id,k),near=!on&&trAvail(id,k)&&!can&&!trNeed(id,k),sk=N.kind==="k",ic=sk?skInfo(id,N.sk).ic:N.ic;
   h+='<button class="tn2 '+N.kind+(sk&&eqs.indexOf(N.sk)>-1?" eqd":"")+(on?" on":can?" can":near?" near":"")+(k===skNode?" sel":"")+'" style="left:'+N.x+'px;top:'+N.y+'px" data-n="'+k+'" aria-label="'+(sk?skInfo(id,N.sk).n:N.t)+'"><span>'+ic+'</span>'+(N.cost>1?'<small>'+N.cost+'</small>':'')+'</button>'});
  h+='</div></div></div>';
@@ -178,18 +179,18 @@ function treeHtml(id){
 function gemUnl(){return S.gems.length>0||S.tutGem>=1}
 function gemBlock(id){
  if(!gemUnl())return '<h3 class="skl">💠 Gemas de magia 🔒</h3><div class="stx glk"><div class="dim">Bloqueado: todavía no has conseguido ninguna gema de magia.</div><div class="gslots gblk"><button class="gslot" disabled><span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b></button><button class="gslot" disabled><span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b></button></div></div>';
- var a=(S.gs[id]||[0,0]).slice(0,2),h='<h3 class="skl">💠 Gemas de magia</h3><div class="stx"><div class="dim">Cada gema da una magia que sale en el menú de combate (✨ Magia) de este personaje. Tiene 2 huecos. Para conseguir gemas, funde '+GEMN+' esquirlas arcanas en la Mochila.</div><div class="gslots gblk">';
+ var a=(S.gs[id]||[0,0]).slice(0,2),h='<h3 class="skl">💠 Gemas de magia</h3><div class="stx"><div class="dim" data-tg="mguso" style="cursor:pointer">'+(skOpen.mguso?"▾":"▸")+' ℹ️ Cómo funcionan las gemas</div>'+(skOpen.mguso?'<div class="dim">Cada gema da una magia que sale en el menú de combate (✨ Magia) de este personaje. Tiene 2 huecos. Para conseguir gemas, funde '+GEMN+' esquirlas arcanas en la Mochila.</div>':"")+'<div class="gslots gblk">';
  [0,1].forEach(function(i){var g=gemByU(a[i]);h+='<button class="gslot'+(g?" on":"")+'" data-gs="'+i+'">'+(g?'<span class="gic">'+MG[g.m].ic+'</span><b>'+MG[g.m].n+'</b><small>Toca para quitar</small>':'<span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b>')+'</button>'});
  h+='</div><div class="gblk" style="margin-top:8px"><b>Gemas disponibles</b></div>';
  var free=S.gems.filter(function(g){return gemOwner(g.u)===null}),used=S.gems.filter(function(g){var o=gemOwner(g.u);return o!==null&&o!==id});
- h+=free.length?free.map(function(g){return '<div class="gem"><span>'+MG[g.m].ic+' <b>Gema de '+MG[g.m].n+'</b><small class="dim"> '+MG[g.m].d+'</small></span><button class="btn" data-ge="'+g.u+'">Equipar</button></div>'}).join(""):'<div class="dim">No tienes gemas libres.</div>';
+ h+=free.length?free.map(function(g){var go=skOpen["g"+g.u];return '<div class="gem"><span data-tg="g'+g.u+'" style="cursor:pointer;flex:1">'+MG[g.m].ic+' <b>Gema de '+MG[g.m].n+'</b> <span class="dim">'+(go?"▾":"▸")+'</span>'+(go?'<small class="dim">'+MG[g.m].d+'</small>':"")+'</span><button class="btn" data-ge="'+g.u+'">Equipar</button></div>'}).join(""):'<div class="dim">No tienes gemas libres.</div>';
  if(used.length)h+='<div class="dim" style="margin-top:4px">'+used.map(function(g){return MG[g.m].ic+' '+MG[g.m].n+' (en '+esc(CH[gemOwner(g.u)][0])+')'}).join(" · ")+'</div>';
  h+='<div class="dim gblk" style="margin-top:6px">🔷 Esquirlas arcanas: <b>'+(S.mats.esquirla||0)+' / '+GEMN+'</b> (se funden en la Mochila)</div></div>';
  return h}
 function renderSk(){
  if($("p-sk").hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(skSel)<0){skSel=ids[0];skNode="c"}
- var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.tq,S.trNew]);if(key===skKey)return;skKey=key;
+ var id=skSel,lv=S.own[id].lv||1,key=id+"|"+lv+"|"+JSON.stringify(S.tr)+"|"+ids.join(",")+"|"+CH[26][0]+"|"+skNode+"|"+JSON.stringify([S.au,S.tq,S.trNew,skOpen]);if(key===skKey)return;skKey=key;
  var tv=$("trv");if(tv){trSL=tv.scrollLeft;trST=tv.scrollTop}
  var h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+CH[id][0]+'<small> · Nv '+lv+'</small></div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+=treeHtml(id);
@@ -203,15 +204,16 @@ document.addEventListener("scroll",function(e){if(e.target.classList&&e.target.c
 function renderMg(){
  if($("p-mg").hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(mgSel)<0)mgSel=ids[0];
- var id=mgSel,key=id+"|"+ids.join(",")+"|"+CH[26][0]+"|"+JSON.stringify([S.gems,S.gs,S.mats.esquirla||0,S.tutGem||0]);if(key===mgKey)return;mgKey=key;
+ var id=mgSel,key=id+"|"+ids.join(",")+"|"+CH[26][0]+"|"+JSON.stringify([S.gems,S.gs,S.mats.esquirla||0,S.tutGem||0,skOpen]);if(key===mgKey)return;mgKey=key;
  var h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+CH[id][0]+'<small> · Nv '+(S.own[id].lv||1)+'</small></div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  $("mgbody").innerHTML=h+gemBlock(id)}
-function mgClick(e){
+function tgClick(e){var t=e.target.closest("[data-tg]");if(!t)return false;var n=t.dataset.tg;skOpen[n]=!skOpen[n];skKey="";mgKey="";render();return true}
+function mgClick(e){if(tgClick(e))return;
  var gb=e.target.closest("button[data-gs]"),ge=e.target.closest("button[data-ge]");if(gb){gemUnequip(mgSel,+gb.dataset.gs);return}if(ge){gemEquip(mgSel,+ge.dataset.ge);return}
  var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(mgSel);
  if(b.dataset.a==="prev")mgSel=ids[(i+ids.length-1)%ids.length];else if(b.dataset.a==="next")mgSel=ids[(i+1)%ids.length];
  mgKey="";render()}
-function skClick(e){
+function skClick(e){if(tgClick(e))return;
  var au=e.target.closest("button[data-au]");if(au){if(!au.disabled)auClick(au);return}
  var nb=e.target.closest("button[data-n]");if(nb){skNode=nb.dataset.n;skKey="";mgKey="";render();return}
  var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,ids=skIds(),i=ids.indexOf(skSel);
