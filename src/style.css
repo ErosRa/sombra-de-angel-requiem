@@ -110,7 +110,7 @@ button:focus-visible,.foe:focus-visible{outline:3px solid var(--gold);outline-of
 @keyframes tens{0%{translate:0 0}25%{translate:.8px -.5px}50%{translate:-.8px .4px}75%{translate:.5px .7px}100%{translate:0 0}}
 @keyframes tensf{0%{translate:0 0}33%{translate:.5px -.3px}66%{translate:-.5px .3px}100%{translate:0 0}}
 @keyframes tensg{from{opacity:.55}to{opacity:1}}
-.aw.tense .ally .vp{animation:tens .3s linear infinite}
+.aw.tense .ally .vp{animation:tens 1s linear infinite}
 .aw.tense .ally.sel .vp{animation-duration:.17s}
 .aw.tense .ally:not(.sel){opacity:.8}
 .aw.tense .ally.sel::before{background:radial-gradient(ellipse at center,rgba(255,226,120,.95) 0,rgba(255,226,120,.45) 55%,rgba(255,226,120,0) 72%);animation:tensg .7s ease-in-out infinite alternate}
