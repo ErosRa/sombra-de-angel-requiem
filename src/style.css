@@ -707,3 +707,9 @@ h3.dsp{margin:10px 0 6px}
 .gem .dsc{display:block;text-align:left}.gem .dsc::after{display:none}
 .gem .dsc::before{content:"▾";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:6px;vertical-align:middle;border-radius:50%;background:#2a3aa8;border:2px solid #8fa0ff;color:#fff;font-size:12px;line-height:1}
 .gem .dsc.open::before{content:"▴";background:#ffd86b;border-color:#fff;color:#0a0f4a}
+/* Estadísticas: la cabecera de cada bloque es la barra-botón; la barra de colores y el desglose van debajo */
+.stb{border:0;background:none;padding:0;margin:8px 0}
+.sth.dsc{display:flex;align-items:center;gap:8px;margin:0;padding:9px 10px;border:2px solid #5a6af0;border-radius:10px;background:linear-gradient(180deg,#1f2f9a,#142070);box-shadow:0 2px 0 #000a;font-size:18px}
+.sth.dsc.open{border-color:var(--gold);background:linear-gradient(180deg,#2a3aa8,#1a2a8a)}.sth.dsc b{font-size:24px}
+.stb .stbar{margin:8px 4px}.stb .stl,.stb>.dim{padding:0 6px}
+.stb{margin:12px 0}
