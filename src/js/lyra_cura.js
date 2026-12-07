@@ -1,5 +1,5 @@
 /* LUZ SANADORA (Lyra): LYH = turnos de Lyra que quedan (se pone LYHT+1 al lanzarla: el turno del lanzamiento cuenta y se descuenta en `done`).
-   Mientras dura: su cura básica (`lyHeal`) vale x LYHM y las pociones, ultrapociones y la magia Cura de cualquier aliado x LYHP. Gasta 2 segmentos. */
+   Mientras dura: su cura básica (`lyHeal`) vale x LYHM y las pociones, ultrapociones y la magia Cura de cualquier aliado x LYHP. Gasta 1 segmento. */
 var LYHT=3,LYHM=3,LYHP=1.4,LYH=0,LYHCOL="#ff9ad0";
 function lhPot(){return LYH>0?LYHP:1}
 function lhOk(id){return id===25&&!!S.own[25]&&lSk().indexOf("heal")>-1}
