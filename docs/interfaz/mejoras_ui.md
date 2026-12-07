@@ -14,6 +14,7 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 ## Hecho
 - Estadísticas: bloques y secciones plegables.
 - Ficha de mascota: botín en casillas con icono y %, ✕ arriba, botón Equipar/Quitar en la lista.
+- Taller (se queda con la lista de recetas desplegables de siempre; al usuario le gustan más así): el texto de arriba es una línea + «ℹ️ Más información» plegable (`crHelp`).
 - ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)

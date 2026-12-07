@@ -165,14 +165,15 @@ function sellClick(e){
  if(q){var mx=Math.max(1,sellMax(k,mer)),v=q.dataset.sq==="max"?mx:sellQty(k,mer)+(+q.dataset.sq);sellQ[k]=Math.max(1,Math.min(mx,v));sellRowUpd(r,true);return""}
  if(s)return sellMat(k,sellQty(k,mer),mer);return""}
 function sellInput(e){var i=e.target.closest("input[data-sin]");if(!i)return;var r=i.closest("[data-sm]"),k=i.dataset.sin,v=Math.floor(+i.value);if(v>0)sellQ[k]=Math.min(Math.max(1,sellMax(k,r.dataset.mer)),v);sellRowUpd(r,false)}
-var crKey="",crCat="arma",crSub="arma",crOpen="",crInfo="",
+var crKey="",crCat="arma",crSub="arma",crOpen="",crInfo="",crHelp=false,
  CRC=[["arma","Armas",ic("eq_weapon")||"🗡️",[["arma","Espadas"],["baston","Bastones"]]],["ropa","Ropa",ic("eq_chest")||"🥋",[["casco","Casco"],["peto","Peto"],["piernas","Piernas"],["botas","Botas"],["guantes","Guantes"]]],["joy","Joyería",ic("eq_ring")||"💍",[["anillo","Anillos"],["colgante","Colgantes"],["pendientes","Pendientes"]]]];
 function crAny(types){return RCP.some(function(rc){return types.indexOf(tk(rc[0]))>-1&&canCraft(rc[1])})}
 function renderCraft(){
  var pc=$("p-craft");if(pc.hidden)return;
- var key=JSON.stringify([S.mats,S.bag,S.eq,S.eqc,crCat,crSub,crOpen,crInfo]);if(key===crKey)return;crKey=key;
+ var key=JSON.stringify([S.mats,S.bag,S.eq,S.eqc,crCat,crSub,crOpen,crInfo,crHelp]);if(key===crKey)return;crKey=key;
  var cat=CRC.filter(function(c){return c[0]===crCat})[0]||CRC[0];if(!cat[3].some(function(x){return x[0]===crSub}))crSub=cat[3][0][0];
- var h='<p class="dim">Fabrica equipo con los materiales que consigues. Los de enemigos caen al azar al ganar (también en AFK); los de jefes son raros. Lo que sobre se vende a Daren (NPCs) u Orin. Lo fabricado va a la pestaña Mochila. Un punto verde ● avisa de que puedes fabricar algo ahí.</p>';
+ var h='<p class="dim">Toca una receta para fabricarla. <b class="crd">●</b> = ya puedes. <button class="crhb" data-ch="1">'+(crHelp?"▾":"▸")+' ℹ️ Más información</button></p>'
+  +(crHelp?'<div class="stx">Fabrica equipo con los materiales que consigues. Los de enemigos caen al azar al ganar (también en AFK); los de jefes son raros. Lo que sobre se vende a Daren (NPCs) u Orin. Lo fabricado va a la pestaña Mochila. El punto verde ● avisa de que puedes fabricar algo ahí.</div>':"");
  h+='<div class="crtabs">'+CRC.map(function(c){var ty=[];c[3].forEach(function(x){ty.push(x[0])});return '<button class="crtab'+(c[0]===cat[0]?" on":"")+'" data-ct="'+c[0]+'"><span class="ci">'+c[2]+'</span><span>'+c[1]+(crAny(ty)?' <b class="crd">●</b>':'')+'</span></button>'}).join("")+'</div>';
  if(cat[3].length>1)h+='<div class="crsubs">'+cat[3].map(function(x){return '<button class="crsub'+(x[0]===crSub?" on":"")+'" data-cs="'+x[0]+'">'+x[1]+(crAny([x[0]])?' <b class="crd">●</b>':'')+'</button>'}).join("")+'</div>';
  var n=0;
