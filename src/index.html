@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/img/icono_180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=383">
+<link rel="stylesheet" href="style.css?v=384">
 </head>
 <body>
 <div id="splash" aria-label="Sombra de Ángel: Réquiem"><img src="assets/img/logo_sombra_requiem.webp" alt="Sombra de Ángel: Réquiem"><p id="splt">Toca para empezar</p><div id="splm" hidden></div><button id="splv" class="splv"></button><div id="spla" hidden><div class="win"><h2>Acceso anticipado (alfa)</h2><p><b id="splvn"></b>: el juego está en pruebas y se le van añadiendo mejoras casi a diario. Algunas cosas pueden cambiar o fallar.</p><p class="dim">Tu partida se guarda en este dispositivo. Para no perderla ni perder el avance si cambias de móvil, entra con tu cuenta en Más → Partida (guardado en la nube) o copia el código de vez en cuando.</p><button class="btn" id="splok">Entendido</button></div></div></div>
@@ -130,14 +130,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <div id="npcv" hidden>
    <div class="npcbox"><div class="npcface" id="npcface"></div><div class="npcsay"><b id="npcname"></b><div id="npcsay"></div></div></div>
    <div class="sumrow" id="npcmenu"><button class="btn" data-n="shop">🛒 Tienda</button><button class="btn" data-n="quest">📜 Misión</button><button class="btn" data-n="talk">💬 Charlar</button><button class="btn" data-n="exit">Despedirse</button></div>
-   <div id="npcshop" hidden>
-    <p class="dim">Compra objetos con el ryo que sueltan los enemigos. Después úsalos en combate: toca la carta de un personaje cuando su barra amarilla esté llena y elige Objeto. Los precios suben a medida que avanzas de etapa. Daren solo tiene unas existencias al día de cada objeto: si se le acaban, vuelve mañana (se renuevan a medianoche).</p>
-    <div class="dim">Ryo disponible: <b id="shopgil" style="color:var(--gold)"></b></div>
-    <div id="shopl"></div>
-    <h3 class="skl">💰 Vender materiales</h3>
-    <div class="dim">Daren te compra los materiales que te sobren. Elige cuántos con − y + (o escribe la cantidad) y pulsa Vender.</div>
-    <div id="shops"></div>
-   </div>
+   <div id="npcshop" hidden><div id="shopv"></div></div>
    <div id="npcquest" hidden></div>
   </div>
  </div>
@@ -282,42 +275,43 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
 <script src="sprites.js?v=344"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="textos.js?v=496"></script>
-<script src="js/datos.js?v=594"></script>
-<script src="js/enemigos.js?v=594"></script>
-<script src="js/globo.js?v=594"></script>
-<script src="js/carnicero.js?v=594"></script>
-<script src="js/serpiente_alfa.js?v=594"></script>
-<script src="js/erik.js?v=594"></script>
-<script src="js/clan_anim.js?v=594"></script>
-<script src="js/estado.js?v=594"></script>
-<script src="js/base_combate.js?v=594"></script>
-<script src="js/orin.js?v=594"></script>
-<script src="js/afk.js?v=594"></script>
-<script src="js/viaje_tienda.js?v=594"></script>
-<script src="js/interfaz.js?v=594"></script>
-<script src="js/efectos.js?v=594"></script>
-<script src="js/habilidades.js?v=594"></script>
-<script src="js/lyra_cura.js?v=594"></script>
-<script src="js/combate.js?v=594"></script>
-<script src="js/incursiones.js?v=594"></script>
-<script src="js/magias.js?v=594"></script>
-<script src="js/xp_gestos.js?v=594"></script>
-<script src="js/materiales.js?v=594"></script>
-<script src="js/mascotas.js?v=594"></script>
-<script src="js/equipo.js?v=594"></script>
-<script src="js/farmeo.js?v=594"></script>
-<script src="js/nobles.js?v=594"></script>
-<script src="js/pestanas.js?v=594"></script>
-<script src="js/tutoriales.js?v=594"></script>
-<script src="js/mapa.js?v=594"></script>
-<script src="js/clan_etapas.js?v=594"></script>
-<script src="js/nube.js?v=594"></script>
-<script src="js/social.js?v=594"></script>
-<script src="js/mercado.js?v=594"></script>
-<script src="js/ranking.js?v=594"></script>
-<script src="js/sismo.js?v=594"></script>
-<script src="js/fin_selva.js?v=594"></script>
-<script src="js/desliza.js?v=594"></script>
-<script src="js/arranque.js?v=594"></script>
+<script src="js/datos.js?v=595"></script>
+<script src="js/enemigos.js?v=595"></script>
+<script src="js/globo.js?v=595"></script>
+<script src="js/carnicero.js?v=595"></script>
+<script src="js/serpiente_alfa.js?v=595"></script>
+<script src="js/erik.js?v=595"></script>
+<script src="js/clan_anim.js?v=595"></script>
+<script src="js/estado.js?v=595"></script>
+<script src="js/base_combate.js?v=595"></script>
+<script src="js/orin.js?v=595"></script>
+<script src="js/afk.js?v=595"></script>
+<script src="js/viaje_tienda.js?v=595"></script>
+<script src="js/interfaz.js?v=595"></script>
+<script src="js/efectos.js?v=595"></script>
+<script src="js/habilidades.js?v=595"></script>
+<script src="js/lyra_cura.js?v=595"></script>
+<script src="js/combate.js?v=595"></script>
+<script src="js/incursiones.js?v=595"></script>
+<script src="js/magias.js?v=595"></script>
+<script src="js/xp_gestos.js?v=595"></script>
+<script src="js/materiales.js?v=595"></script>
+<script src="js/tienda.js?v=595"></script>
+<script src="js/mascotas.js?v=595"></script>
+<script src="js/equipo.js?v=595"></script>
+<script src="js/farmeo.js?v=595"></script>
+<script src="js/nobles.js?v=595"></script>
+<script src="js/pestanas.js?v=595"></script>
+<script src="js/tutoriales.js?v=595"></script>
+<script src="js/mapa.js?v=595"></script>
+<script src="js/clan_etapas.js?v=595"></script>
+<script src="js/nube.js?v=595"></script>
+<script src="js/social.js?v=595"></script>
+<script src="js/mercado.js?v=595"></script>
+<script src="js/ranking.js?v=595"></script>
+<script src="js/sismo.js?v=595"></script>
+<script src="js/fin_selva.js?v=595"></script>
+<script src="js/desliza.js?v=595"></script>
+<script src="js/arranque.js?v=595"></script>
 </body>
 </html>

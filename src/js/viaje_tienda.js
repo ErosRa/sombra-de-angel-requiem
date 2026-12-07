@@ -39,18 +39,4 @@ function itDay(){var d=incDay(),o=S.itd;if(!o||o.d!==d)o=S.itd={d:d,g:{},b:{}};r
 function itDropLeft(k){return Math.max(0,ITLIM[k][0]-(itDay().g[k]||0))}
 function itBuyLeft(k){return Math.max(0,ITLIM[k][1]-(itDay().b[k]||0))}
 function price(k){return Math.ceil(SHOPB[k]*Math.pow(1.08,Math.max(S.stage,S.best)-1))} /* por la etapa más lejana: viajar a la etapa 1 ya no abarata */
-function buildShop(){
- var u=$("shopl");u.innerHTML="";
- SHOPO.forEach(function(k){
-  var d=document.createElement("div");d.className="up";
-  d.innerHTML='<div><div style="color:var(--gold)">'+ITEMS[k].n+' <span class="dim" data-own="'+k+'"></span></div><div class="dim">'+ITEMS[k].d+'</div></div><div class="sumrow"><button class="btn" data-buy="'+k+'" data-q="1"></button><button class="btn" data-buy="'+k+'" data-q="5"></button></div>';
-  u.appendChild(d);
- });
- var sh=$("shops");if(sh){sh.addEventListener("click",sellClick);sh.addEventListener("input",sellInput);sh.addEventListener("change",function(e){var i=e.target.closest("input[data-sin]");if(i)sellRowUpd(i.closest("[data-sm]"),true)})}
- u.addEventListener("click",function(e){
-  var b=e.target.closest("button[data-buy]");if(!b||b.disabled)return;
-  var k=b.dataset.buy,q=+b.dataset.q,c=price(k)*q;
-  if(itBuyLeft(k)<q){log("A Daren se le han acabado las existencias de "+ITEMS[k].n+" por hoy. Vuelve mañana.");render();return}
-  if(S.gil>=c&&(S.items[k]||0)+q<=99){S.gil-=c;S.items[k]=(S.items[k]||0)+q;var itb=itDay();itb.b[k]=(itb.b[k]||0)+q;dirty=true;log("Compras "+ITEMS[k].n+" ×"+q+" por "+fmt(c)+" ryo.");render()}
- });
-}
+function buildShop(){shInit()}

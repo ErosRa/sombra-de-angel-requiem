@@ -1,15 +1,6 @@
 // Menú de abajo, pestañas, niebla y render principal. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
 var resH=""; /* lo último pintado en #res */
-function updShop(){
- if($("p-npc").hidden||$("npcshop").hidden)return;
- $("shopgil").textContent=fmt(S.gil);updSell();
- [].forEach.call($("shopl").querySelectorAll("[data-own]"),function(x){x.textContent="(tienes "+(S.items[x.dataset.own]||0)+" · "+(itBuyLeft(x.dataset.own)?"hoy quedan "+itBuyLeft(x.dataset.own):"AGOTADO hoy")+")"});
- [].forEach.call($("shopl").querySelectorAll("button[data-buy]"),function(b){
-  var k=b.dataset.buy,q=+b.dataset.q,c=price(k)*q;
-  b.textContent="Comprar ×"+q+" · "+fmt(c)+" ryo";
-  b.disabled=S.gil<c||(S.items[k]||0)+q>99||itBuyLeft(k)<q;
- });
-}
+function updShop(){if($("p-npc").hidden||$("npcshop").hidden)return;shUpd("daren")}
 /* ===== Menú agrupado: los botones de abajo son grupos y las pestañas de cada grupo salen en una fila arriba. Los .tab originales (dentro de #tabs, ocultos) siguen siendo los que mandan: aquí solo se les reenvía el clic. ===== */
 var ICTAB={battle:"battle",inc:"raid",stats:"stats",sk:"skills",mg:"magic",pet:"pet",farm:"farm",craft:"workshop",eq:"bag",col:"book",sum:"summon",npc:"npc",save:"save",tut:"help",about:"news",test:"test",mkt:"market",fri:"friends",chat:"chat",rank:"rank"},ICGR={battle:"battle",per:"chars",fab:"craft",inv:"bag",mkt:"market",obt:"summon",npc:"npc",soc:"social",mas:"more"},GROUPS=[["battle","⚔️","Batalla",["battle","inc"]],["per","👥","Personajes",["stats","sk","mg","pet"]],["fab","🔨","Fabricar",["farm","craft"]],["inv","🎒","Mochila",["eq"]],["mkt","🏪","Mercado",["mkt"]],["obt","🔮","Obtener",["col","sum"]],["npc","🧙","NPCs",["npc"]],["soc","🤝","Social",["fri","chat","rank"]],["mas","⚙️","Más",["save","tut","about","test"]]],lastIn={};
 function tabEl(p){return document.querySelector('#tabs .tab[data-p="'+p+'"]')}

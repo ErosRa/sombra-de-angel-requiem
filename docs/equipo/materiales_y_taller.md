@@ -36,8 +36,8 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   Botones: Mochila → ficha del Acero del Clan («Fundir 50 → 1 Sello del Clan» y «Fundir todo» si hay ≥100) y Taller → receta abierta a la que le falta sello («Fundir 50 acero → 1 sello»).
   La caída del jefe (15 %) se mantiene.
   Pendiente: calibrar los 50 según cuánto tarde un combate (tiempo por sello = 200 × segundos por combate: 6 s → 20 min, 10 s → 33 min, 15 s → 50 min).
-- VENTA DE MATERIALES Y DINERO DEL COMERCIANTE (pedido del usuario): se vende en CUALQUIER tienda con vendedor: la de Daren (NPCs → Daren → Tienda → «Vender materiales») y la de Orin (su ventana → Tienda → «💰 Vender»).
-  Se elige la cantidad: −10/−1/+1/+10, «Todo» y casilla numérica (`sellList`, `sellRows`, `sellRow`, `sellQ`, `sellClick`, `sellInput`, `sellMat(id,q,mer)`; el botón muestra «Vender ×q · ryo»).
+- VENTA DE MATERIALES Y DINERO DEL COMERCIANTE (pedido del usuario): se vende en CUALQUIER tienda con vendedor: la de Daren (NPCs → Daren → Tienda → pestaña «Vender») y la de Orin (su ventana → Tienda → pestaña «Vender» → «💰 Vender»).
+  La interfaz de compra y venta es la de `docs/interfaz/tienda.md` (`tienda.js`); la venta usa `sellList`, `sellMax` y `sellMat(id,q,mer)`.
   MECÁNICA DEL DINERO MÁXIMO (idea del usuario, vista en otros juegos): cada comerciante (`MER`) solo puede pagarte hasta `max` ryo (Daren 20.000, Orin 10.000) y lo que paga se descuenta;
   la caja se RELLENA ENTERA cada día a medianoche (`merCash`, `merSpend`, estado `S.mer[id]={c,d}`, sin entrada o de otro día = lleno, reloj `incDay`).
   Si no le alcanza, «Todo» y el máximo se limitan a lo que puede pagar; sin ryo sale «Sin ryo para comprarte» y la cabecera dice que se renueva a medianoche (`merHead`).
@@ -53,7 +53,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   BOTÍN: `dropItems` no da un objeto cuyo tope del día esté lleno (tampoco la ultra poción segura del jefe) y al llegar al tope avisa en el registro y con un CARTELITO DISCRETO arriba de la arena (`arenaNote`, clase `.rum.lim`, el mismo estilo que «se oyen ruidos más atrás» de Orin; unos 5 s; si hay varios salen uno tras otro; no sale con el combate oculto):
   «Límite diario de «Poción» alcanzado: no caerá más hasta medianoche» (pedido del usuario);
   la ficha del objeto en la Mochila muestra «Límite de botín: X al día (hoy quedan N)».
-  TIENDA DE DAREN: cada objeto muestra «hoy quedan N» o «AGOTADO hoy»; el botón ×5 se desactiva si quedan menos de 5.
+  TIENDA DE DAREN: la ficha del objeto muestra «quedan N hoy»; el botón de comprar dice «Agotado hoy» si no quedan.
   Probado con un script: con el botín forzado en cada combate, los objetos se paran exactamente en el tope; con la tienda, comprar 5+5 deja la poción «AGOTADO hoy».
   No afecta a la tienda de Orin (solo vende materiales).
 - TALLER, ARMAS EN DOS SUBGRUPOS (pedido del usuario): Armas → «Espadas» y «Bastones» (`CRC`; el subgrupo de cada receta sale de `tk(id)`: `arma` o `baston`).

@@ -128,17 +128,16 @@ function orinTalkLine(){var L=(S.orinWho?["(Orin se ajusta la capucha, nervioso.
 function wandTalk(st,ex){
  var first=!S.mt,o=document.createElement("div");tutPause=true;FRZ=true;spdUpd(); /* el combate se congela del todo (barras, golpes y efectos a medias) mientras dura su ventana */ o.className="ovl nospd";o.dataset.st=st;if(ex)o.dataset.ex="1";S.orinT=Date.now();dirty=true;
  if(first){S.mt=1;S.npcSeen=0;dirty=true;o.dataset.fm="1";log("Has conocido a Orin, el Errante. Búscalo en la pestaña NPCs: allí verás en qué etapas puede aparecer.")}
- o.addEventListener("input",sellInput);o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.w;
-  if(b.dataset.sq||b.dataset.ss){var sm=sellClick(e);if(sm)o.dataset.msg=sm;wandView(o);return}
+ o.addEventListener("input",shInput);o.addEventListener("change",shInput);o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.w;
+  if(!a&&shClick(e))return;
   if(a==="x"){o.remove();tutPause=false;FRZ=false;spdUpd();if(o.dataset.fm)guide("orin");render();return}
   var z=wandBiz(st,!!o.dataset.ex);
-  if(a==="shop"){o.dataset.mode="shop";o.dataset.msg=""}
+  if(a==="shop"){o.dataset.mode="shop";o.dataset.msg="";shReset("orin")}
   else if(a==="talk"){o.dataset.mode="talk";if(orinDone()&&!S.orinWho&&!o.dataset.sp){o.dataset.sp="1";o.dataset.line="Has cumplido hasta el último de mis encargos… Pocos llegan tan lejos, viajero. (Orin te observa en silencio unos instantes.)"}else o.dataset.line=orinTalkLine()}
   else if(a==="who"){o.dataset.mode="who"}
   else if(a==="secret"){S.orinWho=1;dirty=true;o.dataset.mode="talk";o.dataset.line="…Gracias. De verdad. Que quede entre tú y yo. (Orin se recoloca la capucha y mira a los lados.)"}
   else if(a==="buy"){var m=b.dataset.m,q=+b.dataset.q,c=orinPrice(m)*q;if(S.gil>=c){S.gil-=c;S.mats[m]=(S.mats[m]||0)+q;dirty=true;invKey="";crKey="";save();o.dataset.msg="Compras "+q+" × "+MAT[m][0]+" por "+fmt(c)+" ryo."}else o.dataset.msg="No tienes ryo suficiente."}
   else if(a==="back"){o.dataset.mode="";o.dataset.msg=""}
-  else if(a==="sell"){o.dataset.mode="sell";o.dataset.msg=""}
   else if(z&&z.o&&a==="acc"){var r=qs(z.o);r.st=1;r.n=0;log("Misión aceptada: "+z.o.n+".");o.dataset.msg="Hecho. Nos veremos más adelante, en otra etapa: entonces me cuentas cómo te ha ido."}
   else if(z&&z.d&&a==="claim"){qClaim(z.d);o.dataset.msg="Recibes: "+qs(z.d).got+"."}
   wandView(o)});
@@ -172,14 +171,7 @@ function bestiaIntro(){
 function wandView(o,first){
  var st=+o.dataset.st,ex=!!o.dataset.ex,z=wandBiz(st,ex),t,b="",msg=o.dataset.msg||"";
  var gl=orinDone()&&!S.orinWho?" glow":""; /* charla nueva sin leer (secreto de Orin): «Hablar» brilla en cada visita hasta que la leas */
- if(o.dataset.mode==="shop"){
-  var old=o.querySelector(".win"),sc=old?old.scrollTop:0;
-  o.innerHTML='<div class="win long"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>Orin · Tienda</b><div>'+(msg||"Materiales de la selva, al precio que se merecen. Los raros… son raros.")+'</div></div></div><div class="dim" style="text-align:center">💰 Tienes <b>'+fmt(S.gil)+'</b> ryo</div><div class="sumrow"><button class="btn" data-w="sell">💰 Vender</button><button class="btn" data-w="back">◀ Volver</button><button class="btn" data-w="x">Hasta luego</button></div>'+ORIN_SHOP.map(function(m){var pr=orinPrice(m),M=MAT[m];return '<div class="up"><div><div style="color:var(--gold)">'+M[1]+' '+M[0]+' <span class="dim">(tienes '+(S.mats[m]||0)+')</span></div><div class="dim">'+fmt(pr)+' ryo</div></div><div class="sumrow"><button class="btn" data-w="buy" data-m="'+m+'" data-q="1"'+(S.gil>=pr?"":" disabled")+'>×1</button><button class="btn" data-w="buy" data-m="'+m+'" data-q="5"'+(S.gil>=pr*5?"":" disabled")+'>×5</button></div></div>'}).join("")+'</div>';
-  var nw=o.querySelector(".win");if(nw)nw.scrollTop=sc;return}
- if(o.dataset.mode==="sell"){
-  var old3=o.querySelector(".win"),sc3=old3?old3.scrollTop:0;
-  o.innerHTML='<div class="win long"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>Orin · Compra</b><div>'+(msg||"Te compro lo que te sobre… si me alcanza el ryo. No soy rico, viajero.")+'</div></div></div>'+merHead("orin")+'<div class="sumrow"><button class="btn" data-w="shop">🛒 Comprar</button><button class="btn" data-w="back">◀ Volver</button><button class="btn" data-w="x">Hasta luego</button></div>'+sellRows("orin")+'</div>';
-  var nw3=o.querySelector(".win");if(nw3)nw3.scrollTop=sc3;return}
+ if(o.dataset.mode==="shop"){o.innerHTML='<div class="win long">'+shShell("orin")+'</div>';return}
  if(o.dataset.mode==="who"){
   o.innerHTML='<div class="win"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>Orin · El Errante</b><div>…Está bien. Te lo has ganado. Me llamo <b>Orin</b>, y no soy un simple viajero: soy un <b>demonio</b>, del clan Demon. Me expulsaron de él y, desde entonces, me busco la vida por ahí. Me cortaron los cuernos para humillarme; por eso llevo siempre la capucha, para que nadie los vea. Así que, por favor… que no se entere nadie.</div></div></div><div class="sumrow"><button class="btn" data-w="secret">🤐 Guardaré tu secreto</button></div></div>';return}
  if(o.dataset.mode==="talk"){
@@ -253,7 +245,7 @@ function initNpc(){
  $("npcmenu").addEventListener("click",function(e){var b=e.target.closest("button[data-n]");if(!b)return;var d=b.dataset.n;
   if(d==="exit"){say("¡Hasta luego!");npcOpen=-1;npcTab=""}
   else if(d==="talk"){npcTab="";say(darenLine());if(S.tutEsq===1){S.tutEsq=2;dirty=true}}
-  else{npcTab=d;say(d==="shop"?"Mira lo que tengo. ¡Todo a buen precio!":npcQuestLine(QS.filter(function(q){return q.npc===npcOpen})[0]))}
+  else{npcTab=d;if(d==="shop")shReset("daren");say(d==="shop"?"Mira lo que tengo. ¡Todo a buen precio!":npcQuestLine(QS.filter(function(q){return q.npc===npcOpen})[0]))}
   npcKey="";render()});
  $("npcquest").addEventListener("click",function(e){var b=e.target.closest("button[data-q]");if(!b)return;var q=qById(b.dataset.id)||QS[0],o=qs(q),d=b.dataset.q;
   if(d==="acc"){o.st=1;o.n=0;log("Misión aceptada: "+q.n+".")}

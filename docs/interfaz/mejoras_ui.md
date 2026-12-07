@@ -23,6 +23,7 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - Habilidades: orden = puntos, Equipadas (con «ℹ️ Cómo se usa» al lado), «Automático» plegado justo bajo las equipadas, zoom, árbol y «Poder del árbol» SIEMPRE desplegado debajo del árbol (si ya está al final no hace falta plegarlo). Magias: «Cómo funcionan las gemas» y la descripción de cada gema van plegados (`skOpen`, `data-tg`, `tgClick` en `pestanas.js`); el árbol es más alto (460 px).
 - Mochila: arriba solo la bonificación del equipo en casillas con icono (`eqChips`; el ataque y la vida totales están en Estadísticas); «Destruir sobrantes» es un desplegable con «ℹ️ Cómo funciona» dentro (`invDelInfo`); la ficha de pieza tiene la ✕ FIJA (el scroll es del contenido `.invsc`, no de la ventana); los metales y maderas nobles salen en «Recolección» (`nobKeys`); el muñeco sale SIEMPRE abierto y el jugador lo pliega con la barra «🧍 Muñeco» (`invDollOff`, `#dollbar`); plegado, los 10 huecos van en una tira (`#eqstrip`).
 - Mascotas: bloque de bonus, la equipada con su barra de experiencia, y las no descubiertas en un desplegable «🔒 Por descubrir N» (`petLockOpen`) con cuadrícula de siluetas.
+- Tienda de Daren y de Orin: pestañas Comprar/Vender, buscador, filtros y cuadrícula con ficha fija (`interfaz/tienda.md`).
 - ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)
