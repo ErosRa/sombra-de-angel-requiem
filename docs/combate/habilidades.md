@@ -82,3 +82,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   Por objeto: interruptor Sí/No, umbral de vida (Poción 40 %, Ultra poción 25 %, Elixir: media del equipo 30 %) y «Guardar al menos N» en la mochila.
   Antídoto: aliado envenenado. Panacea: 2+ aliados con estado malo. Pluma de fénix: aliado caído (no si Lyra puede revivir).
   Solo Poción viene activada por defecto. `auItem()` se mira en `combate.js` ANTES que `auPick`, con la barra llena del actor (gasta `IBAR` como un objeto a mano) y solo si `autoOk()`.
+- MAGIAS AUTOMÁTICAS (`src/js/auto_magias.js`, `S.aum[m]={on,c}`): apartado «✨ Magias automáticas» (`aumBlock`), debajo de los objetos. Todo apagado por defecto.
+  Cura (si alguien baja del 40/50/60 %), Escudo de luz, Hielo y Prisa (siempre que no estén puestos, o solo contra jefes), Relámpago (siempre, solo jefes, o enemigo con más del 50 %).
+  Reflejos y Foco NO (son manuales: aro y crítico). La lanza quien tenga la gema (`magics(id)`) con barra suficiente (`mgBar`); `auMagic(id)` va en `combate.js` tras los objetos y antes que `auPick`.
+  Lyra no lanza magia automática si puede revivir (`auCan(25,"rev")`).
