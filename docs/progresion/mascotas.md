@@ -58,3 +58,4 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   el botín de materiales de cada enemigo (`matDrops` de SU tipo) sale con `SD()` = `GRPD` (×.6 pareja, ×.5 trío).
   Cada enemigo caído cuenta como una victoria contra SU tipo para las mascotas (`petKill(1,f)`, antes una por etapa con el enemigo de la etapa).
   Detalle en `docs/combate/grupos.md` («RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»).
+- Botín en la ficha (`petLootH`): las mascotas de enemigos del Clan (zona 2) suman al botín `ZD`: Acero del Clan (todas) y Sello del Clan (solo jefes). Acero y Sello NO tienen apartado propio «del Clan» en la Mochila.

@@ -84,9 +84,9 @@ function petInfo(k){var eq=petEqd();
 function ltPct(v){return String(Math.round(v*10000)/100).replace(".",",")+" %"}
 function ltCell(ic0,v,txt,col){var n=Math.round(1/v);return '<div class="lt" data-lt="'+esc(txt+": cae en el "+ltPct(v)+" de tus victorias"+(n>1?", o sea, más o menos 1 de cada "+fmt(n)+".":"."))+'"'+(col?' style="border-color:'+col+'"':'')+'><span class="lti">'+ic0+'</span><b>'+ltPct(v)+'</b></div>'}
 /* Botín de la mascota con iconos: materiales de su enemigo, objetos de uso (iguales en todos; ×3 en jefes) y piezas de equipo de su zona (×PZB en jefes) */
-function petLootH(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",l=MD[pd[0]][pd[1]]||[],h='<h3>🎲 Botín al derrotarlo'+(b?" (jefe)":"")+'</h3>';
+function petLootH(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",z=["limo","recluta","shinobi","kusarigama","carnicero","erik"].indexOf(k)>-1?1:0,l=(MD[pd[0]][pd[1]]||[]).concat(z?ZD[pd[0]]:[]),h='<h3>🎲 Botín al derrotarlo'+(b?" (jefe)":"")+'</h3>';
  if(l.length)h+='<div class="dim">Materiales</div><div class="ltg">'+l.map(function(d){return ltCell(ic(d[0])||MAT[d[0]][1],d[1],MAT[d[0]][0])}).join("")+'</div>';
  h+='<div class="dim">Objetos de uso</div><div class="ltg">'+DROPS.map(function(d){return ltCell(ITEMS[d[0]].i,d[1]*(b?3:1),ITEMS[d[0]].n)}).join("")+'</div>';
- if(S.unl.eqp){var z=["limo","recluta","shinobi","kusarigama","carnicero","erik"].indexOf(k)>-1?1:0;
+ if(S.unl.eqp){
   h+='<div class="dim">Equipo</div><div class="ltg">'+PZD[z].map(function(d){return ltCell('<span style="color:var(--r'+d[0]+')">⚔️</span>',d[1]*(b?PZB:1),"Pieza "+RN[d[0]].toLowerCase(),"var(--r"+d[0]+")")}).join("")+'</div>'}
  return h+'<div class="ltx dim">Cada % es la probabilidad de que ese objeto caiga cada vez que ganas. Toca un icono para ver un ejemplo.</div>'}
