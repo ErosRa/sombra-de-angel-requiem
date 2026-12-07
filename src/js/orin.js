@@ -56,6 +56,10 @@ function qPick(tier,n){
   else{var low=Math.min.apply(null,g.map(function(h){return h.k})),m=g.filter(function(h){return h.k===low}),pk=m[Math.floor(Math.random()*m.length)];ty=pk.t;g.splice(g.indexOf(pk),1)}
   g.push({t:ty,k:tier});out.push(ty)}
  return out}
+/* Partidas con misiones de Orin ya cobradas con 2 piezas: se les da la pieza que faltaba (una vez; marca S.orin3). */
+function orinMigra(){var n=0;QS.forEach(function(q){
+ if(q.tier!==undefined&&q.id!=="err6"&&qs(q).st===3){qPick(q.tier,1).forEach(function(ty){S.bag.push(rollPiece("q"+q.tier+"_"+ty));n++})}});
+ S.orin3=1;if(n){invKey="";RFMSG="Orin te manda "+n+" pieza"+(n>1?"s":"")+" más por tus misiones: míralas en la mochila."}}
 function qClaim(q){var o=qs(q);if(o.st!==2)return;o.st=3;S.gil+=q.gil;S.cry+=q.cry;invKey="";var got=[],i;if((q.tier!==undefined||q.rw)&&!S.unl.eqp){S.unl.eqp=1;S.tutEq=1;S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+3;guide("eqp")}
  if(q.tier!==undefined){qPick(q.tier,q.pcs||1).forEach(function(ty){var id="q"+q.tier+"_"+ty;S.bag.push(rollPiece(id));got.push(EQ[id][0]+" (Nv "+EQ[id][4]+")")})}
  else if(q.rw){var id3=q.rw[Math.floor(Math.random()*q.rw.length)];S.bag.push(rollPiece(id3));got.push(EQ[id3][0]+" (Nv "+EQ[id3][4]+")")}

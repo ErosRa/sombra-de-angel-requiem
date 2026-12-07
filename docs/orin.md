@@ -21,3 +21,6 @@ Error: cuando Orin se asoma de paso en etapas con un enemigo GRANDE (araña, oso
 
 ## Cuenta de las misiones de matar
 Cada enemigo muerto cuenta 1 (también los de un grupo: `foeLoot` en `enemigos.js` llama a `qCount(1)`, y `win()` cuenta el último; los Limitos de la División, con `rw`<1, no cuentan). Objetivos de la cadena de la Selva: 5, 10, 15, 25, 35, 50.
+
+## PIEZAS EXTRA PARA PARTIDAS ANTIGUAS
+- `orinMigra()` (orin.js), llamada desde `load()` solo si el guardado no tiene `S.orin3`: da 1 pieza extra del escalón de cada misión err1-err5 ya cobrada (antes daban 2, ahora 3; err6 ya daba 3). Marca `S.orin3=1` y avisa con `RFMSG`. En `fresh()` vale 1.
