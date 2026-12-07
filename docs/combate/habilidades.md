@@ -69,7 +69,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
 - MODO AUTOMÁTICO POR PERSONAJE (pedido del usuario; `S.au[id]={m,r}`, `auPick`): en Personajes → Habilidades, apartado «🤖 Automático» (`autoBlock`).
   «Inteligente» (por defecto): Lyra provoca si un compañero baja de media vida y ella está por encima, y si no, bendice cuando a alguien le queda 1 turno o menos;
   los demás lanzan su habilidad al llenarse la barra.
-  «Mis prioridades»: hasta `AUMAX`=3 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
+  «Mis prioridades»: hasta `AUMAX`=5 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
   se miran de arriba abajo y manda la primera que se cumple y se puede usar;
   si ninguna, guarda la barra.
 - LUZ SANADORA (Lyra, pedido del usuario): `LSK.heal`, código en `src/js/lyra_cura.js`; en su red ocupa el hueco `"3_4"` (18 puntos con el camino).
@@ -86,3 +86,5 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   Cura (si alguien baja del 40/50/60 %), Escudo de luz, Hielo y Prisa (siempre que no estén puestos, o solo contra jefes), Relámpago (siempre, solo jefes, o enemigo con más del 50 %).
   Reflejos y Foco NO (son manuales: aro y crítico). La lanza quien tenga la gema (`magics(id)`) con barra suficiente (`mgBar`); `auMagic(id)` va en `combate.js` tras los objetos y antes que `auPick`.
   Lyra no lanza magia automática si puede revivir (`auCan(25,"rev")`).
+- CONDICIONES DE «MIS PRIORIDADES» (`AUC` en `pestanas.js`, evaluadas en `auCond`): vida de compañeros / propia / del enemigo, jefe, barra llena (`full`), compañero envenenado (`psn`) o aturdido/atrapado (`stn`),
+  compañero caído (`down`), solo un compañero vivo (`alone`), sin Escudo de luz (`nosh`), sin Provocar (`nopv`), sin Luz sanadora (`nolh`), 2+ enemigos (`manyf`), un solo enemigo (`lastf`), enemigo sin veneno (`nofp`).
