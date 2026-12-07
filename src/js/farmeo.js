@@ -111,7 +111,7 @@ function farmUp(j){ /* AMPLIAR EL ALMACÉN (2026-12-05): botón ⬆ de la cabece
 function jobInfo(j){ /* botón ℹ del oficio (2026-12-04, pedido del usuario): tabla de producción por nivel de oficio. Se cierra con «Entendido» o pulsando fuera. La producción usa la misma fórmula que fRate (sin pergamino). */
  var F=S.farm[j],cur=F.id!==null?fLv(F.id,j).lv:0,h='<h2>'+JOBS[j].tool+' '+JOBS[j].n+': producción por nivel</h2><p class="dim">Cada nivel de oficio sube la producción un 12 % de la base. Se sube con la práctica (nivel máx. '+FLMAX+').</p><table class="jtab" style="width:100%;text-align:center"><tr><th>Nivel</th><th>'+JOBS[j].mat+' / min</th><th>Práctica para subir</th></tr>',i;
  for(i=1;i<=FLMAX;i++)h+='<tr'+(i===cur?' style="color:var(--gold)"':'')+'><td>'+i+(i===cur?' ◀':'')+'</td><td>'+(JOBS[j].base*60*(1+.12*(i-1))).toFixed(1)+'</td><td>'+(i<FLMAX?fNeed(i):"—")+'</td></tr>';
- h+='</table><p class="dim">Con un pergamino la producción se multiplica por '+SCRM+' mientras dura.</p>';
+ h+='</table><p class="dim">Con un pergamino la producción se multiplica por '+SCRM+' mientras dura.</p>'+nobleInfo(j,cur||fBest(j));
  var o=document.createElement("div");o.className="ovl";o.innerHTML='<div class="win long">'+h+'<p style="text-align:center"><button class="btn">Entendido</button></p></div>';
  o.addEventListener("click",function(e){if(e.target===o||e.target.closest("button"))o.remove()});document.body.appendChild(o)}
 function fScene(j){

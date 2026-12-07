@@ -14,6 +14,7 @@ Léelo al tocar el farmeo, el almacén, el cofre, los pergaminos o los fondos.
   el cajón `.fbox` (esquina superior izquierda, dibujado por código en `drawCrate`, con `🪵 N/100` y barra) recoge con `farmCollect` y lanza un «+N» (`fpop(j,n,1)`);
   parpadea cuando está lleno.
   Cada oficio muestra solo nivel/experiencia y producción por minuto.
+  El ℹ de cada oficio (`jobInfo`) muestra la producción por nivel y, debajo (`nobleInfo`, en nobles.js), la tabla de probabilidades de metales/maderas nobles (y esquirla en el mineral) por unidad recogida; salen al tocar el cajón.
   La explicación larga va en el botón ℹ️ (`#farmi` → `farmShow`).
 - EVENTO DEL COFRE Y PERGAMINOS (pedido del usuario; `chestEvent`, `useScroll`, `SCR`, `EVP`, `SCRM`, `SCRT` en src/js/ junto a `farmTick`): en `travel()`,
   si se cruza de zona (Selva 1-30 <-> Clan 31+) y `S.best` ya llegó al Clan (así NUNCA sale la primera vez; la primera ida al Clan es por victoria, no por `travel`),
