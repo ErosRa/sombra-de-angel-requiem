@@ -32,8 +32,12 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 ## Ataque (servidor)
 - Función del servidor `supabase/functions/arena-combate` (Deno): `arena_preparar` con la sesión del jugador → `arnSim` (copia `sim.js` + números `k.js`) → `arena_cerrar` con la llave del servidor.
   El teléfono no puede inventarse el resultado ni cerrar combates (`arena_cerrar` solo `service_role`).
-- SI CAMBIA `arena_sim.js` O UN NÚMERO DEL COMBATE: `node tools/arena_servidor.js` y volver a desplegar la función (Claude con el conector de Supabase, `deploy_edge_function` con `index.ts`, `sim.js`, `k.js`).
-  Si no, el servidor sigue con las reglas viejas (las repeticiones salen bien igual: se dibujan con el `log` guardado).
+- PUESTA AL DÍA (comando único `node tools/actualizar_servidor.js`): genera `docs/supabase_claves_mercado.sql` (lo que existe), `docs/supabase_arena_listas.sql`
+  (`arena_lista()`: personajes `EQC`, habilidades `HSK`/`VSK`/`LSK`, huecos `SLOTS`, nivel máx. `LVMAX`, habilidades equipadas `TREQ`, 2 gemas; la usa `arena_valida`),
+  los junta en `docs/supabase_actualizar.sql` (lo único que hay que ejecutar) y regenera `sim.js`/`k.js` de la función (vía `tools/arena_servidor.js`).
+  Compara con `supabase/functions/arena-combate/desplegado.txt` (huella de lo subido) y avisa si hay que desplegar (`deploy_edge_function` con `index.ts`, `sim.js`, `k.js`);
+  tras desplegar, `node tools/actualizar_servidor.js --desplegado`. Si no se despliega, el servidor sigue con las reglas viejas (las repeticiones salen bien: se dibujan con el `log` guardado).
+- Una magia, habilidad o personaje NUEVO necesita además su lógica en `arena_sim.js` (si no, la Arena no la usa) y entonces desplegar.
 - `arena_preparar(p_def, p_foto)`: puede, rival con defensa y sin bloquear, valida la foto, recarga y gasta un ataque, guarda fotos, semilla, `amigo` y `cuenta` (da puntos si es < 2.º combate en 24 h contra ese rival).
 - `arena_cerrar(id, res, log, k)`: Elo K=32 (`arena_pts`: ganar a alguien con más puntos da más), amigos ×0,5, el defensor recibe la mitad al revés; mínimo 0 puntos; no se puede cerrar dos veces.
 - Números del servidor en `arena_n()`: K 32, AMIGO .5, DEF .5, MAXI 5 ataques, RECH 4 h por ataque, REP 2 veces al día. Medido: entre iguales, +16 al ganar, −8 al defensor.

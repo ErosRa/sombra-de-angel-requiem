@@ -43,35 +43,36 @@ begin
   return null;
 end $$;
 
+-- Listas del juego (personajes, habilidades, huecos, nivel máximo…): las crea docs/supabase_arena_listas.sql (tools/actualizar_servidor.js).
 -- 3) ¿Es posible esta foto de equipo? Devuelve null si vale, o el motivo. Piezas comprobadas con market_keys.
 create or replace function public.arena_valida(u uuid, f jsonb) returns text language plpgsql stable security definer set search_path = public as $$
-declare c jsonb; e jsonb; k public.market_keys; ids int[] := '{}'; sl text[]; i int; lv int; pw bigint; n int; x text;
+declare c jsonb; e jsonb; k public.market_keys; ids int[] := '{}'; sl text[]; i int; lv int; pw bigint; n int; x text; ls jsonb := public.arena_lista();
 begin
   if f is null or jsonb_typeof(f) <> 'object' or length(f::text) > 30000 then return 'foto mal formada'; end if;
   if jsonb_typeof(f->'cs') <> 'array' or jsonb_array_length(f->'cs') not between 1 and 3 then return 'número de personajes imposible'; end if;
   for c in select * from jsonb_array_elements(f->'cs') loop
     begin
       i := (c->>'id')::int; lv := (c->>'lv')::int;
-      if i not in (24, 25, 26) or i = any(ids) then return 'personaje imposible'; end if;
+      if not (ls->'ids') @> to_jsonb(i) or i = any(ids) then return 'personaje imposible'; end if;
       ids := ids || i;
-      if lv not between 1 and 50 then return 'nivel imposible'; end if;
+      if lv < 1 or lv > (ls->>'lvmax')::int then return 'nivel imposible'; end if;
       foreach x in array array['a','h','d','v','c','p','sa'] loop
         if jsonb_typeof(c->'s'->x) <> 'number' or (c->'s'->>x)::numeric < 0 or (c->'s'->>x)::numeric > 1e9 then return 'estadística imposible'; end if;
       end loop;
       if (c->'s'->>'v')::numeric not between 40 and 200 or (c->'s'->>'p')::numeric > 100 or (c->'s'->>'h')::numeric < 1 then return 'estadística imposible'; end if;
       if (c->>'ym')::numeric not between 1 and 3 then return 'barra imposible'; end if;
-      if jsonb_typeof(c->'sk') <> 'array' or jsonb_array_length(c->'sk') > 4 then return 'habilidades imposibles'; end if;
+      if jsonb_typeof(c->'sk') <> 'array' or jsonb_array_length(c->'sk') > (ls->>'tr')::int then return 'habilidades imposibles'; end if;
       for x in select jsonb_array_elements_text(c->'sk') loop
-        if x not in ('bleed','venom','shadow','ult','cross','quake','bless','prov','heal','rev') then return 'habilidad que no existe'; end if;
+        if not (ls->'sk') ? x then return 'habilidad que no existe'; end if;
       end loop;
-      if jsonb_typeof(c->'mg') <> 'array' or jsonb_array_length(c->'mg') > 2 then return 'magias imposibles'; end if;
+      if jsonb_typeof(c->'mg') <> 'array' or jsonb_array_length(c->'mg') > (ls->>'gems')::int then return 'magias imposibles'; end if;
       for x in select jsonb_array_elements_text(c->'mg') loop
         if not exists (select 1 from public.market_keys where kind = 'gem' and key = x) then return 'magia que no existe'; end if;
       end loop;
       if jsonb_typeof(c->'eq') <> 'array' or jsonb_array_length(c->'eq') > 10 then return 'equipo imposible'; end if;
       sl := '{}';
       for e in select * from jsonb_array_elements(c->'eq') loop
-        if e->>'s' not in ('casco','peto','piernas','botas','guantes','anillo1','anillo2','colgante','pendientes','arma') or e->>'s' = any(sl) then return 'hueco de equipo imposible'; end if;
+        if not (ls->'slots') ? (e->>'s') or e->>'s' = any(sl) then return 'hueco de equipo imposible'; end if;
         sl := sl || (e->>'s');
         select * into k from public.market_keys where kind = 'eq' and key = e->>'t';
         if not found then return 'pieza que no existe'; end if;
