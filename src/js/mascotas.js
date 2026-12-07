@@ -73,4 +73,15 @@ function petInfo(k){var eq=petEqd();
    +(un?'<div class="dim">'+(lv>=LVMAX?"Nivel máximo":"✨ Experiencia: "+Math.floor(o.xp||0)+" / "+xn+" (solo equipada)")+'</div><div class="bar thin"><i style="width:'+xr+'%"></i></div>'
     +'<div class="psb">Subestadísticas (siempre activas): <b>'+petSubTxt(k)+'</b> · '+petN(o)+'/4'+(nl?' <span class="dim">(otra al nivel '+nl+')</span>':'')+'</div>'
     :'<div class="psb">Subestadísticas: <b>???</b> <span class="dim">(por descubrir)</span></div>')+'</div>';
-  var P2=PETS[k];popup('<h2>'+(un?'🐾 '+P2.n+' ★'+s:'🐾 ???')+'</h2>'+(eq===k?'<p><span class="peq">EQUIPADA</span></p>':'')+bs+bl+(un?petStatTxt(k)+petDropTxt(k):'')+(un?'<p style="text-align:center"><button class="btn" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button></p>':''),0,1)}
+  var P2=PETS[k],o2=document.createElement("div");o2.className="ovl";
+  o2.innerHTML='<div class="win long"><button class="xcl" data-x="1" aria-label="Cerrar">✕</button><h2>'+(un?'🐾 '+P2.n+' ★'+s:'🐾 ???')+'</h2>'+(eq===k?'<p><span class="peq">EQUIPADA</span></p>':'')+bs+bl+(un?petStatTxt(k)+petLootH(k):'')+(un?'<p style="text-align:center"><button class="btn" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button></p>':'')+'</div>';
+  o2.addEventListener("click",function(e){var c=e.target.closest(".lt");if(c){var x=o2.querySelector(".ltx");x.textContent=c.dataset.lt;return}if(e.target===o2||e.target.closest("[data-x],[data-pe]"))o2.remove()});document.body.appendChild(o2)}
+function ltPct(v){return String(Math.round(v*10000)/100).replace(".",",")+" %"}
+function ltCell(ic0,v,txt,col){return '<div class="lt" data-lt="'+esc(txt+": "+ltPct(v))+'"'+(col?' style="border-color:'+col+'"':'')+'><span class="lti">'+ic0+'</span><b>'+ltPct(v)+'</b></div>'}
+/* Botín de la mascota con iconos: materiales de su enemigo, objetos de uso (iguales en todos; ×3 en jefes) y piezas de equipo de su zona (×PZB en jefes) */
+function petLootH(k){var pd=PETDROP[k];if(!pd)return"";var b=pd[0]==="b",l=MD[pd[0]][pd[1]]||[],h='<h3>🎲 Botín al derrotarlo'+(b?" (jefe)":"")+'</h3>';
+ if(l.length)h+='<div class="dim">Materiales</div><div class="ltg">'+l.map(function(d){return ltCell(ic(d[0])||MAT[d[0]][1],d[1],MAT[d[0]][0])}).join("")+'</div>';
+ h+='<div class="dim">Objetos de uso</div><div class="ltg">'+DROPS.map(function(d){return ltCell(ITEMS[d[0]].i,d[1]*(b?3:1),ITEMS[d[0]].n)}).join("")+'</div>';
+ if(S.unl.eqp){var z=["limo","recluta","shinobi","kusarigama","carnicero","erik"].indexOf(k)>-1?1:0;
+  h+='<div class="dim">Equipo</div><div class="ltg">'+PZD[z].map(function(d){return ltCell('<span style="color:var(--r'+d[0]+')">⚔️</span>',d[1]*(b?PZB:1),"Pieza "+RN[d[0]].toLowerCase(),"var(--r"+d[0]+")")}).join("")+'</div>'}
+ return h+'<div class="ltx dim">Toca un icono para ver su nombre.</div>'}

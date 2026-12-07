@@ -10,7 +10,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   `RCP` = recetas del Taller (pestaña `p-craft`, `renderCraft`, `craft(id)`): instantáneo, la pieza va a `S.bag`.
   El Taller se divide en pestañas (`CRC`: Armas / Ropa / Joyería) y subpestañas (Ropa: casco, peto, piernas, botas, guantes; Joyería: anillos, colgantes, pendientes; Armas: solo «Arma principal», sin subapartados todavía), con un punto verde ● si hay algo fabricable.
   Nuevo hueco de equipo «arma» (`SLOTS`, `.sl-arma`) con 5 katanas (entrenamiento, hierro, colmillo, alfa, Rompecráneos).
-  El botín de cada enemigo es SECRETO: solo se enseña, con las probabilidades exactas, en la ficha de su mascota cuando la tiene desbloqueada (`PETDROP` + `petDropTxt`; al añadir una mascota nueva, apuntar aquí su enemigo).
+  El botín de cada enemigo es SECRETO: solo se enseña, con las probabilidades exactas, en la ficha de su mascota cuando la tiene desbloqueada (`PETDROP` + `petDropTxt`; al añadir una mascota nueva, apuntar aquí su enemigo). La ficha (`petInfo`, ventana propia con ✕ arriba y cierre pulsando fuera) enseña el botín en casillas con icono y % (`petLootH`): materiales, objetos de uso (`DROPS`, ×3 en jefes) y piezas de equipo (`PZD` de su zona, ×`PZB` en jefes); tocar una casilla escribe su nombre.
   Los enemigos sin mascota (murciélago, serpiente, etc.) siguen ocultos.
   Vender materiales sobrantes: Mochila → Materiales → tocar material → «Vender 1» o «Vender todo» (`sellMat`).
   DECISIONES DEL USUARIO: equipo solo del protagonista; crafteo instantáneo;
