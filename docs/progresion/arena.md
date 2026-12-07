@@ -4,7 +4,8 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 
 ## Etapas
 1. HECHA: combate sin pantalla + equipos de defensa/ataque con foto y automático propio. Probado en local (`node tools/arena_prueba.js [nivel] [combates]`).
-2. SQL (`docs/supabase_arena.sql`, ejecutar DESPUÉS de antitrampas y ranking) y subir/leer la defensa.
+2. HECHA: SQL `docs/supabase_arena.sql` (ejecutar DESPUÉS de antitrampas y ranking). YA CREADO en Supabase por Claude con el conector (migración `arena_etapa2`, 2026-12-07)
+   y probado como jugador (guardar y leer; datos de prueba borrados).
 3. Rivales, ataque, puntos y repetición.
 4. Pantalla «Arena» (grupo Social, ⚔️ provisional) y avisos al defensor.
 
@@ -16,6 +17,15 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   y piezas en bruto `{s,t,l,x}` (para que el servidor las valide con `market_keys`); más mascota `{k,s,lv,r,t}`, configuración y poder.
 - La foto de DEFENSA se guarda al pulsar «Actualizar defensa» (`arnSaveDef`) y NO se pone al día sola; `arnStale()` = punto rojo si ya no coincide.
 - La de ATAQUE se hace al pulsar «Atacar» (siempre al día: QoL, propuesta).
+
+## Servidor (`docs/supabase_arena.sql`)
+- Tablas (los jugadores no pueden leerlas ni escribirlas directamente): `arena_equipos` (foto de defensa y poder), `arena_puntos` (puntos, victorias y derrotas atacando y defendiendo, intentos), `arena_combates` (para la etapa 3).
+- `arena_puede(u)`: perfil, no bloqueado, `profiles.best` ≥ 30, cuenta no exenta con 24 h. `arena_valida(u,foto)`: 1-3 personajes distintos (24, 25, 26), nivel 1-50,
+  estadísticas numéricas (velocidad 40-200, crítico ≤ 100), barra 1-3, habilidades y magias que existen, piezas con `market_keys` (nivel y nº de estadísticas extra), mascota y poder ≤ `profiles.power` × 1,3 + 50.
+- `arena_guardar(p_def)` → `{ok}` o `{error}`; lo imposible se apunta en `market_intentos` como «arena: …» (grave salvo poder, magia o pieza desconocida, que pueden ser versión vieja) y cuenta para el bloqueo automático.
+- `arena_mia()` → `{puede, pts, gana, pierde, dgana, dpierde, def_at, def_pw}`.
+- NO cubre: estadísticas infladas «posibles» (el servidor no recalcula las estadísticas desde las piezas); lo frena el tope de poder. Pendiente: recalcularlas en el servidor si hay abusos.
+- Juego: `arnSaveDef(cb)` hace la foto, la guarda y la sube (`arnUp`); si falla queda `S.ar.d.up=0` y `arnSync` (llamado en `frPush`) la reintenta. `arnMine(cb)` lee `arena_mia` en `arnSt`.
 
 ## Combate (`arnSim(A,B,K,semilla)`)
 - Puro (sin `S` ni DOM): misma semilla = mismo combate en cualquier teléfono y en el servidor. `K` = números (`arnK()`, salen del juego, no se copian) y se guardan con el combate.

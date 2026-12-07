@@ -31,6 +31,7 @@ function frLoad(){if(!SB||!CU||frBusy)return;frBusy=true;var me=CU.id;
     frL=rows.map(function(x){var id=x.a===me?x.b:x.a,q=m[id]||{};return {id:id,nick:q.nick||"?",stage:q.stage|0,ok:x.status==="ok",mine:x.a===me}})})})
  }).then(function(){frBusy=false;frN=frL.filter(function(x){return !x.ok&&!x.mine}).length;frPush();frErr="";frUI();chUI();if(mkVis())mkRender();render()},function(e){frBusy=false;frErr=String(e&&e.message||e||"error desconocido");frUI()})}
 function frPush(){if(!SB||!CU||!frP)return;var bt=S.best|0,pw=teamPow()|0;if(frBt!==bt||frPw!==pw){frBt=bt;frPw=pw;SB.from("profiles").update({best:bt,power:pw}).eq("user_id",CU.id).then(function(){})} /* etapa más alta superada: el servidor la usa para abrir el mercado (profiles.best, ver supabase_mercado.sql); si la columna aún no existe el error se ignora */
+ try{arnSync()}catch(e){} /* sube la defensa de la Arena si quedó pendiente (arena.js) */
  var sn="";try{sn=JSON.stringify(frSnap())}catch(e){}if(sn&&sn!==frSn){frSn=sn;SB.from("profile_public").upsert({user_id:CU.id,data:JSON.parse(sn),updated_at:new Date().toISOString()}).then(function(){},function(){})} /* foto del perfil para los amigos (equipo, mascotas, estadísticas); si la tabla aún no existe, el error se ignora */
  if(frSt===(S.stage|0))return;frSt=S.stage|0;SB.from("profiles").update({stage:frSt,updated_at:new Date().toISOString()}).eq("user_id",CU.id).then(function(){})}
 function frFin(ok,t){frMsg=ok?t:"No se pudo: "+t;frUI()}
