@@ -15,7 +15,7 @@
 </head>
 <body>
 <div id="splash" aria-label="Sombra de Ángel: Réquiem"><img src="assets/img/logo_sombra_requiem.webp" alt="Sombra de Ángel: Réquiem"><p id="splt">Toca para empezar</p><div id="splm" hidden></div><button id="splv" class="splv"></button><div id="spla" hidden><div class="win"><h2>Acceso anticipado (alfa)</h2><p><b id="splvn"></b>: el juego está en pruebas y se le van añadiendo mejoras casi a diario. Algunas cosas pueden cambiar o fallar.</p><p class="dim">Tu partida se guarda en este dispositivo. Para no perderla ni perder el avance si cambias de móvil, entra con tu cuenta en Más → Partida (guardado en la nube) o copia el código de vez en cuando.</p><button class="btn" id="splok">Entendido</button></div></div></div>
-<script>(function(){var e=document.getElementById("splash"),T=document.getElementById("splt"),M=document.getElementById("splm"),m=null,st=0,pend="",KO="cc-opts",O={vol:30,mute:0},VER="Alfa 0.5";window.CCVER=VER;
+<script>(function(){var e=document.getElementById("splash"),T=document.getElementById("splt"),M=document.getElementById("splm"),m=null,st=0,pend="",KO="cc-opts",O={vol:30,mute:0},VER="Alfa 0.5.1";window.CCVER=VER;
 try{if(sessionStorage.getItem("ccSkip")){sessionStorage.removeItem("ccSkip");e.remove();return}if(/[#&?](access_token|code)=/.test(location.hash+location.search)){e.remove();return}}catch(x){} /* al volver del inicio de sesión de la nube (Discord) no se repite la pantalla de inicio */
 try{var o=JSON.parse(localStorage.getItem(KO)||"{}");if(o.v===2&&typeof o.vol==="number")O.vol=Math.max(0,Math.min(100,o.vol));O.v=2;O.mute=o.mute?1:0}catch(x){}
 function sv(){try{localStorage.setItem(KO,JSON.stringify(O))}catch(x){}}
@@ -280,42 +280,42 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
 </div>
 <script src="sprites.js?v=343"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="textos.js?v=494"></script>
-<script src="js/datos.js?v=568"></script>
-<script src="js/enemigos.js?v=568"></script>
-<script src="js/globo.js?v=568"></script>
-<script src="js/carnicero.js?v=568"></script>
-<script src="js/serpiente_alfa.js?v=568"></script>
-<script src="js/erik.js?v=568"></script>
-<script src="js/clan_anim.js?v=568"></script>
-<script src="js/estado.js?v=568"></script>
-<script src="js/base_combate.js?v=568"></script>
-<script src="js/orin.js?v=568"></script>
-<script src="js/afk.js?v=568"></script>
-<script src="js/viaje_tienda.js?v=568"></script>
-<script src="js/interfaz.js?v=568"></script>
-<script src="js/efectos.js?v=568"></script>
-<script src="js/habilidades.js?v=568"></script>
-<script src="js/lyra_cura.js?v=568"></script>
-<script src="js/combate.js?v=568"></script>
-<script src="js/incursiones.js?v=568"></script>
-<script src="js/magias.js?v=568"></script>
-<script src="js/xp_gestos.js?v=568"></script>
-<script src="js/materiales.js?v=568"></script>
-<script src="js/mascotas.js?v=568"></script>
-<script src="js/equipo.js?v=568"></script>
-<script src="js/farmeo.js?v=568"></script>
-<script src="js/nobles.js?v=568"></script>
-<script src="js/pestanas.js?v=568"></script>
-<script src="js/tutoriales.js?v=568"></script>
-<script src="js/mapa.js?v=568"></script>
-<script src="js/clan_etapas.js?v=568"></script>
-<script src="js/nube.js?v=568"></script>
-<script src="js/social.js?v=568"></script>
-<script src="js/mercado.js?v=568"></script>
-<script src="js/ranking.js?v=568"></script>
-<script src="js/sismo.js?v=568"></script>
-<script src="js/fin_selva.js?v=568"></script>
-<script src="js/arranque.js?v=568"></script>
+<script src="textos.js?v=495"></script>
+<script src="js/datos.js?v=569"></script>
+<script src="js/enemigos.js?v=569"></script>
+<script src="js/globo.js?v=569"></script>
+<script src="js/carnicero.js?v=569"></script>
+<script src="js/serpiente_alfa.js?v=569"></script>
+<script src="js/erik.js?v=569"></script>
+<script src="js/clan_anim.js?v=569"></script>
+<script src="js/estado.js?v=569"></script>
+<script src="js/base_combate.js?v=569"></script>
+<script src="js/orin.js?v=569"></script>
+<script src="js/afk.js?v=569"></script>
+<script src="js/viaje_tienda.js?v=569"></script>
+<script src="js/interfaz.js?v=569"></script>
+<script src="js/efectos.js?v=569"></script>
+<script src="js/habilidades.js?v=569"></script>
+<script src="js/lyra_cura.js?v=569"></script>
+<script src="js/combate.js?v=569"></script>
+<script src="js/incursiones.js?v=569"></script>
+<script src="js/magias.js?v=569"></script>
+<script src="js/xp_gestos.js?v=569"></script>
+<script src="js/materiales.js?v=569"></script>
+<script src="js/mascotas.js?v=569"></script>
+<script src="js/equipo.js?v=569"></script>
+<script src="js/farmeo.js?v=569"></script>
+<script src="js/nobles.js?v=569"></script>
+<script src="js/pestanas.js?v=569"></script>
+<script src="js/tutoriales.js?v=569"></script>
+<script src="js/mapa.js?v=569"></script>
+<script src="js/clan_etapas.js?v=569"></script>
+<script src="js/nube.js?v=569"></script>
+<script src="js/social.js?v=569"></script>
+<script src="js/mercado.js?v=569"></script>
+<script src="js/ranking.js?v=569"></script>
+<script src="js/sismo.js?v=569"></script>
+<script src="js/fin_selva.js?v=569"></script>
+<script src="js/arranque.js?v=569"></script>
 </body>
 </html>

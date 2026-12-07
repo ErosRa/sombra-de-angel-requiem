@@ -20,6 +20,27 @@ var SERF={ent:"Sssí… la corona del abuelo de Erik duerme aquí. Yo la guardo.
 var ERKF={ent:"¿Vienes a por la corona de mi abuelo? Antes tendrás que quitarme la máscara.",rot:"¡Mi rostro es lo último que verás!",osc:"¡Que la oscuridad os reclame a todos!"};
 var CARF={ent:"¡Por favor, ayudadme! Algo ha entrado en mi cobertizo…",ped:["¡No me dejéis solo!","¡Está ahí dentro, os lo ruego!"],rev:"¿De verdad creíais que yo era la víctima?"};
 var VERNOTES=[
+{"v":"Alfa 0.5.1","d":"7 de diciembre de 2026","n":[
+ {"h":"🧙 Orin y las primeras etapas"},
+ "Orin da 3 piezas por misión (antes 2) y objetos de curar como recompensa (más ultra pociones y plumas de fénix). Las partidas antiguas reciben lo que les faltaba.",
+ "Las misiones de Orin son más fáciles y cada enemigo de un grupo cuenta. Hay puntos de control en las etapas 8, 12, 16 y 25, donde Orin sale por primera vez.",
+ "El poder recomendado de las etapas 1-30 ahora es el del equipo de Orin al máximo. El Jabalí alfa (etapa 20) tiene un 15 % menos de vida.",
+ "Al vencer a la Bestia sale un cartel de gracias de Orin, y el paso a la etapa 31 es seguro.",
+ {"h":"⚔️ Combate y habilidades"},
+ "Menú de habilidades: el tiempo se para de verdad, con aspecto de cámara lenta. El aliado elegido lleva chispitas doradas y los demás tiemblan de tensión.",
+ "Sombras: daño x3 y el doble contra voladores, con anticipación, estela, dos tajos y humo final.",
+ "Espada sísmica de Valerius: terremoto a todos los enemigos terrestres (con 2 o más). Tajo sangrante y Estocada venenosa gastan 1 segmento.",
+ "Lyra: nueva habilidad Luz sanadora (cura x3 y pociones potenciadas durante 3 turnos). La Panacea cura a todo el equipo.",
+ "Redes de habilidades: si un nodo queda lejos, te acercas todo lo posible aunque falten puntos. Si la tarjeta del nodo es larga, avisa de que se desliza.",
+ {"h":"🎓 Tutoriales"},
+ "El tutorial de equipar la primera pieza es ahora forzado, y el de invocar ya no se atasca.",
+ {"h":"✨ Interfaz"},
+ "Botón «Descargar la app» en el menú de inicio para instalar el juego como aplicación. Botón «Apoyar el juego» en Opciones y en Novedades (aún no disponible).",
+ "Menos gasto de batería: el juego no dibuja mientras está oculto.",
+ "La barra de experiencia en el tope de nivel se llena sin reiniciarse. El hueco del candado vuelve a ser transparente.",
+ {"h":"🔧 Arreglos"},
+ "El menú de inicio y el cartel de punto de control vuelven a reaccionar con un tutorial activo, y el botón señalado de un tutorial ya no sale oscuro.",
+ ]},
 {"v":"Alfa 0.5","d":"6 de diciembre de 2026","n":[
  {"h":"👥 Combate con varios enemigos"},
  "Desde la Selva, muchas etapas llevan grupos de hasta 3 enemigos a la vez (por ejemplo, Jabalí y Lobo, o Oso, Araña y Lobo). En el Clan, las etapas 36-39 llevan 3 Reclutas.",
