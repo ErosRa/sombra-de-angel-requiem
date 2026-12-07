@@ -1,5 +1,7 @@
 // Menú de abajo, pestañas, niebla y render principal. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
+var resH=""; /* lo último pintado en #res */
 function updShop(){
+ if($("p-npc").hidden||$("npcshop").hidden)return;
  $("shopgil").textContent=fmt(S.gil);updSell();
  [].forEach.call($("shopl").querySelectorAll("[data-own]"),function(x){x.textContent="(tienes "+(S.items[x.dataset.own]||0)+" · "+(itBuyLeft(x.dataset.own)?"hoy quedan "+itBuyLeft(x.dataset.own):"AGOTADO hoy")+")"});
  [].forEach.call($("shopl").querySelectorAll("button[data-buy]"),function(b){
@@ -56,7 +58,7 @@ function render(){spdUpd();unlCheck();syncNav();
  buildParty();arena();updParty();updShop();renderSk();renderMg();renderCraft();renderStats();$("tsk").classList.toggle("glow",skPending());
  $("sc").textContent="Invocar · 3 cristales";$("sc").disabled=S.cry<3;var sp=sumPending();if(S.cry<3||!$("p-sum").hidden)S.sumNew=0;else if(prevCry!==undefined&&prevCry<3)S.sumNew=1;prevCry=S.cry;tabEl("sum").classList.toggle("glow",sp||!!S.sumNew);$("sc").classList.toggle("glow",sp);tabEl("eq").classList.toggle("glow",(S.tutEq===1&&S.bag.length>0)||(ul("eqp")&&S.bag.some(function(p){return p.n&&eqBetter(p)})));eqCheck(); /* el botón Mochila brilla mientras haya dentro una pieza marcada «NUEVO» (nueva y que mejora), hasta tocarla o equiparla */
  $("pity").textContent="Invocaciones: "+S.pulls;
- $("res").innerHTML=lastRes.map(function(r){var c=CH[r.id];return '<div class="card" style="--c:var(--r'+c[2]+');cursor:default"><div class="e">'+art(r.id)+'</div><div class="n">'+c[0]+'</div><div class="s '+(r.isNew?"new":"")+'">'+(r.isNew?"¡Nuevo!":"+1 estrella")+'</div></div>'}).join("");
+ var rh=lastRes.map(function(r){var c=CH[r.id];return '<div class="card" style="--c:var(--r'+c[2]+');cursor:default"><div class="e">'+art(r.id)+'</div><div class="n">'+c[0]+'</div><div class="s '+(r.isNew?"new":"")+'">'+(r.isNew?"¡Nuevo!":"+1 estrella")+'</div></div>'}).join("");if(rh!==resH){resH=rh;$("res").innerHTML=rh}
  if(dirty){buildGrid();dirty=false}
  updFarm();renderInv();renderInc();renderPets();$("tpet").classList.toggle("glow",!!S.petNew);
  if(!$("p-about").hidden&&S.verSeen!==VERSION){S.verSeen=VERSION;dirty=true;save()} /* NOVEDADES (2026-12-01): la pestaña brilla (y su grupo «Más») mientras no abras las notas de la versión actual; al subir VER en index.html vuelve a brillar sola */

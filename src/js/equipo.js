@@ -209,7 +209,7 @@ function valAnim(){
 var LYI=LY.f.concat(LY.heal.map(function(p){return p.u}),LY.buff.u,LY.bust).map(function(u){var i=new Image();i.src=u;return i});
 function lyAnim(){
  [].forEach.call(document.querySelectorAll("img.ly"),function(e){var f=LY.f[Math.floor(clkI(e)/280)%LY.f.length];if(e.getAttribute("src")!==f)e.src=f})}
-function heroAnim(){syncAnim();valAnim();lyAnim();enAnim();var i=hcbIdx($("dfig")),pn=$("p-eq"),im=$("dfig");if(pn&&!pn.hidden&&im&&invChar===26&&im.dataset.f!==String(i)){im.dataset.f=i;im.src=HE.idle[i]}
+function heroAnim(){if(document.hidden)return;syncAnim();valAnim();lyAnim();enAnim();var i=hcbIdx($("dfig")),pn=$("p-eq"),im=$("dfig");if(pn&&!pn.hidden&&im&&invChar===26&&im.dataset.f!==String(i)){im.dataset.f=i;im.src=HE.idle[i]}
  [].forEach.call(document.querySelectorAll("img.fh"),function(e){var i=hcbIdx(e);if(e.dataset.f!==String(i)){e.dataset.f=i;e.src=HE.idle[i]}}); /* protagonista en el muñeco del perfil de un amigo (`frDoll`) */
  [].forEach.call(document.querySelectorAll(".hcb"),function(e){var i=hcbIdx(e);if(e.dataset.f!==String(i)){e.dataset.f=i;e.src=HE.combat[i]}})}
 function initInv(){setInterval(heroAnim,60);

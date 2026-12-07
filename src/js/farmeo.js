@@ -140,6 +140,7 @@ function farmAnim(){
  });
 }
 function updFarm(){
+ if($("p-farm").hidden)return;
  JOBK.forEach(function(j){
   var F=S.farm[j],d=$("farml").querySelector('.fcard[data-j="'+j+'"]');if(!d)return;
   fScene(j);

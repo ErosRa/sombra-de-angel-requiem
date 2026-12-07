@@ -58,12 +58,12 @@ function nextStage(){
  var f=$("foe");if(f&&!$("p-battle").hidden)A(f,[{opacity:0,transform:"translateX(40px) scale(.9)"},{opacity:1,transform:"none"}],450);
 }
 /* Combate en curso guardado aparte (cada ~0,4 s y al cerrar): si recargas la página en un tramo sin superar, se recupera la vida de aliados y enemigo en vez de empezar de cero (antes era una forma de saltarse el punto de control). */
-var FK="crystal-chronicles-fight",fsT=0;
-function fightClear(){try{localStorage.removeItem(FK)}catch(e){}}
+var FK="crystal-chronicles-fight",fsT=0,fsL=null; /* fsL: lo último escrito ("" = borrado) para no repetir escrituras */
+function fightClear(){fsL="";try{localStorage.removeItem(FK)}catch(e){}}
 function fightSave(force){if(clNoSave){fightClear();return}
  var n=Date.now();if(!force&&n-fsT<400)return;fsT=n;
- try{if(INC||vict||lose||S.stage<=cp()||!team().length){localStorage.removeItem(FK);return}
-  localStorage.setItem(FK,JSON.stringify({st:S.stage,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,lh:LYH,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0}))}catch(e){}
+ try{if(INC||vict||lose||S.stage<=cp()||!team().length){if(fsL!=="")fightClear();return}
+  var v=JSON.stringify({st:S.stage,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,lh:LYH,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0});if(v!==fsL){fsL=v;localStorage.setItem(FK,v)}}catch(e){}
 }
 function fightRestore(){
  try{var r=localStorage.getItem(FK);if(!r)return;var d=JSON.parse(r);

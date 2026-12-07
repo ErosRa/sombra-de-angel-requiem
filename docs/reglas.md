@@ -72,3 +72,5 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 - Todo el texto del juego en español.
 - Código compacto estilo ES5 (`var`, funciones cortas): mantener el mismo estilo.
 - Debe funcionar en pantallas táctiles de móvil (pointer events, `viewport-fit=cover`).
+- Batería: `render()` corre cada 0,1 s (no con el juego oculto). Toda función de pestaña que llame debe salir al principio si su panel está oculto
+  y no rehacer `innerHTML` si no cambió (clave o texto guardado). `heroAnim` no hace nada con el juego oculto.

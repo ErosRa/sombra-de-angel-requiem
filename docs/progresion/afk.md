@@ -2,7 +2,7 @@
 
 Léelo al tocar el AFK, el resumen al volver o el AFK con grupos.
 
-- ANTI-TRAMPA AL RECARGAR: el combate en curso de un tramo sin superar se guarda aparte en `localStorage["crystal-chronicles-fight"]` (`fightSave`, cada ~0,4 s y al cerrar/`pagehide`): etapa, equipo, PV, barra amarilla, veneno, bendición y PV del enemigo.
+- ANTI-TRAMPA AL RECARGAR: el combate en curso de un tramo sin superar se guarda aparte en `localStorage["crystal-chronicles-fight"]` (`fightSave`, cada ~0,4 s y al cerrar/`pagehide`; solo escribe si algo cambió, `fsL`): etapa, equipo, PV, barra amarilla, veneno, bendición y PV del enemigo.
   `fightRestore()` (en `init`, tras `spawn`) lo recupera si coincide etapa y equipo; `win()` y `wipe()` lo borran.
   Así recargar no da vida completa para esquivar el punto de control.
 - RESUMEN AL VOLVER, EXPERIENCIA (pedido del usuario): por personaje se ve «Nv a → b +N» y una barra (`.afkx`): morado fuerte = lo que tenías, morado flojo y transparente = lo que has subido;

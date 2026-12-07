@@ -120,6 +120,6 @@ $("ln").onclick=function(){
  render();healTick();if(!S.hero)askName(true);else ST0(cardTut,1500);
  var last=Date.now();
  setInterval(function(){var n=Date.now(),gap=(n-last)/1000,dt=Math.min(gap,5);last=n;try{if(gap>30||AFKT){ /* AUSENCIA: con la pestaña oculta el navegador solo despierta el juego cada rato; se SUMA todo y se cobra UNA vez al volver (2026-12-01: antes salía una ventana por cada despertar y se apilaban hasta dejar la pantalla negra) */
-  AFKT+=gap>30?gap-5:gap;if(!document.hidden){var aw=AFKT;AFKT=0;afk(aw)}}else{tick(dt);farmTick()}fightSave()}catch(e){console.error(e)}render()},100);setInterval(function(){try{farmAnim()}catch(e){console.error(e)}},40);setInterval(save,15000);window.addEventListener("beforeunload",function(){save();fightSave(1)});window.addEventListener("pagehide",function(){save();fightSave(1)});
+  AFKT+=gap>30?gap-5:gap;if(!document.hidden){var aw=AFKT;AFKT=0;afk(aw)}}else{tick(dt);farmTick()}fightSave()}catch(e){console.error(e)}if(!document.hidden)render()},100);setInterval(function(){try{farmAnim()}catch(e){console.error(e)}},40);setInterval(save,15000);window.addEventListener("beforeunload",function(){save();fightSave(1)});window.addEventListener("pagehide",function(){save();fightSave(1)});
 }
 init();
