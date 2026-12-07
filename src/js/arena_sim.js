@@ -5,7 +5,9 @@
 function arnRng(s){s=s>>>0||1;return function(){s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function arnDred(def,L){return Math.min(.75,Math.max(0,def)/(Math.max(0,def)+100+8*L))}
 /* configuración automática por defecto (igual que la partida normal: auCfg, AUID, AUMD, iaMode) */
-function arnAu(c,id){var a=c&&c.au&&c.au[id];return a&&Array.isArray(a.r)?a:{m:"smart",r:id===25?[{c:"ally50",s:"prov"},{c:"always",s:""}]:[{c:"always",s:""}]}}
+function arnAu(c,id){var a=c&&c.au&&c.au[id];if(a&&Array.isArray(a.r))return{m:a.m==="mine"?"mine":"smart",
+  r:a.r.filter(function(x){return x&&typeof x.c==="string"&&typeof x.s==="string"}).slice(0,5)}; /* reglas raras de una foto manipulada: se ignoran */
+ return{m:"smart",r:id===25?[{c:"ally50",s:"prov"},{c:"always",s:""}]:[{c:"always",s:""}]}}
 function arnAui(c){var p=c&&c.aui&&c.aui.potion;return{on:p&&p.on!==undefined?p.on:1,t:p&&p.t?p.t:40}}
 function arnAum(c,m){var x=c&&c.aum&&c.aum[m],d={cura:"40"};return{on:x&&x.on?1:0,c:x&&x.c?x.c:d[m]||"any"}}
 function arnIa(c,k){return c&&c.aiw&&c.aiw[k]==="mine"?"mine":"smart"}

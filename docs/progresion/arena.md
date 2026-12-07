@@ -6,7 +6,9 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 1. HECHA: combate sin pantalla + equipos de defensa/ataque con foto y automático propio. Probado en local (`node tools/arena_prueba.js [nivel] [combates]`).
 2. HECHA: SQL `docs/supabase_arena.sql` (ejecutar DESPUÉS de antitrampas y ranking). YA CREADO en Supabase por Claude con el conector (migración `arena_etapa2`, 2026-12-07)
    y probado como jugador (guardar y leer; datos de prueba borrados).
-3. Rivales, ataque, puntos y repetición.
+3. HECHA: rivales, ataque, puntos y repetición (servidor). SQL añadido al mismo `docs/supabase_arena.sql` (migración `arena_etapa3`) y función del servidor `arena-combate` desplegada,
+   todo por Claude con el conector. Probada la cadena paso a paso con dos cuentas (rivales → preparar → simular → cerrar → historial del defensor; datos borrados).
+   NO probada la llamada a la función desde el juego (este contenedor no llega a Supabase): se prueba al hacer la pantalla.
 4. Pantalla «Arena» (grupo Social, ⚔️ provisional) y avisos al defensor.
 
 ## Equipos (`S.ar`)
@@ -26,6 +28,19 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 - `arena_mia()` → `{puede, pts, gana, pierde, dgana, dpierde, def_at, def_pw}`.
 - NO cubre: estadísticas infladas «posibles» (el servidor no recalcula las estadísticas desde las piezas); lo frena el tope de poder. Pendiente: recalcularlas en el servidor si hay abusos.
 - Juego: `arnSaveDef(cb)` hace la foto, la guarda y la sube (`arnUp`); si falla queda `S.ar.d.up=0` y `arnSync` (llamado en `frPush`) la reintenta. `arnMine(cb)` lee `arena_mia` en `arnSt`.
+
+## Ataque (servidor)
+- Función del servidor `supabase/functions/arena-combate` (Deno): `arena_preparar` con la sesión del jugador → `arnSim` (copia `sim.js` + números `k.js`) → `arena_cerrar` con la llave del servidor.
+  El teléfono no puede inventarse el resultado ni cerrar combates (`arena_cerrar` solo `service_role`).
+- SI CAMBIA `arena_sim.js` O UN NÚMERO DEL COMBATE: `node tools/arena_servidor.js` y volver a desplegar la función (Claude con el conector de Supabase, `deploy_edge_function` con `index.ts`, `sim.js`, `k.js`).
+  Si no, el servidor sigue con las reglas viejas (las repeticiones salen bien igual: se dibujan con el `log` guardado).
+- `arena_preparar(p_def, p_foto)`: puede, rival con defensa y sin bloquear, valida la foto, recarga y gasta un ataque, guarda fotos, semilla, `amigo` y `cuenta` (da puntos si es < 2.º combate en 24 h contra ese rival).
+- `arena_cerrar(id, res, log, k)`: Elo K=32 (`arena_pts`: ganar a alguien con más puntos da más), amigos ×0,5, el defensor recibe la mitad al revés; mínimo 0 puntos; no se puede cerrar dos veces.
+- Números del servidor en `arena_n()`: K 32, AMIGO .5, DEF .5, MAXI 5 ataques, RECH 4 h por ataque, REP 2 veces al día. Medido: entre iguales, +16 al ganar, −8 al defensor.
+- `arena_rivales()` → `{pts, intentos, prox, rivales, amigos}`: más fácil (< tus puntos − 25), parecido y más difícil (> + 25), al azar con preferencia por los cercanos; si faltan, rellena con quien haya; amigos aparte. Ficha: `{id,nick,pts,pw,def,amigo,veces,gana,pierde}` (gana/pierde 0 si ya no da puntos hoy).
+- `arena_historial()` (últimos 20 y `nuevos` = defensas sin ver), `arena_visto()`, `arena_combate(id)` (fotos, `k`, semilla, `res`, `log`; solo si estuviste en él).
+- Juego: `arnRivals`, `arnAttack(id,cb)` (`SB.functions.invoke`; la foto de ataque se hace en ese momento), `arnHist`, `arnSeen`, `arnGet`, `arnSame(c)` (repetir aquí da lo mismo que el servidor).
+- Decisión interpretada: el tope de 2 veces al día con puntos vale también para amigos (el usuario escribió «amigo o no»).
 
 ## Combate (`arnSim(A,B,K,semilla)`)
 - Puro (sin `S` ni DOM): misma semilla = mismo combate en cualquier teléfono y en el servidor. `K` = números (`arnK()`, salen del juego, no se copian) y se guardan con el combate.

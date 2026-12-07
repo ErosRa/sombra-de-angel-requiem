@@ -44,3 +44,25 @@ function arnMine(cb){if(!SB||!CU){if(cb)cb(null);return}
 function arnSync(){if(S.ar&&S.ar.d.f&&!S.ar.d.up&&!arnBusy&&(S.best|0)>=ARMIN)arnUp()}
 /* combate de prueba en local: tu equipo de ataque contra una foto (por defecto, tu propia defensa) */
 function arnTest(B,seed){var A=arnSnap("a");return arnSim(A,B||S.ar.d.f||arnSnap("d"),arnK(),seed||1)}
+/* RIVALES, ATAQUE Y REPETICIONES. El combate oficial lo hace el servidor (función «arena-combate», con la misma copia de arena_sim.js):
+   el teléfono solo manda «atacar a X» con la foto de ataque, recibe el resultado y la repetición ya calculados. */
+var arnRv=null,arnH=null,arnLast=null;
+function arnErr(r){return r&&r.error?(r.error.message||r.error):(r&&r.data&&r.data.error)||null}
+/* arena_rivales → {pts, intentos, prox, rivales:[ficha], amigos:[ficha]}; ficha = {id,nick,pts,pw,def,amigo,veces,gana,pierde} */
+function arnRivals(cb){if(!SB||!CU){if(cb)cb("Entra con tu cuenta (pestaña Partida)");return}
+ SB.rpc("arena_rivales").then(function(r){var e=arnErr(r);if(!e)arnRv=r.data;if(cb)cb(e)},function(){if(cb)cb("Sin conexión con la nube")})}
+/* atacar: foto de ataque al día (QoL: no hay que actualizarla a mano) */
+function arnAttack(id,cb){if(!SB||!CU){if(cb)cb("Entra con tu cuenta (pestaña Partida)");return}var f=arnSnap("a");
+ SB.functions.invoke("arena-combate",{body:{rival:id,foto:f}}).then(function(r){var e=arnErr(r)||(r.data&&r.data.error)||null;
+  if(!e){arnLast=r.data;if(arnSt&&r.data.pts)arnSt.pts=r.data.pts.pts;
+  if(arnRv&&r.data.pts){arnRv.pts=r.data.pts.pts;arnRv.intentos=Math.max(0,(arnRv.intentos|0)-1)}}
+  if(cb)cb(e,r.data)},function(){if(cb)cb("Sin conexión con la nube")})}
+/* historial (últimos 20) y nº de defensas sin ver: {nuevos, l:[{id,at,yo,nick,win,amigo,pts,visto}]} */
+function arnHist(cb){if(!SB||!CU){if(cb)cb(null);return}
+ SB.rpc("arena_historial").then(function(r){if(!r.error)arnH=r.data;if(cb)cb(arnH)},function(){if(cb)cb(null)})}
+function arnSeen(){if(SB&&CU)SB.rpc("arena_visto").then(function(){if(arnH)arnH.nuevos=0},function(){})}
+/* repetición de un combate tuyo: {id,yo,a_nick,d_nick,a_foto,d_foto,k,seed,res,log,pts_a,pts_d,at} */
+function arnGet(id,cb){if(!SB||!CU){if(cb)cb(null);return}
+ SB.rpc("arena_combate",{p_id:id}).then(function(r){if(cb)cb(r.error?null:r.data)},function(){if(cb)cb(null)})}
+/* comprobación: repetir el combate aquí da lo mismo que en el servidor (si no, la versión del juego es otra) */
+function arnSame(c){try{var r=arnSim(c.a_foto,c.d_foto,c.k,c.seed);return r.win===c.res.win&&r.n===c.res.n}catch(e){return false}}
