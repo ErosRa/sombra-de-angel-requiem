@@ -20,7 +20,7 @@ Léelo al tocar las barras de turno, el menú de combate, la velocidad x2, la c�
   Hoy la usa el perfil de un amigo o del ranking (`frView`): antes, con la velocidad x2 puesta, sus personajes se movían a x2.
   Cualquier ventana nueva con personajes animados que no sea del combate debe llevar `nospd`.
 - PAUSA CON EL MENÚ (pedido del usuario): con el menú de órdenes abierto y la Batalla visible el tiempo está PARADO de verdad: `tick` no avanza (ni barras ni turnos nuevos) y `SPD` = x1/x2 × `VSLOW`=.001
-  (temporizadores `ST` y animaciones de un ataque a medias congelados). Para que parezca cámara lenta, `syncAnim` deja las animaciones en bucle (respirar, marcas) a .15 y el aviso «TIEMPO RALENTIZADO» + tinte (`slowFx`).
+  (temporizadores `ST` y animaciones de un ataque a medias congelados). Para que parezca cámara lenta, `syncAnim` deja las animaciones en bucle (marcas) a .15 y las poses de reposo (cambio de dibujo) siguen con su propio reloj `IT()`/`clkI(e)` a .15 y el aviso «TIEMPO RALENTIZADO» + tinte (`slowFx`).
   Con la Batalla oculta y el menú abierto las barras siguen con `SLOW`=.02.
   Para poder cambiar a mitad de un ataque, `ST` es un temporizador propio reprogramable (`TM`, `setSpd`); cancelar con `STC`, nunca `clearTimeout`.
   Las ventanas de crítico/esquiva/tutorial se desplazan igual.

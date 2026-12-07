@@ -67,7 +67,7 @@ function reach(){var f=TF(),im=f&&f.firstChild,s=im&&im.dataset&&im.dataset.sp?E
 function enSp(k,b){var n=enKey(k,b);return n?EN[n]:null}
 var ESEQ=[0,1,2,3,2,1];
 function enAnim(){[0,1,2].forEach(function(i){var fo=i?$("foe"+i):$("foe"),e=EL[i],im=fo&&fo.firstChild;if(!e||!im||!im.dataset||!im.dataset.sp||im.dataset.atk)return;
- var u=EN[im.dataset.sp].i[ESEQ[Math.floor((GT()+i*170)/((EN[im.dataset.sp].ts||220)*(e.ICE>0?1/ICEM:1)))%ESEQ.length]];if(im.getAttribute("src")!==u)im.src=u})}
+ var u=EN[im.dataset.sp].i[ESEQ[Math.floor((IT()+i*170)/((EN[im.dataset.sp].ts||220)*(e.ICE>0?1/ICEM:1)))%ESEQ.length]];if(im.getAttribute("src")!==u)im.src=u})}
 function nameFit(f){var en=f.querySelector(".ename"),ar=$("arena"),r,a,k; /* el cartel de nombre no se sale por el borde derecho de la arena */
  if(!en||!ar)return;en.style.marginLeft="0";r=en.getBoundingClientRect();a=ar.getBoundingClientRect();k=a.width/ar.offsetWidth||1;if(r.right>a.right)en.style.marginLeft=-((r.right-a.right)/k+4)+"px"}
 function setFoe(){

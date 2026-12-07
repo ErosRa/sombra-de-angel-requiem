@@ -225,4 +225,4 @@ function emoScan(root){
   if(!last)return;f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,n)})}
 function emoStart(){emoScan(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")emoScan(m.target);else[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1||x.nodeType===3)emoScan(x)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 var HEI=HE.idle.concat(HE.combat).map(function(u){var i=new Image();i.src=u;return i}),HSEQ=[0,1,2,3,2,1];
-function hcbIdx(e){return HSEQ[Math.floor(clk(e)/230)%HSEQ.length]}
+function hcbIdx(e){return HSEQ[Math.floor(clkI(e)/230)%HSEQ.length]}
