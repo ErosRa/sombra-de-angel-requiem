@@ -68,10 +68,11 @@ function renderInc(){
  var pn=$("p-inc");if(!pn||pn.hidden)return;
  var key=JSON.stringify([S.best,S.inc,S.mats.piedra_mejora||0,!!INC,S.tutIncB,Math.floor(Date.now()/60000)]);if(key===incKey)return;incKey=key;
  var h='<h2>🏰 Incursiones</h2><div class="dim">Entradas de hoy: <b style="color:var(--gold)">'+incLeft()+' / '+INC_DAY+'</b> (entre todas) · se renuevan a medianoche · 🌠 Piedras: <b>'+(S.mats.piedra_mejora||0)+'</b></div>';
+ var tp=teamPow();
  INCS.forEach(function(c){
   if(S.best<c.req)return;
   h+='<div class="up"><div><div style="color:var(--gold)">'+c.ic+' '+c.n+'</div><div class="dim">'+c.d+' 5 combates seguidos.</div></div><div class="sumrow">'+DIFS.map(function(D,d){
-   var ok=d<=(S.inc.u[c.id]||0),r=incStats(c,d);
-   return '<button class="btn'+(d===0&&c.id==="lobo"&&S.tutIncB===1?" gd":"")+'" data-inc="'+c.id+'" data-d="'+d+'"'+(ok&&!INC&&incLeft()?"":" disabled")+'>'+(ok?"":"🔒 ")+D.n+' · '+(r.st?'🌠 '+r.st:'💰 '+fmt(r.g))+'</button>'}).join("")+'</div></div>'});
- h+='<div class="dim" style="margin-top:8px">Normal: se pasa con el combate automático. Difícil: usa alguna poción. Pesadilla: exige usar bien objetos, habilidades y magias. Cada dificultad se abre al superar la anterior. Entre combates recuperas poca vida y los caídos no reviven.</div>';
+   var ok=d<=(S.inc.u[c.id]||0),r=incStats(c,d),rp=recPow(c.eq[d]);
+   return '<button class="btn'+(d===0&&c.id==="lobo"&&S.tutIncB===1?" gd":"")+'" data-inc="'+c.id+'" data-d="'+d+'"'+(ok&&!INC&&incLeft()?"":" disabled")+'>'+(ok?"":"🔒 ")+D.n+' · '+(r.st?'🌠 '+r.st:'💰 '+fmt(r.g))+'<br><small style="color:'+powCol(tp,rp)+'">💪 '+fmt(rp)+'</small></button>'}).join("")+'</div></div>'});
+ h+='<div class="dim" style="margin-top:8px">💪 = poder recomendado de cada dificultad (verde: te sobra; amarillo: justo; rojo: te falta). Tu equipo: <b style="color:var(--gold)">'+fmt(tp)+'</b>.</div>';
  pn.innerHTML=h}
