@@ -687,3 +687,4 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 /* globo de diálogo (globo.js) */
 .arena .dlg{position:absolute;z-index:14;width:max-content;max-width:190px;padding:8px 12px;background:#fff6ee;color:#2a1a10;border:3px solid #2a0a06;border-radius:14px;font-size:17px;line-height:1.15;text-align:center;box-shadow:0 2px 8px #0008;pointer-events:none;transform:translateX(-50%)}
 .arena .dlg::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:#2a0a06;border-bottom:0}
+.dzm{position:sticky;bottom:0;height:28px;margin-top:-28px;padding-top:8px;box-sizing:border-box;text-align:center;font-size:14px;font-weight:bold;color:var(--gold);background:linear-gradient(#0a125000,#0a1250f5 70%);pointer-events:none;visibility:hidden}

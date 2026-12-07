@@ -44,6 +44,7 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - NO: mazmorras (aparcadas), mejoras globales por oro, personajes que se balancean en reposo.
 - QoL: en todo sistema nuevo, lo habitual a un toque tocando el propio elemento; Sí/No solo si se puede tocar sin querer. Incluir la QoL en la propuesta.
 - Tarjetas flotantes nuevas: se cierran también pulsando fuera (salvo tutoriales, cinemáticas y avisos importantes).
+- Ventanas largas: si llevan `.win.long` ya muestran solas «▼ Desliza para ver más» (`src/js/desliza.js`); usar esa clase y no hacer nada más.
 - Diálogos: lo que diga un enemigo, jefe o personaje en combate va SIEMPRE en un globo (`globo(elemento,texto,ms)`, `src/js/globo.js`), nunca como texto suelto. Los carteles de aviso («¡Era él!») siguen siendo carteles.
 - Tutoriales: poca letra, muy interactivos (receta en `docs/tutoriales.md`).
 - Iconos nuevos: emoji provisional apuntado en `docs/arte/iconos.md` («ICONOS NUEVOS PENDIENTES»); al llegar a 32, avisar y darle el prompt para Gemini.
