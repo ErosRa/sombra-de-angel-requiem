@@ -37,7 +37,7 @@ function petXp(f,m,k){
   while(lv<LVMAX&&o.xp>=xpNeed(lv)){o.xp-=xpNeed(lv);o.lv=++lv;dirty=true;if(lv===10||lv===20||lv===30){log("🐾 ¡"+PETS[key].n+" llega al nivel "+lv+"! Nueva subestadística: "+(PETS[key].g[petN(o)-1]==="a"?"+"+PETS[key].u+" ataque":"+"+PETS[key].uh+" vida")+" (a cada personaje).");initHP()}}
   if(lv>=LVMAX)o.xp=0})
 }
-var petKeyR="",petbR="";
+var petKeyR="",petbR="",petLockOpen=false;
 function petEquip(k){var o=S.pets[k];if(!o||!petStars(k,o.n))return;S.petEq=S.petEq===k?"":k;initHP();log(S.petEq?"🐾 Equipas a "+PETS[k].n+".":"🐾 Quitas a "+PETS[k].n+": ninguna mascota equipada.");render()}
 /* CARTEL DE LA MASCOTA SIN TAPAR NOMBRES (2026-12-02, pedido del usuario: tapaba el nombre de la Bestia invocada): va arriba a la izquierda de la arena; si choca con el nombre de un enemigo (`.ename`) se pasa arriba a la derecha (clase `r`). Se mira cada 0,4 s. */
 var petbT=0;
@@ -51,17 +51,22 @@ function renderPets(){
   if(!eq)pb.hidden=true;else{var P=PETS[eq],s=petStars(eq,S.pets[eq].n);pb.hidden=false;pb.innerHTML='<img src="'+petSrc(eq)+'" alt=""><span><b>'+P.n+' ★'+s+'</b><small>'+petTxt(eq,s,1)+'</small></span>'}}
  petbSide(pb);
  var el=$("petl");if(!el||$("p-pet").hidden)return;
- var key=eq+"|"+PKEYS.map(function(k){var o=S.pets[k]||{};return(o.n||0)+"."+(o.lv||1)+"."+Math.floor((o.xp||0)/5)}).join("|");if(key===petKeyR)return;petKeyR=key;
- var sb=petSub();$("pets").innerHTML="Subestadísticas de todas tus mascotas: <b>+"+sb.a+" ataque</b> · <b>+"+sb.h+" vida</b> (a cada personaje)";
+ var key=eq+"|"+PKEYS.map(function(k){var o=S.pets[k]||{};return(o.n||0)+"."+(o.lv||1)+"."+Math.floor((o.xp||0)/5)}).join("|");key+="|"+petLockOpen;if(key===petKeyR)return;petKeyR=key;
+ var sb=petSub();$("pets").innerHTML="🐾 Bonus de todas tus mascotas: <b>+"+sb.a+" ataque</b> · <b>+"+sb.h+" vida</b> (a cada personaje)";
  /* LISTA COMPACTA (2026-12-02, idea de un amigo del usuario: «tardo media hora en bajar»): cada mascota es UNA FILA (dibujo, nombre, ★ y lo que da); la equipada va primero. Tocar el DIBUJO equipa/quita; ℹ️ (o tocar el nombre) abre `petInfo` con todo el detalle. Antes: cada mascota mostraba en la lista sus dos recuadros (victorias/pasiva y nivel/subestadísticas), stats y botín. */
- el.innerHTML=PKEYS.slice().sort(function(a,b){return(b===eq)-(a===eq)}).map(function(k){
+ var rowsH=PKEYS.slice().sort(function(a,b){return(b===eq)-(a===eq)}).map(function(k){
   var P=PETS[k],o=S.pets[k]||{n:0,lv:1,xp:0},s=petStars(k,o.n),un=s>0,sp=petSrc(k),st="",i;
   for(i=0;i<P.s.length;i++)st+=i<s?"★":"☆";
+  if(!un)return"";
   return '<div class="pet row'+(un?"":" lock")+(eq===k?" eqd":"")+'"><div class="pimg"'+(un?' data-pe="'+k+'" role="button" aria-label="'+(eq===k?"Quitar":"Equipar")+' '+P.n+'"':'')+'><img src="'+sp+'" alt=""></div>' /* sin escala `sp.m` en la lista (2026-12-04): el Murciélago alfa (×1,55) y el Oso (×1,35) se salían por arriba de su rectángulo; la imagen ya se ajusta al recuadro */
    +'<div class="pinf" data-pi="'+k+'"><b>'+(un?P.n:"???")+'</b>'+(un?' <span class="pst">'+st+'</span>':'')+(eq===k?' <span class="peq">EQUIPADA</span>':'')
-   +'<div class="pps">'+(un?petTxt(k,s,1)+' <span class="dim">· Nv '+(o.lv||1)+' · '+petSubTxt(k)+'</span>':'<span class="dim">⚔️ '+fmt(o.n)+' / '+P.s[0]+' victorias</span>')+'</div></div>'
+   +'<div class="pps">'+(un?petTxt(k,s,1)+' <span class="dim">· Nv '+(o.lv||1)+' · '+petSubTxt(k)+'</span>'+(eq===k?petXpH(o):""):'<span class="dim">⚔️ '+fmt(o.n)+' / '+P.s[0]+' victorias</span>')+'</div></div>'
    +'<div class="pbt">'+(un?'<button class="btn pinq" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button>':'')+'<button class="btn pinb" data-pi="'+k+'" aria-label="Detalle">ℹ️</button></div></div>'}).join("");
+ var lk=PKEYS.filter(function(k){return!petStars(k,(S.pets[k]||{n:0}).n)});
+ el.innerHTML=rowsH+(lk.length?'<div class="dsp'+(petLockOpen?" open":"")+'" data-pg="1">🔒 Por descubrir <b>'+lk.length+'</b></div>'
+  +(petLockOpen?'<div class="pgrid">'+lk.map(function(k){return'<div class="pcell" data-pi="'+k+'"><img src="'+petSrc(k)+'" alt=""><small>⚔️ '+((S.pets[k]||{}).n||0)+' / '+PETS[k].s[0]+'</small></div>'}).join("")+'</div>':""):"");
 }
+function petXpH(o){var lv=o.lv||1,xn=xpNeed(lv),pc=lv>=LVMAX?100:Math.min(100,(o.xp||0)/xn*100);return'<div class="bar thin"><i style="width:'+pc+'%"></i></div><div class="dim">✨ Nivel '+lv+(lv>=LVMAX?" (máximo)":" · experiencia "+Math.floor(pc)+" %")+'</div>'}
 function petInfo(k){var eq=petEqd();
   var P=PETS[k],o=S.pets[k]||{n:0,lv:1,xp:0},s=petStars(k,o.n),un=s>0,nx=P.s[s],pv=s?P.s[s-1]:0,st="",i,sp=EN[k];
   for(i=0;i<P.s.length;i++)st+=i<s?"★":"☆";

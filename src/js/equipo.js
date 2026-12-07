@@ -185,20 +185,21 @@ function invDetail(){
  else if(invSel.k==="it"&&ITEMS[invSel.id])d='<b>'+ITEMS[invSel.id].n+'</b><div class="dim">'+ITEMS[invSel.id].d+'. Se usa en combate.</div>'+itemDropTxt(invSel.id);
  else if(invSel.k==="sc"&&SCR[invSel.id])d='<b style="color:var(--r3)">'+SCR[invSel.id].ic+' '+SCR[invSel.id].n+'</b><div class="dim">'+SCR[invSel.id].d+' Si ya está activo, suma 30 minutos. Solo se consigue en cofres al volver atrás entre zonas.</div>'+(bAct(invSel.id)?'<div class="dim">🔥 Activo: quedan '+bLeft(invSel.id)+'</div>':"")+'<button class="btn" data-a="usc" data-j="'+invSel.id+'">Usar</button>';
  return d}
+var invDollOff=false;
 function renderInv(){
  var pe=$("p-eq");if(!S.own[26]||pe.hidden)return;
  var lkE=!ul("eqp");if(lkE&&invCat==="eq")invCat="mat";pe.classList.toggle("lkeq",lkE);
- if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR]);if(key===invKey)return;invKey=key;
+ if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,invDollOff,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR]);if(key===invKey)return;invKey=key;
  var h;
  if(!pe.hidden){
   var b=eqBonus(invChar),mq=EQM(invChar);h='';
   $("invt").textContent="Mochila de "+shn(invChar);
   var chs=EQC.filter(function(c){return S.own[c]}),ich=$("invch");ich.hidden=chs.length<2;ich.innerHTML='<span class="bgl">👥 Equipar a:</span>'+chs.map(function(c){return'<button class="bgc'+(c===invChar?" on":"")+(eqFill(c)?" gl":"")+'" data-ic="'+c+'">'+(c===26?CH[26][0]:shn(c))+'</button>'}).join("");
   var dg=$("dfig");dg.className="dfig"+(invChar===24?" vai":invChar===25?" ly":"");dg.src=invChar===24?VIDLE[0]:invChar===25?LY.f[0]:HE.idle[0];dg.dataset.f="";
-  var sx=stBreak(invChar);$("invb").textContent=lkE?"🔒 El muñeco y el equipo se abren cuando consigas tu primera pieza de equipo.":"Bonificación del equipo: "+eqTxt(b)+"  →  Ataque total "+fmt(sx.a.tot)+" · PV total "+fmt(sx.h.tot);
+  var sx=stBreak(invChar);$("invb").innerHTML=lkE?"🔒 El muñeco y el equipo se abren cuando consigas tu primera pieza de equipo.":'<div class="invbs"><div class="stx">⚔️ Ataque <b>'+fmt(sx.a.tot)+'</b></div><div class="stx">❤️ Vida <b>'+fmt(sx.h.tot)+'</b></div></div>'+(eqTxt(b)==="ninguna"?"":'<div class="dim" style="margin-top:4px">Bonificación del equipo: '+eqTxt(b)+'</div>');
   SLOTS.forEach(function(sl){var s=sl[0];var d=SLOTS.filter(function(x){return x[0]===s})[0],id=mq[s],e=id&&EQ[id.t];
    h+='<button class="slot sl-'+s+(e?" full":"")+(invSel&&invSel.k==="slot"&&invSel.s===s?" on":"")+'" data-s="'+s+'"'+(e?' style="--c:var(--r'+e[3]+')"':"")+'>'+(e?lvTag(id.l):"")+'<span class="ci">'+(e?e[2]:d[2])+'</span><span class="cn">'+(e?e[0]:d[1])+'</span></button>'});
-  $("eqg").innerHTML=h;
+  $("eqg").innerHTML=h;$("eqstrip").innerHTML=h;$("eqstrip").hidden=!invDollOff;document.querySelector(".doll").hidden=invDollOff;$("dollbar").classList.toggle("open",!invDollOff);
   var ip=invSel&&(invSel.k==="bag"||invSel.k==="slot");$("bgq").innerHTML=bagHtml();$("eqd").className="invd"+(ip?" pop "+invPop:"");$("eqd").innerHTML=(ip?'<button class="icl" data-a="iclose" aria-label="Cerrar">✕</button>':"")+invDetail();
  }
 }

@@ -149,8 +149,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
  </div>
  <div class="win panel" id="p-pet" hidden>
   <h2>Mascotas</h2>
-  <div class="dim">Toca el <b>dibujo</b> para equipar o quitar · toca <b>ℹ️</b> para ver todo.</div>
-  <div class="dim" id="pets" style="margin-top:6px"></div>
+  <div class="stx" id="pets"></div>
   <div id="petl"></div>
  </div>
 
@@ -158,7 +157,9 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <h2 id="invt">Mochila</h2>
   <div class="dim" id="invb"></div>
   <div class="bgchips" id="invch" hidden></div>
+  <div class="dsp open" id="dollbar" role="button">🧍 Muñeco</div>
   <div class="doll"><img class="dfig" id="dfig" alt="" src="assets/img/hero_idle_00.png"><div class="eqg" id="eqg"></div></div>
+  <div class="eqstrip" id="eqstrip" hidden></div>
   <div class="invd" id="eqd"></div>
   <div id="bgq"></div>
  </div>
@@ -281,42 +282,42 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
 <script src="sprites.js?v=344"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="textos.js?v=496"></script>
-<script src="js/datos.js?v=588"></script>
-<script src="js/enemigos.js?v=588"></script>
-<script src="js/globo.js?v=588"></script>
-<script src="js/carnicero.js?v=588"></script>
-<script src="js/serpiente_alfa.js?v=588"></script>
-<script src="js/erik.js?v=588"></script>
-<script src="js/clan_anim.js?v=588"></script>
-<script src="js/estado.js?v=588"></script>
-<script src="js/base_combate.js?v=588"></script>
-<script src="js/orin.js?v=588"></script>
-<script src="js/afk.js?v=588"></script>
-<script src="js/viaje_tienda.js?v=588"></script>
-<script src="js/interfaz.js?v=588"></script>
-<script src="js/efectos.js?v=588"></script>
-<script src="js/habilidades.js?v=588"></script>
-<script src="js/lyra_cura.js?v=588"></script>
-<script src="js/combate.js?v=588"></script>
-<script src="js/incursiones.js?v=588"></script>
-<script src="js/magias.js?v=588"></script>
-<script src="js/xp_gestos.js?v=588"></script>
-<script src="js/materiales.js?v=588"></script>
-<script src="js/mascotas.js?v=588"></script>
-<script src="js/equipo.js?v=588"></script>
-<script src="js/farmeo.js?v=588"></script>
-<script src="js/nobles.js?v=588"></script>
-<script src="js/pestanas.js?v=588"></script>
-<script src="js/tutoriales.js?v=588"></script>
-<script src="js/mapa.js?v=588"></script>
-<script src="js/clan_etapas.js?v=588"></script>
-<script src="js/nube.js?v=588"></script>
-<script src="js/social.js?v=588"></script>
-<script src="js/mercado.js?v=588"></script>
-<script src="js/ranking.js?v=588"></script>
-<script src="js/sismo.js?v=588"></script>
-<script src="js/fin_selva.js?v=588"></script>
-<script src="js/desliza.js?v=588"></script>
-<script src="js/arranque.js?v=588"></script>
+<script src="js/datos.js?v=590"></script>
+<script src="js/enemigos.js?v=590"></script>
+<script src="js/globo.js?v=590"></script>
+<script src="js/carnicero.js?v=590"></script>
+<script src="js/serpiente_alfa.js?v=590"></script>
+<script src="js/erik.js?v=590"></script>
+<script src="js/clan_anim.js?v=590"></script>
+<script src="js/estado.js?v=590"></script>
+<script src="js/base_combate.js?v=590"></script>
+<script src="js/orin.js?v=590"></script>
+<script src="js/afk.js?v=590"></script>
+<script src="js/viaje_tienda.js?v=590"></script>
+<script src="js/interfaz.js?v=590"></script>
+<script src="js/efectos.js?v=590"></script>
+<script src="js/habilidades.js?v=590"></script>
+<script src="js/lyra_cura.js?v=590"></script>
+<script src="js/combate.js?v=590"></script>
+<script src="js/incursiones.js?v=590"></script>
+<script src="js/magias.js?v=590"></script>
+<script src="js/xp_gestos.js?v=590"></script>
+<script src="js/materiales.js?v=590"></script>
+<script src="js/mascotas.js?v=590"></script>
+<script src="js/equipo.js?v=590"></script>
+<script src="js/farmeo.js?v=590"></script>
+<script src="js/nobles.js?v=590"></script>
+<script src="js/pestanas.js?v=590"></script>
+<script src="js/tutoriales.js?v=590"></script>
+<script src="js/mapa.js?v=590"></script>
+<script src="js/clan_etapas.js?v=590"></script>
+<script src="js/nube.js?v=590"></script>
+<script src="js/social.js?v=590"></script>
+<script src="js/mercado.js?v=590"></script>
+<script src="js/ranking.js?v=590"></script>
+<script src="js/sismo.js?v=590"></script>
+<script src="js/fin_selva.js?v=590"></script>
+<script src="js/desliza.js?v=590"></script>
+<script src="js/arranque.js?v=590"></script>
 </body>
 </html>

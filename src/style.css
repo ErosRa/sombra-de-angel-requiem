@@ -713,3 +713,12 @@ h3.dsp{margin:10px 0 6px}
 .sth.dsc.open{border-color:var(--gold);background:linear-gradient(180deg,#2a3aa8,#1a2a8a)}.sth.dsc b{font-size:24px}
 .stb .stbar{margin:8px 4px}.stb .stl,.stb>.dim{padding:0 6px}
 .stb{margin:12px 0}
+/* Mochila: casillas de equipo en tira cuando el muñeco está plegado; Mascotas: por descubrir en cuadrícula */
+.invbs{display:flex;gap:8px}.invbs .stx{flex:1;text-align:center;font-size:18px}.invbs b{font-size:22px;color:#fff}
+.doll[hidden],.eqstrip[hidden]{display:none}
+.eqstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.eqstrip .slot{width:auto;min-height:64px;height:auto;padding:6px 2px}.eqstrip .cn{font-size:12px}.eqstrip .ci{font-size:26px}
+#p-eq.lkeq .eqstrip{filter:grayscale(1);opacity:.4}#p-eq.lkeq .eqstrip .slot{pointer-events:none}
+#pets{margin:6px 0}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.pcell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid #3b4bb8;border-radius:8px;background:#0a1250aa;cursor:pointer}
+.pcell>img{height:56px;max-width:100%;object-fit:contain;image-rendering:pixelated;filter:brightness(0);opacity:.55}.pcell small{font-size:13px;color:#aab6ff}
+.pcell small img{height:14px;width:14px;vertical-align:-2px}

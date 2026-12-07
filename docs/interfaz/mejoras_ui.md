@@ -18,6 +18,8 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - Ficha de mascota: botín en casillas con icono y %, ✕ arriba, botón Equipar/Quitar en la lista.
 - Taller (se queda con la lista de recetas desplegables de siempre; al usuario le gustan más así): el texto de arriba es una línea + «ℹ️ Más información» plegable (`crHelp`).
 - Habilidades: orden = puntos, Equipadas (con «ℹ️ Cómo se usa» al lado), «Automático» plegado justo bajo las equipadas, zoom, árbol y «Poder del árbol» SIEMPRE desplegado debajo del árbol (si ya está al final no hace falta plegarlo). Magias: «Cómo funcionan las gemas» y la descripción de cada gema van plegados (`skOpen`, `data-tg`, `tgClick` en `pestanas.js`); el árbol es más alto (460 px).
+- Mochila: arriba dos casillas Ataque/Vida; el muñeco sale SIEMPRE abierto y el jugador lo pliega con la barra «🧍 Muñeco» (`invDollOff`, `#dollbar`); plegado, los 10 huecos van en una tira (`#eqstrip`).
+- Mascotas: bloque de bonus, la equipada con su barra de experiencia, y las no descubiertas en un desplegable «🔒 Por descubrir N» (`petLockOpen`) con cuadrícula de siluetas.
 - ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)
