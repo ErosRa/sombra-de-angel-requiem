@@ -46,6 +46,7 @@ var HFB=false,HFE=[]; /* HFB = hay tutorial forzado en pantalla; HFE = lo único
 function hfxUpdate(){
  var els=[],uk=ukOn(),on=(HTUT||HUM||uk)&&!document.querySelector(".ovl");
  if(on){els=[].slice.call(document.querySelectorAll(".ht"));if(HUM||(uk&&!fgOn()&&!lpOn()))[].forEach.call(document.querySelectorAll("#gtabs .gd,#subtabs .gd"),function(e){els.push(e)});if(fgOn()){els.push($("map"));if(hdn()){var bg=GROUPS.filter(function(g){return g[3].indexOf("battle")>-1})[0],bb=bg&&document.querySelector('#gtabs button[data-g="'+bg[0]+'"]');if(bb)els.push(bb)}}if(lpOn()&&RSEL&&$("rstx"))els.push($("rstx"));if(uk)[].forEach.call(document.querySelectorAll("#trv .tn2.gd,.skc .btn.gd"),function(e){els.push(e)});var tc=$("tutc");if(HTUT&&tc&&!tc.hidden)els.push(tc)}
+ els=els.filter(function(e,i){return els.indexOf(e)===i}); /* sin repetidos: con evenodd un hueco repetido se tapa solo */
  HFB=on;HFE=els;
  var W=window.innerWidth,H=window.innerHeight,rs=els.map(function(e){return e.getBoundingClientRect()}).filter(function(r){return r.width>0&&r.height>0&&r.bottom>0&&r.top<H});
  if(!rs.length){if(HFX)HFX.hidden=true;return}
