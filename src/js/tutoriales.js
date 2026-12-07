@@ -148,9 +148,9 @@ function renderCmd0(){
  if(want!==slowOn){slowOn=want;slowFx(want)}tenseFx();
  c.parentNode.classList.toggle("cm",want);$("arena").classList.toggle("pick",want&&cmdStep===5);
  if(cmdFor===null){c.hidden=true;c.innerHTML="";return}
- c.hidden=false;var id=cmdFor,sk=skl(id),h='<div class="ct">'+CH[id][0]+((YB[id]||0)>=1?' · barra amarilla cargada':' · se usará al cargar la barra')+'</div>'+(cmdStep===2?'':cmdStrip(false));
+ c.hidden=false;var id=cmdFor,sk=skl(id),h=(cmdStep===2?'':cmdStrip(false));
  if(cmdStep===0){
-  h+='<button class="btn" data-a="skills">'+ic('skills')+' Habilidades<small>'+(sk?eqSk(id).map(function(k){return skInfo(id,k).n}).join(" · "):"Todavía ninguna")+'</small></button><button class="btn" data-a="items">'+segTag(1)+ic('bag')+' Objeto<small>Gasta 1 segmento</small></button><button class="btn" data-a="magic"'+(magics(id).length?"":" disabled")+'>'+ic('magic')+' Magia'+(magics(id).length?'':'<small>Sin gemas equipadas (Magias)</small>')+'</button>'+(ul("sk")&&sk?'<button class="btn" data-a="aucfg">'+ic('auto')+' Automático: '+(auCfg(id).m==="mine"?"Mis prioridades":"Inteligente")+' ⚙️</button>':"")+'<button class="btn" data-a="x">Cancelar</button>';
+  h+='<button class="btn" data-a="skills">'+ic('skills')+' Habilidades<small>'+(sk?eqSk(id).map(function(k){return skInfo(id,k).n}).join(" · "):"Todavía ninguna")+'</small></button><button class="btn" data-a="items">'+segTag(1)+ic('bag')+' Objeto<small>Gasta 1 segmento</small></button><button class="btn" data-a="magic"'+(magics(id).length?"":" disabled")+'>'+ic('magic')+' Magia'+(magics(id).length?'':'<small>Sin gemas equipadas (Magias)</small>')+'</button>'+'<button class="btn" data-a="x">Cancelar</button>';
  }else if(cmdStep===4){ /* submenú de habilidades (2026-12-01): siempre dos huecos; lo que falta sale con candado */
   var lk=function(n,s){return '<button class="btn" disabled>🔒 '+n+'<small>'+s+'</small></button>'};
   if(id===26)h+=sk?kuroSk().map(function(k){var q2=HSK[k];return '<button class="btn" data-a="skill" data-s="'+k+'">'+segTag(skCost(id,k)*2)+"✦ "+q2.n+"<small>"+q2.d+"</small></button>"}).join(""):(S.own[26].lv||1)<5?lk("Habilidad · Nivel 5","Podrás desbloquearla en Personajes → Habilidades."):kuroLearned().length?lk("Equipa una habilidad","Elige hasta "+TREQ+" en Personajes → Habilidades."):lk("Desbloquea una habilidad","Gasta tus puntos en Personajes → Habilidades.");
@@ -201,7 +201,6 @@ function cmdClick(e){
  else if(a==="et"){pickEnemy(+b.dataset.e);return}
  else if(a==="skill"){CQ[cmdFor]={t:"skill",s:b.dataset.s||""};log(CH[cmdFor][0]+" usará "+skName(cmdFor,b.dataset.s)+((YB[cmdFor]||0)>=skCost(cmdFor,b.dataset.s)?" en su turno.":" en cuanto cargue la barra amarilla."));closeCmd()}
  else if(a==="items"){cmdStep=1;renderCmd()}
- else if(a==="aucfg"){var cid=cmdFor;closeCmd();skSel=cid;skNode="c";skKey="";mgKey="";goPanel("sk")}
  else if(a==="skills"){cmdStep=4;renderCmd()}
  else if(a==="magic"){cmdStep=3;renderCmd()}
  else if(a==="mg"&&b.dataset.m==="cura"){cmdIt="cura";cmdStep=2;renderCmd()}

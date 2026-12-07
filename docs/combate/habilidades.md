@@ -66,4 +66,3 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   «Mis prioridades»: hasta `AUMAX`=3 reglas «Si… (`AUC`) → Lanza (habilidad o Guardar la barra)», con ▲ ▼ ✕;
   se miran de arriba abajo y manda la primera que se cumple y se puede usar;
   si ninguna, guarda la barra.
-  En el menú de combate hay una línea «🤖 Automático: …  ⚙️» que lleva a ese apartado (solo si la pestaña Habilidades está abierta).
