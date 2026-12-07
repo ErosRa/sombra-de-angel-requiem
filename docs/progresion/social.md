@@ -32,6 +32,7 @@ Léelo al tocar amigos, chat, perfil de amigos, susurros, mercado o el filtro de
   Privacidad actualizada.
   CHAT FLOTANTE EN BATALLA (pedido del usuario): además de la pestaña, `#chw` (index.html, `chw*` en src/js/) muestra el chat pequeño en la pantalla principal (solo en la pestaña Batalla y con cuenta): cerrado = botón 💬 con globito rojo de mensajes nuevos;
   abierto = panelito con ✕ y ⤢ (abre la pestaña Chat grande).
+  MENSAJES SIN LEER (pedido del usuario): mientras `chUnread`>0 se ilumina (`glow`, dorado parpadeante) la pestaña Chat, el botón del grupo «Social» (sale solo, por `syncNav`) y el botón flotante 💬; lo hace `chLit()` desde `chwBadge()`. Se apaga al abrir el chat (pestaña o panelito).
   En pantalla ancha (≥1100 px) empieza abierto y en móvil cerrado; se recuerda lo que elija el jugador (`cc-chw`).
   En móvil, pulsar fuera lo cierra; en ancha no, para que siga visible.
   Comparte mensajes con la pestaña (`chUI` dibuja las dos).
