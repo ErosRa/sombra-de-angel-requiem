@@ -14,9 +14,8 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 ## Hecho
 - Estadísticas: bloques y secciones plegables.
 - Ficha de mascota: botín en casillas con icono y %, ✕ arriba, botón Equipar/Quitar en la lista.
-- Taller: recetas en casillas + ficha con ✕ (`crFicha`), ayuda plegada.
 - ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)
-- Mochila, Habilidades, Magias, Mercado, Social, Opciones, Novedades.
+- Mochila, Taller (recetas), Habilidades, Magias, Mercado, Social, Opciones, Novedades.
 - Ventanas de Incursiones, Mercado y Gemas (hoy son avisos de desbloqueo con «Entendido»; valorar ✕ si se reabren desde un menú).
