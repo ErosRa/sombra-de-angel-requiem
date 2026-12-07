@@ -197,7 +197,7 @@ function allyTurn(id){
 function actFx(el,ms){el.classList.add("act");ST(function(){el.classList.remove("act")},ms)}
 function lyraSolo(){return !team().some(function(i){return i!==25&&alive(i)})}
 /* SOMBRAS (Kuro; 2026-12-01): daño ×SHDM que IGNORA la defensa del enemigo (ARREGLO 2026-12-02: antes se llamaba SHM, igual que el Escudo de luz (SHM=.7, más abajo), y como esa línea se ejecuta después, Sombras hacía ×0,7 en vez de ×1,8; se descubrió al comprobar el juego con el simulador). Animación solo con código: Kuro se esfuma en humo oscuro, un rastro de sombra cruza hasta el enemigo, dos tajos cruzados y Kuro reaparece en su sitio. */
-var SHDM=2.1,SHFLY=1.35; /* Sombras: ×2,1; ×1,35 extra contra voladores (murciélago y murciélago alfa) */
+var SHDM=3,SHFLY=2; /* Sombras: ×3; ×2 extra contra voladores (×6 en total) (murciélago y murciélago alfa) */
 function shMul(){return SHDM*(foeAir(TE())?SHFLY:1)}
 function shadowGo(el,from,to,dmg,col,done){
  var fly=shMul()>SHDM,ang=Math.atan2(to.y-from.y,to.x-from.x)*180/Math.PI,len=Math.hypot(to.x-from.x,to.y-from.y),dk,k;
@@ -223,7 +223,7 @@ function shadowGo(el,from,to,dmg,col,done){
   hitFoe(dmg,"dash",col,"🌑",true);foeKnock(22);buzz([40,30,25]);
   A($("arena"),[{translate:"0 0"},{translate:"-8px 4px"},{translate:"8px -4px"},{translate:"-5px 3px"},{translate:"3px -1px"},{translate:"0 0"}],320);
   if(fly){skAura(to.x,to.y,300,240,"#c8a0ff",500,.9);skRing(to.x,to.y,3,"#c8a0ff",520);A(TF(),[{translate:"0 0"},{translate:"0 16px"},{translate:"0 0"}],420);
-   mk("fxp","🌑 +35 %",{x:to.x,y:Math.max(55,to.y-75)},"#c8a0ff",1000)}},740);
+   mk("fxp","🌑 ×2",{x:to.x,y:Math.max(55,to.y-75)},"#c8a0ff",1000)}},740);
  /* 1000-1500: la sombra se disipa hacia arriba desde el enemigo; Kuro reaparece en su sitio */
  ST(function(){for(k=0;k<4;k++)skAura(to.x+(k-1.5)*14,to.y-k*18,80,90,"#3a2380",700,.6);skDrops(to.x,to.y,"#6a4ad0",12,"ember",1.4)},1000);
  ST(function(){if(!el.isConnected)return;el.style.opacity="";skRing(from.x,from.y+34,1.6,col,500);dust(el,6);skAura(from.x,from.y+30,150,40,"#2a1670",400,.7)},1250);
