@@ -60,8 +60,8 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   Icono del bastón: ⚕️ provisional.
 - RECETAS CON PERSONALIDAD (`RCP`, una entrada por línea en `materiales.js`): CADA tipo (espada, bastón, casco, peto, piernas, botas, guantes, anillo, colgante, pendientes) tiene una pieza AZUL, una MORADA y una LEGENDARIA fabricables; cada rareza usa SU familia y no suma la anterior.
   - VERDE «de la Selva» (`F30`, Nv 30): Mineral + Madera + bestias de la Selva.
-  - AZUL «del Clan» (Nv 32): Acero del Clan + Plata + Roble + botín de los humanos del Clan (Cinta de recluta, Tela de camuflaje, Eslabón de cadena) o de bestias; sin Mineral ni Madera.
-  - MORADA «de los alfa» (Nv 36): Oro + Ébano + trofeo de su alfa + botín de su bestia + 1 Sello; sin Acero (el Sello ya es Acero fundido).
+  - AZUL «del Clan» (Nv 32): Acero del Clan + Plata + Roble + botín normal de la Selva (Piel de lobo, Cuero de jabalí, Seda, Ala, Garra de oso; las joyas, Escama, Gel o Ala); sin Mineral ni Madera. El botín de los humanos del Clan NO se pide aquí.
+  - MORADA «de los alfa» (Nv 36): Oro + Ébano + trofeo de su alfa + botín de su bestia + botín de los humanos del Clan (Cinta de recluta, Tela de camuflaje, Eslabón de cadena) + 1 Sello; sin Acero (el Sello ya es Acero fundido).
   - LEGENDARIA (Nv 40): Platino + Cerezo sagrado + Joya del Carnicero (o Núcleo / jefe) + material temático en cantidad + 2-3 Sellos. Anillo y pendiente legendarios piden la Escama de la Serpiente alfa.
   Las recetas exactas están en `RCP` (el simulador las lee del juego). Las piezas de Orin (azules Nv 25 y 30) siguen siendo solo de misión.
   Katana/bastón de roble, hierro y entrenamiento: sin cambios.
