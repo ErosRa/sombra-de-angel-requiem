@@ -132,12 +132,12 @@ grant execute on function public.arena_guardar(jsonb), public.arena_mia() to aut
 -- arena_preparar (como el jugador) → simula → arena_cerrar (solo el servidor) → devuelve resultado y repetición.
 alter table public.arena_combates add column if not exists log jsonb;
 alter table public.arena_combates add column if not exists res jsonb;
-alter table public.arena_combates add column if not exists cuenta boolean not null default true;  -- da puntos (máx. 2 veces al día el mismo rival)
+alter table public.arena_combates add column if not exists cuenta boolean not null default true;  -- da puntos (siempre true)
 alter table public.arena_combates alter column k drop not null;
 
--- Números: Elo con K=32, amigos ×0,5, el defensor gana o pierde la mitad, 5 ataques (1 cada 4 h), mismo rival 2 veces al día con puntos.
+-- Números: Elo con K=32, amigos ×0,5, el defensor gana o pierde la mitad, 5 ataques (1 cada 4 h).
 create or replace function public.arena_n(k text) returns numeric language sql immutable as $$
-  select case k when 'K' then 32 when 'AMIGO' then .5 when 'DEF' then .5 when 'MAXI' then 5 when 'RECH' then 4 when 'REP' then 2 end
+  select case k when 'K' then 32 when 'AMIGO' then .5 when 'DEF' then .5 when 'MAXI' then 5 when 'RECH' then 4 end
 $$;
 -- puntos que gana el atacante si gana (g) y que pierde si pierde (p)
 create or replace function public.arena_pts(ra int, rd int, amigo boolean, out g int, out p int) language plpgsql immutable as $$
@@ -160,10 +160,6 @@ begin
   update public.arena_puntos set intentos = r.intentos, int_at = r.int_at where user_id = u;
   return r;
 end $$;
--- combates de hoy (24 h) contra ese rival que dieron puntos
-create or replace function public.arena_veces(a uuid, d uuid) returns int language sql stable security definer set search_path = public as $$
-  select count(*)::int from public.arena_combates where atk = a and def = d and cuenta and created_at > now() - interval '24 hours'
-$$;
 
 -- RIVALES: 3 de tu zona de puntos (más fácil, parecido, más difícil; si hay pocos, los que haya) y tus amigos con defensa.
 create or replace function public.arena_rivales() returns jsonb language plpgsql security definer set search_path = public as $$
@@ -194,14 +190,13 @@ begin
 end $$;
 -- ficha de un rival: apodo, puntos, poder, foto de defensa y puntos que ganarías/perderías
 create or replace function public.arena_ficha(me uuid, mp int, u uuid) returns jsonb language plpgsql stable security definer set search_path = public as $$
-declare e public.arena_equipos; p int; nk text; am boolean := public.es_amigo(me, u); x record; v int := public.arena_veces(me, u);
+declare e public.arena_equipos; p int; nk text; am boolean := public.es_amigo(me, u); x record;
 begin
   select * into e from public.arena_equipos where user_id = u;
   select coalesce(q.pts, 1000) into p from (select 1) d left join public.arena_puntos q on q.user_id = u;
   select nick into nk from public.profiles where user_id = u;
   select * into x from public.arena_pts(mp, p, am);
-  return jsonb_build_object('id', u, 'nick', nk, 'pts', p, 'pw', e.pw, 'def', e.def, 'amigo', am, 'veces', v,
-    'gana', case when v < public.arena_n('REP') then x.g else 0 end, 'pierde', case when v < public.arena_n('REP') then x.p else 0 end);
+  return jsonb_build_object('id', u, 'nick', nk, 'pts', p, 'pw', e.pw, 'def', e.def, 'amigo', am, 'gana', x.g, 'pierde', x.p);
 end $$;
 
 -- ATACAR (paso 1, lo llama la función del servidor con tu sesión): comprueba todo, gasta un ataque y guarda las dos fotos y la semilla.
@@ -223,8 +218,8 @@ begin
   if r.intentos < 1 then return jsonb_build_object('error', 'Sin ataques', 'prox', r.int_at + make_interval(hours => public.arena_n('RECH')::int)); end if;
   update public.arena_puntos set intentos = intentos - 1, int_at = case when intentos >= public.arena_n('MAXI') then now() else int_at end where user_id = me;
   insert into public.arena_puntos (user_id) values (p_def) on conflict (user_id) do nothing;
-  insert into public.arena_combates (atk, def, a_foto, d_foto, seed, amigo, cuenta)
-    values (me, p_def, p_foto, d.def, sd, public.es_amigo(me, p_def), public.arena_veces(me, p_def) < public.arena_n('REP')) returning id into nid;
+  insert into public.arena_combates (atk, def, a_foto, d_foto, seed, amigo)
+    values (me, p_def, p_foto, d.def, sd, public.es_amigo(me, p_def)) returning id into nid;
   return jsonb_build_object('id', nid, 'seed', sd, 'a_foto', p_foto, 'd_foto', d.def);
 end $$;
 
@@ -271,7 +266,7 @@ create or replace function public.arena_visto() returns void language sql securi
   update public.arena_combates set visto = true where def = auth.uid() and not visto
 $$;
 
-revoke execute on function public.arena_recarga(uuid), public.arena_veces(uuid, uuid), public.arena_ficha(uuid, int, uuid), public.es_amigo(uuid, uuid),
+revoke execute on function public.arena_recarga(uuid), public.arena_ficha(uuid, int, uuid), public.es_amigo(uuid, uuid),
   public.arena_cerrar(bigint, jsonb, jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.arena_rivales(), public.arena_preparar(uuid, jsonb), public.arena_combate(bigint), public.arena_historial(), public.arena_visto() from public, anon;
 grant execute on function public.arena_rivales(), public.arena_preparar(uuid, jsonb), public.arena_combate(bigint), public.arena_historial(), public.arena_visto() to authenticated;

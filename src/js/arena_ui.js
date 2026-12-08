@@ -62,9 +62,9 @@ function arnOdds(r){var D=r.def,A=arnOdA,k,w=0,i;if(!D||!D.cs||!D.cs.length||!A)
  if(arnOdC[k]===undefined){try{for(i=1;i<=5;i++)if(arnSim(A,D,arnK(),i*7919).win===0)w++}catch(e){return -1}arnOdC[k]=w/5}return arnOdC[k]}
 function arnOdCl(p){return p<0?"dim":p>=.6?"arg":p>=.3?"ary":"arr"}
 function arnOdTx(p){return p<0?"":p>=.6?"🟢 Puedes ganarle":p>=.3?"🟡 Igualado":"🔴 Muy difícil"}
-function arnRow(r){var g=r.gana|0;return'<div class="frr tap" data-ar="rv:'+r.id+'"><span><b>'+esc(r.nick||"?")+'</b> <small class="'+arnOdCl(arnOdds(r))+'">💪 '+fmt(r.pw|0)+
+function arnRow(r){return'<div class="frr tap" data-ar="rv:'+r.id+'"><span><b>'+esc(r.nick||"?")+'</b> <small class="'+arnOdCl(arnOdds(r))+'">💪 '+fmt(r.pw|0)+
   '</small></span>'+
- '<span>🏅 '+(r.pts|0)+' <small class="'+(g?"arg":"dim")+'">'+(g?"+"+g:"sin puntos")+'</small></span></div>'}
+ '<span>🏅 '+(r.pts|0)+' <small class="arg">+'+(r.gana|0)+'</small></span></div>'}
 function arnHistH(){var l=arnH&&arnH.l||[],n=arnH?arnH.nuevos|0:0,on=arnOp.h;
  var h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:h">📜 Combates'+(n?' <span class="rdot"></span> <small>'+n+' nuevo'+(n>1?"s":"")+'</small>':"")+
   '</h3>';if(!on)return h;
@@ -98,8 +98,7 @@ function arnCard(id){var r=arnFind(id);if(!r||document.querySelector(".ovl"))ret
  o.innerHTML='<div class="win"><button class="xcl" data-k="x" aria-label="Cerrar">✕</button><h2>'+esc(r.nick||"?")+(r.amigo?" 🤝":"")+'</h2>'+
   '<p>🏅 '+(r.pts|0)+' · <b class="'+arnOdCl(od)+'">💪 '+fmt(r.pw|0)+'</b> <small class="dim">(tu ataque 💪 '+fmt(arnOdA?arnOdA.pw|0:0)+')</small></p>'+
   (od<0?"":'<p class="'+arnOdCl(od)+'"><b>'+arnOdTx(od)+'</b></p>')+cs+'<p class="dim">🐾 '+esc(f.pet?arnPetNm(f.pet.k)+" "+"★".repeat(f.pet.s|0):"Sin mascota")+'</p>'+
-  (r.gana?'<p>Si ganas <b class="arg">+'+r.gana+'</b> · si pierdes <b class="arr">−'+(r.pierde|0)+
-  '</b></p>':'<p class="dim">Ya le has ganado puntos 2 veces hoy: este combate no da puntos.</p>')+
+  '<p>Si ganas <b class="arg">+'+(r.gana|0)+'</b> · si pierdes <b class="arr">−'+(r.pierde|0)+'</b></p>'+
   '<div class="sumrow" style="justify-content:center"><button class="btn on" data-k="a"'+(it>0?"":" disabled")+'>⚔️ Atacar</button></div>'+
   (it>0?"":'<p class="dim">Sin ataques: se recargan solos'+arnProx()+'</p>')+'</div>';
  o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===o)o.remove();return}o.remove();if(b.dataset.k==="a"){if(S.tutAr===1){S.tutAr=2;dirty=true;healClear();fHint(null)}arnGo(r)}});

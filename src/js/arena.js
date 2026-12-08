@@ -50,7 +50,7 @@ function arnTest(B,seed){var A=arnSnap("a");return arnSim(A,B||S.ar.d.f||arnSnap
    el teléfono solo manda «atacar a X» con la foto de ataque, recibe el resultado y la repetición ya calculados. */
 var arnRv=null,arnH=null,arnLast=null;
 function arnErr(r){return r&&r.error?(r.error.message||r.error):(r&&r.data&&r.data.error)||null}
-/* arena_rivales → {pts, intentos, prox, rivales:[ficha], amigos:[ficha]}; ficha = {id,nick,pts,pw,def,amigo,veces,gana,pierde} */
+/* arena_rivales → {pts, intentos, prox, rivales:[ficha], amigos:[ficha]}; ficha = {id,nick,pts,pw,def,amigo,gana,pierde} */
 function arnRivals(cb){if(!SB||!CU){if(cb)cb("Entra con tu cuenta (pestaña Partida)");return}
  SB.rpc("arena_rivales").then(function(r){var e=arnErr(r);if(!e)arnRv=r.data;if(cb)cb(e)},function(){if(cb)cb("Sin conexión con la nube")})}
 /* atacar: foto de ataque al día (QoL: no hay que actualizarla a mano) */

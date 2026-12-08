@@ -40,13 +40,13 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   Compara con `supabase/functions/arena-combate/desplegado.txt` (huella de lo subido) y avisa si hay que desplegar (`deploy_edge_function` con `index.ts`, `sim.js`, `k.js`);
   tras desplegar, `node tools/actualizar_servidor.js --desplegado`. Si no se despliega, el servidor sigue con las reglas viejas (las repeticiones salen bien: se dibujan con el `log` guardado).
 - Una magia, habilidad o personaje NUEVO necesita además su lógica en `arena_sim.js` (si no, la Arena no la usa) y entonces desplegar.
-- `arena_preparar(p_def, p_foto)`: puede, rival con defensa y sin bloquear, valida la foto, recarga y gasta un ataque, guarda fotos, semilla, `amigo` y `cuenta` (da puntos si es < 2.º combate en 24 h contra ese rival).
+- `arena_preparar(p_def, p_foto)`: puede, rival con defensa y sin bloquear, valida la foto, recarga y gasta un ataque, guarda fotos, semilla, `amigo` y `cuenta`.
 - `arena_cerrar(id, res, log, k)`: Elo K=32 (`arena_pts`: ganar a alguien con más puntos da más), amigos ×0,5, el defensor recibe la mitad al revés; mínimo 0 puntos; no se puede cerrar dos veces.
-- Números del servidor en `arena_n()`: K 32, AMIGO .5, DEF .5, MAXI 5 ataques, RECH 4 h por ataque, REP 2 veces al día. Medido: entre iguales, +16 al ganar, −8 al defensor.
-- `arena_rivales()` → `{pts, intentos, prox, rivales, amigos}`: más fácil (< tus puntos − 25), parecido y más difícil (> + 25), al azar con preferencia por los cercanos; si faltan, rellena con quien haya; amigos aparte. Ficha: `{id,nick,pts,pw,def,amigo,veces,gana,pierde}` (gana/pierde 0 si ya no da puntos hoy).
+- Números del servidor en `arena_n()`: K 32, AMIGO .5, DEF .5, MAXI 5 ataques, RECH 4 h por ataque. Medido: entre iguales, +16 al ganar, −8 al defensor.
+- `arena_rivales()` → `{pts, intentos, prox, rivales, amigos}`: más fácil (< tus puntos − 25), parecido y más difícil (> + 25), al azar con preferencia por los cercanos; si faltan, rellena con quien haya; amigos aparte. Ficha: `{id,nick,pts,pw,def,amigo,gana,pierde}`.
 - `arena_historial()` (últimos 20 y `nuevos` = defensas sin ver), `arena_visto()`, `arena_combate(id)` (fotos, `k`, semilla, `res`, `log`; solo si estuviste en él).
 - Juego: `arnRivals`, `arnAttack(id,cb)` (`SB.functions.invoke`; la foto de ataque se hace en ese momento), `arnHist`, `arnSeen`, `arnGet`, `arnSame(c)` (repetir aquí da lo mismo que el servidor).
-- Decisión interpretada: el tope de 2 veces al día con puntos vale también para amigos (el usuario escribió «amigo o no»).
+- Sin tope por rival: el límite lo ponen solo los 5 ataques (decidido 2026-12-08).
 
 ## Combate (`arnSim(A,B,K,semilla)`)
 - Puro (sin `S` ni DOM): misma semilla = mismo combate en cualquier teléfono y en el servidor. `K` = números (`arnK()`, salen del juego, no se copian) y se guardan con el combate.
@@ -59,8 +59,8 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 - Resultado: `{win, t, n, hp, fin, log}`; `log` = `[t, luchador, acción, objetivo, cantidad, crítico]` (luchadores 0-2 atacante, 3-5 defensor) para dibujar la repetición.
 
 ## Decidido para las etapas 2-4
-- Puntos de Arena (inicio 1000), 3 rivales (más fácil / parecido / más difícil) con 🔄, 5 ataques al día con recarga, mismo rival máx. 2 veces al día para puntos.
-- Amigos: SÍ se puede luchar; dan la mitad de puntos y también cuentan para el tope de 2 al día; salen en una lista «Amigos» arriba.
+- Puntos de Arena (inicio 1000), 3 rivales (más fácil / parecido / más difícil) con 🔄, 5 ataques al día con recarga.
+- Amigos: SÍ se puede luchar; dan la mitad de puntos; salen en una lista «Amigos» arriba.
 - Pocos jugadores: rellenar con los que haya; mensaje corto si no hay nadie. Atacar a cualquier nivel (constante; pendiente de confirmar).
 - Antitrampas: el servidor manda (exento, banned, antigüedad, etapa 30 con `profiles.best`); valida las fotos con `market_keys`; sin objetos reales.
   Propuesta: que el servidor vuelva a simular el combate con `arena_sim.js` (función de Supabase en el servidor, «edge function») para que el teléfono no pueda inventarse el resultado.
