@@ -55,6 +55,7 @@ Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 - Prompts de imágenes para Gemini: SIEMPRE empezar pidiendo «PIXEL ART detallado» (nunca olvidarlo; falló 2 veces; ANTES de escribirlo, leer `docs/arte/enemigos_base.md`: son hojas de 4 dibujos de reposo y de ataque, no imágenes sueltas), y seguir la plantilla de `docs/arte/recortar.md` (dibujos SEPARADOS, mirando a la DERECHA, fondo blanco, sin estelas).
 - Imágenes de IA: personajes sobre BLANCO, efectos sobre NEGRO; recortar con `tools/recortar.py` / `tools/hoja_enemigo.py` leyendo antes `docs/arte/recortar.md`; decir con sinceridad si una hoja sirve.
 - Versión nueva (cuando él lo diga): subir `VER` en `index.html` y añadir arriba de `VERNOTES` (en `src/textos.js`) los cambios en lenguaje sencillo. © 2026 ErosRa (archivo `LICENSE`).
+- NOTAS DE VERSIÓN → SIEMPRE también en Discord (orden del usuario, 2026-12-08): al crear o cambiar `VERNOTES`, publicar/editar el mismo texto en `novedades-versión` (cómo: `docs/discord.md`).
 - Quitar lo viejo del todo (código e imágenes) cuando algo nuevo lo sustituye.
 
 ## Código

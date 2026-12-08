@@ -15,3 +15,6 @@ Invitación permanente (sin caducidad ni límite): `https://discord.gg/vtFGKxQX3
 ## Pendiente
 - Elegir moderadores.
 - Al subir versión: publicar sus notas en novedades-versión y avisar en anuncios (ya están 0.5.5 y 0.5.1).
+- REGLA (usuario, 2026-12-08): cada vez que se creen o cambien las notas de versión (`VERNOTES` en `src/textos.js`), poner lo mismo en `novedades-versión` (id `1579942824508399706`).
+  Versión nueva = mensaje nuevo (`POST .../channels/ID/messages`); versión ya publicada = editar su mensaje (`PATCH .../messages/ID`; el de 0.5.5 es `1579943561497940191`, el de 0.5.1 `1579943571866390715`).
+  Formato: `# 🆕 Versión · fecha`, títulos en negrita con emoji, viñetas «•»; máximo 2000 caracteres por mensaje (si pasa, partir en dos).
