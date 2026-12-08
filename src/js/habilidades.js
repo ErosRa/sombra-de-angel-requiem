@@ -69,6 +69,9 @@ function trNeed(id,n){var N=TRG[id]&&TRG[id].N[n];return N&&N.kind==="k"&&(N.sk=
 function trCan(id,n){return trAvail(id,n)&&TRG[id].N[n].kind!=="z"&&!trNeed(id,n)&&trPts(id)>=TRG[id].N[n].cost}
 /* ¿Algún personaje tiene puntos y un nodo que pueda comprar ya? Ilumina «Habilidades» (y «Personajes»). */
 function trAnyCan(){return Object.keys(S.own).some(function(k){var id=+k,g=TRG[id];return!!g&&trPts(id)>0&&Object.keys(g.N).some(function(n){return trCan(id,n)})})}
+/* Brilla solo con puntos NUEVOS: `S.skSeen` = puntos libres cuando el jugador miró Habilidades; si gasta, baja; si gana más, vuelve a brillar. */
+function trTotal(){return Object.keys(S.own).reduce(function(s,k){return s+(TRG[+k]?Math.max(0,trPts(+k)):0)},0)}
+function trGlow(){var t=trTotal();if(!$("p-sk").hidden||t<S.skSeen)S.skSeen=t;return trAnyCan()&&t>S.skSeen}
 var trCache={};
 function trBonus(id){
  if(!TRG[id])return TR0;var l=trL(id),k=l.join(","),c=trCache[id];if(c&&c.k===k)return c.v;
