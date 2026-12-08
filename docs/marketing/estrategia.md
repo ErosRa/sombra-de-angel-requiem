@@ -1,4 +1,4 @@
-# Plan de marketing: estrategia (mes 1: 9 dic 2026 – 8 ene 2027)
+# Plan de marketing: estrategia (mes 1: 10 dic 2026 – 8 ene 2027; el 9 dic el usuario publica contenido ya hecho)
 Estado: APROBADO por el usuario (2026-12-08). Calendario día a día: `docs/marketing/calendario_mes1.md`.
 Reglas de publicar en Instagram (hashtags, borrar lo subido, URL pública): `docs/redes_sociales.md`.
 

@@ -1,13 +1,12 @@
-# Calendario mes 1 (9 dic 2026 – 8 ene 2027)
+# Calendario mes 1 (10 dic 2026 – 8 ene 2027)
 Estado: APROBADO. Estrategia y prompts: `docs/marketing/estrategia.md`. Hashtags A/B/C/D: punto 4 de la estrategia.
 Cada día: 1 Reel y 1 carrusel. Leyenda: R = Reel · C = carrusel · I = imagen suelta · H = historia (story). ✅ = publicado.
 El texto completo de cada publicación lo escribe el «lote del lunes» debajo de su semana.
 
-## Semana 1 (9–15 dic): «Preséntate»
+## Semana 1 (10–15 dic): «Preséntate»
 | Día | Publicación | Idea |
 |---|---|---|
-| Mié 9 | R (A) | «Tu grupo pelea solo» — 10 s de combate automático x2 contra un jefe |
-| Mié 9 | C (B) | Quién es quién: los héroes (Kuro, Lyra, Valerius…) en una lámina cada uno |
+| Mié 9 | — | Reel y carrusel ya hechos por el usuario (fuera del plan). Ese día: LOTE SEMANA 1 |
 | Jue 10 | R (C) | «Juego gratis, sin instalar»: del inicio al primer combate en 10 s |
 | Jue 10 | C (C) | Cómo se juega en 5 láminas: elegir héroes, pelear, botín, mejorar, repetir |
 | Vie 11 | R (A) | Golpe crítico a cámara lenta + sacudida |
@@ -87,6 +86,10 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Jue 7 | C (A) | Los mejores comentarios de la comunidad (con permiso) |
 | Vie 8 | C (D) | Gracias: cifras del primer mes y lo próximo |
 | Vie 8 | R (D) | Gracias por el primer mes |
+
+## Ideas de reserva (para un día que falle algo o para el mes 2)
+- R (A): «Tu grupo pelea solo» — 10 s de combate automático x2 contra un jefe.
+- C (B): Quién es quién: los héroes (Kuro, Lyra, Valerius…) en una lámina cada uno.
 
 ## Fuera de Instagram (tareas con fecha)
 | Semana | Tarea | Quién |
