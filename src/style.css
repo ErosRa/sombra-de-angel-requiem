@@ -590,7 +590,7 @@ img.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;obj
 #p-eq .invd.pop>b:first-of-type{font-size:24px;line-height:1.1}
 #p-eq .invd.pop .dim{font-size:19px}
 #p-eq .invd.pop .btn{width:100%;font-size:21px;padding:7px 12px;border-radius:8px;text-align:center}
-#p-eq .invd.pop .btn[data-a="eq"],#p-eq .invd.pop .btn[data-a="up"]{background:#2a3aa8;border-color:#ffd870;color:#fff}
+#p-eq .invd.pop .btn[data-a="eq"],#p-eq .invd.pop .btn[data-a="up"],#p-eq .invd.pop .btn[data-a="upmax"]{background:#2a3aa8;border-color:#ffd870;color:#fff}
 #p-eq .invd.pop .btn[disabled]{opacity:.5}
 #p-eq .invd.pop .icl{width:30px;height:30px;font-size:16px;right:6px;top:6px}
 

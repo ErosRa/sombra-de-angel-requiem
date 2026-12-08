@@ -39,6 +39,7 @@ Léelo al tocar el nivel de las piezas, las piedras de mejora o la subida de niv
   · BOTONES QUE NO SE MUEVEN (queja de un amigo del usuario: «al subir rápido se lo pasas sin querer a otro personaje»): en la tarjeta de una pieza equipada, «Quitar» y «Pasar a…» van ARRIBA, antes del bloque de subir de nivel.
     Al máximo se queda un botón apagado «Nivel máximo».
     Además, durante 0,8 s tras «Subir de nivel» se ignoran «Quitar» y «Pasar a…» (`UPT`).
+  · «⏫ Subir al máximo: Nv X» (`eqUpMax`, `upMaxLv`): sube de golpe hasta donde lleguen piedras y ryo (o el máximo de la rareza); solo sale si se pueden subir 2+ niveles. Al subir, la ventana de la pieza conserva el scroll (`invScK` en `renderInv`).
   - FALTA: otra piedra distinta por tramos (ver abajo), +I…+V del endgame, las incursiones, equipar/subir también piezas de la Mochila si el usuario lo pide.
 - PIEDRAS DE MEJORA — IDEAS ACORDADAS ANTES: para subir de nivel las piezas (ver «NIVEL MÁXIMO POR RAREZA»).
   - UNA SOLA piedra de mejora para TODO el equipo (armas, armaduras y joyas), salvo que resulte demasiado tedioso.

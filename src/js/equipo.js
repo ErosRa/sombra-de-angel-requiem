@@ -124,11 +124,17 @@ function upPiece(p,nl){return{u:p.u,t:p.t,l:nl,s:p.s}} /* 2026-12-04: al subir d
 function upBlock(p,sl){var e=EQ[p.t],mx=RLV[e[3]][1],h='<div class="upb">';
  if(p.l>=mx)return h+'<div class="dim">Nivel máximo de su rareza (Nv '+mx+').</div><div class="dim">Ya no puede subir más.</div><button class="btn" disabled>Nivel máximo</button></div>'; /* el botón (apagado) se queda en su sitio para que «Quitar» y «Pasar a…» no suban bajo el dedo al llegar al máximo (2026-12-02, se quejó un amigo del usuario) */
  var c=upCost(p),have=S.mats.piedra_mejora||0,ok=have>=c.s&&S.gil>=c.g;
- return h+'<div>⬆ Subir a <b>Nv '+(p.l+1)+'</b> (máx. '+mx+'): <span style="color:'+(have>=c.s?'inherit':'#e66')+'">'+MAT.piedra_mejora[1]+' '+c.s+' <span class="dim">(tienes '+have+')</span></span> · <span style="color:'+(S.gil>=c.g?'inherit':'#e66')+'">💰 '+fmt(c.g)+' ryo</span></div><div class="dim">Quedaría: '+eqStat(upPiece(p,p.l+1))+'</div><button class="btn'+(S.tutUp===1?' gd':'')+'" data-a="up" data-s="'+sl+'"'+(ok?'':' disabled')+'>Subir de nivel</button></div>'}
-var UPT=0;
+ return h+'<div>⬆ Subir a <b>Nv '+(p.l+1)+'</b> (máx. '+mx+'): <span style="color:'+(have>=c.s?'inherit':'#e66')+'">'+MAT.piedra_mejora[1]+' '+c.s+' <span class="dim">(tienes '+have+')</span></span> · <span style="color:'+(S.gil>=c.g?'inherit':'#e66')+'">💰 '+fmt(c.g)+' ryo</span></div><div class="dim">Quedaría: '+eqStat(upPiece(p,p.l+1))+'</div><button class="btn'+(S.tutUp===1?' gd':'')+'" data-a="up" data-s="'+sl+'"'+(ok?'':' disabled')+'>Subir de nivel</button>'+upMaxBtn(p,sl)+'</div>'}
+function upMaxLv(p){var mx=RLV[EQ[p.t][3]][1],l=p.l,st=S.mats.piedra_mejora||0,g=S.gil,c;while(l<mx){c={s:stoneL(l),g:Math.round(30*Math.pow(1.127,l))};if(st<c.s||g<c.g)break;st-=c.s;g-=c.g;l++}return l} /* nivel al que llegarías con tus piedras y ryo */
+function upMaxBtn(p,sl){var t=upMaxLv(p);return t>p.l+1?'<button class="btn" data-a="upmax" data-s="'+sl+'">⏫ Subir al máximo: Nv '+t+'</button>':''}
+var UPT=0,invScK="";
 function eqUp(sl){UPT=performance.now();var m=EQM(invChar),p=m[sl];if(!p)return;var e=EQ[p.t],c=upCost(p);if(p.l>=RLV[e[3]][1]||(S.mats.piedra_mejora||0)<c.s||S.gil<c.g)return;
  S.mats.piedra_mejora-=c.s;S.gil-=c.g;m[sl]=upPiece(p,p.l+1);if(S.tutUp===1)S.tutUp=2;
  dirty=true;initHP();save();log(e[0]+" sube a Nv "+(p.l+1)+" (−"+c.s+" "+MAT.piedra_mejora[0]+", −"+fmt(c.g)+" ryo).");invKey="";renderInv()}
+function eqUpMax(sl){UPT=performance.now();var m=EQM(invChar),p=m[sl];if(!p)return;var e=EQ[p.t],t=upMaxLv(p),l,ps=0,pg=0;if(t<=p.l)return;
+ for(l=p.l;l<t;l++){ps+=stoneL(l);pg+=Math.round(30*Math.pow(1.127,l))}
+ S.mats.piedra_mejora-=ps;S.gil-=pg;m[sl]=upPiece(p,t);if(S.tutUp===1)S.tutUp=2;
+ dirty=true;initHP();save();log(e[0]+" sube a Nv "+t+" (−"+ps+" "+MAT.piedra_mejora[0]+", −"+fmt(pg)+" ryo).");invKey="";renderInv()}
 function upShow(){popup('<h2>⬆️ ¡Sube de nivel tu equipo!</h2><p>Las piezas se pueden <b>mejorar</b>. Cada rareza tiene un nivel máximo: blanca 10, verde 20, azul 30, morada 40 y legendaria 50.</p><p>1. Toca la pieza que llevas puesta (en el muñeco).<br>2. Pulsa <b>«Subir de nivel»</b>.</p><ul><li>Cada subida cuesta <b>🌠 piedras de mejora</b> y <b>ryo</b>.</li><li>Las piedras las sueltan <b>todos los monstruos</b>, pero pocas: úsalas con cabeza.</li></ul><p class="dim">Te regalamos unas cuantas piedras para empezar.</p>')}
 function eqTake(s){var m=EQM(invChar),p=m[s];if(!p)return;delete m[s];S.bag.push(p);invSel=null;
  dirty=true;initHP();save();log(shn(invChar)+" se quita: "+EQ[p.t][0]+".");renderInv()}
@@ -205,7 +211,8 @@ function renderInv(){
   SLOTS.forEach(function(sl){var s=sl[0];var d=SLOTS.filter(function(x){return x[0]===s})[0],id=mq[s],e=id&&EQ[id.t];
    h+='<button class="slot sl-'+s+(e?" full":"")+(invSel&&invSel.k==="slot"&&invSel.s===s?" on":"")+'" data-s="'+s+'"'+(e?' style="--c:var(--r'+e[3]+')"':"")+'>'+(e?lvTag(id.l):"")+'<span class="ci">'+(e?e[2]:d[2])+'</span><span class="cn">'+(e?e[0]:d[1])+'</span></button>'});
   $("eqg").innerHTML=h;$("eqstrip").innerHTML=h;$("eqstrip").hidden=!invDollOff;document.querySelector(".doll").hidden=invDollOff;$("dollbar").classList.toggle("open",!invDollOff);
-  var ip=invSel&&(invSel.k==="bag"||invSel.k==="slot");$("bgq").innerHTML=bagHtml();$("eqd").className="invd"+(ip?" pop "+invPop:"");$("eqd").innerHTML=ip?'<button class="icl" data-a="iclose" aria-label="Cerrar">✕</button><div class="invsc">'+invDetail()+'</div>':invDetail();
+  var ip=invSel&&(invSel.k==="bag"||invSel.k==="slot"),osc=document.querySelector("#eqd .invsc"),sy=osc?osc.scrollTop:0,sk=JSON.stringify(invSel);$("bgq").innerHTML=bagHtml();$("eqd").className="invd"+(ip?" pop "+invPop:"");$("eqd").innerHTML=ip?'<button class="icl" data-a="iclose" aria-label="Cerrar">✕</button><div class="invsc">'+invDetail()+'</div>':invDetail();
+ var nsc=document.querySelector("#eqd .invsc");if(nsc&&sy&&sk===invScK)nsc.scrollTop=sy;invScK=sk; /* al subir de nivel la ventana no vuelve arriba */
  }
 }
 var VIM=VIDLE.map(function(u){var i=new Image();i.src=u;return i});
@@ -238,7 +245,7 @@ function initInv(){setInterval(heroAnim,60);
   if(bt.dataset.a==="usc")return useScroll(bt.dataset.j);
   if(bt.dataset.a==="pass")return eqPass(invChar,bt.dataset.s,+bt.dataset.to);
   if(bt.dataset.ic){invChar=+bt.dataset.ic;invSel=null;return renderInv()}
-  if(bt.dataset.a==="up")return eqUp(bt.dataset.s);
+  if(bt.dataset.a==="up")return eqUp(bt.dataset.s);if(bt.dataset.a==="upmax")return eqUpMax(bt.dataset.s);
   if(bt.dataset.go)return goPanel(bt.dataset.go);
   if(bt.dataset.bc){if(bt.dataset.bc==="eq"&&!ul("eqp"))return lockMsg("stats");invCat=bt.dataset.bc;invSel=null;return renderInv()}
   if(!ul("eqp")&&(bt.dataset.s||bt.dataset.b||bt.dataset.bt!==undefined))return lockMsg("stats");
