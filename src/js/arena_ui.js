@@ -10,7 +10,8 @@ function arnPoll(){if(!SB||!CU||(S.best|0)<ARMIN||Date.now()-arnHt<180000)return
  arnHist(function(h){var n=h?h.nuevos|0:0;if(n&&!(S.ar.vn>=n))log("🛡️ Te han atacado en la Arena: mira tus defensas (pestaña Social → Arena).");S.ar.vn=n;
   arnGlow();if(arnVis())arnUI()})}
 function arnVis(){var p=$("p-arena");return!!p&&!p.hidden}
-function arnLoad(){arnMsg="";arnLd=true;arnUI();var n=3,end=function(){if(--n)return;arnLd=false;arnGlow();arnUI()};
+function arnLoad(){arnMsg="";arnLd=true;if(!S.ar.d.f&&SB&&CU&&(S.best|0)>=ARMIN)arnSaveDef(function(e){if(!e){arnMsg="🛡️ Tu defensa se ha subido sola con tu equipo actual: ya pueden encontrarte.";arnUI()}});
+ arnUI();var n=3,end=function(){if(--n)return;arnLd=false;arnGlow();arnUI()};
  arnMine(end);arnHist(end);arnRivals(function(e){if(e)arnMsg="⚠️ "+e;end()})}
 function arnProx(){var p=arnRv&&arnRv.prox;if(!p)return"";var m=Math.max(0,Math.ceil((new Date(p).getTime()-Date.now())/60000));
  return' · ⏳ +1 en '+(m>59?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")}

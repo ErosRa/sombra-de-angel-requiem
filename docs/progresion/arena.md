@@ -18,6 +18,8 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 - FOTO (`arnSnap`): por personaje, estadísticas YA calculadas con la mascota elegida (`st`), nivel, habilidades equipadas (`eqSk`), barra (`ybMax`), magias (`magics`)
   y piezas en bruto `{s,t,l,x}` (para que el servidor las valide con `market_keys`); más mascota `{k,s,lv,r,t}`, configuración y poder.
 - La foto de DEFENSA se guarda al pulsar «Actualizar defensa» (`arnSaveDef`) y NO se pone al día sola; `arnStale()` = punto rojo si ya no coincide.
+  Excepción: si aún NO tiene ninguna, se sube sola con el equipo actual (`arnSync` desde `frPush`, y al abrir la Arena), porque sin defensa nadie le
+  encuentra (le pasó a un amigo del usuario que atacaba pero no salía en las listas).
 - La de ATAQUE se hace al pulsar «Atacar» (siempre al día: QoL, propuesta).
 
 ## Servidor (`docs/supabase_arena.sql`)
