@@ -779,5 +779,10 @@ h3.dsp{margin:10px 0 6px}
 body.arnrep{margin:0;padding:0;background:#000;overflow:hidden}body.arnrep>*:not(#aw){display:none!important}body.arnrep #aw{margin:0;max-width:none}
 body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:none!important}
 .arnop{position:absolute;inset:0;pointer-events:none}.arrm>img{scale:-1 1}
-.arhb{position:absolute;left:50%;top:-12px;width:58px;margin-left:-29px;height:7px;background:#1a1f50;border:1px solid #000;border-radius:4px;display:flex;justify-content:center;z-index:3}
+.arhb,.arbb,.aryb{position:absolute;left:50%;top:-20px;width:58px;margin-left:-29px;height:7px;background:#1a1f50;border:1px solid #000;border-radius:4px;display:flex;justify-content:center;z-index:3}
 .arhb i{display:block;height:100%;background:#4ad16a;border-radius:3px}.arhb.rv i{background:#e0504a}.ally.ko .arhb{visibility:hidden}
+
+.arbb,.aryb{top:-12px;height:4px;background:#06103a;border-radius:2px;justify-content:flex-start;overflow:hidden}.aryb{top:-7px;height:5px}
+.arbb i,.aryb i{display:block;height:100%;transition:width .3s}.arbb i{background:#6ab4ff}.aryb i{background:#ffd24a}
+.aryb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--n,2) - 2px),#000c calc(100%/var(--n,2) - 2px),#000c calc(100%/var(--n,2)))}
+.ally.ko .arbb,.ally.ko .aryb{visibility:hidden}body.arnrep .ally>.sbs{margin-bottom:22px}.arena.flp .ally>.sbs{scale:-1 1}

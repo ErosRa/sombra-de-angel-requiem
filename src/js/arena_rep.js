@@ -2,7 +2,7 @@
    no guarda nada) y se reproduce el registro del servidor con las animaciones de siempre. El bando que actúa se dibuja como «tu equipo»
    (#allies, izquierda) y el otro en espejo a la derecha (#arnop); si actúa el rival, se le da la vuelta a toda la escena (scale -1 1),
    así cada uno lanza sus animaciones reales hacia el otro. Los números y la vida salen del registro, no del motor. Nota: docs/progresion/arena.md. */
-var ARNREP=location.search.indexOf("arnrep")>-1,ARR=null;
+var ARNREP=String(typeof location!=="undefined"&&location.search||"").indexOf("arnrep")>-1,ARR=null;
 /* acción del registro → animación del juego */
 var ARMG={cura:1,escudo:1,relampago:1,hielo:1,prisa:1};
 function rpF(sd){return ARR.F.filter(function(f){return f.sd===sd})}
@@ -16,12 +16,13 @@ function rpInit(){var P=parent,c=P.arnRepData;if(!c)return;
  aw.style.backgroundImage='url("'+z.bg+'")';aw.style.backgroundSize="cover";aw.style.backgroundPosition="center bottom";aw.style.overflow="hidden";
  ar.insertAdjacentHTML("beforeend",'<div class="arnop" id="arnop"></div>');ar.insertBefore($("arnop"),$("fx"));
  fitArena();window.addEventListener("resize",function(){fitArena();if(ARR.side>-1){var s=ARR.side;ARR.side=-1;rpLay(s)}});
+ ARR.li=0;ARR.W=[];try{arnSim(c.a_foto,c.d_foto,c.k,c.seed,ARR.W)}catch(e){}if(ARR.W.length!==c.log.length)ARR.W=null;
  rpLay(ARR.yo);ARR.groups=rpGroups(c.log);ST(rpNext,700)}
 /* la escena se dibuja siempre a 560 px (como en PC, caben los dos equipos) y se encoge entera al ancho del marco */
 function rpFit(){var aw=$("aw"),ar=$("arena"),W=aw.clientWidth||560,k=W/560;ar.style.width="560px";ar.style.left="0";
  aw.style.height=Math.round(300*k)+"px";arK=k;if(ARR)ARR.k=k;rpFlip()}
 /* el giro va en transform: las sacudidas animan "translate" y no deben borrarlo */
-function rpFlip(){var ar=$("arena"),k=ARR&&ARR.k||arK||1;ar.style.transform=ARR&&ARR.flip?"translateX("+560*k+"px) scale("+(-k)+","+k+")":"scale("+k+")"}
+function rpFlip(){var ar=$("arena"),k=ARR&&ARR.k||arK||1;ar.classList.toggle("flp",!!(ARR&&ARR.flip));ar.style.transform=ARR&&ARR.flip?"translateX("+560*k+"px) scale("+(-k)+","+k+")":"scale("+k+")"}
 /* el motor del juego mira variables globales: aquí se cambian por las de la repetición */
 function rpHooks(){var oC=C,oMk=mk;
  save=fightSave=fightClear=function(){};log=function(){};critArm=function(){};applyFoeSkill=function(){};foeDown=function(){};camMiss=function(){return false};
@@ -51,13 +52,23 @@ function rpEl(f){if(!f)return null;var box=f.sd===ARR.side?$("allies"):$("arnop"
 /* barras de vida encima de cada uno (simétricas: se ven igual con la escena girada) y caídos */
 function rpBars(){if(!ARR)return;ARR.F.forEach(function(f){var e=rpEl(f);if(!e)return;var b=e.querySelector(".arhb");
  if(!b){e.insertAdjacentHTML("beforeend",'<span class="arhb'+(f.sd===ARR.yo?"":" rv")+'"><i></i></span>');b=e.querySelector(".arhb")}
- b.firstChild.style.width=Math.max(0,f.hp/f.mx*100)+"%";e.classList.toggle("ko",f.hp<=0)})}
+ b.firstChild.style.width=Math.max(0,f.hp/f.mx*100)+"%";var k=f.hp<=0,was=e._k;e._k=k;e.classList.toggle("ko",k);if(k&&was===false)koFall(e);rpSt(f,e)})}
+/* barras azul (turno) y amarilla (habilidades) y estados encima de la cabeza, como en la partida (rehecho con la misma semilla) */
+function rpSt(f,e){var w=ARR.W&&ARR.W[ARR.li-1],z=w&&w[f.i],q=e.querySelector(".arbb");if(!q){e.querySelector(".arhb").insertAdjacentHTML("afterend",
+  '<span class="arbb"><i></i></span><span class="aryb"><i></i></span>');q=e.querySelector(".arbb")}
+ if(!z||f.hp<=0){q.firstChild.style.width="0";q.nextSibling.firstChild.style.width="0";putBadges(e,[]);return}
+ var y=q.nextSibling;q.firstChild.style.width=Math.min(100,z[0]*100)+"%";y.firstChild.style.width=Math.min(100,z[1]/z[2]*100)+"%";y.style.setProperty("--n",Math.round(z[2]*2));
+ var l=[];if(z[8]>0)l.push([ic("st_bleed"),"d",z[8],""]);if(z[7]>0)l.push([ic("st_poison"),"d",z[7],""]);if(z[9]>0)l.push([ic("defbreak")||"💢","d",z[9],""]);
+ if(z[6]>0)l.push([ic("ice"),"d",Math.ceil(z[6]),""]);if(z[3]>0)l.push([ic("bless"),"g",z[3],""]);if(z[4]>0)l.push([ic("haste"),"g",Math.ceil(z[4]),""]);
+ if(z[5]>0)l.push([ic("st_shield"),"g",Math.ceil(z[5]),""]);if(z[10]>0)l.push([ic("st_taunt"),"g pv",z[10],""]);putBadges(e,l)}
 /* vida tras un grupo de sucesos (manda el registro) */
 function rpApply(G){G.forEach(function(x){var a=ARR.F[x[1]],v=ARR.F[x[3]],k=x[2],d=x[4]|0;
  if(k==="rev")ARR.F.forEach(function(f){if(a&&f.sd===a.sd&&f.hp<=0)f.hp=f.mx});
  else if(v&&d)v.hp=ARHEAL[k]?Math.min(v.mx,v.hp+d):Math.max(0,v.hp-d)})}
+/* vida exacta del combate rehecho (el registro va redondeado: restando, a veces quedaba un pelín y no caía) */
+function rpHp(){var w=ARR.W&&ARR.W[ARR.li-1];ARR.F.forEach(function(f){if(w&&w[f.i])f.hp=w[f.i][11];if(f.hp<1)f.hp=0})}
 function rpNext(){if(!ARR||ARR.stop)return;var G=ARR.groups[ARR.i++];if(!G){rpEnd();return}var x=G[0],a=ARR.F[x[1]],gap=SPD>1?150:300,ok=false;
- var t0=Date.now(),fin=function(){if(ok)return;ok=true;ARR.lg.push(x[2]+":"+(Date.now()-t0));rpApply(G);rpBars();ST(rpNext,gap)};
+ var t0=Date.now(),fin=function(){if(ok)return;ok=true;ARR.lg.push(x[2]+":"+(Date.now()-t0));rpApply(G);ARR.li+=G.length;rpHp();rpBars();ST(rpNext,gap)};
  try{rpDo(G,a,fin)}catch(e){ARR.lg.push("ERROR "+x[2]+": "+e.message);console.error("arena rep",e);fin()}
  ST(fin,9000)}
 function rpDo(G,a,done){var x=G[0],k=x[2],v=ARR.F[x[3]],d=x[4]|0,id=a.id,T=0,M;
@@ -81,6 +92,6 @@ function rpDo(G,a,done){var x=G[0],k=x[2],v=ARR.F[x[3]],d=x[4]|0,id=a.id,T=0,M;
  if(k==="pocion"){useItem(id,{t:"item",i:"potion",tg:v?v.id:id},done);return}
  if(ARMG[k]){castMagic(id,k,done,v&&v.sd===a.sd?v.id:undefined);return}
  done()}
-function rpSkip(){if(!ARR)return;ARR.stop=true;while(ARR.i<ARR.groups.length)rpApply(ARR.groups[ARR.i++]);rpBars();rpEnd()}
+function rpSkip(){if(!ARR)return;ARR.stop=true;while(ARR.i<ARR.groups.length)rpApply(ARR.groups[ARR.i++]);ARR.li=ARR.c.log.length;rpHp();rpBars();rpEnd()}
 function rpSpeed(x2){setSpd(x2?2:1)}
 function rpEnd(){if(ARR.ended)return;ARR.ended=true;try{ARR.P.arnRepEnd()}catch(e){}}

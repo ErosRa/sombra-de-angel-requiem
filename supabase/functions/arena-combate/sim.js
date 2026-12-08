@@ -12,13 +12,15 @@ function arnAu(c,id){var a=c&&c.au&&c.au[id];if(a&&Array.isArray(a.r))return{m:a
 function arnAui(c){var p=c&&c.aui&&c.aui.potion;return{on:p&&p.on!==undefined?p.on:1,t:p&&p.t?p.t:40}}
 function arnAum(c,m){var x=c&&c.aum&&c.aum[m],d={cura:"40"};return{on:x&&x.on?1:0,c:x&&x.c?x.c:d[m]||"any"}}
 function arnIa(c,k){return c&&c.aiw&&c.aiw[k]==="mine"?"mine":"smart"}
-function arnSim(A,B,K,seed){
+function arnSim(A,B,K,seed,W){
  var R=arnRng(seed),F=[],SD=[],t=0,busy=0,ACT=null,n=0,log=[],dt=.1,lim=K.TMAX*3,ix;
  [A,B].forEach(function(T,sd){var pt=T.pet||{};SD.push({pot:K.NPOT,pv:0,lyh:0,rev:0,hr:1+(pt.r||0),tx:1+(pt.t||0),c:T.c||{}});
   T.cs.forEach(function(c){var s=c.s;F.push({i:F.length,sd:sd,id:c.id,lv:c.lv||1,s:s,hp:s.h,mx:s.h,ym:c.ym||1,sk:c.sk||[],mg:c.mg||[],
    TG:0,YB:.35,BF:0,HT:0,SH:0,ICE:0,FB:[],FP:0,FPd:0,BRK:0})})});
  F.forEach(function(f){f.TG=R()*.35});
- function L(k,a,x,d,c){log.push([Math.round(t*100)/100,a,k,x,Math.round(d||0),c?1:0])}
+ function L(k,a,x,d,c){log.push([Math.round(t*100)/100,a,k,x,Math.round(d||0),c?1:0]);if(W)W.push(F.map(stOfF))}
+ /* W (opcional, solo la repetición): estado de cada uno tras cada suceso [turno,amarilla,tope,bendición,prisa,escudo,hielo,veneno,sangrados,rotura,provoca,vida] */
+ function stOfF(f){var b=0;f.FB.forEach(function(x){b=Math.max(b,x.t)});return[f.TG,f.YB,f.ym,f.BF,f.HT,f.SH,f.ICE,f.FP,b,f.BRK,f.id===25?SD[f.sd].pv:0,f.hp]}
  function al(sd){return F.filter(function(f){return f.sd===sd&&f.hp>0})}
  function foes(a){return al(1-a.sd)}
  function bm(f){return f.BF>0?1.3:1}
