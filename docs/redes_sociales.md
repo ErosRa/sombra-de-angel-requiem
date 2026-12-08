@@ -13,3 +13,5 @@ Cuenta: @sombradeangel.requiem, conectada con el conector «Windsor.ai for Socia
   - Se publican con `create_story` (una imagen o vídeo por historia), igual que lo demás: subir a `src/redes/`, publicar y BORRAR. Los archivos de los Reels y carruseles se guardan hasta haber hecho también las historias.
   - Las historias no admiten texto ni enlace pulsable por la API: el texto va dentro de la imagen y se dice «enlace en la bio». Duran 24 h.
 Plan de marketing del mes 1: `docs/marketing/estrategia.md` y `calendario_mes1.md`.
+- PROHIBIDO en cualquier texto de marketing (posts, estados, mensajes, vídeos, imágenes): decir que el equipo/grupo «pelea solo» o «lucha solo». No es verdad (orden del usuario, 2026-12-08).
+- Imagen lista para publicar: `src/redes/estado_logo.jpg` (logo + «Juega gratis» + enlace, 1080x1920). Ya usada en el estado de WhatsApp; PENDIENTE de subir a Instagram (feed y/o historia). No borrarla hasta publicarla.

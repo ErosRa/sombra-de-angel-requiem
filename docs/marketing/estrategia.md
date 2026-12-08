@@ -12,7 +12,7 @@ Metas realistas para una cuenta nueva (revisarlas en la semana 2):
 ## 2. A quién le hablamos
 - Hispanohablantes (España y Latinoamérica), 16–35 años, que juegan en el móvil en ratos libres.
 - Les gusta: pixel art, RPG por turnos, juegos idle/incrementales, fantasía oscura, gratis y sin instalar.
-- Mensaje en una frase: «RPG de fantasía oscura en pixel art, gratis y en el navegador: tu grupo pelea solo mientras tú decides».
+- Mensaje en una frase: «RPG de fantasía oscura en pixel art, gratis y en el navegador: combates por turnos, jefes y equipo legendario».
 
 ## 3. Pilares de contenido (de qué hablamos)
 1. COMBATE (40 %): jefes, golpes críticos, combos, x2 automático, Arena. Es lo que más engancha en vídeo.

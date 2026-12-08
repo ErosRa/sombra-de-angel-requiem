@@ -124,7 +124,7 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Vie 8 | R (D) | Gracias por el primer mes |
 
 ## Ideas de reserva (para un día que falle algo o para el mes 2)
-- R (A): «Tu grupo pelea solo» — 10 s de combate automático x2 contra un jefe.
+- R (A): «Jefe en x2» — 10 s de combate con el x2 contra un jefe (sin decir que el grupo pelea solo).
 - C (B): Quién es quién: los héroes (Kuro, Lyra, Valerius…) en una lámina cada uno.
 
 ## Fuera de Instagram (tareas con fecha)
