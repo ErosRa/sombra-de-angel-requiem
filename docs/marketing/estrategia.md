@@ -73,7 +73,7 @@ Prompt del lunes (Sonnet):
 
 Prompt diario (Haiku):
 > Publica en Instagram lo del día de hoy de `docs/marketing/calendario_mes1.md`, siguiendo `docs/redes_sociales.md`.
-> Enséñamelo antes y espera mi sí. Luego borra lo publicado, marca ✅ en el calendario y súbelo a main.
+> Enséñamelo antes y espera mi sí. Publica también las historias del día (reglas en `redes_sociales.md`). Luego borra lo publicado, marca ✅ en el calendario y súbelo a main.
 
 ## 7. Cómo medimos
 - Cada lunes, con el conector: alcance, reproducciones, guardados, compartidos y seguidores de cada publicación.

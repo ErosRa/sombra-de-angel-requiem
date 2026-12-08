@@ -8,4 +8,8 @@ Cuenta: @sombradeangel.requiem, conectada con el conector «Windsor.ai for Socia
 - Antes de repetir una publicación tras un «timeout» del conector, comprobar con `get_data` (campos `media_id`, `timestamp`, `media_permalink`): suele haberse publicado.
 - El primer fotograma es la portada por defecto: que no sea blanco ni negro.
 - Imágenes del feed: 4:5 (1080x1350), JPEG. Vídeo/Reel: 9:16. Receta del vídeo: `docs/arte/video_promo.md`.
+- HISTORIAS (regla del usuario, 2026-12-08): TODO lo que se publique en Instagram (Reel, carrusel o imagen) se sube TAMBIÉN a historias el mismo día, con las mismas imágenes o el mismo vídeo. Orden: primero el Reel entero, luego las imágenes del carrusel (las mejores, unas 5-6).
+  - Imágenes: `node tools/redes/historia.js entrada.jpg salida.jpg` (1080x1920, fondo desenfocado, marco dorado, «Juega gratis · enlace en la bio»). Vídeo: el mismo MP4 del Reel (3-60 s).
+  - Se publican con `create_story` (una imagen o vídeo por historia), igual que lo demás: subir a `src/redes/`, publicar y BORRAR. Los archivos de los Reels y carruseles se guardan hasta haber hecho también las historias.
+  - Las historias no admiten texto ni enlace pulsable por la API: el texto va dentro de la imagen y se dice «enlace en la bio». Duran 24 h.
 Plan de marketing del mes 1: `docs/marketing/estrategia.md` y `calendario_mes1.md`.
