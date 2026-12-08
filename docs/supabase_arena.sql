@@ -271,3 +271,89 @@ revoke execute on function public.arena_recarga(uuid), public.arena_ficha(uuid, 
 revoke execute on function public.arena_rivales(), public.arena_preparar(uuid, jsonb), public.arena_combate(bigint), public.arena_historial(), public.arena_visto() from public, anon;
 grant execute on function public.arena_rivales(), public.arena_preparar(uuid, jsonb), public.arena_combate(bigint), public.arena_historial(), public.arena_visto() to authenticated;
 grant execute on function public.arena_cerrar(bigint, jsonb, jsonb, jsonb) to service_role;
+
+-- RANKING SEMANAL (migración arena_semanal): cada lunes 00:00 (hora de España) se cierra la semana y se guarda el premio de cada puesto.
+-- Sin pg_cron: la semana se cierra sola la primera vez que alguien pide el ranking o sus premios (con los puntos que había al cierre).
+create table if not exists public.arena_semanas (semana date primary key, cerrada_at timestamptz not null default now());
+create table if not exists public.arena_premios (
+  user_id uuid not null references public.profiles(user_id) on delete cascade, semana date not null,
+  puesto int not null, pts int not null, combates int not null, ryo int not null, piedras int not null, esquirlas int not null,
+  cobrado boolean not null default false, created_at timestamptz not null default now(), primary key (user_id, semana)
+);
+alter table public.arena_semanas enable row level security;
+alter table public.arena_premios enable row level security;
+revoke all on public.arena_semanas, public.arena_premios from anon, authenticated;
+-- lunes de la semana de una fecha, y su inicio en hora de España
+create or replace function public.arena_lunes(t timestamptz) returns date language sql immutable as $$ select date_trunc('week', t at time zone 'Europe/Madrid')::date $$;
+create or replace function public.arena_sem_ini(d date) returns timestamptz language sql immutable as $$ select d::timestamp at time zone 'Europe/Madrid' $$;
+-- premio de un puesto: ryo, piedras de Ascensión, esquirlas arcanas (1.º, 2.º, 3.º, 4-10, 11-25, 26-50, resto con 3+ combates)
+create or replace function public.arena_premio(pu int, out ryo int, out piedras int, out esquirlas int) language sql immutable as $$
+  select case when pu = 1 then 150000 when pu = 2 then 110000 when pu = 3 then 85000 when pu <= 10 then 60000 when pu <= 25 then 40000 when pu <= 50 then 25000 else 10000 end,
+         case when pu = 1 then 180 when pu = 2 then 135 when pu = 3 then 105 when pu <= 10 then 75 when pu <= 25 then 45 when pu <= 50 then 30 else 15 end,
+         case when pu = 1 then 75 when pu = 2 then 60 when pu = 3 then 45 when pu <= 10 then 30 when pu <= 25 then 18 when pu <= 50 then 12 else 5 end
+$$;
+-- clasificación de una semana (la actual con los puntos de ahora; una pasada con los puntos de su cierre): puesto, puntos y combates; pp = puesto del premio (3+ combates)
+create or replace function public.arena_clasif(d date, p_amigos boolean default false) returns table (pos bigint, user_id uuid, nick text, pts int, c int, pp bigint)
+language plpgsql stable security definer set search_path = public as $$
+declare v_ini timestamptz := public.arena_sem_ini(d); v_fin timestamptz := public.arena_sem_ini(d + 7); me uuid := auth.uid();
+begin
+  return query
+  select row_number() over (order by z.p desc, z.ca asc), z.u, z.nk, z.p, z.n,
+         case when z.n >= 3 then row_number() over (partition by (z.n >= 3) order by z.p desc, z.ca asc) end
+  from (
+    select e.user_id as u, f.nick as nk, f.created_at as ca,
+      greatest(0, coalesce(a.pts, 1000) - (case when v_fin <= now() then coalesce((select sum(case when c.atk = e.user_id then c.pts_a else c.pts_d end)
+        from public.arena_combates c where (c.atk = e.user_id or c.def = e.user_id) and c.win is not null and c.created_at >= v_fin), 0) else 0 end))::int as p,
+      (select count(*) from public.arena_combates c where c.atk = e.user_id and c.win is not null and c.created_at >= v_ini and c.created_at < v_fin)::int as n
+    from public.arena_equipos e join public.profiles f on f.user_id = e.user_id left join public.arena_puntos a on a.user_id = e.user_id
+    where not f.banned and e.updated_at < v_fin
+  ) z;
+end $$;
+-- cierre perezoso: cierra las semanas que faltan (desde la del despliegue, y como mucho 4 atrás)
+create or replace function public.arena_sem_cerrar() returns void language plpgsql security definer set search_path = public as $$
+declare w date := greatest('2026-12-07'::date, public.arena_lunes(now()) - 28); hoy date := public.arena_lunes(now());
+begin
+  perform pg_advisory_xact_lock(7771);
+  while w < hoy loop
+    if not exists (select 1 from public.arena_semanas where semana = w) then
+      insert into public.arena_premios (user_id, semana, puesto, pts, combates, ryo, piedras, esquirlas)
+        select k.user_id, w, k.pp, k.pts, k.c, x.ryo, x.piedras, x.esquirlas from public.arena_clasif(w) k, lateral public.arena_premio(k.pp::int) x where k.pp is not null
+        on conflict do nothing;
+      insert into public.arena_semanas (semana) values (w);
+    end if;
+    w := w + 7;
+  end loop;
+end $$;
+-- RANKING: top 50 de la semana actual + tu fila. {fin, c, l:[{pos,id,nick,pts,c,pp,amigo}], yo:{pos,pts,c,pp,total}}
+create or replace function public.arena_top(p_amigos boolean default false) returns jsonb language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); d date := public.arena_lunes(now()); l jsonb; yo jsonb; tot int;
+begin
+  if me is null then raise exception 'Entra con tu cuenta'; end if;
+  perform public.arena_sem_cerrar();
+  select count(*) into tot from public.arena_clasif(d);
+  select coalesce(jsonb_agg(jsonb_build_object('pos', k.pos, 'id', k.user_id, 'nick', k.nick, 'pts', k.pts, 'c', k.c, 'pp', k.pp, 'amigo', public.es_amigo(me, k.user_id)) order by k.pos), '[]') into l
+    from (select * from public.arena_clasif(d) where not p_amigos or user_id = me or public.es_amigo(me, user_id) order by pos limit 50) k;
+  select jsonb_build_object('pos', k.pos, 'pts', k.pts, 'c', k.c, 'pp', k.pp) into yo from public.arena_clasif(d) k where k.user_id = me;
+  return jsonb_build_object('fin', public.arena_sem_ini(d + 7), 'total', tot, 'l', l, 'yo', yo);
+end $$;
+-- PREMIOS por cobrar (los de las últimas 4 semanas)
+create or replace function public.arena_premios_mios() returns jsonb language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'Entra con tu cuenta'; end if;
+  perform public.arena_sem_cerrar();
+  return coalesce((select jsonb_agg(jsonb_build_object('semana', semana, 'puesto', puesto, 'pts', pts, 'ryo', ryo, 'piedras', piedras, 'esquirlas', esquirlas) order by semana)
+    from public.arena_premios where user_id = me and not cobrado and created_at > now() - interval '28 days'), '[]');
+end $$;
+-- COBRAR un premio (una sola vez): devuelve lo que se suma en el juego
+create or replace function public.arena_premio_cobrar(p_semana date) returns jsonb language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); r public.arena_premios;
+begin
+  if me is null then raise exception 'Entra con tu cuenta'; end if;
+  update public.arena_premios set cobrado = true where user_id = me and semana = p_semana and not cobrado and created_at > now() - interval '28 days' returning * into r;
+  if not found then return jsonb_build_object('error', 'Ese premio ya no está disponible'); end if;
+  return jsonb_build_object('ryo', r.ryo, 'piedras', r.piedras, 'esquirlas', r.esquirlas, 'puesto', r.puesto);
+end $$;
+revoke execute on function public.arena_clasif(date, boolean), public.arena_sem_cerrar(), public.arena_premio(int) from public, anon, authenticated;
+revoke execute on function public.arena_top(boolean), public.arena_premios_mios(), public.arena_premio_cobrar(date) from public, anon;
+grant execute on function public.arena_top(boolean), public.arena_premios_mios(), public.arena_premio_cobrar(date) to authenticated;

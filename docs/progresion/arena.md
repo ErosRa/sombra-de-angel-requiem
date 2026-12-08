@@ -101,3 +101,15 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 ## Más adelante (no en la 1.ª versión)
 - Editar el automático propio de cada equipo dentro de la Arena (hoy se copia el de la partida).
 - Temporadas de 2 semanas, ligas Bronce/Plata/Oro/Diamante/Leyenda y premios (por decidir con el usuario).
+
+## Ranking semanal y premios (HECHO 2026-12-08; SQL `arena_semanal` en `docs/supabase_arena.sql`; código `src/js/arena_rank.js`)
+- Dentro de la pestaña Arena, desplegable «🏅 Ranking» (punto rojo si hay premio por cobrar): top 50 por puntos de Arena (con 🔄 y «Solo mis amigos»), tu puesto, combates de la semana y cuánto falta para el cierre; tocar un jugador abre su tarjeta (equipo, mascotas, añadir amigo).
+  Entran todos los que tienen defensa y no están bloqueados (la Arena no tiene «ocultarme»). Desplegable «🎁 Premios por puesto» con la tabla.
+- Semana = lunes 00:00 a lunes 00:00 hora de España (`arena_lunes`, `arena_sem_ini`). Los puntos NO se reinician. Sin pg_cron: la primera llamada a `arena_top` o `arena_premios_mios` tras el lunes cierra la semana
+  (`arena_sem_cerrar`, hasta 4 semanas atrás, desde el 2026-12-07) con los puntos que había al cierre (resta lo ganado después). El primer cierre es el lunes 2026-12-14.
+- Premio solo con 3+ combates atacando esa semana. El puesto de premio (`pp`) cuenta solo a esos jugadores; empate: cuenta más antigua primero. Tabla `arena_premio(puesto)` en el servidor (el juego la repite solo para enseñarla, `ARPREM`):
+  1.º 150.000 ryo · 180 piedras · 75 esquirlas; 2.º 110.000 · 135 · 60; 3.º 85.000 · 105 · 45; 4-10 60.000 · 75 · 30; 11-25 40.000 · 45 · 18; 26-50 25.000 · 30 · 12; resto con 3+ combates 10.000 · 15 · 5.
+  Piedras = `piedra_mejora` (Piedra de Ascensión), esquirlas = `esquirla`.
+- Cobrar: «Reclamar» en el aviso de arriba → `arena_premio_cobrar(semana)` (una vez; caduca a las 4 semanas) y el juego suma ryo, piedras y esquirlas y guarda al momento.
+- Servidor: tablas `arena_semanas` y `arena_premios`; funciones `arena_clasif`, `arena_sem_cerrar`, `arena_top`, `arena_premios_mios`, `arena_premio_cobrar`.
+

@@ -5,14 +5,14 @@ function arnNm(id){return CH[id]?CH[id][0]:"?"}
 function arnFace(i){return'<span class="arfc f'+i+'">'+art(i,"p")+'</span>'}
 function arnPetNm(k){return k&&PETS[k]?PETS[k].n:"—"}
 /* defensas nuevas: brillo en la pestaña (se mira cada pocos minutos, desde frPush) */
-function arnGlow(){var t=tabEl("arena");if(t)t.classList.toggle("glow",!!(arnH&&arnH.nuevos>0));try{syncNav()}catch(e){}}
+function arnGlow(){var t=tabEl("arena");if(t)t.classList.toggle("glow",!!((arnH&&arnH.nuevos>0)||arnPrem.length));try{syncNav()}catch(e){}}
 function arnPoll(){if(!SB||!CU||(S.best|0)<ARMIN||Date.now()-arnHt<180000)return;arnHt=Date.now();
  arnHist(function(h){var n=h?h.nuevos|0:0;if(n&&!(S.ar.vn>=n))log("🛡️ Te han atacado en la Arena: mira tus defensas (pestaña Social → Arena).");S.ar.vn=n;
-  arnGlow();if(arnVis())arnUI()})}
+  arnGlow();if(arnVis())arnUI()});arnPrems(function(){arnGlow();if(arnVis())arnUI()})}
 function arnVis(){var p=$("p-arena");return!!p&&!p.hidden}
 function arnLoad(){arnMsg="";arnLd=true;if(!S.ar.d.f&&SB&&CU&&(S.best|0)>=ARMIN)arnSaveDef(function(e){if(!e){arnMsg="🛡️ Tu defensa se ha subido sola con tu equipo actual: ya pueden encontrarte.";arnUI()}});
- arnUI();var n=3,end=function(){if(--n)return;arnLd=false;arnGlow();arnUI()};
- arnMine(end);arnHist(end);arnRivals(function(e){if(e)arnMsg="⚠️ "+e;end()})}
+ arnUI();var n=4,end=function(){if(--n)return;arnLd=false;arnGlow();arnUI()};
+ arnMine(end);arnHist(end);arnPrems(end);if(arnOp.r)arnRkLoad();arnRivals(function(e){if(e)arnMsg="⚠️ "+e;end()})}
 function arnProx(){var p=arnRv&&arnRv.prox;if(!p)return"";var m=Math.max(0,Math.ceil((new Date(p).getTime()-Date.now())/60000));
  return' · ⏳ +1 en '+(m>59?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")}
 function arnDot(){var d=S.ar.d;return!d.f||!d.up||arnStale()}
@@ -83,7 +83,7 @@ function arnUI(){var b=$("arb");if(!b)return;var h;
   '</small></span>'+
    '<button class="btn" data-ar="re" aria-label="Actualizar">🔄</button></div>';
   if(arnMsg)h+='<p>'+arnMsg+'</p>';
-  h+=arnTeam("d")+arnTeam("a")+arnHistH();
+  h+=arnPremH()+arnTeam("d")+arnTeam("a")+arnHistH()+arnRkH();
   if(arnLd&&!arnRv)h+='<p class="dim">Cargando…</p>';
   else if(arnRv){var am=R.amigos||[],rv=R.rivales||[];try{arnOdA=arnSnap("a")}catch(e){arnOdA=null}
    if(am.length)h+='<h3>🤝 Amigos <small class="dim">(mitad de puntos)</small></h3>'+am.map(arnRow).join("");
@@ -115,6 +115,7 @@ function arnClick(e){var cf=e.target.closest(".arcfg"),q;
  var b=e.target.closest("[data-ar]");if(!b)return;var a=b.dataset.ar.split(":"),k=a[0],sd=a[1];
  if(k==="go"){goPanel("save");return}if(k==="fri"){goPanel("fri");return}
  if(k==="re"){arnHt=0;arnLoad();return}
+ if(arnRkAct(k,a))return;
  if(k==="tg"){arnOp[sd]=!arnOp[sd];if(sd==="h"&&arnOp.h&&arnH&&arnH.nuevos){arnSeen();arnGlow()}arnUI();return}
  if(k==="ch"){var t=arnIds(sd).slice(),i=+a[2],j=t.indexOf(i);if(j>-1){if(t.length>1)t.splice(j,1)}else if(t.length<3)t.push(i);else{
   arnMsg="Máximo 3: quita uno antes.";arnUI();return}
