@@ -123,9 +123,9 @@ function upCost(p){return{s:stoneL(p.l),g:Math.round(30*Math.pow(1.127,p.l))}} /
 function upPiece(p,nl){return{u:p.u,t:p.t,l:nl,s:p.s}} /* 2026-12-04: al subir de nivel solo cambia la stat fija; las del azar se quedan igual */
 function stUpd(x,y){var k=x[0],u=(k==="pa"||k==="ph"||k==="c"||k==="pc"||k==="sa")?"%":"";return"+"+x[1]+u+(y&&y[1]!==x[1]?' <b class="upg">➜ +'+y[1]+u+'</b>':"")+" "+(k==="pa"?"Ataque":k==="ph"?"Vida":SN[k])}
 function upChip(ic,n,have,bad){return'<span class="upc'+(bad?" no":"")+'">'+ic+' <b>'+fmt(n)+'</b>'+(have!==undefined?'<small>/'+fmt(have)+'</small>':"")+'</span>'}
-function upBlock(p,sl){var mx=RLV[EQ[p.t][3]][1],mxd=p.l>=mx,n=mxd?null:upPiece(p,p.l+1),a=pstats(p),b=n?pstats(n):a,t=mxd?p.l:upMaxLv(p),k=sl+":"+p.l+":"+t,ask=upMaxAsk===k&&t>p.l+1,
+function upBlock(p,sl){var mx=RLV[EQ[p.t][3]][1],mxd=p.l>=mx,t=mxd?p.l:upMaxLv(p),k=sl+":"+p.l+":"+t,ask=upMaxAsk===k&&t>p.l+1,n=mxd?null:upPiece(p,ask?t:p.l+1),a=pstats(p),b=n?pstats(n):a,
   c=ask?upMaxCost(p,t):upCost(p),have=S.mats.piedra_mejora||0,ok=have>=c.s&&S.gil>=c.g,h='<div class="upb">';
- h+='<div class="lvb"><span>Nv <b>'+p.l+'</b>/'+mx+'</span><i><u style="width:'+Math.round(p.l/mx*100)+'%"></u></i></div>';
+ h+='<div class="lvb"><span>Nv <b>'+p.l+'</b>'+(ask?'➜<b>'+t+'</b>':"")+'/'+mx+'</span><i><u style="width:'+Math.round(p.l/mx*100)+'%"></u>'+(ask?'<u class="gh" style="left:'+Math.round(p.l/mx*100)+'%;width:'+Math.round((t-p.l)/mx*100)+'%"></u>':"")+'</i></div>';
  h+=a.map(function(x,i){return'<div>'+(i?'':'★ ')+stUpd(x,b[i])+'</div>'}).join("");
  if(mxd)return h+'<div class="upr"><button class="btn" disabled>Nivel máximo</button></div></div>'; /* el botón apagado se queda en su sitio para que nada suba bajo el dedo */
  h+='<div class="upr">'+upChip(MAT.piedra_mejora[1],c.s,have,have<c.s)+upChip("💰",c.g,undefined,S.gil<c.g)+'</div>';

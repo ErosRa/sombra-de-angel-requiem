@@ -36,7 +36,7 @@ Léelo al tocar el nivel de las piezas, las piedras de mejora o la subida de niv
   NÚMEROS SIN CALIBRAR (drop 6 %, coste de piedras y de ryo): el usuario dijo que no se simule de momento;
   deben ajustarse luego para que el drop NO baste para subir todo el equipo (hecho a propósito).
   Detalle redondeo: a niveles bajos las stats planas son pequeñas y al redondear algunos niveles seguidos pueden mostrar el mismo valor.
-  · FICHA DE PIEZA EQUIPADA (`upBlock`, poca letra): nombre con el color de su rareza (tipo y rareza al mantener pulsado), barra «Nv x/máx», stats con «+9 ➜ +10», costes en casillas con icono (rojas si faltan) y dos botones en fila «⬆ Nv X» y «⏫ Nv Y» (el segundo pide «✔ Confirmar» con el gasto total). «↩ Quitar» y «➡ personaje» van debajo, pequeños.
+  · FICHA DE PIEZA EQUIPADA (`upBlock`, poca letra): nombre con el color de su rareza (tipo y rareza al mantener pulsado), barra «Nv x/máx», stats con «+9 ➜ +10», costes en casillas con icono (rojas si faltan) y dos botones en fila «⬆ Nv X» y «⏫ Nv Y» (el segundo pide «✔ Confirmar»: muestra el gasto total, el tramo que se ganará en la barra en dorado transparente y las stats finales). «↩ Quitar» y «➡ personaje» van debajo, pequeños.
     Al máximo se queda un botón apagado «Nivel máximo».
     Además, durante 0,8 s tras «Subir de nivel» se ignoran «Quitar» y «Pasar a…» (`UPT`).
   · «⏫ Subir al máximo: Nv X» (`eqUpMax`, `upMaxLv`; el 1.er toque muestra lo que gastarás y pide «✔ Confirmar»): sube de golpe hasta donde lleguen piedras y ryo (o el máximo de la rareza); solo sale si se pueden subir 2+ niveles. Al subir, la ventana de la pieza conserva el scroll (`invScK` en `renderInv`).

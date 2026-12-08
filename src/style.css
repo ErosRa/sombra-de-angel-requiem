@@ -798,3 +798,4 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .upr{display:flex;gap:8px;justify-content:center}.upc{padding:3px 10px;border:2px solid #5a6af0;border-radius:8px;background:#0a0f4a}.upc small{opacity:.7}.upc.no{border-color:#e66;color:#ff8a7a}
 #p-eq .invd.pop .upr .btn{flex:1;width:auto}.upr .btn[hidden]{display:none}
 .upx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#p-eq .invd.pop .upx .btn{width:auto;flex:1;font-size:17px;padding:5px 8px}
+.lvb>i{position:relative}.lvb u.gh{position:absolute;top:0;background:#ffd86b66;animation:ghp 1s ease-in-out infinite alternate}@keyframes ghp{to{background:#ffd86b99}}
