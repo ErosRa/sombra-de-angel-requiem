@@ -1,7 +1,7 @@
 # Redes sociales (Instagram)
 Cuenta: @sombradeangel.requiem, conectada con el conector «Windsor.ai for Social Media» (plan de prueba). Web del juego en la bio.
 - Ritmo: un vídeo (Reel) e imágenes (carrusel) al día.
-- Máximo 5 hashtags por publicación (Instagram no deja más). Escribirlos siempre con `#`.
+- Hashtags: Reels/vídeos, máximo 5. Publicaciones de imágenes (carrusel o una sola), se pueden poner más de 5 (comprobado por el usuario, 2026-12-08): usar unos 10-15 relevantes. Escribirlos siempre con `#`.
 - La API de Instagram publica al instante: no programa. Cada acción se confirma con el usuario antes de publicar.
 - Los vídeos e imágenes han de estar en una dirección pública. Se cuelgan en `src/redes/` y se usan por `https://raw.githubusercontent.com/erosra/sombra-de-angel-requiem/main/src/redes/<archivo>`.
 - Cuando ya están publicadas, BORRAR SIEMPRE esas imágenes y vídeos del repositorio (`src/redes/`) y las copias en `promo/` (orden del usuario, 2026-12-08).
