@@ -786,11 +786,11 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .arbb i,.aryb i{display:block;height:100%;transition:width .3s}.arbb i{background:#6ab4ff}.aryb i{background:#ffd24a}
 .aryb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--n,2) - 2px),#000c calc(100%/var(--n,2) - 2px),#000c calc(100%/var(--n,2)))}
 .ally.ko .arbb,.ally.ko .aryb{visibility:hidden}body.arnrep .ally>.sbs{margin-bottom:22px}.arena.flp .ally>.sbs{scale:-1 1}
-#spls{position:fixed;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:15px}
-#spls a,#spls .soon{display:flex;align-items:center;gap:6px;color:var(--dim);text-decoration:none;padding:4px 8px;cursor:default}
-#spls a{cursor:pointer}
-#spls a:hover{color:#fff}
-#spls .soon{opacity:.6}
+#spls{position:fixed;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:16px}
+#spls a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:9px 18px;border-radius:24px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+#spls a.ig{border-color:#e1306c;background:rgba(225,48,108,.22)}
+#spls a.dc{border-color:#7289ff;background:rgba(88,101,242,.30)}
+#spls a:hover{background:rgba(255,255,255,.2)}
 .dzm.dza{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0 0 8px 8px;background:linear-gradient(#07104a00,#070d4af5 70%)}
 /* ficha de pieza equipada: barra de nivel, stats con ➜, costes en casillas, botones en fila */
 .upb{display:grid;gap:6px}.lvb{display:flex;align-items:center;gap:8px}.lvb>i{flex:1;height:10px;border-radius:5px;background:#0a0f4a;border:1px solid #5a6af0;overflow:hidden}
