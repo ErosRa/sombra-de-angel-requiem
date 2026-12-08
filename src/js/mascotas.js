@@ -22,7 +22,7 @@ function petOne(k){var o=S.pets[k],a=0,h=0;if(o&&petStars(k,o.n)>0){var P=PETS[k
 function petSub(){var a=0,h=0;PKEYS.forEach(function(k){var s=petOne(k);a+=s.a;h+=s.h});return{a:a,h:h}}
 function petSubTxt(k){var s=petOne(k),t=[];if(s.a)t.push("+"+s.a+" ataque");if(s.h)t.push("+"+s.h+" vida");return t.join(" y ")}
 function petKill(n,f0){
- var f=f0||foeOf(S.stage);if(f.v)return;var key=enKey(f.k,f.b),P=key&&PETS[key];if(!P)return;
+ var f=f0||foeOf(S.stage,S.sub);if(f.v)return;var key=enKey(f.k,f.b),P=key&&PETS[key];if(!P)return;
  var o=S.pets[key]||(S.pets[key]={n:0,lv:1,xp:0}),s0=petStars(key,o.n);o.n+=n;var s1=petStars(key,o.n);
  if(s1>s0){S.petNew=1;dirty=true;
   if(!s0&&!petEqd()){S.petEq=key;log("🐾 ¡Nueva mascota: "+P.n+"! La equipo para que no estés sin ninguna. Subestadística: "+petSubTxt(key)+". Pasiva: "+petTxt(key,1)+" al equipo.")}

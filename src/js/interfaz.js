@@ -31,7 +31,7 @@ var prevCry;/* S.sumNew: la pestaña Invocar brilla al pasar de <3 a ≥3 crista
 function render(){spdUpd();unlCheck();syncNav();
  fitArena();
  if(!S.npc&&zoneIx(S.stage)>=1){S.npc=1;S.npcSeen=0;log("¡Has llegado al Clan Musaäshi! Un NPC quiere verte.");guide("daren")}
- $("ttest").hidden=!devOk();if(!devOk()&&!$("p-test").hidden)document.querySelector('.tab[data-p="battle"]').click();$("tnpc").hidden=!(S.npc||S.mt);$("tnpc").classList.toggle("glow",!!(S.npc||S.mt)&&!S.npcSeen);$("tloop").innerHTML=canLoop()?(rtOn()?"🔁 Bucle: "+S.route.length+" etapas":"Repetir etapa: "+(S.loop?"SÍ":"NO")):LKI("Repetir etapa ");rsUpd();$("tprev").disabled=S.stage<=1||(S.stage>cp()?cp()<1:!canGo(S.stage-1));$("tnext").disabled=S.stage>S.best||!canGo(S.stage+1);$("tspd").innerHTML=fastOk()?"Velocidad x2: "+(S.fast?"SÍ":"NO"):LKI("Velocidad x2 ");
+ $("ttest").hidden=!devOk();if(!devOk()&&!$("p-test").hidden)document.querySelector('.tab[data-p="battle"]').click();$("tnpc").hidden=!(S.npc||S.mt);$("tnpc").classList.toggle("glow",!!(S.npc||S.mt)&&!S.npcSeen);$("tloop").innerHTML=canLoop()?(rtOn()?"🔁 Bucle: "+S.route.length+" etapas":"Repetir etapa: "+(S.loop?"SÍ":"NO")):LKI("Repetir etapa ");rsUpd();$("tprev").disabled=pxNow()<=100||(pxNow()>pxCp()?pxCp()<100:!canGo(pxPrev(pxNow())));$("tnext").disabled=pxNow()>pxBest()||!canGo(pxNext(pxNow()));$("tspd").innerHTML=fastOk()?"Velocidad x2: "+(S.fast?"SÍ":"NO"):LKI("Velocidad x2 ");
  if(!$("p-npc").hidden)updNpc();
  $("gil").textContent=fmt(S.gil);$("cry").textContent=S.cry;$("lv").textContent=S.own[24]?"Bloquear a Valerius (prueba)":"Desbloquear a Valerius (prueba)";$("ly").textContent=S.own[25]?"Bloquear a Lyra (prueba)":"Desbloquear a Lyra (prueba)";$("ln").textContent=(S.own[26]?"Bloquear a ":"Desbloquear a ")+CH[26][0]+" (prueba)";
  var tot=Object.keys(S.own).filter(function(k){return +k!==26}).length;
@@ -42,7 +42,7 @@ function render(){spdUpd();unlCheck();syncNav();
  ar.classList.toggle("incd",!!INC);if(INC)fogInit(ar); /* en una incursión: tono rojo y bruma por encima de todo (capas .hz, CSS .arena.incd) */
  if(ar.dataset.z!==""+zi){ar.dataset.z=zi;
   if(zb){ar.style.backgroundImage='url("'+zb+'")';ar.style.backgroundSize="cover";ar.style.backgroundPosition="center bottom";ar.style.backgroundRepeat="no-repeat"}
-  else{ar.style.backgroundImage=ar.style.backgroundSize=ar.style.backgroundPosition=ar.style.backgroundRepeat=""}}var pwp=teamPow(),pwr=recPow(S.stage),pwh="<span class=\"pw\" style=\"color:"+powCol(pwp,pwr)+";cursor:pointer;text-decoration:underline dotted\">💪 Poder "+fmt(pwp)+" / "+fmt(pwr)+"</span>"+(S.stage>cp()?" · 🚩 etapa "+(cp()+1):"");if(pwh!==powKey){powKey=pwh;$("stage").innerHTML=pwh}
+  else{ar.style.backgroundImage=ar.style.backgroundSize=ar.style.backgroundPosition=ar.style.backgroundRepeat=""}}var pwp=teamPow(),pwr=recPow(S.stage,S.sub),pwh=(S.sub?"<b>Paso "+pxTxt(pxNow())+"</b> · ":"")+"<span class=\"pw\" style=\"color:"+powCol(pwp,pwr)+";cursor:pointer;text-decoration:underline dotted\">💪 Poder "+fmt(pwp)+" / "+fmt(pwr)+"</span>"+(pxNow()>pxCp()&&!(S.sub&&pxNow()===pxNext(pxCp()))?" · 🚩 etapa "+pxTxt(pxNext(pxCp())):"")+pasoBar();if(pwh!==powKey){powKey=pwh;$("stage").innerHTML=pwh}
  setFoe();foeSlots();trUpd();buildMap();
  $("ehp").style.width=Math.max(0,TE().hp/eMax()*100)+"%";$("ehp").style.background=boss()?"var(--bad)":"var(--hp)";
  $("ehpt").textContent="PV "+fmt(Math.max(0,TE().hp))+" / "+fmt(eMax())+" · Premio "+fmt(rew())+" ryo";

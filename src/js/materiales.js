@@ -136,10 +136,10 @@ var PITY_P=.1,PITY_ST=.01,PITY_MAX=.3; /* tope = probabilidad de un drop normal 
 function matRoll(id,base,mul){var f=0,hit;if(base<PITY_P){f=S.bpity[id]||0;hit=Math.random()<Math.min(PITY_MAX,base*mul+PITY_ST*f);if(hit)delete S.bpity[id];else S.bpity[id]=f+1;return hit}return Math.random()<base*mul}
 function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random())}
 /* Drops de k victorias seguidas (para el AFK): binomial exacta si son pocas, aproximación normal si son muchas */
-function matBulk(k){var o={},g=grpOf(S.stage),f=foeOf(S.stage),m=g.length,pm=m?GRPD[m-1]:1; /* con grupo (2026-12-05): se tira el botín de CADA enemigo del grupo (su tipo) con probabilidad ×GRPD, y las piezas sueltas ×GRPR; antes solo el del tipo de la etapa */
+function matBulk(k){var o={},g=grpOf(S.stage,S.sub),f=foeOf(S.stage,S.sub),m=g.length,pm=m?GRPD[m-1]:1; /* con grupo (2026-12-05): se tira el botín de CADA enemigo del grupo (su tipo) con probabilidad ×GRPD, y las piezas sueltas ×GRPR; antes solo el del tipo de la etapa */
  pzBulk(k,f.b,m?GRPR[m-1]:1);(m?g:[f.k]).forEach(function(kk){matDrops(m?grpFoe(f,kk):f).forEach(function(d){var n=0,i,p=d[1]*pm;if(k<=60){for(i=0;i<k;i++)if(Math.random()<p)n++}else n=Math.max(0,Math.round(k*p+Math.sqrt(k*p*(1-p))*gauss()));if(n>0){S.mats[d[0]]=(S.mats[d[0]]||0)+n;o[d[0]]=(o[d[0]]||0)+n}})});return o}
 /* Mascotas en AFK con grupo: una victoria por cada enemigo de su tipo (2026-12-05) */
-function petKillG(k){var g=grpOf(S.stage),c={};if(!g.length)return petKill(k);g.forEach(function(kk){c[kk]=(c[kk]||0)+1});Object.keys(c).forEach(function(kk){petKill(k*c[kk],grpFoe(foeOf(S.stage),+kk))})}
+function petKillG(k){var g=grpOf(S.stage,S.sub),c={};if(!g.length)return petKill(k);g.forEach(function(kk){c[kk]=(c[kk]||0)+1});Object.keys(c).forEach(function(kk){petKill(k*c[kk],grpFoe(foeOf(S.stage,S.sub),+kk))})}
 function matTxt(o){return Object.keys(o).map(function(k){return MAT[k][0]+" ×"+o[k]}).join(", ")}
 function canCraft(c){return Object.keys(c).every(function(m){return (S.mats[m]||0)>=c[m]})}
 function craft(id){var rc=RCP.filter(function(x){return x[0]===id})[0];if(!rc||!canCraft(rc[1]))return;

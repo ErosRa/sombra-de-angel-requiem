@@ -1,4 +1,4 @@
-# Pasos: etapas intermedias del Clan (DISEÑO, sin hacer)
+# Pasos: etapas intermedias del Clan (HECHO; falta calibrar `PASOK`)
 
 Idea del usuario (2026-12-08): en el Clan el jugador pasa días atascado subiendo equipo sin ver avance.
 Quiere que SIENTA que avanza, con más etapas entre medias, pero llegando al mismo muro en el mismo tiempo.
@@ -47,41 +47,37 @@ Números = `k` de `FN_N` (0 Limo, 1 Murciélago, 3 Shinobi, 4 Kusarigama, 5 Lobo
 - 49·1 2 Kusarigamas · 49·2 Shinobi + Kusarigama + Araña · 49·3 2 Kusarigamas + Serpiente · 49·4 3 Kusarigamas (antesala de Erik)
 Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pasos sin cambiar nada más.
 
-## Dificultad de cada paso (cómo se calcula, igual que las etapas)
+## Dificultad de cada paso (cómo se calculará, igual que las etapas)
 - Cada paso tiene su EQUIPO OBJETIVO a medio camino (en `tools/equilibrio/objetivo_equipo.js`), p. ej. de
   azul Nv29 (39) a morado Nv33 (40): azul Nv30 + 0/15/30/45/60/75/90 % de morado bajo.
 - Su fuerza (`CLK` del paso) se mide con `escalera.js` para que con ese equipo se gane ~75 % (combate normal).
 - Su poder recomendado es el de la tabla de arriba (o el que dé `escalera.js` con `pow`).
 - Las etapas de siempre conservan su `CLK` y su `PWREC`: el muro (jefe 40, 49, 50…) pide exactamente lo mismo.
 
-## Reglas de juego
-- Premios del paso = los de un combate NORMAL de su etapa N (ryo, experiencia, Acero y demás materiales,
-  mascotas por cada enemigo, misiones). Nivel de los enemigos = el de N. Así no se gana más ni más rápido.
-- Un paso tras un jefe (30·x, 45·x) NO es jefe: sin premio de jefe ni cristales, y nunca sale Valerius.
-- Cada paso superado es un PUNTO DE CONTROL silencioso (sin cartel grande): al caer en un paso solo vuelves a
-  ese paso, y desde ese momento se puede repetir, meter en el bucle y dejar en AFK como cualquier etapa superada.
-  (Si no, un tramo como 36 → 40 tendría 12 combates seguidos sin descanso y sería MÁS difícil.)
-- Al superar un paso: cartel corto «¡Paso 39·3!» y, si quedan, «Camino al jefe: 3/7» (sensación de avance).
-- Automático: igual que las etapas, en un paso nuevo las habilidades van a mano.
+## Cómo funciona (código: `src/js/pasos.js`)
+- Tablas: `PASOS` {etapa: [grupo de k de `FN_N`…]} (los enemigos de arriba), `PASOP` {etapa: [poder…]} (la tabla de arriba),
+  `PASOK` {etapa: [CLK…]}: PROVISIONAL = el `CLK` de su etapa N; falta calibrarlo (ver «Dificultad»). `CLK` y `PWREC` no se han tocado.
+- Posición = `n*100+s` (s=0 la etapa, s≥1 el paso n·s): se ordena como un número (`px`, `pxN`, `pxS`, `pxNext`, `pxPrev`, `pxTxt`).
+  `S.stage`/`S.best` siguen siendo etapas; `S.sub` = paso actual (0 = etapa entera), `S.bsub` = pasos superados tras `S.best`.
+  `pxNow()` y `pxBest()` son la posición actual y la mejor; `pxCp()` el último punto de control (el último paso superado, o `cp()`).
+- `foeOf(n,s)`, `grpOf(n,s)`, `grpEq(n,s)`, `grpR(n,s)`, `recPow(n,s)`: con `s>0` devuelven el enemigo, grupo y poder del paso.
+  El enemigo de un paso lleva `s` y `clanK` usa `PASOK`. Nivel y premios (ryo, experiencia, materiales, mascotas, misiones) = los de
+  un combate normal de su etapa N (el premio de grupo `GRPR` según el tamaño del grupo del paso).
+- `boss()` es falso en un paso (sin premio de jefe ni cristales; nunca sale Valerius), también en 30·x y 45·x.
+- Cada paso superado es punto de control silencioso: al caer se vuelve a `pxNext(pxCp())`; se puede repetir, meter en el bucle y dejar en AFK.
+  `S.route` guarda POSICIONES (al cargar, las viejas de etapa suelta pasan a `n*100`).
+- `canGo`, `canLoop`, `autoOk`, `frontWarn`, `travel`, `nextStage`, `wipe`, `fightSave/Restore`, `afkCore/afkRoute/afkRate`, `matBulk`, `petKillG`
+  y los botones ◀ ▶ trabajan con posiciones. En un paso nuevo (`pxNow()>pxBest()`) las habilidades van a mano.
+- Al cargar (`pasoFix`, desde `load()`): se sanean `S.sub`/`S.bsub`; los pasos de etapas anteriores a `S.best` cuentan como superados; si la posición
+  queda más allá de la siguiente a la mejor (p. ej. `S.best`=39 luchando la 40) pasa a 39·1.
 
-## Mapa e interfaz (QoL)
-- Cada paso es una casilla más estrecha entre N y N+1, con su dibujo o grupo y el número «39·3».
-  Mismas marcas que las etapas: ✔ superado, ⚔ naranja el primero sin superar, 🔒 los siguientes.
-- Barra de etapa: «Etapa 39·3». Flechas ◀ ▶, mapa, «Repetir etapa» y trayectos funcionan con pasos igual que con etapas.
-- Bajo el número de la etapa, mientras quedan pasos: una barrita fina «▓▓▓░░░░ al jefe» (tocarla no hace nada).
+## Mapa e interfaz
+- Cada paso es una casilla estrecha (`.mn.mp`, `data-n` = posición) entre N y N+1, con su dibujo o grupo y «39·3» (sin nombre).
+  Marcas como las etapas: ✔ superado, ⚔ el primero sin superar, 🔒 los siguientes. Los pasos no llevan 🚩.
+- Barra de poder: «Paso 39·3 · Poder x / y»; debajo, mientras quedan pasos, «▓▓▓░░░░ al jefe» (o «a la 31» si la siguiente no es jefe).
+- Al superar un paso: cartel «¡Paso 39·3!» y «Camino al jefe: 3/7» (en el último, «¡Último paso! Sigue la etapa 40»).
+- Flechas ◀ ▶, mapa, «Repetir etapa» y trayectos funcionan igual con pasos.
 
-## Partidas ya empezadas
-- Los pasos de las etapas ANTERIORES a `S.best` cuentan como superados al cargar (nadie retrocede).
-- Si el jugador está en el tramo de una etapa con pasos (p. ej. `S.best`=39 y luchando la 40), pasa a 39·1:
-  son más fáciles que la 40, los gana rápido y ve avance.
-
-## Cómo hacerlo (para Sonnet)
-- Archivo nuevo `src/js/pasos.js` (antes de los que lo usen en `index.html`): tabla `PASOS` = {etapa: [grupo, grupo…]}
-  con los enemigos de arriba, y `PASOK` / `PASOP` = {etapa: [CLK, …]} / {etapa: [poder, …]}.
-- Estado: `S.sub` (0 = la etapa entera, 1… = paso) y `S.bsub` (pasos superados tras `S.best`), en `fresh()` y saneados en `load()`.
-  `S.stage` y `S.best` siguen siendo números de etapa: así premios, niveles, Orin, ranking y nube no se tocan.
-- Tocar solo lo que depende del orden: `nextStage`, `wipe`, `canGo`, `cp`/`cpAt`, `travel`, `canLoop`, trayectos (`S.route`),
-  AFK (`afkRate`), `foeOf`/`grpOf` (enemigos del paso), `clanK` y `recPow` (valor del paso), `boss()` (falso en pasos),
-  mapa (`buildMap`) y la barra de etapa. Comparaciones `S.stage>S.best` de «primera vez» deben tener en cuenta el paso.
-- Simulador: `objetivo_equipo.js` y `escalera.js` con los pasos; calibrar `PASOK`; `node tools/equilibrio/comprobar.js`.
-- Probar en móvil (420 px) el mapa con pasos.
+## Pendiente
+- Calibrar `PASOK` con `objetivo_equipo.js` y `escalera.js` y pasar `node tools/equilibrio/comprobar.js`.
+- Probar en móvil con equipo real (se probó a 420 px con un equipo de prueba: avance 39 → 39·1 … 39·7 → 40, mapa, ◀ ▶, trayecto, AFK, derrota).

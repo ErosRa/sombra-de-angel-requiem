@@ -72,8 +72,8 @@ function lpStep(){
  var el=null,tx="",k="";
  if(hdn()){var bg=GROUPS.filter(function(g){return g[3].indexOf("battle")>-1})[0];el=bg&&document.querySelector('#gtabs button[data-g="'+bg[0]+'"]');tx="Vuelve a Batalla"}
  else if(!RSEL){el=$("tloop");tx="Toca «Repetir etapa»"}
- else{var rest=[1,2,3].filter(function(n){return RSEL.indexOf(n)<0});
-  if(rest.length){rest.forEach(function(n){var c=document.querySelector('#map .mn[data-n="'+n+'"]');if(c)c.classList.add("tuth","ht")});el=document.querySelector('#map .mn[data-n="'+rest[0]+'"]');tx="Toca la etapa "+rest[0]+(rest.length>1?" (y la "+rest.slice(1).join(" y la ")+")":"");k="n"+rest[0]}
+ else{var rest=[1,2,3].filter(function(n){return RSEL.indexOf(n*100)<0});
+  if(rest.length){rest.forEach(function(n){var c=document.querySelector('#map .mn[data-n="'+n*100+'"]');if(c)c.classList.add("tuth","ht")});el=document.querySelector('#map .mn[data-n="'+rest[0]*100+'"]');tx="Toca la etapa "+rest[0]+(rest.length>1?" (y la "+rest.slice(1).join(" y la ")+")":"");k="n"+rest[0]}
   else{el=$("rsok");tx="Pulsa «Listo»"}}
  if(el){el.classList.add("tuth","ht");fScr(el,k||tx)}
  fHint(el,tx)}
@@ -105,7 +105,7 @@ function healTick(){
  if(!S.tutSk&&!skPending()&&kuroLearned().length)S.tutSk=3; /* quien ya tiene habilidades no necesita la guía */
  if(S.tutSk===1&&trHas(26,"bleed")){S.tutSk=3;dirty=true} /* Tajo sangrante desbloqueado: fin de la guía (ya no se fuerza lanzarla; antes sí, cambiado el 2026-12-04 a petición del usuario) */
  if(S.tutSk===1&&!$("p-sk").hidden&&skNode===bleedNode()&&!document.querySelector(".ovl")&&$("trv")&&!document.querySelector('.skc button[data-a="tgo"],.skc button[data-a="tunl"]')){S.tutSk=3;dirty=true;log("No se puede guiar el desbloqueo (faltan puntos): elige tú las mejoras del árbol.")} /* seguridad: si el camino hasta Tajo sangrante no se puede pagar, se suelta la pantalla */
- if(S.tutLp===1&&S.lpR&&S.loop&&!RSEL&&[1,2,3].every(function(n){return S.route.indexOf(n)>-1})){S.tutLp=2;dirty=true;healClear();fHint(null);var tcl=$("tutc");tcl.innerHTML="¡Bucle activado! Las etapas 1, 2 y 3 se repiten solas. Toca «Bucle» para pararlo.";tcl.hidden=false;ST(function(){tcl.hidden=true},4500);log("🔁 ¡Has aprendido el bucle por trayecto!")}
+ if(S.tutLp===1&&S.lpR&&S.loop&&!RSEL&&[1,2,3].every(function(n){return S.route.indexOf(n*100)>-1})){S.tutLp=2;dirty=true;healClear();fHint(null);var tcl=$("tutc");tcl.innerHTML="¡Bucle activado! Las etapas 1, 2 y 3 se repiten solas. Toca «Bucle» para pararlo.";tcl.hidden=false;ST(function(){tcl.hidden=true},4500);log("🔁 ¡Has aprendido el bucle por trayecto!")}
  if(lpOn()&&!HTUT&&!HUM)lpStep();
  if(eqOn()&&!HTUT&&!HUM)eqStep();
  if(arOn()&&!HTUT&&!HUM)arStep();

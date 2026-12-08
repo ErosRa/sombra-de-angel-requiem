@@ -42,17 +42,17 @@ function dropItems(first){
 }
 function win(){if(vict)return;if(INC)return incWin();evt("win");fightClear();
  var rg=Math.ceil(rew()*SH()),rc=0;S.gil+=rg;rg+=GRG;GRG=0; /* el cartel enseña el ryo de todo el grupo */S.kills++;S.chW=(S.chW||0)+1;
- var nw=S.stage>S.best;
+ var nw=pxNow()>pxBest();
  if(val()){dirty=true;if(nw){log("¡Valerius derrotado! Recibes 3 cristales.");S.cry+=3;rc=3}else log("¡Valerius derrotado otra vez! Sin cristales: ya los recibiste.")}else if(boss()){if(nw){rc=2+Math.floor(S.stage/10);S.cry+=rc;log("¡Guardián derrotado! Recibes cristales.")}else log("¡Guardián derrotado otra vez! Sin cristales: ya los recibiste.")}
- S.best=Math.max(S.best,S.stage);qCount(1);petKill(TE().rw||1,TE().f);
+ if(nw){S.best=S.stage;S.bsub=S.sub}qCount(1);petKill(TE().rw||1,TE().f);
  var dr=dropItems(nw&&boss());dropFx();giveXp(SH());
- var cpn=nw&&cpAt(S.stage),dur=cpn?4200:1800;
- vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);var go=cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage;var g1=go;if(nw&&S.stage===30&&!S.finSel)go=function(){S.finSel=1;S.loop=false;S.lpR=0;dirty=true;selvaFin(g1)}; /* primera vez que cae la Bestia: cartel de gracias y paso seguro a la etapa 31 */ victT=ST(go,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+(S.stage+1)+".");
+ var cpn=nw&&!S.sub&&cpAt(S.stage),dur=cpn?4200:1800;
+ vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);var go=cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage;var g1=go;if(nw&&S.stage===30&&!S.sub&&!S.finSel)go=function(){S.finSel=1;S.loop=false;S.lpR=0;dirty=true;selvaFin(g1)}; /* primera vez que cae la Bestia: cartel de gracias y paso seguro a la etapa 31 */ victT=ST(go,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+pxTxt(pxNext(pxNow()))+".");
 }
 function nextStage(){
  if(S.stage===29&&!S.cineB){orinCine(function(){S.cineB=1;dirty=true;nextStage()});return} /* primera vez: cinemática de Orin ANTES de saltar a la etapa 30 (la Bestia); `vict` sigue puesto, así que el combate está en pausa */
  vict=0;var free=canLoop(); /* «Repetir etapa» (2026-12-02, pedido del usuario): SOLO si repites la misma etapa (S.loop en etapa libre) todos se curan al máximo y los caídos reviven llenos; al PASAR a la siguiente etapa (también en las ya superadas) la vida se mantiene: +25 % y los caídos al 30 %. Antes: en cualquier etapa libre se curaba todo al pasar a la siguiente. */
- if(rtOn())S.stage=rtNext(S.stage);else if(!(S.loop&&free)){if(S.stage>=LASTST){S.stage=LASTST;log("🚧 Aquí acaban las etapas por ahora: ¡próximamente habrá más! Repites la etapa "+LASTST+".")}else S.stage++} /* trayecto: a la siguiente etapa elegida (tras la última, a la primera); con S.loop la vida se llena igual que en «Repetir etapa» */
+ if(rtOn())pxSet(rtNext(pxNow()));else if(!(S.loop&&free)){if(S.stage>=LASTST&&S.sub>=pasoN(LASTST)){S.stage=LASTST;S.sub=pasoN(LASTST);log("🚧 Aquí acaban las etapas por ahora: ¡próximamente habrá más! Repites la etapa "+LASTST+".")}else pxSet(pxNext(pxNow()))} /* trayecto: a la siguiente etapa elegida (tras la última, a la primera); con S.loop la vida se llena igual que en «Repetir etapa» */
  team().forEach(function(id){var m=mhp(id);if(free&&S.loop)AH[id]=m;else if((AH[id]||0)<=0)AH[id]=Math.ceil(m*.3);else AH[id]=Math.min(m,AH[id]+m*.25);delete PSN[id];delete STN[id];delete WEB[id]});
  spawn();render();frontWarn();
  var f=$("foe");if(f&&!$("p-battle").hidden)A(f,[{opacity:0,transform:"translateX(40px) scale(.9)"},{opacity:1,transform:"none"}],450);
@@ -62,12 +62,12 @@ var FK="crystal-chronicles-fight",fsT=0,fsL=null; /* fsL: lo último escrito (""
 function fightClear(){fsL="";try{localStorage.removeItem(FK)}catch(e){}}
 function fightSave(force){if(clNoSave){fightClear();return}
  var n=Date.now();if(!force&&n-fsT<400)return;fsT=n;
- try{if(INC||vict||lose||S.stage<=cp()||!team().length){if(fsL!=="")fightClear();return}
-  var v=JSON.stringify({st:S.stage,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,lh:LYH,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0});if(v!==fsL){fsL=v;localStorage.setItem(FK,v)}}catch(e){}
+ try{if(INC||vict||lose||pxNow()<=pxCp()||!team().length){if(fsL!=="")fightClear();return}
+  var v=JSON.stringify({st:S.stage,sb:S.sub,tm:team().join(","),ah:AH,yb:YB,ps:PSN,sn:STN,eh:TE().hp,bt:BF,fb:TE().FB,fp:TE().FP,pv:PROV,lh:LYH,bk:TE().BRK,rv:REVU?1:0,gp:grpOn()?1:0});if(v!==fsL){fsL=v;localStorage.setItem(FK,v)}}catch(e){}
 }
 function fightRestore(){
  try{var r=localStorage.getItem(FK);if(!r)return;var d=JSON.parse(r);
-  if(!d||d.st!==S.stage||S.stage<=cp()||d.tm!==team().join(","))return;
+  if(!d||d.st!==S.stage||(d.sb|0)!==S.sub||pxNow()<=pxCp()||d.tm!==team().join(","))return;
   var ids=team();if(!ids.some(function(i){return (d.ah[i]||0)>0}))return;
   ids.forEach(function(i){AH[i]=Math.max(0,Math.min(mhp(i),+d.ah[i]||0));if(d.yb&&d.yb[i]!==undefined)YB[i]=Math.min(ybMax(i),+d.yb[i]||0);if(d.ps&&d.ps[i])PSN[i]=+d.ps[i]>1?VENF:true;if(d.sn&&d.sn[i]>0)STN[i]=Math.min(9,+d.sn[i]||0)});
   if(!d.gp){TE().hp=Math.max(1,Math.min(eMax(),+d.eh||eMax()));TE().FB=(d.fb||[]).filter(function(b){return b&&b.t>0&&b.d>0}).slice(0,4).map(function(b){return{t:Math.min(3,+b.t),d:+b.d}});TE().FP=Math.max(0,Math.min(5,+d.fp||0));TE().BRK=Math.max(0,Math.min(BRT,+d.bk||0))} /* con un GRUPO (gp) solo se guardan los aliados: los enemigos reaparecen enteros */PROV=Math.max(0,Math.min(PRT,+d.pv||0));LYH=Math.max(0,Math.min(LYHT+1,+d.lh||0));REVU=!!d.rv;BF={};if(d.bt)ids.forEach(function(i){BF[i]=Math.max(0,Math.min(BUFT+1,+d.bt[i]||0))});
@@ -81,8 +81,8 @@ function defShow(bk,st,ms){
  d.innerHTML='<div class="vt">DERROTA</div><div class="vs">Tu equipo ha caído…</div><div class="vr">'+(bk?'🚩 Vuelves al último punto de control<br>Reapareces en la etapa '+st:'Retrocedes a la etapa '+st+' para recuperarte')+'</div>';
  d.style.animationDuration=ms+"ms";$("arena").appendChild(d);syncAnim()
 }
-function wipe(){if(lose)return;if(INC)return incWipe();evt("wipe");if(sumPending()){sumAsked=false;ST(sumCheck,LOSE_MS+300)}fightClear();var bk=S.stage>cp();S.stage=bk?cp()+1:Math.max(1,S.stage-1);
- lose=1;log(bk?"Tu equipo cayó. Vuelves al punto de control: etapa "+S.stage+".":"Tu equipo cayó. Retrocedes una etapa para recuperarte.");defShow(bk,S.stage,LOSE_MS);var fo=$("foe");if(fo)fo.style.visibility="hidden"; /* sin enemigo mientras sale el cartel: su nombre ya sería el de la etapa nueva; spawn() lo vuelve a mostrar */
+function wipe(){if(lose)return;if(INC)return incWipe();evt("wipe");if(sumPending()){sumAsked=false;ST(sumCheck,LOSE_MS+300)}fightClear();var bk=pxNow()>pxCp();pxSet(bk?pxNext(pxCp()):pxPrev(pxNow()));
+ lose=1;log(bk?"Tu equipo cayó. Vuelves al punto de control: etapa "+pxTxt(pxNow())+".":"Tu equipo cayó. Retrocedes una etapa para recuperarte.");defShow(bk,pxTxt(pxNow()),LOSE_MS);var fo=$("foe");if(fo)fo.style.visibility="hidden"; /* sin enemigo mientras sale el cartel: su nombre ya sería el de la etapa nueva; spawn() lo vuelve a mostrar */
  loseT=ST(function(){lose=0;vHide();team().forEach(function(id){AH[id]=mhp(id);delete PSN[id];delete STN[id];delete WEB[id];delete CQ[id]});spawn();render()},LOSE_MS)}
 var SLOW=.02; /* barras con el menú de órdenes abierto (antes .08: con las barras sin pausa se hacía corto; 2026-12-01) */
 function tick(dt){if(vict||lose||tutPause||TCW)return;if(cmdFor!==null&&!hdn())return; /* menú abierto con la Batalla visible: todo parado */if(!team().length)return;step((cmdFor!==null?dt*SLOW:dt)*BSPD)}

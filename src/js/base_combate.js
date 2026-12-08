@@ -22,9 +22,9 @@ function team(){return S.team.filter(function(i){return S.own[i]})}
 function tstats(){var a=0,h=0,rg=0;team().forEach(function(i){var s=st(i);a+=s.atk*bm(i);h+=s.hp;if(s.heal)rg+=s.hp*.02});return{atk:a,hp:h,rg:rg}}
 var VAL_ON=false; /* Valerius como enemigo/rival: desactivado (se reactivará más adelante como jefe final) */
 var INC=null; /* incursión en curso (null = juego normal); ver «INCURSIONES» más abajo */
-function curFoe(){return(grpOn()&&TE().f)||(INC?INC.f:foeOf(S.stage))} /* con varios enemigos: el de TI (objetivo en turno de aliado, atacante en turno enemigo) */
+function curFoe(){return(grpOn()&&TE().f)||(INC?INC.f:foeOf(S.stage,S.sub))} /* con varios enemigos: el de TI (objetivo en turno de aliado, atacante en turno enemigo) */
 function val(){return !INC&&VAL_ON&&S.stage%15===5}
-function boss(){return INC?!!curFoe().b:(bossAt(S.stage)||val())}
+function boss(){return INC?!!curFoe().b:((!S.sub&&bossAt(S.stage))||val())}
 /* JEFE Y PUNTO DE CONTROL DE LA ETAPA 35 (2026-12-02, idea del usuario): el Murciélago alfa. Además de los jefes de cada 10 etapas, la 35 es jefe y punto de control, para poder dejar farmeando (AFK y x2) el Acero del Clan en el Clan sin esperar al jefe 40. `bossAt(n)` = ¿hay jefe?; `cpAt(n)` = ¿la etapa da punto de control? (5, 35 y cada 10). */
 function bossAt(n){return n>30?CLJ[n]!=null:n%10===0}
 var CPORIN={8:1,12:1,16:1,25:1,31:1}; /* puntos de control extra: donde Orin sale por primera vez (8, 12, 16, 25) y el Limo del Clan (31), para farmear Acero del Clan */
@@ -35,7 +35,7 @@ var MIDA=1.5,MIDH=1.3,LATEA=1.5,LATEH=1.25,LATER=3; /* LATER (2026-12-02, estudi
 /* FUERZA DEL CLAN (2026-12-02, pedido del usuario: «el juego empieza en el 30»: para avanzar en el Clan hay que farmear, fabricar y subir equipo; en la 40 varias piezas moradas y en la 50 el protagonista todo legendario). Multiplica vida Y daño de los enemigos de la 31+ (normales y jefes; no las incursiones ni Valerius). CLK por etapa, interpolado (tras la 50 se queda en el de la 50); los jefes llevan además CLKB (al calibrar salía 1,39/1,31/1,48; bajado a 1,2/1,15/1,3 para que el jugador que farmea gane el jefe a la primera ~25 % y preparado ~80 %). Calibrado con `tools/equilibrio/calib.js`: con el equipo recomendado (ver `recPow`) los normales se ganan ~75-85 % a la primera y los jefes ~55-65 %; con una rareza menos, casi nunca. */
 var CLK={10:1,11:1.3,12:1.2,13:1.25,14:1.2,15:1.2,16:1.22,17:1.2,18:1.2,19:1.1,20:1.4,21:1.13,22:1.08,23:1.0,24:1.04,25:1.02,26:1.06,27:1.1,28:1.0,29:1.0,30:1,31:1.06,32:1.17,33:1.21,34:1.44,35:1.93,36:1.68,37:1.2,38:1.35,39:1.31,40:2.69,41:1.71,42:1.96,43:1.43,44:2.53,45:1.93,
  46:2.6,47:2.93,48:3.21,49:3.84,50:3.52,51:3.94,52:4.55,53:3.76,54:3.02,55:2.81,56:2.5,57:2.11,58:2.02,59:2.36,60:1.99},CLKB={}; /* un valor por etapa (los jefes 35/40/45/50 ya lo llevan dentro), medido con tools/equilibrio/escalera.js «cal» */
-function clanK(f){if(!f||f.v||f.xa||f.xh||!(f.n>10))return 1;var n=f.n,ks=Object.keys(CLK).map(Number).sort(function(a,b){return a-b}),i,k=CLK[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=CLK[a]+(CLK[b]-CLK[a])*(n-a)/(b-a);break}return k*(f.b?(CLKB[n]||1):1)}
+function clanK(f){if(!f||f.v||f.xa||f.xh||!(f.n>10))return 1;if(f.s)return pasoK(f);var n=f.n,ks=Object.keys(CLK).map(Number).sort(function(a,b){return a-b}),i,k=CLK[ks[ks.length-1]];for(i=1;i<ks.length;i++)if(n<=ks[i]){var a=ks[i-1],b=ks[i];k=CLK[a]+(CLK[b]-CLK[a])*(n-a)/(b-a);break}return k*(f.b?(CLKB[n]||1):1)}
 function lateK(f,m,l){if(f.b||f.v||!(f.n>10))return 1;if(f.n>30)return m+(l-m)*Math.min(1,(f.n-30)/LATER);return 1+(m-1)*Math.min(1,(f.n-10)/3)}
 function eMax(){return eMaxE(TE())}
 function eMaxOf(f){return HIT_REF*ehpHits(f.lv)*lvM(f.lv)*(f.v?2:f.b?BHP*(BHPN[f.n]||1):NHP)*lateK(f,MIDH,LATEH)*clanK(f)*(f.xh||1)*(f.gh||1)}

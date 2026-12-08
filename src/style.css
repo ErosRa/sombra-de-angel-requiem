@@ -806,3 +806,11 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .upx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#p-eq .invd.pop .upx .btn{width:auto;flex:1;font-size:17px;padding:5px 8px}
 .lvb>i{position:relative}.lvb u.gh{position:absolute;top:0;background:#ffd86b66;animation:ghp 1s ease-in-out infinite alternate}@keyframes ghp{to{background:#ffd86b99}}
 .lvcap{color:#ffd86b;text-decoration:underline dotted;cursor:pointer;font-weight:bold}
+
+/* pasos (etapas intermedias, src/js/pasos.js): casilla estrecha entre dos etapas */
+.mn.mp{flex:0 0 calc(var(--cw,50px)*.7);width:calc(var(--cw,50px)*.7)}
+.mn.mp .mnm{display:none}
+.mn.mp .mnum{font-size:10px;margin:0 1px 4px}
+.mn.mp.new .mnum::before{content:"\2694\FE0E"}
+.mn.mp .mic{transform-origin:50% 100%;scale:.8}
+#stage small{display:block;letter-spacing:1px;color:#9fe6ff}

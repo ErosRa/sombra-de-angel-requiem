@@ -76,7 +76,7 @@ function renderStats(){
  var pn=$("p-stats");if(pn.hidden)return;
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(stSel)<0)stSel=ids[0];
  var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage,S.kills,stOpen]);if(key===stKey)return;stKey=key;
- var c=CH[id],B=stBreak(id),fl=foeOf(S.stage),h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+esc(c[0])+'</div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
+ var c=CH[id],B=stBreak(id),fl=foeOf(S.stage,S.sub),h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+esc(c[0])+'</div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
  h+='<div class="stp" style="--c:var(--r'+c[2]+')"><div class="stf">'+art(id,"p")+'</div><div class="sti"><div class="stn">'+esc(c[0])+'</div><div>Nivel <b>'+(o.lv||1)+'</b><u class="lvcap" data-lvcap="1">/'+lvMax()+' ⓘ</u>'+'</div><div class="dim">'+RN[c[2]]+' · '+ROLN[c[3]]+'</div><div class="dim">'+(id===26?"Protagonista":"Copias: "+(o.n||1))+'</div></div></div>';
  var xlv=o.lv||1,xmx=lvMax(o),xnd=xpNeed(xlv),xnow=Math.floor(o.xp||0);
  h+='<div class="stx"><b>⭐ Experiencia</b>'+(xlv>=xmx?'<div class="dim">'+(xmx>=LVMAX?"Nivel máximo.":"Está en el tope de nivel que permite tu etapa.")+'</div>':'<div class="xbar xlg"><i style="width:'+Math.min(100,xnow/xnd*100)+'%"></i></div><div><b>'+fmt(xnow)+' / '+fmt(xnd)+'</b> <span class="dim">('+Math.floor(Math.min(100,xnow/xnd*100))+' %) · te faltan <b>'+fmt(xnd-xnow)+'</b> para el nivel '+(xlv+1)+'</span></div>')+'</div>';

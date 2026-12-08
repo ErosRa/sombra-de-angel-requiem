@@ -2,7 +2,7 @@
 var AFK_SLOW=.5;
 /* AFK (equilibrio 2026-11-29, copia en tools/equilibrio/afkfn.js): estima la duración REAL de un combate (turnos, animaciones y defensa del enemigo; el ×1,35 +3 s lo ajusta al combate de verdad) y la divide por AFK_SLOW (= la mitad de rápido que jugando).
  w = 0..1 = si tu equipo aguanta: vida del equipo frente al daño que recibe mientras mata al enemigo (con la cura de la sanadora). Por debajo de 0,6 no hay victorias; desde 1,2, todas. Antes contaba victorias contra jefes que de verdad se ganaban el 4 % de las veces. */
-function afkRate(){var f=foeOf(S.stage),q=grpEq(S.stage),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
+function afkRate(){var f=foeOf(S.stage,S.sub),q=grpEq(S.stage,S.sub),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
  tm.forEach(function(id){var s=st(id),turn=300/s.vel;hp+=s.hp;red+=dred(s.def,f.lv)/tm.length;
   if(s.heal){var tot=0;tm.forEach(function(j){tot+=s.atk*LYK*(1+s.sa/100)});heal+=tot*hmul()/(turn+2.35)}
   else dps+=s.atk*3*(1-dred(fd,S.own[id].lv||1))/(turn+(id===26?1.33:.76))+(id===24?s.atk*ULTM/CMDT[24]:0)});
@@ -41,20 +41,20 @@ function afk(away){
   o.addEventListener("click",function(e){if(e.target.closest("button"))o.remove()});document.body.appendChild(o)},1200)}
 /* AFK con bucle por trayecto (2026-12-03): las victorias se reparten entre las etapas elegidas (una vuelta = la suma de sus tiempos); si el equipo no aguanta la MÁS difícil (menor `w`), no hay victorias. Cada etapa da su ryo, materiales, experiencia y mascotas. */
 function afkRoute(away){
- var st0=S.stage,T=0,w=1,g=0,k=0,mt={};S.route.forEach(function(n){S.stage=n;var r=afkRate();T+=r.t;w=Math.min(w,r.w)});
- if(w<=0){S.stage=st0;var m2="Tu equipo no pudo con alguna etapa de tu trayecto: sin conexión no consiguió victorias. Antes de salir, quita del bucle las etapas que le cuesten.";log(m2);return m2}
+ var st0=S.stage,sb0=S.sub,T=0,w=1,g=0,k=0,mt={};S.route.forEach(function(n){pxSet(n);var r=afkRate();T+=r.t;w=Math.min(w,r.w)});
+ if(w<=0){S.stage=st0;S.sub=sb0;var m2="Tu equipo no pudo con alguna etapa de tu trayecto: sin conexión no consiguió victorias. Antes de salir, quita del bucle las etapas que le cuesten.";log(m2);return m2}
  var kc=away/T*w,b=Math.floor(kc),rm=kc-b;
- S.route.forEach(function(n){var ki=b+(Math.random()<rm?1:0);if(ki<1)return;S.stage=n;g+=Math.ceil(ki*rew()*grpR(n));k+=ki;S.kills+=ki;qCount(ki);petKillG(ki);giveXp(ki*grpR(n),true);var o=matBulk(ki);Object.keys(o).forEach(function(m){mt[m]=(mt[m]||0)+o[m]})});
- S.stage=st0;if(k<1)return "";S.gil+=g;
+ S.route.forEach(function(n){var ki=b+(Math.random()<rm?1:0);if(ki<1)return;pxSet(n);g+=Math.ceil(ki*rew()*grpR(S.stage,S.sub));k+=ki;S.kills+=ki;qCount(ki);petKillG(ki);giveXp(ki*grpR(S.stage,S.sub),true);var o=matBulk(ki);Object.keys(o).forEach(function(m){mt[m]=(mt[m]||0)+o[m]})});
+ S.stage=st0;S.sub=sb0;if(k<1)return "";S.gil+=g;
  log("Mientras no estabas (bucle de "+S.route.length+" etapas): +"+fmt(g)+" ryo y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":""));return ""
 }
 function afkCore(away){
  away=Math.min(away,8*3600);if(away<=30||!team().length||INC)return "";
- if(S.stage>cp()){var m1="Estabas en un tramo sin superar el punto de control: sin conexión solo se avanza repitiendo una etapa anterior al último punto de control (◀ y «Repetir etapa»).";log(m1);return m1}
+ if(pxNow()>pxCp()){var m1="Estabas en un tramo sin superar el punto de control: sin conexión solo se avanza repitiendo una etapa anterior al último punto de control (◀ y «Repetir etapa»).";log(m1);return m1}
  if(rtOn())return afkRoute(away);
  var r=afkRate(),k=Math.floor(away/r.t*r.w);
  if(r.w<=0){var m2="Tu equipo no pudo con esta etapa: sin conexión no consiguió victorias. Antes de salir, déjalo en una etapa que gane con soltura.";log(m2);return m2}
  if(k<1)return "";
- var g=Math.ceil(k*rew()*grpR(S.stage));S.gil+=g;S.kills+=k;qCount(k);petKillG(k);giveXp(k*grpR(S.stage),true);
+ var g=Math.ceil(k*rew()*grpR(S.stage,S.sub));S.gil+=g;S.kills+=k;qCount(k);petKillG(k);giveXp(k*grpR(S.stage,S.sub),true);
  PZN=0;var mt=matBulk(k),pz=PZN;log("Mientras no estabas: +"+fmt(g)+" ryo y "+fmt(k)+" victorias."+(Object.keys(mt).length?" Materiales: "+matTxt(mt)+".":"")+(pz?" Piezas de equipo: "+pz+".":""));
 }

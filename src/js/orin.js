@@ -163,7 +163,7 @@ function roarFx(big){
   if(bw>aw-16){b.style.fontSize=Math.max(14,Math.floor(26*(aw-16)/bw))+"px";bw=b.offsetWidth}
   b.style.left=Math.min(Math.max(hx,bw/2+8),aw-bw/2-8)+"px";b.style.top=Math.max(8,hy-90)+"px";A(b,[{opacity:0,transform:"translateX(-50%) scale(.4)"},{opacity:1,transform:"translateX(-50%) scale(1.15)",offset:.2},{opacity:1,transform:"translateX(-50%) scale(1)",offset:.32},{opacity:1,transform:"translateX(-50%) scale(1)",offset:.85},{opacity:0,transform:"translateX(-50%) scale(1)"}],1700,{fill:"forwards"});ST(function(){b.remove()},1900)}} /* fill:"forwards": sin él, al acabar la animación el globo volvía a verse entero hasta que se quitaba = el «parpadeo» del segundo globo que vio el usuario (2026-11-30) */
 function bestiaIntro(){
-  var F=foeOf(S.stage);if(INC||!(F.b&&F.k===4&&zoneIx(S.stage)===0)||hdn()||!S.own[26])return;
+  var F=foeOf(S.stage,S.sub);if(INC||!(F.b&&F.k===4&&zoneIx(S.stage)===0)||hdn()||!S.own[26])return;
  var st=S.cineB||0;
  if(st===0&&S.best<30){tutPause=true;orinCine(function(){S.cineB=1;dirty=true;bestiaIntro()});return}
  /* SIEMPRE que empieza el combate contra la Bestia (primera vez, repetir la etapa, volver tras caer…): rugido largo con globo «¡GRAAAAARRR!» y el combate espera ~2 s (la primera vez, algo más). Pedido por el usuario el 2026-11-30 (antes, desde la 2.ª vez, solo salía un rugido corto sin globo). */
@@ -250,6 +250,6 @@ function initNpc(){
  $("npcquest").addEventListener("click",function(e){var b=e.target.closest("button[data-q]");if(!b)return;var q=qById(b.dataset.id)||QS[0],o=qs(q),d=b.dataset.q;
   if(d==="acc"){o.st=1;o.n=0;log("Misión aceptada: "+q.n+".")}
   else if(d==="claim"){qClaim(q)}
-  else if(d==="go"){if(q.kind==="craft"){crCat="arma";crSub="arma";crOpen=q.item;crKey="";document.querySelector('.tab[data-p="craft"]').click();return}S.loop=true;S.lpR=0;travel(24);document.querySelector('.tab[data-p="battle"]').click();return}
+  else if(d==="go"){if(q.kind==="craft"){crCat="arma";crSub="arma";crOpen=q.item;crKey="";document.querySelector('.tab[data-p="craft"]').click();return}S.loop=true;S.lpR=0;travel(px(24,0));document.querySelector('.tab[data-p="battle"]').click();return}
   say(npcQuestLine(q));npcKey="";render()});
 }
