@@ -20,6 +20,27 @@ var SERF={ent:"Sssí… la corona del abuelo de Erik duerme aquí. Yo la guardo.
 var ERKF={ent:"¿Vienes a por la corona de mi abuelo? Antes tendrás que quitarme la máscara.",rot:"¡Mi rostro es lo último que verás!",osc:"¡Que la oscuridad os reclame a todos!"};
 var CARF={ent:"¡Por favor, ayudadme! Algo ha entrado en mi cobertizo…",ped:["¡No me dejéis solo!","¡Está ahí dentro, os lo ruego!"],rev:"¿De verdad creíais que yo era la víctima?"};
 var VERNOTES=[
+{"v":"Beta 0.5.5","d":"8 de diciembre de 2026","n":[
+ {"h":"🏟️ Arena (combates entre jugadores)"},
+ "Nueva Arena: tu equipo de defensa se sube solo y otros jugadores pueden retarlo. Tú también retas a rivales y ganas puntos.",
+ "Ficha de rival, historial y repeticiones de cada combate con la pantalla de combate de las etapas, con los mismos efectos y estados.",
+ "Elegir personajes con su cara. El color del poder te dice si puedes ganar. Hay un tutorial forzado y avisos cuando atacan a tu defensa.",
+ "En la Arena el automático tiene su propia IA, pensada para PvP.",
+ {"h":"🤖 Automático más listo"},
+ "Reglas para objetos (poción, ultra, elixir, antídoto, panacea, fénix) con umbral y reserva, y para magias (Cura, Escudo, Relámpago, Hielo, Prisa) con condición.",
+ "11 condiciones nuevas y hasta 5 reglas. La IA usa habilidades, objetos y magias con criterio (peligro, jefe, vida del enemigo).",
+ "La etapa 31 (Limo) es punto de control: se puede farmear Acero del Clan en automático, x2 y AFK.",
+ {"h":"🎒 Equipo y tienda"},
+ "Tienda de Daren y Orin: pestañas Comprar/Vender, buscador, filtros y cuadrícula con ficha fija.",
+ "Mochila: muñeco plegable, casillas de ataque y vida, bonificaciones con iconos, ✕ fija y destruir sobrantes plegable. El nivel se ve dentro de cada casilla.",
+ "Las piezas que sueltan los enemigos usan los iconos nuevos de equipo. Las mascotas del Clan sueltan Acero y Sello del Clan.",
+ "Recetas de magia en los cofres del cambio de zona: la azul usa botín de la Selva y la morada, botín del Clan.",
+ "Luz sanadora de Lyra gasta 1 segmento. Misión de Daren (katana) con texto resumido.",
+ {"h":"✨ Interfaz"},
+ "Desplegables con aspecto de botón y flecha en círculo en Estadísticas, Taller, Mascotas y Mochila.",
+ {"h":"🔧 Arreglos"},
+ "El botón de gemas de Pruebas y el de pergamino del Farmeo vuelven a mostrar su icono.",
+ ]},
 {"v":"Alfa 0.5.1","d":"7 de diciembre de 2026","n":[
  {"h":"🧙 Orin y las primeras etapas"},
  "Orin da 3 piezas por misión (antes 2) y objetos de curar como recompensa (más ultra pociones y plumas de fénix). Las partidas antiguas reciben lo que les faltaba.",
