@@ -11,8 +11,9 @@ function rpInit(){var P=parent,c=P.arnRepData;if(!c)return;
  document.body.classList.add("arnrep");var aw=$("aw");document.body.insertBefore(aw,document.body.firstChild);
  ARR={c:c,yo:c.yo|0,F:[],i:0,side:-1,flip:false,act:[],atk:{},heal:{},te:null,tgEl:null,stop:false,P:P,lg:[]};
  [c.a_foto,c.d_foto].forEach(function(T,sd){(T&&T.cs||[]).forEach(function(x){ARR.F.push({i:ARR.F.length,sd:sd,id:x.id,s:x.s,hp:x.s.h,mx:x.s.h})})});
- rpHooks();fitArena=rpFit;var ar=$("arena"),z=ZN[1];ar.style.backgroundImage='url("'+z.bg+'")';ar.style.backgroundSize="cover";
-  ar.style.backgroundPosition="center bottom";
+ rpHooks();fitArena=rpFit;var ar=$("arena"),z=ZN[1];ar.style.background="transparent";ar.style.border="0";
+ /* el fondo va en #aw, que NO se gira con la escena */
+ aw.style.backgroundImage='url("'+z.bg+'")';aw.style.backgroundSize="cover";aw.style.backgroundPosition="center bottom";aw.style.overflow="hidden";
  ar.insertAdjacentHTML("beforeend",'<div class="arnop" id="arnop"></div>');ar.insertBefore($("arnop"),$("fx"));
  fitArena();window.addEventListener("resize",function(){fitArena();if(ARR.side>-1){var s=ARR.side;ARR.side=-1;rpLay(s)}});
  rpLay(ARR.yo);ARR.groups=rpGroups(c.log);ST(rpNext,700)}
