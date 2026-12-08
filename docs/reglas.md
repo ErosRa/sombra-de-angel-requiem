@@ -74,3 +74,8 @@ Empezó como un único HTML hecho en el chat de claude.ai (proyecto "Juego") y s
 - Debe funcionar en pantallas táctiles de móvil (pointer events, `viewport-fit=cover`).
 - Batería: `render()` corre cada 0,1 s (no con el juego oculto). Toda función de pestaña que llame debe salir al principio si su panel está oculto
   y no rehacer `innerHTML` si no cambió (clave o texto guardado). `heroAnim` no hace nada con el juego oculto.
+
+## Proponer antes de cambiar números (2026-12-08)
+Cualquier cambio de estadísticas, números, personajes, enemigos o reglas del juego: primero se le hace la PROPUESTA (qué, valor y por qué), él piensa y acepta o no, y solo entonces se aplica.
+Motivo: se aplicó lo pedido y luego quiso quitar un turno de la Luz sanadora porque ya curaba al lanzarla; otra vez se subió el murciélago sin pedirlo cuando el fallo era la fórmula.
+Al arreglar un fallo no se tocan los números; si el arreglo exige cambiar uno, se propone aparte.

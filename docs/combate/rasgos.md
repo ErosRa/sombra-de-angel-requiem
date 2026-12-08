@@ -11,7 +11,7 @@ Léelo al tocar los rasgos (Cazador, Coraza, Chupasangre…), sus iconos, la tar
   2. Jabalí «Coraza de la manada» 🪨: mientras vive, los DEMÁS enemigos reciben un 30 % menos de daño (`CORAZA`=.7, `cz(e)` se aplica en `hitFoe`, `dealFoe`, `foeDots`, la crítica tardía y el ataque final de Valerius).
     Los protegidos llevan otro 🪨 azul.
     Sin grupo no hace nada.
-  3. Murciélago «Chupasangre» 🧛: al morder cura al enemigo VIVO con menos proporción de vida (puede ser él) el 80 % del daño REAL hecho (`CHUPA`, `trHit`); si ese enemigo sangra (`FB`) cura un 30 % menos (heridas graves, `GRAVE`=.7), sin pasar de su vida máxima;
+  3. Murciélago «Chupasangre» 🧛: al morder cura al enemigo VIVO con menos proporción de vida (puede ser él) `CHUPA`=6 % de SU vida máxima (`trHit`; solo si el mordisco hace daño); si ese enemigo sangra (`FB`) cura un 30 % menos (heridas graves, `GRAVE`=.7), sin pasar de su vida máxima;
     número verde sobre ese enemigo.
   4. Serpiente «Veneno fuerte» ☣️: envenena SIEMPRE y `PSN[id]`=`VENF`=1,5: el tic de veneno del aliado (7 % de su vida) se multiplica por ese valor (`allyTurn`);
     Antídoto/Panacea lo borran igual (`PSN` se sigue usando como «verdadero/falso»).

@@ -36,6 +36,7 @@ Carpetas con un archivo por tema (leer SOLO el que toque):
 Al añadir o cambiar un sistema, apuntarlo en su nota (no aquí).
 
 ## Reglas que siempre aplican (detalle en `docs/reglas.md`)
+- PROPONER ANTES DE CAMBIAR (orden del usuario, 2026-12-08): números, estadísticas, personajes, enemigos o reglas del juego NO se cambian sin proponérselo primero y esperar su «sí»; arreglar un fallo no incluye tocar números. Detalle en `docs/reglas.md`.
 - Nombres visibles: hablar y escribir notas con el nombre que se ve en el juego (campo `[0]` de `EQ`, `MAT`, `ITEMS`…), no el id. Sin revisar código solo para comprobarlo. La moneda se ve como «ryo» (por dentro `S.gil`).
 - Notas al día: al cambiar código, corregir en el mismo momento la nota que lo describe, apuntando solo cómo está AHORA (sin «antes…»; el historial lo guarda git). Si nota y código chocan, manda el código.
 - Pendientes: idea nueva → al final de `docs/pendientes.md` en el momento; hecho → borrarlo y renumerar. No recitar la lista salvo que la pida.
