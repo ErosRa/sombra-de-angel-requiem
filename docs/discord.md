@@ -7,7 +7,7 @@ Se llama a la API con `curl https://discord.com/api/v10/...` sin poner la cabece
 Invitación permanente (sin caducidad ni límite): `https://discord.gg/vtFGKxQX3m`, puesta en el botón de la pantalla de inicio del juego.
 
 ## Estructura
-Todos los canales llevan icono delante y separador «┃» (ej. `👋┃bienvenida`); las categorías van como `━━ 📌 BIENVENIDA ━━`. Canal nuevo = mismo estilo.
+Todos los canales llevan icono delante y separador «┃» (ej. `👋┃bienvenida`); las categorías van como `━━ 📌 BIENVENIDA ━━`. Canal nuevo = mismo estilo y con descripción corta con emoji. Los mensajes fijados de bienvenida y reglas llevan emojis y títulos en mayúsculas.
 - ━━ 📌 BIENVENIDA ━━ (solo lee el público): 👋 bienvenida (enlace del juego, fijado), 📜 reglas (fijado), 📢 anuncios, 🆕 novedades-versión.
 - ━━ 🎮 JUEGO ━━: 💬 general, 🎬 clips-y-destacados, 📖 ayuda-y-guías, 🛡️ builds-y-equipo, 📸 capturas, 🐛 bugs, 💡 sugerencias.
 - ━━ ⚔️ COMUNIDAD ━━: 🏰 clan, 🏆 arena-y-ranking, 🎨 fan-art.
