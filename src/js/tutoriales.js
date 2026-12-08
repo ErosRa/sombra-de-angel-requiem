@@ -40,7 +40,8 @@ function unlCheck(){
  if(!S.tutEsq&&S.npc&&(S.mats.esquirla||0)>0){dirty=true;if(S.gems.length||S.tutGem)S.tutEsq=2;else{S.tutEsq=1;DLN=0;guide("esq")}} /* primera esquirla (con Daren ya conocido; si cae antes, en cuanto llegues al Clan): ilumina NPCs → Hablar → Charlar para oír su mensaje de las esquirlas (2026-12-04) */
  if(!u.craft&&S.npc){u.craft=1;dirty=true}
  if(!u.mkt&&S.best>=30){u.mkt=1;dirty=true}
- if(!u.arena&&S.best>=ARMIN){u.arena=1;dirty=true} /* MERCADO (2026-12-04, decisión del usuario): se abre al superar al jefe de la etapa 30 (S.best = etapa más alta superada) */
+ if(!u.arena&&S.best>=ARMIN){u.arena=1;dirty=true}
+ if(u.arena&&!S.tutAr&&S.tutMkt&&SB&&CU&&frP!==null&&!gcur()&&!document.querySelector(".ovl")){S.tutAr=1;arTS=0;dirty=true;guide("arena")} /* tutorial forzado de la Arena (arena_ui.js) */ /* MERCADO (2026-12-04, decisión del usuario): se abre al superar al jefe de la etapa 30 (S.best = etapa más alta superada) */
  if(u.mkt&&!S.tutMkt&&(S.npc||S.best>=31)&&!gcur()&&!document.querySelector(".ovl")){S.tutMkt=1;dirty=true;guide("mkt")} /* tutorial del Mercado: cuando ya no quedan otras guías en cola */
  if(!u.eqp&&(S.bag.length||Object.keys(S.eq).length)){u.eqp=1;dirty=true}
  if(!u.pet)PKEYS.forEach(function(k){if(S.pets[k]&&S.pets[k].n>=PETS[k].s[0]){u.pet=1;dirty=true;if(!S.tutPet){S.tutPet=1;guide("pet")}}});
@@ -51,12 +52,12 @@ function popup(html,go,out,x){ /* ventana de aviso con botón «Entendido» y, s
  o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(x&&e.target===o)o.remove();return}o.remove();if(b.dataset.y==="1"&&go)goPanel(go)});document.body.appendChild(o)}
 /* ===== TUTORIALES GUIADOS (2026-11-29, idea del usuario) =====
  En vez de abrir la ventana del tutorial de golpe, se ILUMINA el menú donde se explica y sale «👆 Toca aquí»: el tutorial aparece al entrar. `guide(clave)` pone la guía en la cola `S.gq` (se guarda); la primera de la cola es la activa: `syncNav` marca con `gd` el botón del grupo (y de la subpestaña) que lleva a su pestaña y `tapHint` coloca el cartel flotante; al entrar en esa pestaña (`gdone`, en el clic de #tabs) se muestra el tutorial (GD[clave][1]) y la guía se retira. Para añadir una: entrada en GD + función `xShow` + llamar a `guide("x")` donde antes salía la ventana. */
-var GD={inc:["inc",function(){incShow()}],bag:["eq",function(){bagShow()}],eqp:["eq",function(){eqShow()}],sk:["sk",function(){if(!S.tutSk){S.tutSk=1;dirty=true;skShow()}}],skc:["battle",function(){}],pet:["pet",function(){petShow()}],farm:["farm",function(){farmShow()}],sum:["sum",function(){sumShow()}],orin:["npc",function(){orinShow()}],daren:["npc",function(){darenShow()}],gem:["mg",function(){if(!gemSeen)gemShow()}],acero:["eq",function(){aceroShow()}],mkt:["mkt",function(){mktShow()}],esq:["npc",function(){esqShow()}],map:["map",function(){}]}; /* map = guía de la barra de etapas (no es una pestaña): se completa al viajar tocando una etapa */
+var GD={inc:["inc",function(){incShow()}],bag:["eq",function(){bagShow()}],eqp:["eq",function(){eqShow()}],sk:["sk",function(){if(!S.tutSk){S.tutSk=1;dirty=true;skShow()}}],skc:["battle",function(){}],pet:["pet",function(){petShow()}],farm:["farm",function(){farmShow()}],sum:["sum",function(){sumShow()}],orin:["npc",function(){orinShow()}],daren:["npc",function(){darenShow()}],gem:["mg",function(){if(!gemSeen)gemShow()}],acero:["eq",function(){aceroShow()}],mkt:["mkt",function(){mktShow()}],esq:["npc",function(){esqShow()}],arena:["arena",function(){}],map:["map",function(){}]}; /* map = guía de la barra de etapas (no es una pestaña): se completa al viajar tocando una etapa */
 function guide(k){if(!GD[k])return;if(!Array.isArray(S.gq))S.gq=[];if(S.gq.indexOf(k)<0){S.gq.push(k);dirty=true}}
 function gcur(){if(!Array.isArray(S.gq))return null;while(S.gq.length&&!GD[S.gq[0]])S.gq.shift();return S.gq.length?GD[S.gq[0]]:null}
 function gdone(p){var g=gcur();if(g&&g[0]===p){S.gq.shift();if(p==="map"&&!S.tutLp)S.tutLp=1;dirty=true;ST0(g[1],300)}} /* al viajar tocando el mapa (fin de la guía `map`) se arma el tutorial forzado del bucle (`S.tutLp` 1) */
 function tapHint(){
- if(lpOn()||eqOn())return; /* el cartel lo gestiona `lpStep` / `eqStep` */
+ if(lpOn()||eqOn()||(arOn()&&!$("p-arena").hidden))return; /* el cartel lo gestiona `lpStep` / `eqStep` */
  var h=$("taphint"),gm=gcur(),mp=!!gm&&gm[0]==="map"&&!$("p-battle").hidden;$("map").classList.toggle("gdm",mp);
  if(mp&&!document.querySelector(".ovl")){
   if(!h){h=document.createElement("div");h.id="taphint";h.className="taphint";document.body.appendChild(h)}

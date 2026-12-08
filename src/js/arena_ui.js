@@ -56,7 +56,13 @@ function arnCfgH(sd,ids){var on=arnOp["c"+sd],id=arnCsel(sd,ids);
  h+=arnWith(sd,function(){skSel=id;return autoBlock(id)+arnPot()+aumBlock()}).replace(/<div class="dim">El automático solo funciona[^<]*<\/div>/,"")
   .replace(/ ?Solo en etapas ya superadas\./g,"");
  return h+'<div class="sumrow"><button class="btn" data-ar="cp:'+sd+'">📋 Copiar el de la partida</button></div></div>'}
-function arnRow(r){var g=r.gana|0;return'<div class="frr tap" data-ar="rv:'+r.id+'"><span><b>'+esc(r.nick||"?")+'</b> <small class="dim">💪 '+fmt(r.pw|0)+
+/* probabilidad de ganarle: 5 combates de prueba en el teléfono con el mismo simulador del servidor (tu ataque contra su defensa) */
+var arnOdC={},arnOdA=null;
+function arnOdds(r){var D=r.def,A=arnOdA,k,w=0,i;if(!D||!D.cs||!D.cs.length||!A)return -1;k=r.id+"|"+A.pw+"|"+arnIds("a").join(",")+"|"+D.pw;
+ if(arnOdC[k]===undefined){try{for(i=1;i<=5;i++)if(arnSim(A,D,arnK(),i*7919).win===0)w++}catch(e){return -1}arnOdC[k]=w/5}return arnOdC[k]}
+function arnOdCl(p){return p<0?"dim":p>=.6?"arg":p>=.3?"ary":"arr"}
+function arnOdTx(p){return p<0?"":p>=.6?"🟢 Puedes ganarle":p>=.3?"🟡 Igualado":"🔴 Muy difícil"}
+function arnRow(r){var g=r.gana|0;return'<div class="frr tap" data-ar="rv:'+r.id+'"><span><b>'+esc(r.nick||"?")+'</b> <small class="'+arnOdCl(arnOdds(r))+'">💪 '+fmt(r.pw|0)+
   '</small></span>'+
  '<span>🏅 '+(r.pts|0)+' <small class="'+(g?"arg":"dim")+'">'+(g?"+"+g:"sin puntos")+'</small></span></div>'}
 function arnHistH(){var l=arnH&&arnH.l||[],n=arnH?arnH.nuevos|0:0,on=arnOp.h;
@@ -79,23 +85,24 @@ function arnUI(){var b=$("arb");if(!b)return;var h;
   if(arnMsg)h+='<p>'+arnMsg+'</p>';
   h+=arnTeam("d")+arnTeam("a")+arnHistH();
   if(arnLd&&!arnRv)h+='<p class="dim">Cargando…</p>';
-  else if(arnRv){var am=R.amigos||[],rv=R.rivales||[];
+  else if(arnRv){var am=R.amigos||[],rv=R.rivales||[];try{arnOdA=arnSnap("a")}catch(e){arnOdA=null}
    if(am.length)h+='<h3>🤝 Amigos <small class="dim">(mitad de puntos)</small></h3>'+am.map(arnRow).join("");
    h+='<h3>⚔️ Rivales</h3>'+(rv.length?rv.map(arnRow).join(""):'<p class="dim">Aún no hay más jugadores en la Arena. ¡Vuelve más tarde!</p>')}}
  b.innerHTML=h}
 function arnFind(id){var R=arnRv||{};return(R.amigos||[]).concat(R.rivales||[]).filter(function(x){return x.id===id})[0]}
 /* ficha de rival: su equipo, puntos en juego y «Atacar» */
-function arnCard(id){var r=arnFind(id);if(!r||document.querySelector(".ovl"))return;var f=r.def||{},it=arnRv.intentos|0;
+function arnCard(id){var r=arnFind(id);if(!r||document.querySelector(".ovl"))return;var f=r.def||{},it=arnRv.intentos|0,od=arnOdds(r);
  var cs=(f.cs||[]).map(function(c){return'<div class="frr"><span><b>'+esc(arnNm(c.id))+'</b> <small>Nv '+(c.lv|0)+'</small></span><small class="dim">❤️ '+
   fmt(c.s.h|0)+' · ⚔️ '+fmt(c.s.a|0)+'</small></div>'}).join("");
  var o=document.createElement("div");o.className="ovl nospd";
  o.innerHTML='<div class="win"><button class="xcl" data-k="x" aria-label="Cerrar">✕</button><h2>'+esc(r.nick||"?")+(r.amigo?" 🤝":"")+'</h2>'+
-  '<p>🏅 '+(r.pts|0)+' · 💪 '+fmt(r.pw|0)+'</p>'+cs+'<p class="dim">🐾 '+esc(f.pet?arnPetNm(f.pet.k)+" "+"★".repeat(f.pet.s|0):"Sin mascota")+'</p>'+
+  '<p>🏅 '+(r.pts|0)+' · <b class="'+arnOdCl(od)+'">💪 '+fmt(r.pw|0)+'</b> <small class="dim">(tu ataque 💪 '+fmt(arnOdA?arnOdA.pw|0:0)+')</small></p>'+
+  (od<0?"":'<p class="'+arnOdCl(od)+'"><b>'+arnOdTx(od)+'</b></p>')+cs+'<p class="dim">🐾 '+esc(f.pet?arnPetNm(f.pet.k)+" "+"★".repeat(f.pet.s|0):"Sin mascota")+'</p>'+
   (r.gana?'<p>Si ganas <b class="arg">+'+r.gana+'</b> · si pierdes <b class="arr">−'+(r.pierde|0)+
   '</b></p>':'<p class="dim">Ya le has ganado puntos 2 veces hoy: este combate no da puntos.</p>')+
   '<div class="sumrow" style="justify-content:center"><button class="btn on" data-k="a"'+(it>0?"":" disabled")+'>⚔️ Atacar</button></div>'+
   (it>0?"":'<p class="dim">Sin ataques: se recargan solos'+arnProx()+'</p>')+'</div>';
- o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===o)o.remove();return}o.remove();if(b.dataset.k==="a")arnGo(r)});
+ o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===o)o.remove();return}o.remove();if(b.dataset.k==="a"){if(S.tutAr===1){S.tutAr=2;dirty=true;healClear();fHint(null)}arnGo(r)}});
  document.body.appendChild(o)}
 function arnGo(r){var w=document.createElement("div");w.className="ovl nospd";w.innerHTML='<div class="win"><h2>⚔️ Combatiendo…</h2><p class="dim">contra '+
   esc(r.nick||"?")+'</p></div>';
@@ -115,7 +122,7 @@ function arnClick(e){var cf=e.target.closest(".arcfg"),q;
   S.ar[sd].t=t;arnMsg="";dirty=true;save();arnUI();return}
  if(k==="cp"){arnCopyCfg(sd);arnMsg="✓ Automático de la partida copiado al equipo de "+(sd==="d"?"defensa.":"ataque.");arnUI();return}
  if(k==="cs"){arnCs[sd]=+a[2];arnUI();return}
- if(k==="up"){arnMsg="Subiendo…";arnUI();arnSaveDef(function(er){arnMsg=er?"⚠️ "+esc(er):"✓ Defensa actualizada: los rivales ya la ven.";arnUI()});return}
+ if(k==="up"){if(S.tutAr===1)arTS=1;arnMsg="Subiendo…";arnUI();arnSaveDef(function(er){arnMsg=er?"⚠️ "+esc(er):"✓ Defensa actualizada: los rivales ya la ven.";arnUI()});return}
  if(k==="rv"){arnCard(a.slice(1).join(":"));return}
  if(k==="ver")arnGet(+sd||sd,function(c){if(!c){arnMsg="⚠️ No se pudo cargar el combate.";arnUI();return}
   var h=(arnH&&arnH.l||[]).filter(function(x){return String(x.id)===String(sd)})[0];c.visto=h?h.visto:true;arnPlay(c)})}
@@ -123,3 +130,17 @@ function arnChange(e){var cf=e.target.closest(".arcfg");if(cf){var sd0=cf.datase
   dirty=true;save();arnUI();return}
  var s=e.target.closest("select[data-arsel]");if(!s)return;var sd=s.dataset.arsel.split(":")[1];S.ar[sd].pet=s.value;dirty=true;save();
   arnUI()}
+/* TUTORIAL FORZADO DE LA ARENA (S.tutAr 0/1/2): abrir la Arena → abrir y guardar la defensa → elegir rival → «Atacar».
+   Mismo sistema que los otros forzados: ukOn() → capa gris y combate parado; healTick llama a arStep() en cada vuelta. */
+var arTS=0;
+function arOn(){return S.tutAr===1&&!!SB&&!!CU&&frP!==null&&!INC&&!TCW&&!fgOn()&&!lpOn()&&!eqOn()&&S.tutSk!==1&&(!gcur()||gcur()[0]==="arena")}
+function arEnd(){S.tutAr=2;dirty=true;healClear();fHint(null)}
+function arStep(){healClear();var ov=document.querySelector(".ovl"),el=null,tx="";
+ if(ov){var ab=ov.querySelector('button[data-k="a"]');if(!ab||ov.querySelector(".arfr")){fHint(null);return}
+  if(ab.disabled){arEnd();return}ab.classList.add("tuth","ht");fHint(ab,"¡Atácale!",1);return}
+ if($("p-arena").hidden){if(!gcur())guide("arena");fHint(null);return}
+ if(!arnRv){if(!arnLd)arEnd();else fHint(null);return} /* sin conexión: no se queda la pantalla bloqueada */
+ if(!arTS){if(!arnOp.d){el=document.querySelector('[data-ar="tg:d"]');tx="Abre tu defensa"}else{el=document.querySelector('[data-ar="up"]');tx="Guárdala: con ella te atacan"}}
+ else{var l=[].slice.call(document.querySelectorAll('#arb [data-ar^="rv:"]'));if(!l.length){arEnd();return}
+  el=l.filter(function(e){return e.querySelector(".arg")})[0]||l[0];tx="Elige rival: 🟢 fácil · 🔴 difícil"}
+ if(el){el.classList.add("tuth","ht");fScr(el,tx)}fHint(el,tx)}
