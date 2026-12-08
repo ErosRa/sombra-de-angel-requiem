@@ -66,7 +66,7 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 ## Pantalla (`arena_ui.js`)
 - Pestaña «Arena» 🏟️ (provisional) en el grupo Social; candado hasta superar la etapa 30 (`LKT.arena`, `S.unl.arena`). Al abrirla, `arnLoad()` pide puntos, rivales e historial.
 - Arriba: 🏅 puntos, ⚔️ ataques x/5 y ⏳ tiempo para el siguiente, 🔄.
-- Desplegables «🛡️ Defensa» y «⚔️ Ataque» (en la barra, las caras del equipo en pequeño): tarjetas con la cara de cada personaje (`.arpk`, número de orden
+- Desplegables «🛡️ Defensa» y «⚔️ Ataque» (en la barra, las caras del equipo en pequeño): tarjetas con la cara de cada personaje (`.arpk`; `arnFace(id)` recorta el retrato al rostro, ajuste por personaje en `.arfc.f24/f25/f26` de style.css; número de orden
   1-3 al elegirlo; los no elegidos en gris), mascota (lista), «🤖 Automático PvP» y, en la defensa, «⬆️ Actualizar defensa» con punto rojo
   (`arnDot`: sin foto, sin subir o distinta de como está el equipo ahora).
 - «🤖 Automático PvP» (desplegable, solo para la Arena): tarjetas pequeñas para elegir de qué personaje se edita la habilidad; dentro, los MISMOS editores

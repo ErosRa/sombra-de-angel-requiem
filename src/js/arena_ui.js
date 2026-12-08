@@ -1,6 +1,8 @@
 /* ARENA: pantalla (pestaña Social → Arena), ficha de rival y repetición de combates. Lógica y servidor en arena.js. */
 var arnMsg="",arnOp={},arnLd=false,arnHt=0,arnCs={},arnSk={d:{auto:1},a:{auto:1}};
 function arnNm(id){return CH[id]?CH[id][0]:"?"}
+/* cara del personaje (recorte de su retrato a la altura del rostro) */
+function arnFace(i){return'<span class="arfc f'+i+'">'+art(i,"p")+'</span>'}
 function arnPetNm(k){return k&&PETS[k]?PETS[k].n:"—"}
 /* defensas nuevas: brillo en la pestaña (se mira cada pocos minutos, desde frPush) */
 function arnGlow(){var t=tabEl("arena");if(t)t.classList.toggle("glow",!!(arnH&&arnH.nuevos>0));try{syncNav()}catch(e){}}
@@ -16,10 +18,10 @@ function arnDot(){var d=S.ar.d;return!d.f||!d.up||arnStale()}
 /* bloque de un equipo (desplegable): personajes con su cara, mascota, automático de PvP y, en la defensa, «Actualizar» */
 function arnTeam(sd){var on=arnOp[sd],dot=sd==="d"&&arnDot(),ids=arnIds(sd);
  var h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:'+sd+'">'+(sd==="d"?"🛡️ Defensa":"⚔️ Ataque")+(dot?' <span class="rdot"></span>':"")+
-  '<span class="armini">'+ids.map(function(i){return'<span>'+art(i,"p")+'</span>'}).join("")+'</span></h3>';if(!on)return h;
+  '<span class="armini">'+ids.map(function(i){return'<span>'+arnFace(i)+'</span>'}).join("")+'</span></h3>';if(!on)return h;
  h+='<div class="stx"><div class="dim">'+(sd==="d"?"Lo encuentran los rivales.":"Con él atacas.")+' Toca para elegir (hasta 3):</div><div class="arch">';
  Object.keys(S.own).forEach(function(i){if(!CH[i])return;var n=ids.indexOf(+i);
-  h+='<button class="arpk'+(n>-1?" on":"")+'" data-ar="ch:'+sd+':'+i+'">'+(n>-1?'<b class="arno">'+(n+1)+'</b>':"")+art(+i,"p")+
+  h+='<button class="arpk'+(n>-1?" on":"")+'" data-ar="ch:'+sd+':'+i+'">'+(n>-1?'<b class="arno">'+(n+1)+'</b>':"")+arnFace(+i)+
    '<span>'+esc(arnNm(+i))+'</span><small>Nv '+(S.own[i].lv||1)+'</small></button>'});
  h+='</div><label>🐾 Mascota <select data-arsel="pet:'+sd+'"><option value="">'+(petEqd()?"La equipada ("+esc(arnPetNm(petEqd()))+")":"Sin mascota")+'</option>';
  PKEYS.forEach(function(k){var o=S.pets[k];if(o&&petStars(k,o.n)>0)h+='<option value="'+k+'"'+(S.ar[sd].pet===k?" selected":"")+'>'+esc(PETS[k].n)+' '+
@@ -49,7 +51,7 @@ function arnCfgH(sd,ids){var on=arnOp["c"+sd],id=arnCsel(sd,ids);
  var h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:c'+sd+'">🤖 Automático PvP <small class="dim">(solo para la Arena)</small></h3>';if(!on)return h;
  h+='<div class="stx arcfg" data-sd="'+sd+'"><div class="arch">'+ids.map(function(i){return'<button class="arpk sm'+(i===id?" on":"")+'" data-ar="cs:'+sd+
   ':'+i+'">'+
-  art(i,"p")+'<span>'+esc(arnNm(i))+'</span></button>'}).join("")+'</div>';
+  arnFace(i)+'<span>'+esc(arnNm(i))+'</span></button>'}).join("")+'</div>';
  h+=arnWith(sd,function(){skSel=id;return autoBlock(id)+arnPot()+aumBlock()}).replace(/<div class="dim">El automático solo funciona[^<]*<\/div>/,"")
   .replace(/ ?Solo en etapas ya superadas\./g,"");
  return h+'<div class="sumrow"><button class="btn" data-ar="cp:'+sd+'">📋 Copiar el de la partida</button></div></div>'}
