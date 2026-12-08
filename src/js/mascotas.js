@@ -24,7 +24,7 @@ function petSubTxt(k){var s=petOne(k),t=[];if(s.a)t.push("+"+s.a+" ataque");if(s
 function petKill(n,f0){
  var f=f0||foeOf(S.stage,S.sub);if(f.v)return;var key=enKey(f.k,f.b),P=key&&PETS[key];if(!P)return;
  var o=S.pets[key]||(S.pets[key]={n:0,lv:1,xp:0}),s0=petStars(key,o.n);o.n+=n;var s1=petStars(key,o.n);
- if(s1>s0){S.petNew=1;dirty=true;
+ if(s1>s0){S.petNew=1;S.petUp[key]=1;dirty=true;
   if(!s0&&!petEqd()){S.petEq=key;log("🐾 ¡Nueva mascota: "+P.n+"! La equipo para que no estés sin ninguna. Subestadística: "+petSubTxt(key)+". Pasiva: "+petTxt(key,1)+" al equipo.")}
   else log(s0?"🐾 ¡"+P.n+" sube a "+s1+" ★! Su pasiva da ahora "+petTxt(key,s1)+"."+(petEqd()===key?"":" (No está equipada.)"):"🐾 ¡Nueva mascota desbloqueada: "+P.n+"! Subestadística: "+petSubTxt(key)+". Equípala en Mascotas para usar su pasiva.");
   initHP()}
@@ -34,7 +34,7 @@ function petXp(f,m,k){
   var lv=o.lv||1;if(lv>=LVMAX){o.xp=0;return}
   var d=f.lv-lv,t=xpWin(f.lv)*m*k*(d>=0?Math.min(1.5,1+.1*d):Math.max(.05,1+.15*d));
   o.xp=(o.xp||0)+Math.round(t);
-  while(lv<LVMAX&&o.xp>=xpNeed(lv)){o.xp-=xpNeed(lv);o.lv=++lv;dirty=true;if(lv===10||lv===20||lv===30){log("🐾 ¡"+PETS[key].n+" llega al nivel "+lv+"! Nueva subestadística: "+(PETS[key].g[petN(o)-1]==="a"?"+"+PETS[key].u+" ataque":"+"+PETS[key].uh+" vida")+" (a cada personaje).");initHP()}}
+  while(lv<LVMAX&&o.xp>=xpNeed(lv)){o.xp-=xpNeed(lv);o.lv=++lv;dirty=true;if(lv===10||lv===20||lv===30){S.petNew=1;S.petUp[key]=1;log("🐾 ¡"+PETS[key].n+" llega al nivel "+lv+"! Nueva subestadística: "+(PETS[key].g[petN(o)-1]==="a"?"+"+PETS[key].u+" ataque":"+"+PETS[key].uh+" vida")+" (a cada personaje).");initHP()}}
   if(lv>=LVMAX)o.xp=0})
 }
 var petKeyR="",petbR="",petLockOpen=false;
@@ -51,14 +51,14 @@ function renderPets(){
   if(!eq)pb.hidden=true;else{var P=PETS[eq],s=petStars(eq,S.pets[eq].n);pb.hidden=false;pb.innerHTML='<img src="'+petSrc(eq)+'" alt=""><span><b>'+P.n+' ★'+s+'</b><small>'+petTxt(eq,s,1)+'</small></span>'}}
  petbSide(pb);
  var el=$("petl");if(!el||$("p-pet").hidden)return;
- var key=eq+"|"+PKEYS.map(function(k){var o=S.pets[k]||{};return(o.n||0)+"."+(o.lv||1)+"."+Math.floor((o.xp||0)/5)}).join("|");key+="|"+petLockOpen;if(key===petKeyR)return;petKeyR=key;
+ var key=eq+"|"+PKEYS.map(function(k){var o=S.pets[k]||{};return(o.n||0)+"."+(o.lv||1)+"."+Math.floor((o.xp||0)/5)}).join("|");key+="|"+petLockOpen+"|"+Object.keys(S.petUp).join(",");if(key===petKeyR)return;petKeyR=key;
  var sb=petSub();$("pets").innerHTML="🐾 Bonus de todas tus mascotas: <b>+"+sb.a+" ataque</b> · <b>+"+sb.h+" vida</b> (a cada personaje)";
  /* LISTA COMPACTA (2026-12-02, idea de un amigo del usuario: «tardo media hora en bajar»): cada mascota es UNA FILA (dibujo, nombre, ★ y lo que da); la equipada va primero. Tocar el DIBUJO equipa/quita; ℹ️ (o tocar el nombre) abre `petInfo` con todo el detalle. Antes: cada mascota mostraba en la lista sus dos recuadros (victorias/pasiva y nivel/subestadísticas), stats y botín. */
  var rowsH=PKEYS.slice().sort(function(a,b){return(b===eq)-(a===eq)}).map(function(k){
   var P=PETS[k],o=S.pets[k]||{n:0,lv:1,xp:0},s=petStars(k,o.n),un=s>0,sp=petSrc(k),st="",i;
   for(i=0;i<P.s.length;i++)st+=i<s?"★":"☆";
   if(!un)return"";
-  return '<div class="pet row'+(un?"":" lock")+(eq===k?" eqd":"")+'"><div class="pimg"'+(un?' data-pe="'+k+'" role="button" aria-label="'+(eq===k?"Quitar":"Equipar")+' '+P.n+'"':'')+'><img src="'+sp+'" alt=""></div>' /* sin escala `sp.m` en la lista (2026-12-04): el Murciélago alfa (×1,55) y el Oso (×1,35) se salían por arriba de su rectángulo; la imagen ya se ajusta al recuadro */
+  return '<div class="pet row'+(un?"":" lock")+(eq===k?" eqd":"")+(S.petUp[k]?" nup":"")+'" data-k="'+k+'"><div class="pimg"'+(un?' data-pe="'+k+'" role="button" aria-label="'+(eq===k?"Quitar":"Equipar")+' '+P.n+'"':'')+'><img src="'+sp+'" alt=""></div>' /* sin escala `sp.m` en la lista (2026-12-04): el Murciélago alfa (×1,55) y el Oso (×1,35) se salían por arriba de su rectángulo; la imagen ya se ajusta al recuadro */
    +'<div class="pinf" data-pi="'+k+'"><b>'+(un?P.n:"???")+'</b>'+(un?' <span class="pst">'+st+'</span>':'')+(eq===k?' <span class="peq">EQUIPADA</span>':'')
    +'<div class="pps">'+(un?petTxt(k,s,1)+' <span class="dim">· Nv '+(o.lv||1)+' · '+petSubTxt(k)+'</span>'+(eq===k?petXpH(o):""):'<span class="dim">⚔️ '+fmt(o.n)+' / '+P.s[0]+' victorias</span>')+'</div></div>'
    +'<div class="pbt">'+(un?'<button class="btn pinq" data-pe="'+k+'">'+(eq===k?"Quitar":"Equipar")+'</button>':'')+'<button class="btn pinb" data-pi="'+k+'" aria-label="Detalle">ℹ️</button></div></div>'}).join("");

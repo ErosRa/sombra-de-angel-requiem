@@ -59,3 +59,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   Cada enemigo caído cuenta como una victoria contra SU tipo para las mascotas (`petKill(1,f)`, antes una por etapa con el enemigo de la etapa).
   Detalle en `docs/combate/grupos.md` («RASGOS DE LOS ENEMIGOS Y GRUPOS DE LA SELVA»).
 - Botín en la ficha (`petLootH`): las mascotas de enemigos del Clan (zona 2) suman al botín `ZD`: Acero del Clan (todas) y Sello del Clan (solo jefes). Acero y Sello NO tienen apartado propio «del Clan» en la Mochila.
+
+## Qué mascota ha subido (`S.petUp`)
+- Al subir de ★ o llegar a nivel 10/20/30 (nueva subestadística), `petKill`/`petXp` apuntan la mascota en `S.petUp` (además de `S.petNew`, que ilumina la pestaña).
+- Al abrir Mascotas la pestaña deja de brillar, pero la FILA de cada mascota apuntada sigue brillando (`.pet.row.nup`) hasta tocarla (dibujo, nombre, Equipar o ℹ️).

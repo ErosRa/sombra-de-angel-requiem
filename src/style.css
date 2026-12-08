@@ -814,3 +814,6 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .mn.mp.new .mnum::before{content:"\2694\FE0E"}
 .mn.mp .mic{transform-origin:50% 100%;scale:.8}
 #stage small{display:block;letter-spacing:1px;color:#9fe6ff}
+
+/* mascota que ha subido de estrella o de nivel (S.petUp): brilla hasta tocarla */
+.pet.row.nup{border-color:var(--gold);animation:tglow 1.1s ease-in-out infinite alternate}
