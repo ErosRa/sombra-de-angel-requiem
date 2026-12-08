@@ -113,7 +113,7 @@ function arnSim(A,B,K,seed,W){
   if(k==="cross"){L(k,a.i,T.i,hurt(T,raw*K.XRM*(1-red(T,a))));if(T.hp>0)T.BRK=K.BRT;return 1.61}
   if(k==="bless"){al(a.sd).forEach(function(f){f.BF=K.BUFT+(f.id===25?1:0)});L(k,a.i,-1);return 2.25}
   if(k==="prov"){S0.pv=K.PRT;L(k,a.i,a.i);return 1.15}
-  if(k==="heal"){S0.lyh=K.LYHT+1;L(k,a.i,-1);return 1.5}
+  if(k==="heal"){S0.lyh=K.LYHT+1;L(k,a.i,-1);var hd=a.s.a*K.LYK*(1+(a.s.sa||0)/100)*K.LYHM*S0.hr;al(a.sd).forEach(function(f){L("plegaria",a.i,f.i,heal(f,hd))});return 1.5}
   if(k==="rev"){S0.rev=1;F.forEach(function(f){if(f.sd===a.sd&&f.hp<=0){f.hp=f.mx;f.TG=0}});L(k,a.i,-1);return 2}
   return .5}
  function basic(a,T){var S0=SD[a.sd],d,cr,h=0;
