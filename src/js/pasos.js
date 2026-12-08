@@ -25,19 +25,20 @@ var PASOP={
  47:[4820],
  48:[5425,5782,6162,6568],
  49:[7524,8088,8694,9345]};
-/* PASOK = fuerza (CLK) de cada paso. PROVISIONAL: de momento el CLK de su etapa N; se calibrará con tools/equilibrio/escalera.js. */
+/* PASOK = fuerza (CLK) de cada paso: con el equipo objetivo del paso (tools/equilibrio/objetivo_equipo.js) se gana ~75 %
+   (escalera.js «cal» con "pasos":1, pc .65, pd .5, n 300). Salen algo irregulares porque cada paso lleva un grupo distinto. */
 var PASOK={
- 30:[1,1],
- 31:[1.06],
- 34:[1.44,1.44],
- 39:[1.31,1.31,1.31,1.31,1.31,1.31,1.31],
- 42:[1.96],
- 44:[2.53],
- 45:[1.93],
- 46:[2.6],
- 47:[2.93],
- 48:[3.21,3.21,3.21,3.21],
- 49:[3.84,3.84,3.84,3.84]};
+ 30:[1.57,0.97],
+ 31:[1.28],
+ 34:[1.2,1.6],
+ 39:[1.77,1.43,1.96,1.6,1.73,1.9,2.08],
+ 42:[1.85],
+ 44:[1.91],
+ 45:[2.58],
+ 46:[3.23],
+ 47:[3.28],
+ 48:[3.23,3.36,2.36,3.07],
+ 49:[4.2,3.84,3.29,4.47]};
 /* POSICIÓN = n*100+s (s=0: la etapa entera; s>=1: paso n·s). Se ordenan como números. S.sub = paso actual; S.bsub = pasos superados tras S.best. */
 function pasoN(n){var l=PASOS[n];return l?l.length:0}
 function pasoGrp(n,s){var l=PASOS[n];return l&&s>0&&l[s-1]?l[s-1]:null}

@@ -1,4 +1,4 @@
-# Pasos: etapas intermedias del Clan (HECHO; falta calibrar `PASOK`)
+# Pasos: etapas intermedias del Clan (HECHO y calibrado)
 
 Idea del usuario (2026-12-08): en el Clan el jugador pasa días atascado subiendo equipo sin ver avance.
 Quiere que SIENTA que avanza, con más etapas entre medias, pero llegando al mismo muro en el mismo tiempo.
@@ -56,7 +56,7 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
 
 ## Cómo funciona (código: `src/js/pasos.js`)
 - Tablas: `PASOS` {etapa: [grupo de k de `FN_N`…]} (los enemigos de arriba), `PASOP` {etapa: [poder…]} (la tabla de arriba),
-  `PASOK` {etapa: [CLK…]}: PROVISIONAL = el `CLK` de su etapa N; falta calibrarlo (ver «Dificultad»). `CLK` y `PWREC` no se han tocado.
+  `PASOK` {etapa: [CLK…]} (calibrado, ver «Calibración»). `CLK` y `PWREC` no se han tocado.
 - Posición = `n*100+s` (s=0 la etapa, s≥1 el paso n·s): se ordena como un número (`px`, `pxN`, `pxS`, `pxNext`, `pxPrev`, `pxTxt`).
   `S.stage`/`S.best` siguen siendo etapas; `S.sub` = paso actual (0 = etapa entera), `S.bsub` = pasos superados tras `S.best`.
   `pxNow()` y `pxBest()` son la posición actual y la mejor; `pxCp()` el último punto de control (el último paso superado, o `cp()`).
@@ -78,6 +78,18 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
 - Al superar un paso: cartel «¡Paso 39·3!» y «Camino al jefe: 3/7» (en el último, «¡Último paso! Sigue la etapa 40»).
 - Flechas ◀ ▶, mapa, «Repetir etapa» y trayectos funcionan igual con pasos.
 
+## Calibración (2026-12-08, `tools/equilibrio`)
+- El simulador trata el paso N·s como la «etapa» N+s/100 (`core.js`: `foeOf`, `grpOf`, `clanK` con `P.PASOK`, `foeStats`).
+  `objetivo_equipo.js` da su equipo (clave N+s/100): entre `T[N]` y `T[N+1]` (misma rareza: nivel y fracciones repartidos; si cambia la rareza:
+  piezas de N un nivel más y fracción de la siguiente de `T[N]` a 0,9; la 30 usa el equipo de la 29). `escalera.js`: `"pasos":1` = solo pasos, `"conpasos":1` = etapas y pasos.
+- Comando: `node escalera.js '{"cal":1,"pasos":1,"from":39,"to":39,"n":300,"pc":0.65,"pd":0.5}'` (objetivo 75 %, el primer paso encadena la vida de la etapa N).
+- Resultado (= `PASOK`; ganaba 71-81 %):
+  - 30: 1,57 · 0,97 — 31: 1,28 — 34: 1,2 · 1,6
+  - 39: 1,77 · 1,43 · 1,96 · 1,6 · 1,73 · 1,9 · 2,08
+  - 42: 1,85 — 44: 1,91 — 45: 2,58 — 46: 3,23 — 47: 3,28
+  - 48: 3,23 · 3,36 · 2,36 · 3,07 — 49: 4,2 · 3,84 · 3,29 · 4,47
+- Irregular a propósito: el CLK depende del grupo (p. ej. 48·3 y 49·3 llevan Serpiente y dan menos CLK). Si molesta, suavizar a mano.
+
 ## Pendiente
-- Calibrar `PASOK` con `objetivo_equipo.js` y `escalera.js` y pasar `node tools/equilibrio/comprobar.js`.
-- Probar en móvil con equipo real (se probó a 420 px con un equipo de prueba: avance 39 → 39·1 … 39·7 → 40, mapa, ◀ ▶, trayecto, AFK, derrota).
+- Probar con jugadores simulados (`PY.run`) que llegar al jefe sigue tardando lo mismo con pasos (no medido).
+- Probar en móvil con equipo real.
