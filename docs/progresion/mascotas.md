@@ -23,7 +23,7 @@ Léelo al tocar las mascotas, sus pasivas, la lista o la ficha.
   `petBonus()` devuelve `{a,h,d,v,c,t,x,s,k}`; `st()` aplica `d`, `v` y `c` (y `stBreak` los enseña como «Mascota equipada (pasiva)»).
   Textos con `petTxt(k,s,corto)`.
   Reparto: lobo a · jabalí h · lobo alfa ac · murciélago v · serpiente c · jabalí alfa hd · araña t · oso d · bestia ah · serpiente alfa ch (`pw` [1,.5], `pb` 10, `u` 6, `uh` 20; `PETDROP` `["b",1]`, dibujo `EN.serpiente_alfa`).
-  Clan: limo r · recluta x (Instrucción) · shinobi cs (crítico + Sigilo) · kusarigama ak (ataque + Contragolpe) · CARNICERO `at` (ataque y daño de veneno/sangrado: el machete hace heridas) · ERIK `dv` (defensa y velocidad: la máscara y su rapidez al romperse); los dos con `pw` [1,1], `pb` 10, `u` 6, `uh` 20, `PETDROP` `["b",0]` y `["b",2]`. Cuentan victorias del Carnicero (etapa 40) y de Erik (50 y 60).
+  Clan: limo r · recluta x (Instrucción) · shinobi s (Sigilo) · kusarigama k (Contragolpe) · CARNICERO `at` (ataque y daño de veneno/sangrado: el machete hace heridas) · ERIK `dv` (defensa y velocidad: la máscara y su rapidez al romperse); los dos con `pw` [1,1], `pb` 10, `u` 6, `uh` 20, `PETDROP` `["b",0]` y `["b",2]`. Cuentan victorias del Carnicero (etapa 40) y de Erik (50 y 60).
   REGLA (decisión del usuario, 2026-12-06): TODOS los enemigos son mascota, también los humanos y los jefes únicos. Apartados (no salen, sin mascota hasta retomarlos): Oscuro del Lobo, Lobo de la noche roja y Nika.
   Números base sin cambios (6 % normales, 10 % jefes, +2 por ★).
   Las subestadísticas (+3 ataque / +10 vida) NO se cambiaron.
