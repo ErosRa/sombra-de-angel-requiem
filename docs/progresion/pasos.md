@@ -15,11 +15,10 @@ Casi todo el atasco está en cuatro saltos grandes; el resto sube un 2-15 % por 
 - Entre la etapa N y la N+1 se meten pasos: 39 → 39·1 → 39·2 … → 39·7 → 40.
 - Los números de etapa NO cambian (así no se rompe nada que dependa de ellos: premios, nivel de enemigos,
   Orin, ranking, nube, partidas guardadas). El paso es «una etapa más» para el jugador, con su casilla en el mapa.
-- Regla del número de pasos: uno por cada ~7 % de poder que haya que subir. Salen 25 pasos:
+- Regla del número de pasos: uno por cada ~7 % de poder que haya que subir. Salen 23 pasos (la etapa 30, la Bestia, NO lleva pasos: tras vencerla se pasa directo a la 31, que abre el Clan y a Daren):
 
 | tras la etapa | pasos | poder recomendado de cada paso |
 |---|---|---|
-| 30 (Bestia) | 2 | 539 · 578 |
 | 31 | 1 | 666 |
 | 34 | 2 | 912 · 967 |
 | 39 | 7 | 1265 · 1351 · 1442 · 1539 · 1644 · 1755 · 1873 |
@@ -37,7 +36,6 @@ con pasos, uno nuevo cada ~1,5 días. Llegar al jefe 40 sigue pidiendo lo mismo:
 ## Enemigos de cada paso (los que ya hay, sin arte nuevo)
 Combinaciones nuevas de enemigos del Clan, de uno solo a parejas y tríos, que «anuncian» lo que viene.
 Números = `k` de `FN_N` (0 Limo, 1 Murciélago, 3 Shinobi, 4 Kusarigama, 5 Lobo, 6 Jabalí, 7 Serpiente, 8 Araña, 10 Recluta). Máximo 3 por grupo.
-- 30·1 Recluta · 30·2 Limo + Recluta
 - 31·1 2 Reclutas
 - 34·1 2 Shinobi · 34·2 3 Murciélagos (anuncian al Murciélago alfa de la 35)
 - 39·1 Kusarigama · 39·2 Shinobi + Kusarigama · 39·3 2 Jabalíes · 39·4 2 Lobos + Jabalí · 39·5 2 Kusarigamas ·
@@ -63,7 +61,7 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
 - `foeOf(n,s)`, `grpOf(n,s)`, `grpEq(n,s)`, `grpR(n,s)`, `recPow(n,s)`: con `s>0` devuelven el enemigo, grupo y poder del paso.
   El enemigo de un paso lleva `s` y `clanK` usa `PASOK`. Nivel y premios (ryo, experiencia, materiales, mascotas, misiones) = los de
   un combate normal de su etapa N (el premio de grupo `GRPR` según el tamaño del grupo del paso).
-- `boss()` es falso en un paso (sin premio de jefe ni cristales; nunca sale Valerius), también en 30·x y 45·x.
+- `boss()` es falso en un paso (sin premio de jefe ni cristales; nunca sale Valerius), también en 45·x.
 - Cada paso superado es punto de control silencioso: al caer se vuelve a `pxNext(pxCp())`; se puede repetir, meter en el bucle y dejar en AFK.
   `S.route` guarda POSICIONES (al cargar, las viejas de etapa suelta pasan a `n*100`).
 - `canGo`, `canLoop`, `autoOk`, `frontWarn`, `travel`, `nextStage`, `wipe`, `fightSave/Restore`, `afkCore/afkRoute/afkRate`, `matBulk`, `petKillG`
@@ -81,10 +79,10 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
 ## Calibración (2026-12-08, `tools/equilibrio`)
 - El simulador trata el paso N·s como la «etapa» N+s/100 (`core.js`: `foeOf`, `grpOf`, `clanK` con `P.PASOK`, `foeStats`).
   `objetivo_equipo.js` da su equipo (clave N+s/100): entre `T[N]` y `T[N+1]` (misma rareza: nivel y fracciones repartidos; si cambia la rareza:
-  piezas de N un nivel más y fracción de la siguiente de `T[N]` a 0,9; la 30 usa el equipo de la 29). `escalera.js`: `"pasos":1` = solo pasos, `"conpasos":1` = etapas y pasos.
+  piezas de N un nivel más y fracción de la siguiente de `T[N]` a 0,9). `escalera.js`: `"pasos":1` = solo pasos, `"conpasos":1` = etapas y pasos.
 - Comando: `node escalera.js '{"cal":1,"pasos":1,"from":39,"to":39,"n":300,"pc":0.65,"pd":0.5}'` (objetivo 75 %, el primer paso encadena la vida de la etapa N).
 - Resultado (= `PASOK`; ganaba 71-81 %):
-  - 30: 1,57 · 0,97 — 31: 1,28 — 34: 1,2 · 1,6
+  - 31: 1,28 — 34: 1,2 · 1,6
   - 39: 1,77 · 1,43 · 1,96 · 1,6 · 1,73 · 1,9 · 2,08
   - 42: 1,85 — 44: 1,91 — 45: 2,58 — 46: 3,23 — 47: 3,28
   - 48: 3,23 · 3,36 · 2,36 · 3,07 — 49: 4,2 · 3,84 · 3,29 · 4,47

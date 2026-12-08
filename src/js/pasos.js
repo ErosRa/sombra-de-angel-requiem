@@ -1,7 +1,6 @@
 // Pasos: etapas intermedias del Clan (docs/progresion/pasos.md). Un paso «39·3» está entre la etapa 39 y la 40; S.stage y S.best siguen siendo etapas.
 /* PASOS = {etapa: [grupo de cada paso]}; cada grupo = lista de k de FN_N (máx. 3). */
 var PASOS={
- 30:[[10],[0,10]],
  31:[[10,10]],
  34:[[3,3],[1,1,1]],
  39:[[4],[3,4],[6,6],[5,5,6],[4,4],[3,3,4],[4,4,4]],
@@ -14,7 +13,6 @@ var PASOS={
  49:[[4,4],[3,4,8],[4,4,7],[4,4,4]]};
 /* PASOP = poder recomendado de cada paso (reparto geométrico entre PWREC[N] y PWREC[N+1]). */
 var PASOP={
- 30:[539,578],
  31:[666],
  34:[912,967],
  39:[1265,1351,1442,1539,1644,1755,1873],
@@ -28,7 +26,6 @@ var PASOP={
 /* PASOK = fuerza (CLK) de cada paso: con el equipo objetivo del paso (tools/equilibrio/objetivo_equipo.js) se gana ~75 %
    (escalera.js «cal» con "pasos":1, pc .65, pd .5, n 300). Salen algo irregulares porque cada paso lleva un grupo distinto. */
 var PASOK={
- 30:[1.57,0.97],
  31:[1.28],
  34:[1.2,1.6],
  39:[1.77,1.43,1.96,1.6,1.73,1.9,2.08],
