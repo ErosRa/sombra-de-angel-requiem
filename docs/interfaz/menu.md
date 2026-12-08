@@ -22,6 +22,7 @@ Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `e
 - El Taller no tiene recetas de nivel 5/10 (las da Orin): solo las de nivel 30 de la Selva (`F30`) y las azules+ del Clan; las plantillas `EQ` viejas se conservan para las piezas ya fabricadas.
 - Los avisos emergentes (`POPS`) se pueden volver a ver en Más → Tutorial → «Avisos del juego».
 - Brillo de la pestaña Mochila: brilla con `S.tutEq===1` solo si además hay alguna pieza en la Mochila (o una nueva mejor). En el selector «Equipar a:» de la Mochila los personajes no elegidos NO brillan.
+- Brillo de Habilidades (y del grupo Personajes): brilla mientras algún personaje tenga puntos y un nodo del árbol que pueda comprar ya (`trAnyCan`, en `habilidades.js`), o Kuro tenga que elegir su primera habilidad (`skPending`). Se apaga al gastar los puntos.
 
 ## Pantalla principal
 - Encima del mapa solo queda «💪 Poder X / Y» (y «🚩 etapa N» si vas por delante del punto de control). El título de la zona sale en la banda de color del mapa; el nº de victorias está en Estadísticas (bloque «General» al final de `renderStats`).

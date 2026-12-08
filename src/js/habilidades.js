@@ -67,6 +67,8 @@ function trPts(id){return((S.own[id]&&S.own[id].lv)||1)*TRPL-trSpent(id)}
 function trAvail(id,n){var g=TRG[id];return !!g&&!!g.N[n]&&n!=="c"&&!trHas(id,n)&&g.A[n].some(function(m){return m==="c"||trHas(id,m)})}
 function trNeed(id,n){var N=TRG[id]&&TRG[id].N[n];return N&&N.kind==="k"&&(N.sk==="rev"||N.sk==="quake")&&trBonus(id).seg<1?"Para esta habilidad necesitas 3 segmentos de barra amarilla. Desbloquea primero un segmento extra de barra en el árbol (los nodos de barra, muy lejos del centro).":""} /* requisito de una habilidad (2026-12-04): Revivir y Espada sísmica gastan 3 segmentos, así que no se puede desbloquear sin algún nodo de barra */
 function trCan(id,n){return trAvail(id,n)&&TRG[id].N[n].kind!=="z"&&!trNeed(id,n)&&trPts(id)>=TRG[id].N[n].cost}
+/* ¿Algún personaje tiene puntos y un nodo que pueda comprar ya? Ilumina «Habilidades» (y «Personajes»). */
+function trAnyCan(){return Object.keys(S.own).some(function(k){var id=+k,g=TRG[id];return!!g&&trPts(id)>0&&Object.keys(g.N).some(function(n){return trCan(id,n)})})}
 var trCache={};
 function trBonus(id){
  if(!TRG[id])return TR0;var l=trL(id),k=l.join(","),c=trCache[id];if(c&&c.k===k)return c.v;
