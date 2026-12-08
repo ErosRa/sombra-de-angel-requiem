@@ -22,6 +22,42 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | Mar 15 | C (B) | Las magias: Relámpago y compañía, qué hace cada una |
 Historias todos los días: encuesta «¿Qué héroe eliges?», captura del día, compartir el Reel.
 
+### Textos de la semana 1 (listos; archivos en `src/redes/`, 5 hashtags cada uno)
+Reels: `<dia>_reel.mp4` (1080x1920, 9:16, con música del título). Carruseles: `<dia>_c_1.jpg … _N.jpg` (1080x1350). Regenerar: `tools/redes/` (`docs/arte/video_promo.md`, punto «Redes»).
+Portada de los Reels: elegir un fotograma del combate (el primero de `jue10_reel` es el título casi negro).
+
+**Jue 10 · R** (`jue10_reel.mp4`) — «Un RPG de fantasía oscura, gratis y sin instalar. Abres la web y ya estás peleando. ⚔️ Juega gratis: enlace en la bio»
+#idlegame #juegosgratis #rpg #pixelart #indiedev
+**Jue 10 · C** (`jue10_c_1..5`) — «Cómo se juega en 5 pasos: elige héroes, pelea, consigue botín, mejora y repite. ¿Con qué héroe empezarías? Juega gratis: enlace en la bio»
+#idlegame #juegosgratis #rpg #pixelart #indiedev
+**Vie 11 · R** (`vie11_reel.mp4`) — «Toca justo cuando el aro dorado se cierra y… ¡golpe crítico! 💥 ¿Lo clavarías a la primera? Juega gratis: enlace en la bio»
+#pixelart #indiegame #rpg #juegoindie #gamedev
+**Vie 11 · C** (`vie11_c_1..5`) — «5 cosas que puedes hacer: combate, Clan, taller, mascotas y Arena. ¿Cuál te llama más? Juega gratis: enlace en la bio»
+#idlegame #juegosgratis #rpg #pixelart #indiedev
+**Sáb 12 · R** (`sab12_reel.mp4`) — «Hay un sitio donde la selva se queda en silencio… y aparece ella. 🐉 ¿Te atreverías? Juega gratis: enlace en la bio»
+#pixelart #indiegame #rpg #juegoindie #gamedev
+**Sáb 12 · C** (`sab12_c_1..5`) — «Las habilidades de cada héroe: Kuro, Lyra y Valerius. ¿Con quién empiezas? Juega gratis: enlace en la bio»
+#pixelart #indiegame #rpg #juegoindie #gamedev
+**Dom 13 · R** (`dom13_reel.mp4`) — «Todo empezó como un juego de infancia. De ahí salió una novela, y ahora es un juego que puedes abrir en el móvil. Gracias por estar aquí. Juega gratis: enlace en la bio»
+#indiedev #gamedev #devlog #pixelart #juegoindie
+**Dom 13 · C** (`dom13_c_1..5`) — «Yuga: un mundo de fantasía oscura con tres clanes: musaäshi, demonios y Dega. ¿De cuál serías? Cuéntanoslo 👇»
+#fantasiaoscura #pixelart #rpg #juegoindie #lore
+**Lun 14 · R** (`lun14_reel.mp4`) — «A veces, en mitad del camino, asoma un cofre de alguien que nunca volvió… ¿lo abres? 🧰 Juega gratis: enlace en la bio»
+#idlegame #juegosgratis #rpg #pixelart #indiedev
+**Lun 14 · C** (`lun14_c_1..5`) — «El botín: piezas con rareza y nivel, taller para fabricarlas y sets legendarios. ¿Cuál sería tu pieza favorita? Juega gratis: enlace en la bio»
+#idlegame #juegosgratis #rpg #pixelart #indiedev
+**Mar 15 · R** (`mar15_reel.mp4`) — «Relámpago: un rayo que ignora la defensa del enemigo. ⚡ ¿Qué magia llevarías tú? Juega gratis: enlace en la bio»
+#pixelart #indiegame #rpg #juegoindie #gamedev
+**Mar 15 · C** (`mar15_c_1..4`) — «Las magias se equipan con gemas, 2 por héroe: Relámpago, Cura, Escudo de luz, Hielo, Foco… ¿Cuál es tu favorita? 👇»
+#fantasiaoscura #pixelart #rpg #juegoindie #lore
+
+Notas del lote (honestidad con el juego):
+- Lun 14 R: en el juego los cofres dan pergaminos y recetas, no piezas legendarias; el Reel dice «un cofre», no «legendario».
+- Mar 15 R: Relámpago golpea a UN enemigo (ignora defensa); no se dice «sobre un grupo».
+- Vie 11 C lámina 5 (Arena) y los cierres no llevan captura: la Arena necesita la nube y no se puede grabar sin conexión.
+- Dom 13 R: texto personal escrito de forma general (juego de infancia → novela → juego). El usuario debe confirmar que es cierto antes de publicar.
+- Los Reels llevan la música del título (Suno gratuito, sin derechos comerciales: ver `docs/interfaz/pantalla_inicio.md`); si se prefiere, subirlos mudos con otra música desde Instagram.
+
 ## Semana 2 (16–22 dic): «El mundo de Yuga»
 | Día | Publicación | Idea |
 |---|---|---|

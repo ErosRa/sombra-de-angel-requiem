@@ -6,3 +6,9 @@ Vertical 1080x1920, unos 26 s (lo mejor para TikTok/Reels/Shorts: 20-30 s, ganch
 - Fuentes: Cinzel y VT323 (Google Fonts) como `cinzel.ttf` y `vt323.ttf`.
 - Al forzar una etapa hay que esperar y llamar a `spawn()` aparte (si no, el enemigo sale como un bloque sin dibujo). El cofre hay que cerrarlo con un segundo toque.
 - La música es de Suno en cuenta gratuita (sin derechos comerciales, ver `docs/interfaz/pantalla_inicio.md`). El MP4 no se guarda en git.
+
+## Redes: Reels y carruseles automáticos (`tools/redes/`)
+- `lib.js`: abre el juego a 540x960 con partida de prueba fuerte (3 héroes máximos, set legendario, habilidades y gemas) y graba vídeo; `rotulo()` pone texto en el vídeo; `mp4()` convierte a 1080x1920 sin suavizar.
+- `reels_semana1.js <dia>`: un Reel por día (golpe crítico con cámara lenta, Bestia, cofre, Relámpago, tarjetas de «Así empezó»). Salida en `src/redes/`.
+- `capturas_semana1.js` + `carruseles_semana1.js` + `carrusel.js` (plantilla 1080x1350, fuentes en `fuentes/`): capturas recortadas del juego → láminas JPEG. Las fuentes Cinzel y VT323 vienen de `@fontsource` (npm).
+- Servidor necesario: `python3 -m http.server 8080 -d src`. Los scripts de `tools/promo/` que citaba esta nota no están en el repo.
