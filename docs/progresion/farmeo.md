@@ -19,7 +19,8 @@ Léelo al tocar el farmeo, el almacén, el cofre, los pergaminos o los fondos.
 - EVENTO DEL COFRE Y PERGAMINOS (pedido del usuario; `chestEvent`, `useScroll`, `SCR`, `EVP`, `SCRM`, `SCRT` en src/js/ junto a `farmTick`): en `travel()`,
   si se cruza de zona (Selva 1-30 <-> Clan 31+) y `S.best` ya llegó al Clan (así NUNCA sale la primera vez; la primera ida al Clan es por victoria, no por `travel`),
   la probabilidad depende de las VICTORIAS desde el último cruce (`S.chW`, sube en `win()`; AFK y x2 cuentan): `chestP()` = 2 % (`EVP`) por victoria, tope 50 % (`EVMAX`);
-  el contador vuelve a 0 en CADA cruce (salga cofre o no), así cruzar sin parar casi nunca da cofre y farmear un buen rato antes de volver sí.
+  la suerte NO se pierde al cruzar sin cofre: `S.chW` solo vuelve a 0 cuando SALE un cofre (`chestRoll`). Entre dos tiradas hay `CHCD` = 2 min 30 s (`S.chT`); un cruce dentro de ese tiempo no tira.
+  En la pantalla del cofre sale un «?» (brilla hasta pulsarlo la primera vez, `S.chHelp`) que enseña la explicación (`CHEST_INFO` en `textos.js`).
   Red de seguridad: máximo 3 al día (`EVDAY`, contador `itDay().c`).
   La pantalla se funde a negro y sale un cofre («Entre las sombras del camino asoma el cofre de un guerrero que nunca volvió.»; cambiada el por una del lore: la Selva de los Antiguos está llena de caídos de la guerra entre demonios y deganos; al abrirlo: «Lo que los caídos dejaron para el camino, ahora es tuyo.»),
   se toca para abrirlo y da 1 pergamino (25 % de que sean 2) de tipo Leñador o Minero al azar;

@@ -817,3 +817,8 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 
 /* mascota que ha subido de estrella o de nivel (S.petUp): brilla hasta tocarla */
 .pet.row.nup{border-color:var(--gold);animation:tglow 1.1s ease-in-out infinite alternate}
+
+/* «?» del cofre (explicación) */
+.evq{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:#0b1470;color:var(--gold);font-size:22px;font-weight:bold;cursor:pointer;margin:6px 0}
+.evq.glow{animation:tglow 1.1s ease-in-out infinite alternate}
+.evi{text-align:left;font-size:16px;color:#cdd6ff;background:rgba(14,22,100,.7);border:1px solid rgba(255,216,107,.5);border-radius:8px;padding:6px 10px;margin:6px 0}.evi ul{margin:0;padding-left:18px}.evi li{margin:4px 0}

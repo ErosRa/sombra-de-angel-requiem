@@ -301,3 +301,6 @@ var VERNOTES=[
 ];
 
 var FIN_SELVA={t:"¡Has vencido a la Bestia invocada!",p:["Gracias por jugar y haber llegado hasta aquí: has superado el tutorial con éxito.","Ahora es cuando empiezan las cosas de verdad.","Más adelante te espera Daren, en la pestaña NPCs: ve a hablar con él."],b:"Continuar"};
+
+/* Explicación del cofre (se abre con el «?» de la pantalla del cofre; farmeo.js). */
+var CHEST_INFO="<ul><li>Solo puede salir al <b>cruzar de zona</b> (Selva ↔ Clan) viajando tú: ◀ ▶ o el mapa.</li><li>Cada <b>victoria</b> suma un <b>2 %</b> de suerte (máximo 50 %). También cuentan el AFK y la velocidad x2.</li><li>Si cruzas y no sale, <b>no pierdes la suerte</b>: se queda guardada hasta que salga un cofre.</li><li>Entre un intento y otro pasan <b>2 min 30 s</b>.</li><li>Máximo <b>3 cofres al día</b>.</li><li>Premio: pergaminos del Leñador o del Minero y, a veces, recetas de magia.</li></ul>";

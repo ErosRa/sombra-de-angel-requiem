@@ -18,6 +18,9 @@ function farmXp(id,j,n){
 /* PERGAMINOS DE FARMEO Y EVENTO DEL COFRE (2026-12-02, pedido del usuario): al cruzar de zona con `travel` (Selva <-> Clan) y solo si ya habías llegado al Clan (nunca la primera vez), hay un `EVP` de probabilidad de cofre. Da 1-2 pergaminos al azar (leñador/minero). Cada uno, al usarlo, hace x`SCRM` la producción de ese oficio `SCRT` ms (el tiempo corre aunque estés fuera; usar otro suma tiempo). Estado: `S.scr` (cuántos hay) y `S.bst` (momento en que acaba el efecto). */
 var EVP=.02,EVMAX=.5,EVDAY=3,SCRM=2,SCRT=30*60000,SCR={wood:{n:"Pergamino del Leñador",ic:ic("scroll_wood")||"📜",d:"Talas el doble de rápido durante 30 minutos."},ore:{n:"Pergamino del Minero",ic:"📜",d:"Minas el doble de rápido durante 30 minutos."}};
 function chestP(){return (itDay().c||0)>=EVDAY?0:Math.min(EVMAX,EVP*(S.chW||0))} /* anti-trampa (cambiado el 2026-12-02): la probabilidad al cruzar es EVP (2 %) por cada victoria desde el último cruce (`S.chW`), tope EVMAX (50 %); el contador vuelve a 0 en CADA cruce; red de seguridad: máximo EVDAY (3) cofres al día (`itDay().c`) */
+/* La suerte (`S.chW`) NO se pierde al cruzar sin cofre: solo se pone a 0 cuando sale uno. Entre dos tiradas pasan `CHCD` ms (`S.chT`). */
+var CHCD=150000;
+function chestRoll(){var p=chestP(),n=Date.now();if(!p||n-(S.chT||0)<CHCD)return;S.chT=n;dirty=true;if(Math.random()<p){S.chW=0;chestEvent()}}
 function bAct(j){return (S.bst[j]||0)>Date.now()}
 function bLeft(j){var m=Math.max(0,Math.ceil(((S.bst[j]||0)-Date.now())/1000));return Math.floor(m/60)+":"+("0"+m%60).slice(-2)}
 function useScroll(j){
@@ -40,6 +43,8 @@ function chestEvent(){
   JOBK.forEach(function(j){if(got[j]){h+='<div class="evr">'+SCR[j].ic+' <b>'+SCR[j].n+'</b> ×'+got[j]+'<br><span>'+SCR[j].d+'</span></div>';log("🧰 Cofre: "+SCR[j].n+" ×"+got[j]+".")}});
   o.querySelector(".evtx").textContent="Lo que los caídos dejaron para el camino, ahora es tuyo.";
   var hn=o.querySelector(".evh");hn.insertAdjacentHTML("beforebegin",h);hn.textContent="👆 Toca para seguir · se usan en Farmeo o en la Mochila";
+  hn.insertAdjacentHTML("beforebegin",'<button class="evq'+(S.chHelp?"":" glow")+'" aria-label="Cómo funciona el cofre">?</button><div class="evi" hidden>'+CHEST_INFO+'</div>');
+  o.querySelector(".evq").onclick=function(e){e.stopPropagation();S.chHelp=1;dirty=true;this.classList.remove("glow");var iv=o.querySelector(".evi");iv.hidden=!iv.hidden};
   dirty=true;save();invKey="";render()});
 }
 function farmTick(){
