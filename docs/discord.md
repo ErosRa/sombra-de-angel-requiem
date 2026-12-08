@@ -7,10 +7,12 @@ Se llama a la API con `curl https://discord.com/api/v10/...` sin poner la cabece
 Invitación permanente (sin caducidad ni límite): `https://discord.gg/vtFGKxQX3m`, puesta en el botón de la pantalla de inicio del juego.
 
 ## Estructura
-- 📌 BIENVENIDA (solo lee el público): bienvenida (enlace del juego, fijado), reglas (fijado), anuncios, novedades-versión.
-- 🎮 JUEGO: general, clips-y-destacados, ayuda-y-guías, builds-y-equipo, capturas, bugs, sugerencias.
-- ⚔️ COMUNIDAD: clan, arena-y-ranking, fan-art.
-- Roles: Moderador y Jugador (adorno, no hace falta: el público ya escribe en JUEGO y COMUNIDAD). Canales de voz: Sala y Juegos.
+Todos los canales llevan icono delante y separador «┃» (ej. `👋┃bienvenida`); las categorías van como `━━ 📌 BIENVENIDA ━━`. Canal nuevo = mismo estilo.
+- ━━ 📌 BIENVENIDA ━━ (solo lee el público): 👋 bienvenida (enlace del juego, fijado), 📜 reglas (fijado), 📢 anuncios, 🆕 novedades-versión.
+- ━━ 🎮 JUEGO ━━: 💬 general, 🎬 clips-y-destacados, 📖 ayuda-y-guías, 🛡️ builds-y-equipo, 📸 capturas, 🐛 bugs, 💡 sugerencias.
+- ━━ ⚔️ COMUNIDAD ━━: 🏰 clan, 🏆 arena-y-ranking, 🎨 fan-art.
+- ━━ 🔊 VOZ ━━: 🔊 Sala, 🎲 Juegos.
+- Roles: 🛡️ Moderador (rojo) y ⚔️ Jugador (amarillo); adorno, no hace falta: el público ya escribe en JUEGO y COMUNIDAD.
 
 ## Pendiente
 - Elegir moderadores.
