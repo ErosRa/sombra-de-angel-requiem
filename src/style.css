@@ -465,6 +465,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 #splm[hidden]{display:none}
 #splash .btn{font-size:22px;padding:8px 20px;letter-spacing:.05em;width:min(78vw,280px)}
 #splash .btn.red{border-color:#ff6a6a}
+#splash .btn.spgo{display:flex;align-items:center;gap:12px;height:58px;padding:6px 14px;border-color:#e8c36a;background:linear-gradient(#14207f,#0b1470)}
+#splash .spgo img{width:44px;height:44px;margin:0;flex:none;border-radius:50%;border:2px solid #e8c36a;object-fit:cover;object-position:top;background:#06093a}
+#splash .spgo span{flex:1;text-align:center}
+#splash .spgo .spe{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:400;color:#ffe9a8;background:rgba(255,215,120,.18);border:1px solid #e8c36a;border-radius:14px;padding:1px 10px}
 .spi{margin-top:-6px;font-size:18px}
 .spw{max-width:min(86vw,340px);text-align:center;color:#ffb0b0;font-size:18px;margin:0}
 .spm{min-height:22px;font-size:18px;text-align:center;max-width:min(86vw,340px)}
