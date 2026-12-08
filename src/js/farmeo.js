@@ -151,7 +151,7 @@ function updFarm(){
   d.querySelector(".fxi").style.width=(o?(o.lv>=FLMAX?100:o.xp/fNeed(o.lv)*100):0)+"%";
   d.querySelector(".fst").textContent=id===null?"Producción: —":"Producción: "+rt.toFixed(1)+"/min"+(bAct(j)?" (x"+SCRM+")":"");
   d.querySelector(".fvt").textContent=nobleCard(j,o?o.lv:fBest(j));
-  var sb=d.querySelector(".fsc"),sn=S.scr[j]||0;sb.hidden=!(sn||bAct(j));sb.querySelector(".fsb").textContent=bAct(j)?"🔥 x"+SCRM+" · "+bLeft(j):"";var sbt=sb.querySelector("button");sbt.hidden=!sn;sbt.textContent=SCR[j].ic+" "+(bAct(j)?"+30 min":"Usar pergamino")+" (×"+sn+")";
+  var sb=d.querySelector(".fsc"),sn=S.scr[j]||0;sb.hidden=!(sn||bAct(j));sb.querySelector(".fsb").textContent=bAct(j)?"🔥 x"+SCRM+" · "+bLeft(j):"";var sbt=sb.querySelector("button");sbt.hidden=!sn;sbt.innerHTML=SCR[j].ic+" "+(bAct(j)?"+30 min":"Usar pergamino")+" (×"+sn+")";
   var bx=d.querySelector(".fbox");bx.querySelector(".fbl").innerHTML=JOBS[j].ic+" "+F.store+"/"+fcap(j);bx.querySelector(".fbb i").style.width=(F.store/fcap(j)*100)+"%";var lv=S.fcap[j]|0,up=d.querySelector(".fup");up.classList.toggle("rd",lv<FCAPS.length-1&&(S.gil||0)>=FUPO[lv+1]&&(S.mats[j]||0)+F.store>=FUPM[lv+1]);up.classList.toggle("mx",lv>=FCAPS.length-1);
   bx.classList.toggle("has",F.store>0);bx.classList.toggle("full",F.store>=fcap(j));
  });
