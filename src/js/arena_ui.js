@@ -1,4 +1,4 @@
-/* ARENA: pantalla (pestaña Social → Arena), ficha de rival y repetición de combates. Lógica y servidor en arena.js. */
+/* ARENA: pantalla (pestaña Batalla → Arena), ficha de rival y repetición de combates. Lógica y servidor en arena.js. */
 var arnMsg="",arnOp={},arnLd=false,arnHt=0,arnCs={},arnSk={d:{auto:1},a:{auto:1}};
 function arnNm(id){return CH[id]?CH[id][0]:"?"}
 /* cara del personaje (recorte de su retrato a la altura del rostro) */
@@ -7,12 +7,12 @@ function arnPetNm(k){return k&&PETS[k]?PETS[k].n:"—"}
 /* defensas nuevas: brillo en la pestaña (se mira cada pocos minutos, desde frPush) */
 function arnGlow(){var t=tabEl("arena");if(t)t.classList.toggle("glow",!!((arnH&&arnH.nuevos>0)||arnPrem.length));try{syncNav()}catch(e){}}
 function arnPoll(){if(!SB||!CU||(S.best|0)<ARMIN||Date.now()-arnHt<180000)return;arnHt=Date.now();
- arnHist(function(h){var n=h?h.nuevos|0:0;if(n&&!(S.ar.vn>=n))log("🛡️ Te han atacado en la Arena: mira tus defensas (pestaña Social → Arena).");S.ar.vn=n;
+ arnHist(function(h){var n=h?h.nuevos|0:0;if(n&&!(S.ar.vn>=n))log("🛡️ Te han atacado en la Arena: mira tus defensas (pestaña Batalla → Arena).");S.ar.vn=n;
   arnGlow();if(arnVis())arnUI()});arnPrems(function(){arnGlow();if(arnVis())arnUI()})}
 function arnVis(){var p=$("p-arena");return!!p&&!p.hidden}
-function arnLoad(){arnMsg="";arnLd=true;if(!S.ar.d.f&&SB&&CU&&(S.best|0)>=ARMIN)arnSaveDef(function(e){if(!e){arnMsg="🛡️ Tu defensa se ha subido sola con tu equipo actual: ya pueden encontrarte.";arnUI()}});
+function arnLoad(){arnMsg="";arnSub="m";arnLd=true;if(!S.ar.d.f&&SB&&CU&&(S.best|0)>=ARMIN)arnSaveDef(function(e){if(!e){arnMsg="🛡️ Tu defensa se ha subido sola con tu equipo actual: ya pueden encontrarte.";arnUI()}});
  arnUI();var n=4,end=function(){if(--n)return;arnLd=false;arnGlow();arnUI()};
- arnMine(end);arnHist(end);arnPrems(end);if(arnOp.r)arnRkLoad();arnRivals(function(e){if(e)arnMsg="⚠️ "+e;end()})}
+ arnMine(end);arnHist(end);arnPrems(end);arnRivals(function(e){if(e)arnMsg="⚠️ "+e;end()})}
 function arnProx(){var p=arnRv&&arnRv.prox;if(!p)return"";var m=Math.max(0,Math.ceil((new Date(p).getTime()-Date.now())/60000));
  return' · ⏳ +1 en '+(m>59?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")}
 function arnDot(){var d=S.ar.d;return!d.f||!d.up||arnStale()}
@@ -79,15 +79,14 @@ function arnUI(){var b=$("arb");if(!b)return;var h;
  else if(frP===null)h='<p class="dim">Primero elige tu apodo en la pestaña Amigos.</p>'+
   '<div class="sumrow"><button class="btn" data-ar="fri">Ir a Amigos</button></div>';
  else{var R=arnRv||{},it=R.intentos===undefined?"–":R.intentos|0;
-  h='<div class="arhd"><span>🏅 <b>'+(R.pts!==undefined?R.pts|0:arnSt?arnSt.pts|0:1000)+'</b></span><span>⚔️ <b>'+it+'</b>/5<small class="dim">'+arnProx()+
+  h=arnSubH()+(arnSub==="r"?(arnMsg?'<p>'+arnMsg+'</p>':"")+arnPremH()+arnRkV():"");if(arnSub!=="r")h+='<div class="arhd"><span>🏅 <b>'+(R.pts!==undefined?R.pts|0:arnSt?arnSt.pts|0:1000)+'</b></span><span>⚔️ <b>'+it+'</b>/5<small class="dim">'+arnProx()+
   '</small></span>'+
    '<button class="btn" data-ar="re" aria-label="Actualizar">🔄</button></div>';
-  if(arnMsg)h+='<p>'+arnMsg+'</p>';
-  h+=arnPremH()+arnTeam("d")+arnTeam("a")+arnHistH()+arnRkH();
+  if(arnSub==="r");else{if(arnMsg)h+='<p>'+arnMsg+'</p>';h+=arnPremH()+arnTeam("d")+arnTeam("a")+arnHistH();
   if(arnLd&&!arnRv)h+='<p class="dim">Cargando…</p>';
   else if(arnRv){var am=R.amigos||[],rv=R.rivales||[];try{arnOdA=arnSnap("a")}catch(e){arnOdA=null}
    if(am.length)h+='<h3>🤝 Amigos <small class="dim">(mitad de puntos)</small></h3>'+am.map(arnRow).join("");
-   h+='<h3>⚔️ Rivales</h3>'+(rv.length?rv.map(arnRow).join(""):'<p class="dim">Aún no hay más jugadores en la Arena. ¡Vuelve más tarde!</p>')}}
+   h+='<h3>⚔️ Rivales</h3>'+(rv.length?rv.map(arnRow).join(""):'<p class="dim">Aún no hay más jugadores en la Arena. ¡Vuelve más tarde!</p>')}}}
  b.innerHTML=h}
 function arnFind(id){var R=arnRv||{};return(R.amigos||[]).concat(R.rivales||[]).filter(function(x){return x.id===id})[0]}
 /* ficha de rival: su equipo, puntos en juego y «Atacar» */

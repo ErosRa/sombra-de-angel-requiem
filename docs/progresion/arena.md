@@ -66,7 +66,7 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   Propuesta: que el servidor vuelva a simular el combate con `arena_sim.js` (función de Supabase en el servidor, «edge function») para que el teléfono no pueda inventarse el resultado.
 
 ## Pantalla (`arena_ui.js`)
-- Pestaña «Arena» 🏟️ (provisional) en el grupo Social; candado hasta superar la etapa 30 (`LKT.arena`, `S.unl.arena`). Al abrirla, `arnLoad()` pide puntos, rivales e historial.
+- Pestaña «Arena» 🏟️ (provisional) en el grupo Batalla (junto a Batalla e Incursiones); candado hasta superar la etapa 30 (`LKT.arena`, `S.unl.arena`). Al abrirla, `arnLoad()` pide puntos, rivales e historial.
 - Arriba: 🏅 puntos, ⚔️ ataques x/5 y ⏳ tiempo para el siguiente, 🔄.
 - Desplegables «🛡️ Defensa» y «⚔️ Ataque» (en la barra, las caras del equipo en pequeño): tarjetas con la cara de cada personaje (`.arpk`; `arnFace(id)` recorta el retrato al rostro, ajuste por personaje en `.arfc.f24/f25/f26` de style.css; número de orden
   1-3 al elegirlo; los no elegidos en gris), mascota (lista), «🤖 Automático PvP» y, en la defensa, «⬆️ Actualizar defensa» con punto rojo
@@ -103,7 +103,7 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 - Temporadas de 2 semanas, ligas Bronce/Plata/Oro/Diamante/Leyenda y premios (por decidir con el usuario).
 
 ## Ranking semanal y premios (HECHO 2026-12-08; SQL `arena_semanal` en `docs/supabase_arena.sql`; código `src/js/arena_rank.js`)
-- Dentro de la pestaña Arena, desplegable «🏅 Ranking» (punto rojo si hay premio por cobrar): top 50 por puntos de Arena (con 🔄 y «Solo mis amigos»), tu puesto, combates de la semana y cuánto falta para el cierre; tocar un jugador abre su tarjeta (equipo, mascotas, añadir amigo).
+- Dentro de la Arena, submenú «🏅 Ranking» (botones ⚔️ Combate / 🏅 Ranking arriba, `arnSub`; siempre se abre en Combate; punto rojo en Ranking si hay premio por cobrar): top 50 por puntos de Arena (con 🔄 y «Solo mis amigos»), tu puesto, combates de la semana y cuánto falta para el cierre; tocar un jugador abre su tarjeta (equipo, mascotas, añadir amigo).
   Entran todos los que tienen defensa y no están bloqueados (la Arena no tiene «ocultarme»). Desplegable «🎁 Premios por puesto» con la tabla.
 - Semana = lunes 00:00 a lunes 00:00 hora de España (`arena_lunes`, `arena_sem_ini`). Los puntos NO se reinician. Sin pg_cron: la primera llamada a `arena_top` o `arena_premios_mios` tras el lunes cierra la semana
   (`arena_sem_cerrar`, hasta 4 semanas atrás, desde el 2026-12-07) con los puntos que había al cierre (resta lo ganado después). El primer cierre es el lunes 2026-12-14.

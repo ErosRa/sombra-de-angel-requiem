@@ -1,7 +1,7 @@
 /* ARENA: ranking semanal y premios (servidor: arena_top, arena_premios_mios, arena_premio_cobrar). Pantalla dentro de la pestaña Arena; nota en docs/progresion/arena.md */
 var ARPREM=[[1,150000,180,75],[2,110000,135,60],[3,85000,105,45],[10,60000,75,30],[25,40000,45,18],[50,25000,30,12],[0,10000,15,5]]; /* hasta el puesto, ryo, piedras, esquirlas (el servidor manda) */
 var ARPNM=["1.º","2.º","3.º","4.º-10.º","11.º-25.º","26.º-50.º","Resto (3+ combates)"];
-var arnRk=null,arnRkAm=false,arnPrem=[];
+var arnRk=null,arnRkAm=false,arnPrem=[],arnSub="m"; /* arnSub: m = Combate, r = Ranking (submenú) */
 function arnTop(cb){if(!SB||!CU){if(cb)cb("Entra con tu cuenta");return}
  SB.rpc("arena_top",{p_amigos:arnRkAm}).then(function(r){var e=arnErr(r);if(!e)arnRk=r.data;if(cb)cb(e)},function(){if(cb)cb("Sin conexión con la nube")})}
 function arnPrems(cb){if(!SB||!CU){if(cb)cb();return}
@@ -16,9 +16,10 @@ function arnPremH(){return arnPrem.map(function(p){return'<div class="frr" style
   (p.pts|0)+'</small><br><small>'+arnPremTx(p.ryo|0,p.piedras|0,p.esquirlas|0)+'</small></span><button class="btn on" data-ar="cob:'+p.semana+'">Reclamar</button></div>'}).join("")}
 function arnRkTime(){var m=arnRk&&arnRk.fin?new Date(arnRk.fin).getTime()-Date.now():0;if(m<=0)return"";var d=Math.floor(m/864e5),h=Math.floor(m%864e5/36e5),n=Math.floor(m%36e5/6e4);
  return"Cierra en "+(d?d+" d "+h+" h":h?h+" h "+n+" min":n+" min")}
-function arnRkH(){var on=arnOp.r,h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:r">🏅 Ranking'+(arnPrem.length?' <span class="rdot"></span>':"")+'</h3>';if(!on)return h;
- if(!arnRk)return h+'<p class="dim">Cargando…</p>';
- var yo=arnRk.yo,me=CU&&CU.id,fid={};
+function arnSubH(){return'<div class="bgtabs"><button class="bgt'+(arnSub==="m"?" on":"")+'" data-ar="sb:m">⚔️ Combate</button><button class="bgt'+(arnSub==="r"?" on":"")+'" data-ar="sb:r">🏅 Ranking'+
+ (arnPrem.length?' <span class="rdot"></span>':"")+'</button></div>'}
+function arnRkV(){if(!arnRk)return'<p class="dim">Cargando…</p>';
+ var h="",yo=arnRk.yo,me=CU&&CU.id;
  h+='<div class="sumrow"><button class="btn'+(arnRkAm?" on":"")+'" data-ar="rka">'+(arnRkAm?"✓ ":"")+'Solo mis amigos</button><button class="btn" data-ar="rkr">🔄</button></div>';
  h+='<p class="dim">'+arnRkTime()+' · premio con 3+ combates a la semana</p>';
  if(yo)h+='<div class="frr" style="border-color:var(--gold)"><span>Tu puesto: <b>#'+yo.pos+'</b> de '+arnRk.total+'<br><small>⚔️ '+Math.min(3,yo.c|0)+'/3 combates · '+
@@ -40,7 +41,7 @@ function arnRkCard(id){var r=((arnRk&&arnRk.l)||[]).filter(function(x){return x.
 function arnRkLoad(){arnTop(function(e){if(e)arnMsg="⚠️ "+esc(e);arnUI()})}
 /* clics del ranking y los premios; true si lo ha gestionado */
 function arnRkAct(k,a){var sd=a[1];
- if(k==="tg"&&sd==="r"){arnOp.r=!arnOp.r;if(arnOp.r&&!arnRk)arnRkLoad();arnUI();return true}
+ if(k==="sb"){arnSub=sd;if(sd==="r")arnRkLoad();arnUI();return true}
  if(k==="tg"&&sd==="q"){arnOp.q=!arnOp.q;arnUI();return true}
  if(k==="rka"){arnRkAm=!arnRkAm;arnRkLoad();return true}
  if(k==="rkr"){arnRkLoad();return true}

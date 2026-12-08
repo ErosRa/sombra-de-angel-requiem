@@ -3,7 +3,7 @@
 Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `estilo_visual.md`, `pantalla_inicio.md`, `pruebas.md`.
 
 ## Menú agrupado
-- Abajo (móvil) o a la izquierda (PC) hay 6-7 botones de GRUPO (`GROUPS`, `syncNav` en src/js/): ⚔️ Batalla · 👥 Personajes (Estadísticas, Habilidades, Magias, Mascotas) · 🔨 Fabricar (Farmeo, Taller) · 🎒 Mochila (equipo, materiales, objetos y gemas en una pantalla) · 🔮 Obtener (Colección, Invocar) · 🧙 NPCs (oculto hasta la zona 2 o hasta conocer a Orin) · ⚙️ Más (Partida, Tutoriales, Novedades, Pruebas).
+- Abajo (móvil) o a la izquierda (PC) hay 6-7 botones de GRUPO (`GROUPS`, `syncNav` en src/js/): ⚔️ Batalla (Batalla, Incursiones, Arena) · 👥 Personajes (Estadísticas, Habilidades, Magias, Mascotas) · 🔨 Fabricar (Farmeo, Taller) · 🎒 Mochila (equipo, materiales, objetos y gemas en una pantalla) · 🔮 Obtener (Colección, Invocar) · 🧙 NPCs (oculto hasta la zona 2 o hasta conocer a Orin) · ⚙️ Más (Partida, Tutoriales, Novedades, Pruebas).
 - Pruebas (oculta) se muestra solo en localhost o con una cuenta de la tabla `staff` (`devOk()`).
 - Al abrir un grupo con varias pantallas salen sus pestañas en una fila arriba (`#subtabs`); cada grupo recuerda la última visitada.
 - Los `.tab` ORIGINALES siguen en `#tabs` (oculto con CSS) y son los que mandan (mostrar/ocultar paneles, brillo `glow`, `hidden`): los botones de grupo y subpestañas solo les reenvían el clic.
@@ -16,7 +16,7 @@ Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `e
   - Mochila (`eq`) = primer botín (`dropItems`, aviso `bagShow`).
   - Estadísticas y el muñeco/apartado «⚔️ Equipo» de la Mochila (gris con `.lkeq`) = primera pieza de equipo (`unlCheck`, o la primera de Orin en `qClaim` con el tutorial de equipar).
   - Habilidades = protagonista Nv 5. Mascotas = primera mascota (`petShow`). Farmeo = primer punto de control (`cpTut`). Taller = llegar al Clan/Daren (`S.npc`).
-  - Magias (`S.unl.mg`, `gemUnl()`, pista `LKT.mg`) = primera gema. Mercado (`S.unl.mkt`) = jefe de la etapa 30 superado. Arena (`S.unl.arena`, grupo Social) = lo mismo.
+  - Magias (`S.unl.mg`, `gemUnl()`, pista `LKT.mg`) = primera gema. Mercado (`S.unl.mkt`) = jefe de la etapa 30 superado. Arena (`S.unl.arena`, grupo Batalla) = lo mismo.
 - `unlMigrate()` abre lo que una partida vieja ya tenía (y marca los tutoriales como vistos).
 - Añadir un menú bloqueable: entrada en `LKT` + condición en `unlCheck` (o en el evento que lo abre).
 - El Taller no tiene recetas de nivel 5/10 (las da Orin): solo las de nivel 30 de la Selva (`F30`) y las azules+ del Clan; las plantillas `EQ` viejas se conservan para las piezas ya fabricadas.
