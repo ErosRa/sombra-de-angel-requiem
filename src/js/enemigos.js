@@ -35,10 +35,10 @@ var GRG=0,GN=1; /* GN = nº de enemigos con que empezó el combate (los Limitos 
 function foeLoot(){if(INC)return;if((TE().rw||1)>=1)qCount(1);var rg=Math.ceil(rew()*SH());S.gil+=rg;GRG+=rg;petKill(TE().rw||1,TE().f);dropItems(false);dropFx();giveXp(SH());if(!hdn()){var p=C(TF());mk("fxp","+"+fmt(rg)+" ryo",{x:p.x,y:Math.max(55,p.y-60)},"#ffd86b",900)}}
 function liveE(){return EL.filter(function(e){return e.hp>0})}
 /* RASGOS DE LOS ENEMIGOS NORMALES (2026-12-05; docs/combate/rasgos.md): `TRAIT[k]` = rasgo del enemigo normal de tipo k (no jefes, no Valerius, no incursiones); `TRI[rasgo]` = [emoji PROVISIONAL (apuntado en docs/arte/iconos.md), nombre, qué hace, cómo pararlo]. */
-var TRAIT={5:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia",0:"div",10:"compa",3:"cam",4:"cadena"},CADP=.35,CADT=1,DIVH=.35,DIVSZ=.6,CMPA=.2,CAMA=1.5,CAMN=2,CMPN=0,CORAZA=.7,CHUPA=.5,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
+var TRAIT={5:"caza",6:"coraza",1:"chupa",7:"veneno",8:"tela",9:"furia",0:"div",10:"compa",3:"cam",4:"cadena"},CADP=.35,CADT=1,DIVH=.35,DIVSZ=.6,CMPA=.2,CAMA=1.5,CAMN=2,CMPN=0,CORAZA=.7,CHUPA=.8,GRAVE=.7,VENF=1.5,WEBN=2,FURH=.5,FURA=1.5,FURV=1.25,PREY=null;
 var TRI={caza:[ic("t_hunter")||"🎣","Cazador","Muerde al aliado con menos vida (en proporción); si va solo, solo la mitad de las veces.","Provocar de Lyra manda sobre él. Cura al que esté más flojo o derrótalo antes."],
  coraza:[ic("t_armor")||"🪨","Coraza de la manada","Mientras viva, los DEMÁS enemigos reciben un 30 % menos de daño.","Derrótalo el primero (o márcalo como presa): sus compañeros pierden la protección."],
- chupa:[ic("t_leech")||"🧛","Chupasangre","Al morder cura al enemigo con menos vida un 50 % del daño que hace.","Derrótalo el primero: sin él no hay curas."],
+ chupa:[ic("t_leech")||"🧛","Chupasangre","Al morder cura al enemigo con menos vida un 80 % del daño que hace.","Derrótalo el primero o hazle sangrar: las heridas graves curan un 30 % menos."],
  veneno:[ic("t_venom")||"☣️","Veneno fuerte","Siempre envenena al morder y su veneno pega un 50 % más.","Antídoto o Panacea lo curan."],
  tela:[ic("t_web")||"🕸️","Telaraña","El aliado mordido queda enredado: su barra de turno carga a la mitad durante 2 turnos suyos.","La Panacea lo quita al instante."],
  furia:[ic("t_fury")||"😡","Furia","Con menos del 50 % de vida se enfurece: +50 % de daño y +25 % de velocidad hasta que muere.","Acábalo rápido o aguanta con Provocar y pociones."],
@@ -69,7 +69,7 @@ function preyTap(i){var e=EL[i];if(!e||e.hp<=0||vict||lose)return;PREY=PREY===e?
 /* Efectos de rasgo al MORDER (después de dañar al aliado `id`, con `dd` de daño real): Chupasangre y Telaraña. El veneno fuerte va en `maybePoison`. */
 function trHit(id,dd){var e=TE(),t=trOf(e.f),el,h,b=null,p;serpSqz(id);
  if(t==="chupa"&&dd>0){EL.forEach(function(o){if(o.hp>0&&(!b||o.hp/eMaxE(o)<b.hp/eMaxE(b)))b=o});
-  if(b&&b.hp<eMaxE(b)){h=Math.min(eMaxE(b)-b.hp,dd*CHUPA);b.hp+=h;if(!hdn()){p=C(slotEl(EL.indexOf(b)));mk("fxp","+"+fmt(h),{x:p.x,y:Math.max(55,p.y-60)},"#7be08a",1000);A(slotEl(EL.indexOf(b)),[{filter:"none"},{filter:"brightness(1.8) saturate(1.5) hue-rotate(60deg)"},{filter:"none"}],500)}}}
+  if(b&&b.hp<eMaxE(b)){h=Math.min(eMaxE(b)-b.hp,dd*CHUPA*(b.FB&&b.FB.length?GRAVE:1));b.hp+=h;if(!hdn()){p=C(slotEl(EL.indexOf(b)));mk("fxp","+"+fmt(h),{x:p.x,y:Math.max(55,p.y-60)},"#7be08a",1000);A(slotEl(EL.indexOf(b)),[{filter:"none"},{filter:"brightness(1.8) saturate(1.5) hue-rotate(60deg)"},{filter:"none"}],500)}}}
  if(t==="cadena"&&alive(id)&&!(STN[id]>0)&&Math.random()<CADP){STN[id]=CADT;el=elOf(id);if(el&&!hdn()){p=C(el);mk("fxp",(ic("t_chain")||"⛓️")+" Aturdido",{x:p.x,y:p.y-60},"#ffe27a",1000)}log(CH[id][0]+" queda aturdido por la cadena.")}
  if(t==="tela"&&alive(id)){WEB[id]=WEBN;el=elOf(id);if(el&&!hdn()){p=C(el);mk("fxp",(ic("t_web")||"🕸️")+" Enredado",{x:p.x,y:p.y-60},"#e8e8ff",1000)}log(CH[id][0]+" ha quedado enredado.")}}
 function furyChk(){EL.forEach(function(e,i){if(e.hp>0&&!e.fury&&trOf(e.f)==="furia"&&e.hp<eMaxE(e)*FURH){e.fury=true;if(!hdn()){var p=C(slotEl(i));mk("fxp",(ic("t_fury")||"💢")+" ¡Furia!",{x:p.x,y:Math.max(55,p.y-85)},"#ff4a3a",1300);A($("arena"),[{translate:"0 0"},{translate:"-3px 2px"},{translate:"3px -2px"},{translate:"0 0"}],300)}log("¡"+e.f.name+" se enfurece!")}})}

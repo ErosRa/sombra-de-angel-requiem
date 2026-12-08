@@ -28,7 +28,7 @@ function arnSim(A,B,K,seed,W){
  function pvOn(v){return v.id===25&&SD[v.sd].pv>0}
  function die(f){f.FB=[];f.FP=0;f.BF=0;if(f.id===25){SD[f.sd].pv=0;SD[f.sd].lyh=0}}
  function hurt(v,x,dot){if(!dot){if(v.SH>0)x*=K.SHM;if(pvOn(v))x*=K.PRRED}var h0=v.hp;v.hp=Math.max(0,v.hp-x);if(v.hp<=0)die(v);return h0-v.hp}
- function heal(v,x){var h0=v.hp;v.hp=Math.min(v.mx,v.hp+x);return v.hp-h0}
+ function heal(v,x){var h0=v.hp;if(v.FB.length>0)x*=K.GRAVE||1;v.hp=Math.min(v.mx,v.hp+x);return v.hp-h0}
  function tgt(a){var l=foes(a),w=null;l.forEach(function(v){if(pvOn(v))w=v});if(w)return w;
   l.forEach(function(v){if(!w||v.hp/v.mx<w.hp/w.mx)w=v});return w}
  function hitOf(e,w){return e.id===25?0:e.s.a*3*K.DMG*bm(e)*(e.FP>0?.9:1)*(1-red(w,e))*(w.SH>0?K.SHM:1)*(pvOn(w)?K.PRRED:1)}
@@ -126,7 +126,7 @@ function arnSim(A,B,K,seed,W){
   a.FB.forEach(function(b){dot+=b.d;b.t--});a.FB=a.FB.filter(function(b){return b.t>0});if(a.FP>0){dot+=a.FPd;a.FP--}
   if(dot>0){L("dot",a.i,a.i,hurt(a,dot,true));if(a.hp<=0)return .3}
   if(a.BRK>0)a.BRK--;T=tgt(a);if(!T)return 0;
-  if(a.YB>=K.IBAR&&(w=potFor(a,T))){S0.pot--;a.YB=Math.max(0,a.YB-K.IBAR);L("pocion",a.i,w.i,heal(w,w.mx*K.POT*S0.hr*(S0.lyh>0?K.LYHP:1)));dur=1}
+  if(a.YB>=K.IBAR&&(w=potFor(a,T))){S0.pot--;a.YB=Math.max(0,a.YB-K.IBAR);if(S0.lyh>0)al(a.sd).forEach(function(f){L("pocion",a.i,f.i,heal(f,f.mx*K.POT*S0.hr))});else L("pocion",a.i,w.i,heal(w,w.mx*K.POT*S0.hr));dur=1}
   else if(m=mgFor(a,T))dur=doMagic(a,m,T);
   else if((s=pick(a,T))!==null&&can(a,s,T)&&a.YB>=cost(a,key(a,s,T)||s))dur=doSkill(a,s,T);
   else dur=basic(a,T);

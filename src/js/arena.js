@@ -9,7 +9,7 @@ function arnFix(a){a=a&&typeof a==="object"?a:{};["d","a"].forEach(function(k){v
    c:x.c&&typeof x.c==="object"?x.c:null,f:k==="d"&&x.f&&typeof x.f==="object"?x.f:null,up:x.up?1:0}});return a}
 /* números del combate de la Arena: salen del juego (no se copian) y se guardan con cada combate para poder repetirlo igual */
 function arnK(){var mgr=Object.keys(MG).filter(function(m){return MG[m].r});
- return{v:1,SHDM:SHDM,ULTM:ULTM,XRM:XRM,BRT:BRT,BRKD:BRKD,PRT:PRT,PRRED:PRRED,LYK:LYK,LYHT:LYHT,LYHM:LYHM,LYHP:LYHP,SHM:SHM,SH_T:SH_T,RLM:RLM,
+ return{v:1,SHDM:SHDM,ULTM:ULTM,XRM:XRM,BRT:BRT,BRKD:BRKD,PRT:PRT,PRRED:PRRED,LYK:LYK,LYHT:LYHT,LYHM:LYHM,LYHP:LYHP,GRAVE:GRAVE,SHM:SHM,SH_T:SH_T,RLM:RLM,
   CURA:MGCURA,ICE_T:ICE_T,ICEM:ICEM,HASTE:HASTE,HASTE_T:HASTE_T,QKM:QKM,QKS:QKS,BUFT:BUFT,IBAR:IBAR,CMDT:CMDT,POT:.35,NPOT:ARPOT,TMAX:ARTMAX,DMG:ARDMG,
   MGR:mgr,AUMG:AUMG.slice()}}
 function arnCopy(o){return o===undefined||o===null?null:JSON.parse(JSON.stringify(o))}

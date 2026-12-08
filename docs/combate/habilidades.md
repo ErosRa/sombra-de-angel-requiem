@@ -7,7 +7,7 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   «Restablecer habilidades» = GRATIS por ahora (el usuario lo decidió; quizá penalización más adelante).
   Al llegar al Nv 5 sin elegir sale un aviso (`skCheck`) y la pestaña brilla.
   La habilidad usa la animación del ataque normal (`basicAttack(26,done,hsk)`) con otro color y aplica el estado al enemigo (`applyFoeSkill`).
-  Estados del ENEMIGO: `FB` = sangrados (cada uno {t turnos, d daño}; dura 3, daño 0,5× golpe, se acumula hasta 4) y `FP` = turnos de veneno (5; 3% de la vida máxima por turno, mitad en jefes/Valerius; ataque enemigo −10% en `eAtk`).
+  Estados del ENEMIGO: `FB` = sangrados (cada uno {t turnos, d daño}; dura 3, daño 0,5× golpe, se acumula hasta 4; mientras hay algún sangrado el enemigo tiene «heridas graves»: cura un 30 % menos (`GRAVE`)) y `FP` = turnos de veneno (5; 3% de la vida máxima por turno, mitad en jefes/Valerius; ataque enemigo −10% en `eAtk`).
   Se aplican al empezar cada turno del enemigo (`foeDots`), se reinician en `spawn()` y se guardan en `fightSave`.
   Números de equilibrio sin afinar con simulaciones.
 - ESPADA SÍSMICA (Valerius, nodo «quake» de su red, `src/js/sismo.js`): salta, clava la espada y un terremoto golpea a TODOS los enemigos terrestres vivos (`groundFoes()`; `foeAir(e)`: los voladores —murciélago y alfa, o `fly` en `EN`— no lo sienten).
@@ -71,9 +71,9 @@ Léelo al añadir o cambiar una habilidad (Kuro, Lyra, Valerius), su coste, su a
   se miran de arriba abajo y manda la primera que se cumple y se puede usar;
   si ninguna, guarda la barra.
 - LUZ SANADORA (Lyra, pedido del usuario): `LSK.heal`, código en `src/js/lyra_cura.js`; en su red ocupa el hueco `"3_4"` (18 puntos con el camino).
-  Gasta 1 segmento (`skCost`=`IBAR`, como Provocar). Al lanzarla `LYH`=`LYHT`+1 (el turno del lanzamiento cuenta; se descuenta en `done` de Lyra): dura 3 turnos suyos. Al lanzarla también cura una vez `lyHeal()` (ya x `LYHM`) a cada aliado vivo, en ese mismo turno (también en la Arena, `arena_sim.js`).
+  Gasta 1 segmento (`skCost`=`IBAR`, como Provocar). Al lanzarla `LYH`=`LYHT`+1 (el turno del lanzamiento cuenta; se descuenta en `done` de Lyra): dura 2 turnos suyos. Al lanzarla también cura una vez `lyHeal()` (ya x `LYHM`) a cada aliado vivo, en ese mismo turno (también en la Arena, `arena_sim.js`).
   Mientras dura: `lyHeal()` (su cura básica) x `LYHM`(3) = más o menos el 50 % de la vida de cada aliado en los 3 turnos (la cura base ronda el 6 % de la vida por turno);
-  pociones, ultrapociones (`applyItem`) y magia Cura (`magias.js`) de CUALQUIER aliado x `LYHP`(1,4) vía `lhPot()`. No se puede relanzar mientras dura (`auCan`).
+  magia Cura (`magias.js`) de CUALQUIER aliado x `LYHP`(1,4) vía `lhPot()`; pociones y ultrapociones (`useItem`, `pall`) curan a TODOS los aliados vivos con su % normal (sin extra). No se puede relanzar mientras dura (`auCan`).
   Automático: la lanza si algún aliado baja del 60 % (`auPick`, antes que Bendición). Se guarda con la pelea (`lh`). Insignia 💖 en los aliados (`stOf`).
   PENDIENTE: el simulador (`tools/equilibrio`) aún no la usa; icono propio `lyheal` (💖 provisional, apuntado en `docs/arte/iconos.md`).
 - OBJETOS AUTOMÁTICOS (`src/js/auto_objetos.js`, `S.aui[k]={on,t,r}`): en Personajes → Habilidades, apartado «🎒 Objetos automáticos» (`auiBlock`), común a todos los personajes.

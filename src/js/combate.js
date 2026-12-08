@@ -295,8 +295,8 @@ function pickTarget(k){
 function validT(k,t){return k==="phoenix"?(S.own[t]&&!alive(t)&&!DTX[t]):(S.own[t]&&alive(t))}
 function applyItem(k,t){
  var m=mhp(t),b=AH[t]||0;
- if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul()*lhPot());
- else if(k==="ultra")AH[t]=Math.min(m,b+m*.8*hmul()*lhPot());
+ if(k==="potion")AH[t]=Math.min(m,b+m*.35*hmul());
+ else if(k==="ultra")AH[t]=Math.min(m,b+m*.8*hmul());
  else if(k==="elixir"){AH[t]=m;YB[t]=ybMax(t)}
  else if(k==="antidote"||k==="panacea"){delete PSN[t];if(k==="panacea"){delete STN[t];delete WEB[t]}}
  else if(k==="phoenix"){AH[t]=Math.ceil(m*.3);TGA[t]=0}
@@ -308,7 +308,7 @@ function useItem(id,q,done){
  if(!validT(k,t))t=pickTarget(k);
  if(t===null||t===undefined){log("No hay objetivo válido para "+ITEMS[k].n+".");basicAttack(id,done);return}
  S.items[k]--;YB[id]=Math.max(0,(YB[id]||0)-IBAR);
- var gain=applyItem(k,t),el=elOf(id),tel=elOf(t),pall=k==="panacea"?team().filter(function(i){return alive(i)&&i!==t}):[];
+ var gain=applyItem(k,t),el=elOf(id),tel=elOf(t),pall=(k==="panacea"||((k==="potion"||k==="ultra")&&LYH>0))?team().filter(function(i){return alive(i)&&i!==t}):[];
  pall.forEach(function(i){applyItem(k,i)});
  log(CH[id][0]+" usa "+ITEMS[k].n+(pall.length?" en todo el equipo.":" en "+CH[t][0]+"."));
  if(hdn()||!el||!tel){done();return}

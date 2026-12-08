@@ -1,11 +1,11 @@
 /* LUZ SANADORA (Lyra): LYH = turnos de Lyra que quedan (se pone LYHT+1 al lanzarla: el turno del lanzamiento cuenta y se descuenta en `done`).
-   Mientras dura: su cura básica (`lyHeal`) vale x LYHM y las pociones, ultrapociones y la magia Cura de cualquier aliado x LYHP. Gasta 1 segmento.
+   Mientras dura: su cura básica (`lyHeal`) vale x LYHM la magia Cura de cualquier aliado x LYHP y las pociones y ultrapociones curan a TODO el equipo (sin extra). Gasta 1 segmento.
    Al lanzarla, cura además una vez (`lyHeal()`, ya x LYHM) a cada aliado vivo. */
-var LYHT=3,LYHM=3,LYHP=1.4,LYH=0,LYHCOL="#ff9ad0";
+var LYHT=2,LYHM=3,LYHP=1.4,LYH=0,LYHCOL="#ff9ad0";
 function lhPot(){return LYH>0?LYHP:1}
 function lhOk(id){return id===25&&!!S.own[25]&&lSk().indexOf("heal")>-1}
 function lyraHealBuff(id,done){
- var el=elOf(id),g=gen;LYH=LYHT+1;log(CH[id][0]+" usa "+LSK.heal.n+": durante "+LYHT+" turnos suyos cura muchísimo más y las pociones de todos curan más.");
+ var el=elOf(id),g=gen;LYH=LYHT+1;log(CH[id][0]+" usa "+LSK.heal.n+": durante "+LYHT+" turnos suyos cura muchísimo más y las pociones curan a todo el equipo.");
  if(hdn()||!el){team().forEach(function(i){if(alive(i))healNow(i,lyHeal())});done();return}
  var vp=el.querySelector(".vp"),z=zf(el),from=C(el),fy=from.y+el.offsetHeight/2-4,col=LYHCOL,cur;el._ly=true;actFx(el,1400);
  mk("skill",LSK.heal.ic+" "+LSK.heal.n,{x:Math.max(70,from.x),y:from.y-85},col,1400);
