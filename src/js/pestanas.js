@@ -18,7 +18,7 @@ function updParty(){
   c.querySelector(".pt").textContent="PV "+fmt(hp)+" / "+fmt(m);
   c.querySelector(".ybar i").style.width=(y/ybMax(id)*100)+"%";c.querySelector(".ybar").style.setProperty("--n",Math.round(ybMax(id)*2));
   c.querySelector(".tbar i").style.width=Math.min(100,(TGA[id]||0)*100)+"%";
-  var o=S.own[id],lv=o.lv||1,mx=lvMax(o);c.querySelector(".plv").textContent=lv>=mx?(mx>=LVMAX?"Nv MAX":"Nv "+lv+" (tope)"):"Nv "+lv;c.querySelector(".xbar i").style.width=(lv>=mx?100:Math.min(100,(o.xp||0)/xpNeed(lv)*100))+"%";var pxe=c.querySelector(".pxt");if(pxe)pxe.textContent=lv>=mx?(mx>=LVMAX?"EXP al máximo":"EXP en el tope"):"EXP "+fmt(Math.floor(o.xp||0))+" / "+fmt(xpNeed(lv));
+  var o=S.own[id],lv=o.lv||1,mx=lvMax(o);c.querySelector(".plv").textContent=lv>=mx&&mx>=LVMAX?"Nv MAX":"Nv "+lv+"/"+mx;c.querySelector(".xbar i").style.width=(lv>=mx?100:Math.min(100,(o.xp||0)/xpNeed(lv)*100))+"%";var pxe=c.querySelector(".pxt");if(pxe)pxe.textContent=lv>=mx?(mx>=LVMAX?"EXP al máximo":"EXP en el tope"):"EXP "+fmt(Math.floor(o.xp||0))+" / "+fmt(xpNeed(lv));
   c.querySelector(".pst").textContent=hp<=0?"Caído":q?("En espera: "+(q.t==="skill"?skName(id,q.s):q.t==="magic"?MG[q.m].n:ITEMS[q.i].n)+(qReady(id,q)?"":" (al cargar)")):(STN[id]>0?"💫 Aturdido ("+STN[id]+")":PSN[id]?"☠ Veneno":(y>=1?"¡Listo! Toca para actuar":"Toca para preparar"));
  });
  allyEls().forEach(function(x){var k=!alive(+x.dataset.id),was=x._k;x._k=k;x.classList.toggle("ko",k);if(k&&was===false)koFall(x)});
@@ -77,7 +77,7 @@ function renderStats(){
  var ids=skIds();if(!ids.length)return;if(ids.indexOf(stSel)<0)stSel=ids[0];
  var id=stSel,o=S.own[id],key=JSON.stringify([id,o,S.eq,S.pets,S.petEq,CH[26][0],BF[id]||0,ids,S.stage,S.kills,stOpen]);if(key===stKey)return;stKey=key;
  var c=CH[id],B=stBreak(id),fl=foeOf(S.stage),h='<div class="sumrow skhd"><button class="btn" data-a="prev"'+(ids.length<2?" disabled":"")+'>◀</button><div class="skn">'+esc(c[0])+'</div><button class="btn" data-a="next"'+(ids.length<2?" disabled":"")+'>▶</button></div>';
- h+='<div class="stp" style="--c:var(--r'+c[2]+')"><div class="stf">'+art(id,"p")+'</div><div class="sti"><div class="stn">'+esc(c[0])+'</div><div>Nivel <b>'+(o.lv||1)+'</b>'+((o.lv||1)>=lvMax()?' <small>(tope)</small>':"")+'</div><div class="dim">'+RN[c[2]]+' · '+ROLN[c[3]]+'</div><div class="dim">'+(id===26?"Protagonista":"Copias: "+(o.n||1))+'</div></div></div>';
+ h+='<div class="stp" style="--c:var(--r'+c[2]+')"><div class="stf">'+art(id,"p")+'</div><div class="sti"><div class="stn">'+esc(c[0])+'</div><div>Nivel <b>'+(o.lv||1)+'</b><u class="lvcap" data-lvcap="1">/'+lvMax()+' ⓘ</u>'+'</div><div class="dim">'+RN[c[2]]+' · '+ROLN[c[3]]+'</div><div class="dim">'+(id===26?"Protagonista":"Copias: "+(o.n||1))+'</div></div></div>';
  var xlv=o.lv||1,xmx=lvMax(o),xnd=xpNeed(xlv),xnow=Math.floor(o.xp||0);
  h+='<div class="stx"><b>⭐ Experiencia</b>'+(xlv>=xmx?'<div class="dim">'+(xmx>=LVMAX?"Nivel máximo.":"Está en el tope de nivel que permite tu etapa.")+'</div>':'<div class="xbar xlg"><i style="width:'+Math.min(100,xnow/xnd*100)+'%"></i></div><div><b>'+fmt(xnow)+' / '+fmt(xnd)+'</b> <span class="dim">('+Math.floor(Math.min(100,xnow/xnd*100))+' %) · te faltan <b>'+fmt(xnd-xnow)+'</b> para el nivel '+(xlv+1)+'</span></div>')+'</div>';
  h+=stBlock(ic("atk"),"Ataque",B.a,"",id===25?"Lyra no pega: su <b>curación escala con su ataque</b>. Cada cura recupera <b>"+fmt(B.a.tot*LYK*(1+B.sa.tot/100))+"</b> de vida a cada aliado (ataque × "+LYK.toString().replace(".",",")+" × sanación).":undefined)+stBlock(ic("hp"),"Vida (PV)",B.h);
@@ -93,7 +93,9 @@ function renderStats(){
  h+=stSec("General")+(stOpen["General"]?'<div class="stx">⚔️ Victorias: <b>'+fmt(S.kills)+'</b></div>':"");
  $("stbody").innerHTML=h;
 }
-function stClick(e){var t=e.target.closest("[data-tg]");if(t){var n=t.dataset.tg;stOpen[n]=!stOpen[n];stKey="";render();return}var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(stSel);stSel=ids[(i+(b.dataset.a==="prev"?ids.length-1:1))%ids.length];stKey="";render()}
+function lvCapShow(){var mx=lvMax(),n=(S.best||0)+1;if(mx>=LVMAX)return popup("<h2>🔒 Tope: Nv "+mx+"</h2><p>Es el nivel máximo del juego.</p>",null,null,1);
+ while(lvOfStage(n)<=mx&&n<400)n++;popup("<h2>🔒 Tope: Nv "+mx+"</h2><p>Sube al superar etapas.</p><p>Siguiente tope: <b>Nv "+(mx+1)+"</b> al superar la etapa <b>"+n+"</b>.</p>",null,null,1)}
+function stClick(e){if(e.target.closest("[data-lvcap]"))return lvCapShow();var t=e.target.closest("[data-tg]");if(t){var n=t.dataset.tg;stOpen[n]=!stOpen[n];stKey="";render();return}var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(stSel);stSel=ids[(i+(b.dataset.a==="prev"?ids.length-1:1))%ids.length];stKey="";render()}
 /* ---- Pestaña Habilidades ---- */
 var trScrG="",skSel=26,skKey="",mgSel=26,mgKey="",skAsked=false;
 /* MODO AUTOMÁTICO POR PERSONAJE (2026-12-01, pedido del usuario): S.au[id]={m:"smart"|"mine",r:[{c:condición,s:habilidad}]}. "smart" = el juego decide; "mine" = se miran las reglas de arriba abajo y manda la primera que se cumpla y se pueda usar; si ninguna, se guarda la barra. s: "" = la primera habilidad, "prov" = Provocar, "hold" = guardar la barra. */
