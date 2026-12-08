@@ -8,8 +8,8 @@ Se llama a la API con `curl https://discord.com/api/v10/...` sin poner la cabece
 - 📌 BIENVENIDA (solo lee el público): bienvenida (enlace del juego, fijado), reglas (fijado), anuncios, novedades-versión.
 - 🎮 JUEGO: general, clips-y-destacados, ayuda-y-guías, builds-y-equipo, capturas, bugs, sugerencias.
 - ⚔️ COMUNIDAD: clan, arena-y-ranking, fan-art.
-- Roles: Moderador, Jugador (se da a mano). Quedan sin tocar la categoría «Canales de texto» (vacía) y «Canales de voz» (Sala, Juegos).
+- Roles: Moderador y Jugador (adorno, no hace falta: el público ya escribe en JUEGO y COMUNIDAD). Canales de voz: Sala y Juegos.
 
 ## Pendiente
-- Poner el rol Jugador a quien toque; elegir moderadores.
-- Publicar en novedades-versión al subir versión nueva.
+- Elegir moderadores.
+- Al subir versión: publicar sus notas en novedades-versión y avisar en anuncios (ya están 0.5.5 y 0.5.1).
