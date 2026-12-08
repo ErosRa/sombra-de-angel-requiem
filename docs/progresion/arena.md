@@ -88,6 +88,10 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   `healNow`… leen la repetición). Los números que se ven salen del registro (se ajusta el ataque para que el golpe sume lo del servidor) y la vida
   la pone siempre el registro (`rpApply`). Barras de vida propias (`.arhb`, verdes las tuyas y rojas las del rival). `ARR.lg` = registro de pruebas.
   Se dibuja con el registro del servidor (`log`): cada curación lleva su objetivo, también la plegaria de Lyra (una entrada por aliado).
+- Barras y estados: al abrir, `rpInit` rehace el combate con la misma semilla (`arnSim(...,W)`: el 5.º dato apunta el estado de todos tras cada
+  suceso). De ahí salen la vida exacta (`rpHp`; el registro va redondeado y a veces no caía nadie), la barra azul de turno (`.arbb`), la amarilla por
+  segmentos (`.aryb`) y los estados sobre la cabeza (`rpSt` → `putBadges`: sangrado, veneno, rotura, hielo, bendición, prisa, escudo, provocar).
+  Si el combate rehecho no coincide con el registro, solo se ven las barras de vida. Caídos: pose de caído (`.ko` + `koFall`).
 - Avisos al defensor: `arnPoll` (cada 3 min, desde `frPush`) mira el historial; si hay defensas nuevas, la pestaña brilla y sale un mensaje en el registro.
   Al abrir «Combates» o ver la repetición, `arena_visto` las marca como vistas.
 
