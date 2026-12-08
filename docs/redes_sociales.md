@@ -8,3 +8,4 @@ Cuenta: @sombradeangel.requiem, conectada con el conector «Windsor.ai for Socia
 - Antes de repetir una publicación tras un «timeout» del conector, comprobar con `get_data` (campos `media_id`, `timestamp`, `media_permalink`): suele haberse publicado.
 - El primer fotograma es la portada por defecto: que no sea blanco ni negro.
 - Imágenes del feed: 4:5 (1080x1350), JPEG. Vídeo/Reel: 9:16. Receta del vídeo: `docs/arte/video_promo.md`.
+Plan de marketing del mes 1: `docs/marketing/estrategia.md` y `calendario_mes1.md`.
