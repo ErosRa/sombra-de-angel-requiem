@@ -112,7 +112,7 @@ function lvPow(id){return S.own[id]?LVPW*(S.own[id].lv||1):0}
 function eqPow(id){var m=EQM(id),t=0;Object.keys(m).forEach(function(k){if(m[k]&&EQ[m[k].t])t+=pPow(m[k])});return t}
 function pPow(p){return Math.round(PWP[EQ[p.t][3]]*lvF(p.l||1))} /* poder de pieza = base de su rareza × lvF(nivel): sigue lo que dan sus estadísticas */
 var PETPW=.5,PETPQ=.25; /* MASCOTAS EN EL PODER (2026-12-05, pedido del usuario; antes no contaban): cada 1 % de pasiva de la mascota EQUIPADA en ataque, vida, defensa o velocidad suma PETPW (0,5 %) del poder del personaje; crítico (puntos) y veneno/sangrado, PETPQ (0,25 %); las subestadísticas planas (+ataque y +vida de TODAS las mascotas) valen PETPW por su % sobre el ataque/vida del personaje sin ellas. El RECOMENDADO (PWREC) se subió un 8 % desde la etapa 10 a ojo, sin recalibrar. */
-function petPow(id){if(!S.own[id])return 0;var pb=petBonus(),ps=petSub(),s=st(id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t+pb.r)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(id)+trPow(id)+lvPow(id))*w)}
+function petPow(id){if(!S.own[id])return 0;var pb=petBonus(),ps=petSub(),s=st(id),xa=s.atk/(1+pb.a)-ps.a,xh=s.hp/(1+pb.h)-ps.h,w=PETPW*(pb.a+pb.h+pb.d+pb.v)+PETPQ*(pb.c+pb.t+pb.r+pb.x+pb.k+pb.s)+PETPW*((xa>0?ps.a/xa:0)+(xh>0?ps.h/xh:0));return Math.round((eqPow(id)+trPow(id)+lvPow(id))*w)}
 function chPow(id){return eqPow(id)+trPow(id)+lvPow(id)+petPow(id)}
 function teamPow(){var ids=team();if(!ids.length)return 0;return Math.round(ids.reduce(function(a,i){return a+chPow(i)},0)/ids.length)}
 function recPow(n,s){if(s>0&&PASOP[n]&&PASOP[n][s-1])return PASOP[n][s-1];return Math.round(n>60?PWREC[60]*Math.pow(1.04,n-60):ipol(PWREC,n))}
