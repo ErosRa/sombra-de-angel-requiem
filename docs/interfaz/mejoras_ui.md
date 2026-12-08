@@ -24,7 +24,8 @@ Léelo ANTES de crear o retocar cualquier ventana, pestaña o ficha. Objetivo de
 - Mochila: arriba solo la bonificación del equipo en casillas con icono (`eqChips`; el ataque y la vida totales están en Estadísticas); «Destruir sobrantes» es un desplegable con «ℹ️ Cómo funciona» dentro (`invDelInfo`); la ficha de pieza tiene la ✕ FIJA (el scroll es del contenido `.invsc`, no de la ventana); los metales y maderas nobles salen en «Recolección» (`nobKeys`); el muñeco sale SIEMPRE abierto y el jugador lo pliega con la barra «🧍 Muñeco» (`invDollOff`, `#dollbar`); plegado, los 10 huecos van en una tira (`#eqstrip`).
 - Mascotas: bloque de bonus, la equipada con su barra de experiencia, y las no descubiertas en un desplegable «🔒 Por descubrir N» (`petLockOpen`) con cuadrícula de siluetas.
 - Tienda de Daren y de Orin: pestañas Comprar/Vender, buscador, filtros y cuadrícula con ficha fija (`interfaz/tienda.md`).
-- ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking).
+- ✕ en: ficha de mascota, Poder de equipo, ficha de otro jugador (ranking), ficha de rival (Arena).
+- Arena: elegir personajes con tarjetas con su cara (`.arpk`) y automático PvP en desplegables.
 
 ## Por hacer (revisar pantalla por pantalla; apuntar aquí lo que se vaya viendo)
 - Mochila, Taller (recetas), Habilidades, Magias, Mercado, Social, Opciones, Novedades.

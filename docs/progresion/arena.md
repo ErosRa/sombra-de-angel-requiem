@@ -1,6 +1,6 @@
 # Progresión: Arena (PvP online, combates automáticos)
 
-Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla), `src/js/arena.js` (equipos, fotos y servidor) y `src/js/arena_ui.js` (pantalla y repetición).
+Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla), `src/js/arena.js` (equipos, fotos y servidor) `src/js/arena_ui.js` (pantalla) y `src/js/arena_ver.js` (repetición provisional).
 
 ## Etapas
 1. HECHA: combate sin pantalla + equipos de defensa/ataque con foto y automático propio. Probado en local (`node tools/arena_prueba.js [nivel] [combates]`).
@@ -13,8 +13,8 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 
 ## Equipos (`S.ar`)
 - `S.ar.d` = DEFENSA (la que encuentran los rivales), `S.ar.a` = ATAQUE. Cada uno: `t` personajes (máx. 3; vacío = el equipo de la partida), `pet` mascota ("" = la equipada),
-  `c` configuración automática propia `{au,aui,aum,aiw}` (mismo formato que `S.au`, `S.aui`, `S.aum`, `S.aiw`; si es null se copia la de la partida al usarla).
-- `arnCopyCfg(sd)`: copiar la configuración automática de la partida normal (botón de un toque en la etapa 4).
+  `c` automático de PvP propio `{au,aui,aum,aiw}` (mismo formato que `S.au`, `S.aui`, `S.aum`, `S.aiw`; vacío = todo «Inteligente»; NO se copia solo de la partida).
+- `arnCopyCfg(sd)`: botón «📋 Copiar el de la partida» dentro de «🤖 Automático PvP».
 - FOTO (`arnSnap`): por personaje, estadísticas YA calculadas con la mascota elegida (`st`), nivel, habilidades equipadas (`eqSk`), barra (`ybMax`), magias (`magics`)
   y piezas en bruto `{s,t,l,x}` (para que el servidor las valide con `market_keys`); más mascota `{k,s,lv,r,t}`, configuración y poder.
 - La foto de DEFENSA se guarda al pulsar «Actualizar defensa» (`arnSaveDef`) y NO se pone al día sola; `arnStale()` = punto rojo si ya no coincide.
@@ -66,12 +66,16 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
 ## Pantalla (`arena_ui.js`)
 - Pestaña «Arena» 🏟️ (provisional) en el grupo Social; candado hasta superar la etapa 30 (`LKT.arena`, `S.unl.arena`). Al abrirla, `arnLoad()` pide puntos, rivales e historial.
 - Arriba: 🏅 puntos, ⚔️ ataques x/5 y ⏳ tiempo para el siguiente, 🔄.
-- Desplegables «🛡️ Defensa» y «⚔️ Ataque»: elegir hasta 3 personajes (botones), mascota (lista), «📋 Copiar el automático de la partida» y, en la defensa,
-  «⬆️ Actualizar defensa» con punto rojo (`arnDot`: sin foto, sin subir o distinta de como está el equipo ahora). El automático propio NO se edita aquí:
-  se ajusta en Habilidades y se copia con el botón.
+- Desplegables «🛡️ Defensa» y «⚔️ Ataque» (en la barra, las caras del equipo en pequeño): tarjetas con la cara de cada personaje (`.arpk`, número de orden
+  1-3 al elegirlo; los no elegidos en gris), mascota (lista), «🤖 Automático PvP» y, en la defensa, «⬆️ Actualizar defensa» con punto rojo
+  (`arnDot`: sin foto, sin subir o distinta de como está el equipo ahora).
+- «🤖 Automático PvP» (desplegable, solo para la Arena): tarjetas pequeñas para elegir de qué personaje se edita la habilidad; dentro, los MISMOS editores
+  de Habilidades (`autoBlock`, `aumBlock`) y uno de pociones (`arnPot`, las 3 virtuales). Truco: `arnWith(sd,fn)` cambia un momento `S.au/aui/aum/aiw`
+  y `skOpen` por los del equipo (y anula `save`/`render`), así los clics de esos editores (`skClick`, `auChange`) escriben en el equipo y no en la partida.
 - «📜 Combates»: historial (punto rojo en los no vistos); tocar uno abre su repetición (`arnGet` → `arnPlay`).
 - Listas «🤝 Amigos» y «⚔️ Rivales»: tocar una fila abre la ficha (`arnCard`: equipo, puntos en juego, «⚔️ Atacar»; ✕ y se cierra pulsando fuera).
-- Repetición (`arnPlay`): barras de vida de los dos bandos, línea con lo que pasa (icono por acción `ARIC`), x2 y «⏭️ Saltar», y al final victoria/derrota y puntos.
+- Repetición (`arnPlay`, PROVISIONAL): dibujos de los personajes con animaciones sencillas, x2 y «⏭️ Saltar», y al final victoria/derrota y puntos.
+  El usuario la quiere IGUAL que el combate de las etapas (fondo del Clan, mismas animaciones): ver pendientes.
   Se dibuja con el registro del servidor (`log`): cada curación lleva su objetivo, también la plegaria de Lyra (una entrada por aliado).
 - Avisos al defensor: `arnPoll` (cada 3 min, desde `frPush`) mira el historial; si hay defensas nuevas, la pestaña brilla y sale un mensaje en el registro.
   Al abrir «Combates» o ver la repetición, `arena_visto` las marca como vistas.
