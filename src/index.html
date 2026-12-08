@@ -252,7 +252,7 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
   <div class="sumrow"><input type="number" id="gon" min="0" step="1" placeholder="Ryo exacto" style="width:150px;font-size:18px"><button class="btn" id="gset">Fijar ryo a esa cantidad</button></div>
   <h2 style="font-size:16px;margin-top:8px">Materiales, gemas y objetos</h2>
   <div class="sumrow"><button class="btn" id="tmf">🌳 +50 madera y mineral</button><button class="btn" id="tm">🦷 +50 materiales de enemigos</button><button class="btn" id="tmr">🌙 +5 materiales raros</button></div>
-  <div class="sumrow"><button class="btn" id="tsh">🔷 +50 esquirlas arcanas</button><button class="btn" id="tge">💠 +1 gema de cada magia</button></div>
+  <div class="sumrow"><button class="btn" id="tsh">🔷 +50 esquirlas arcanas</button><button class="btn" id="tgm">💠 +1 gema y +1 receta de cada magia</button></div>
   <div class="sumrow"><button class="btn" id="ti">🧪 +5 de cada objeto</button></div>
   <h2 style="font-size:16px;margin-top:8px">Equipo</h2>
   <div id="tsets"></div>
@@ -280,51 +280,52 @@ e.addEventListener("click",function(ev){if(!ev.target.closest("#splm,#splv,#spla
 <script src="sprites.js?v=344"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="textos.js?v=496"></script>
-<script src="js/datos.js?v=617"></script>
-<script src="js/enemigos.js?v=617"></script>
-<script src="js/globo.js?v=617"></script>
-<script src="js/carnicero.js?v=617"></script>
-<script src="js/serpiente_alfa.js?v=617"></script>
-<script src="js/erik.js?v=617"></script>
-<script src="js/clan_anim.js?v=617"></script>
-<script src="js/estado.js?v=617"></script>
-<script src="js/base_combate.js?v=617"></script>
-<script src="js/orin.js?v=617"></script>
-<script src="js/afk.js?v=617"></script>
-<script src="js/viaje_tienda.js?v=617"></script>
-<script src="js/interfaz.js?v=617"></script>
-<script src="js/efectos.js?v=617"></script>
-<script src="js/habilidades.js?v=617"></script>
-<script src="js/lyra_cura.js?v=617"></script>
-<script src="js/combate.js?v=617"></script>
-<script src="js/incursiones.js?v=617"></script>
-<script src="js/magias.js?v=617"></script>
-<script src="js/xp_gestos.js?v=617"></script>
-<script src="js/materiales.js?v=617"></script>
-<script src="js/tienda.js?v=617"></script>
-<script src="js/mascotas.js?v=617"></script>
-<script src="js/equipo.js?v=617"></script>
-<script src="js/farmeo.js?v=617"></script>
-<script src="js/nobles.js?v=617"></script>
-<script src="js/pestanas.js?v=617"></script>
-<script src="js/tutoriales.js?v=617"></script>
-<script src="js/mapa.js?v=617"></script>
-<script src="js/clan_etapas.js?v=617"></script>
-<script src="js/nube.js?v=617"></script>
-<script src="js/social.js?v=617"></script>
-<script src="js/mercado.js?v=617"></script>
-<script src="js/ranking.js?v=617"></script>
-<script src="js/sismo.js?v=617"></script>
-<script src="js/fin_selva.js?v=617"></script>
-<script src="js/desliza.js?v=617"></script>
-<script src="js/auto_objetos.js?v=617"></script>
-<script src="js/auto_magias.js?v=617"></script>
-<script src="js/auto_ia.js?v=617"></script>
-<script src="js/arena_sim.js?v=617"></script>
-<script src="js/arena.js?v=617"></script>
-<script src="js/arena_ver.js?v=617"></script>
-<script src="js/arena_ui.js?v=617"></script>
-<script src="js/arena_rep.js?v=617"></script>
-<script src="js/arranque.js?v=617"></script>
+<script src="js/datos.js?v=618"></script>
+<script src="js/enemigos.js?v=618"></script>
+<script src="js/globo.js?v=618"></script>
+<script src="js/carnicero.js?v=618"></script>
+<script src="js/serpiente_alfa.js?v=618"></script>
+<script src="js/erik.js?v=618"></script>
+<script src="js/clan_anim.js?v=618"></script>
+<script src="js/estado.js?v=618"></script>
+<script src="js/base_combate.js?v=618"></script>
+<script src="js/orin.js?v=618"></script>
+<script src="js/afk.js?v=618"></script>
+<script src="js/viaje_tienda.js?v=618"></script>
+<script src="js/interfaz.js?v=618"></script>
+<script src="js/efectos.js?v=618"></script>
+<script src="js/habilidades.js?v=618"></script>
+<script src="js/lyra_cura.js?v=618"></script>
+<script src="js/combate.js?v=618"></script>
+<script src="js/incursiones.js?v=618"></script>
+<script src="js/magias.js?v=618"></script>
+<script src="js/xp_gestos.js?v=618"></script>
+<script src="js/materiales.js?v=618"></script>
+<script src="js/tienda.js?v=618"></script>
+<script src="js/mascotas.js?v=618"></script>
+<script src="js/equipo.js?v=618"></script>
+<script src="js/farmeo.js?v=618"></script>
+<script src="js/recetas_magia.js?v=618"></script>
+<script src="js/nobles.js?v=618"></script>
+<script src="js/pestanas.js?v=618"></script>
+<script src="js/tutoriales.js?v=618"></script>
+<script src="js/mapa.js?v=618"></script>
+<script src="js/clan_etapas.js?v=618"></script>
+<script src="js/nube.js?v=618"></script>
+<script src="js/social.js?v=618"></script>
+<script src="js/mercado.js?v=618"></script>
+<script src="js/ranking.js?v=618"></script>
+<script src="js/sismo.js?v=618"></script>
+<script src="js/fin_selva.js?v=618"></script>
+<script src="js/desliza.js?v=618"></script>
+<script src="js/auto_objetos.js?v=618"></script>
+<script src="js/auto_magias.js?v=618"></script>
+<script src="js/auto_ia.js?v=618"></script>
+<script src="js/arena_sim.js?v=618"></script>
+<script src="js/arena.js?v=618"></script>
+<script src="js/arena_ver.js?v=618"></script>
+<script src="js/arena_ui.js?v=618"></script>
+<script src="js/arena_rep.js?v=618"></script>
+<script src="js/arranque.js?v=618"></script>
 </body>
 </html>

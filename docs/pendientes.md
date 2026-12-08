@@ -4,7 +4,7 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 
 1. Más imágenes animadas de monstruos: la Selva está completa; faltan las zonas siguientes (`docs/arte/jefes.md`).
 2. Banda sonora (OST) distinta por lugar.
-3. Más magias: de momento NO hacen falta (hay 6, decisión del usuario). Las RECETAS de gema están APARCADAS (probable recompensa de mazmorras). Ver `docs/equipo/magias_y_gemas.md`.
+3. Más magias: de momento NO hacen falta (hay 6, decisión del usuario). Las RECETAS de gema ya caen en los cofres de cambio de zona (`docs/equipo/magias_y_gemas.md`); falta decidir otras fuentes. Ver `docs/equipo/magias_y_gemas.md`.
 4. Más eventos al viajar entre zonas (p. ej. te sale un monstruo y lo persigues) y más recompensas en el cofre (hoy solo pergaminos). Ver `docs/progresion/farmeo.md`.
 5. (APARCADO, no empezar hasta que el usuario lo diga) Mazmorras con armas y armaduras legendarias, épicas… y quizá recetas de gema.
 6. Aturdido: otras formas de curarlo además de la Panacea y que otros enemigos lo usen (`docs/combate/turnos.md`).

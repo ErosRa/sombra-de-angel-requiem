@@ -84,7 +84,7 @@ function init(){
   tm:["+50 de cada material de enemigos",function(){tGive(function(k){return k!=="wood"&&k!=="ore"&&k!=="esquirla"&&MAT[k][3]<3},50)}],
   tmr:["+5 de cada material raro",function(){tGive(function(k){return MAT[k][3]>=3},5)}],
   tsh:["+50 esquirlas arcanas",function(){tGive(function(k){return k==="esquirla"},50)}],
-  tge:["+1 gema de cada magia",function(){Object.keys(MG).forEach(function(m){S.gems.push({u:++S.gnu,m:m})});dirty=true;invKey="";skKey="";mgKey=""}]};
+  tgm:["+1 gema y 1 receta de cada magia",function(){Object.keys(MG).forEach(function(m){S.gems.push({u:++S.gnu,m:m});S.rec[m]=(S.rec[m]||0)+1});dirty=true;invKey="";skKey="";mgKey=""}]};
  Object.keys(TG).forEach(function(b){$(b).onclick=function(){TG[b][1]();save();log(TG[b][0]+" (prueba).");render()}});
  $("tall").onclick=function(){Object.keys(TG).forEach(function(b){TG[b][1]()});Object.keys(ITEMS).forEach(function(k){S.items[k]=(S.items[k]||0)+5});S.gil+=10000;S.cry+=10;save();log("🎁 Materiales, esquirlas, gemas, objetos, ryo y cristales (prueba).");render()};
  $("tge").onclick=function(){DEVG=DEVG.length>=2?[]:DEVG.concat([Math.max(1,S.stage-5*(DEVG.length+1))]);spawn();tHP=tstats().hp;log("Enemigos en pantalla: "+(1+DEVG.length)+" (prueba).");render()};

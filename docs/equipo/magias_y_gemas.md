@@ -34,8 +34,10 @@ Léelo al tocar las magias, las gemas, sus recetas o el apartado Magias.
   solo protagonista y Valerius tienen crítico (Lyra recibe el contador pero no hace crítico; la insignia 🎯 solo sale en ellos).
   Los temporizadores bajan en `step()` (también con el menú abierto, a cámara lenta) y se borran al viajar atrás / reiniciar.
   Insignias 🛡️/🎯 en los aliados y ❄️ en el enemigo (`stOf`/`foeSt`), cúpula dorada `.ally.shl::after`, escarcha `.foe.iced::before`.
-  APARCADO por decisión del usuario (: «las recetas las haremos más tarde, seguramente como recompensa de alguna mazmorra»; por ahora el juego va sin recetas):
-  RECETAS de un solo uso que dan una gema FIJA, que se ganan en misiones: receta común = 25 esquirlas, receta rara = 45 (hay que decidir qué misiones las dan y sus textos; Pruebas debe poder darlas).
+  RECETAS (`src/js/recetas_magia.js`, estado `S.rec[magia]` = cuántas): objeto de un solo uso que da la gema FIJA de esa magia a cambio de esquirlas (`RMC`=25 común, `RMR`=45 rara).
+  Se consiguen de momento en el cofre del cambio de zona (`chestEvent`, `farmeo.js`): cada objeto del cofre es una receta con probabilidad `RMP`=0,3 (solo si `gemUnl()`; si no, pergamino); la magia sale al azar con `recPick` (raras `MGRARE`).
+  Mochila → Objetos: celda «Receta de X ×N»; la ficha tiene el botón «Usar (N esquirlas)» (`recDetail`, `recUse`), desactivado si faltan esquirlas. Pruebas: «+1 gema y 1 receta de cada magia».
+  Pendiente: decidir si además se dan en misiones o mazmorras.
   Ideas aparcadas por no mencionarlas el usuario: Renacer (revivir) y Tormenta arcana.
 - APARTADO DE GEMAS BLOQUEADO (orden del usuario): en Personajes → Habilidades, el bloque «💠 Gemas de magia» (`gemBlock`) sale en GRIS con 🔒 («Bloqueado: todavía no has conseguido ninguna gema de magia», los 2 huecos vacíos y sin botones) hasta que `gemUnl()` es verdad:
   `S.gems.length>0` (tiene alguna gema, también las de Pruebas o partidas viejas) o `S.tutGem>=1` (ya fundió la primera y empezó el tutorial, que necesita el bloque abierto para enseñar «Equipar»).

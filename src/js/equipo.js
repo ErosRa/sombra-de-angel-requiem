@@ -173,7 +173,8 @@ function bagHtml(){
  if(invCat==="it"){
   Object.keys(ITEMS).forEach(function(k){if(S.items[k])c+=invCell(ITEMS[k].i||"🧪",ITEMS[k].n,"×"+S.items[k],invSel&&invSel.k==="it"&&invSel.id===k,'data-i="'+k+'"')});
   JOBK.forEach(function(j){if(S.scr[j])c+=invCell(SCR[j].ic,SCR[j].n,"×"+S.scr[j],invSel&&invSel.k==="sc"&&invSel.id===j,'data-sc="'+j+'"',3)});
-  return h+(c?'<div class="bag">'+c+'</div>':'<div class="dim" style="margin-top:6px">No tienes objetos de uso. Se compran en la tienda de Daren padre. Los pergaminos salen de los cofres.</div>')}
+  Object.keys(S.rec).forEach(function(m){if(S.rec[m]>0&&MG[m])c+=invCell("📜","Receta de "+MG[m].n,"×"+S.rec[m],invSel&&invSel.k==="rc"&&invSel.id===m,'data-rc="'+m+'"',MG[m].r?3:2)});
+  return h+(c?'<div class="bag">'+c+'</div>':'<div class="dim" style="margin-top:6px">No tienes objetos de uso. Se compran en la tienda de Daren padre. Los pergaminos y las recetas salen de los cofres.</div>')}
  S.gems.forEach(function(g){var ow=gemOwner(g.u);c+=invCell(MG[g.m].ic,"Gema de "+MG[g.m].n,ow!==null?"en "+CH[ow][0].split(" ")[0]:"libre",invSel&&invSel.k==="gem"&&invSel.id===g.u,'data-gm="'+g.u+'"',3)});
  return h+(c?'<div class="bag">'+c+'</div>':'<div class="dim" style="margin-top:6px">Aún no tienes gemas de magia.</div>')}
 function invDetail(){
@@ -185,6 +186,7 @@ function invDetail(){
  else if(invSel.k==="mat"&&invSel.id==="esquirla"){var en=S.mats.esquirla||0;d='<b style="color:var(--r2)">🔷 Esquirla arcana</b><div class="dim">'+MAT.esquirla[4]+' Reúne '+GEMN+' y fúndelas para obtener una gema de magia al azar.</div><div class="bar"><i style="width:'+Math.min(100,en/GEMN*100)+'%;background:var(--hp)"></i></div><div class="dim">Tienes '+en+' / '+GEMN+'</div><button class="btn" data-a="fuse"'+(en>=GEMN?"":" disabled")+'>🔮 Fusionar '+GEMN+' esquirlas</button>'}
  else if(invSel.k==="gem"&&gemByU(invSel.id)){var gg=gemByU(invSel.id),go2=gemOwner(gg.u);d='<b style="color:var(--r3)">'+MG[gg.m].ic+' Gema de '+MG[gg.m].n+'</b><div class="dim">'+MG[gg.m].d+'</div><div class="dim">'+(go2!==null?"Equipada en "+esc(CH[go2][0])+".":"Sin equipar.")+' Se equipa en Personajes → Habilidades.</div>'}
  else if(invSel.k==="mat"&&MAT[invSel.id]){var mm=MAT[invSel.id],mn=S.mats[invSel.id]||0;d='<b style="color:var(--r'+mm[3]+')">'+mm[1]+' '+mm[0]+'</b><div class="dim">'+mm[4]+(invSel.id==='piedra_mejora'?'':' Sirve para fabricar equipo en el Taller. Precio de venta: '+mm[2]+' ryo.')+'</div>'+(invSel.id==='acero_clan'?'<button class="btn" data-a="sealfuse"'+(mn>=SFUSE?"":" disabled")+'>📜 Fundir '+SFUSE+' → 1 Sello del Clan</button>'+(mn>=SFUSE*2?' <button class="btn" data-a="sealfuse" data-all="1">Fundir todo (×'+Math.floor(mn/SFUSE)+' sellos)</button>':'')+'<div class="dim">Tienes '+mn+' / '+SFUSE+'</div>':'')+(REFI[invSel.id]?refBtns(invSel.id):NOBUP[invSel.id]?refBtns(NOBUP[invSel.id]):'')+(mm[2]&&invSel.id!=='piedra_mejora'?'<div class="dim">'+(S.npc?'Se vende a los comerciantes: Daren (NPCs → Daren → Tienda) u Orin, cuando lo encuentres.':'Todavía no conoces a ningún mercader: llegarás a uno en el Clan Musaäshi.')+'</div>'+(S.npc&&mn?'<button class="btn" data-go="npc">🛍️ Ir a la tienda de Daren</button>':''):'')}
+ else if(invSel.k==="rc"&&S.rec[invSel.id]>0&&MG[invSel.id])d=recDetail(invSel.id);
  else if(invSel.k==="it"&&ITEMS[invSel.id])d='<b>'+ITEMS[invSel.id].n+'</b><div class="dim">'+ITEMS[invSel.id].d+'. Se usa en combate.</div>'+itemDropTxt(invSel.id);
  else if(invSel.k==="sc"&&SCR[invSel.id])d='<b style="color:var(--r3)">'+SCR[invSel.id].ic+' '+SCR[invSel.id].n+'</b><div class="dim">'+SCR[invSel.id].d+' Si ya está activo, suma 30 minutos. Solo se consigue en cofres al volver atrás entre zonas.</div>'+(bAct(invSel.id)?'<div class="dim">🔥 Activo: quedan '+bLeft(invSel.id)+'</div>':"")+'<button class="btn" data-a="usc" data-j="'+invSel.id+'">Usar</button>';
  return d}
@@ -192,7 +194,7 @@ var invDollOff=false;
 function renderInv(){
  var pe=$("p-eq");if(!S.own[26]||pe.hidden)return;
  var lkE=!ul("eqp");if(lkE&&invCat==="eq")invCat="mat";pe.classList.toggle("lkeq",lkE);
- if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,invDollOff,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR,invDelInfo]);if(key===invKey)return;invKey=key;
+ if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,S.rec,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,invDollOff,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR,invDelInfo]);if(key===invKey)return;invKey=key;
  var h;
  if(!pe.hidden){
   var b=eqBonus(invChar),mq=EQM(invChar);h='';
@@ -222,6 +224,7 @@ function initInv(){setInterval(heroAnim,60);
   if(bt.dataset.a==="eq")return eqPut(+bt.dataset.id);
   if(bt.dataset.a==="iclose"){invSel=null;return renderInv()}
   if(bt.dataset.a==="fuse")return gemFuse();
+  if(bt.dataset.a==="urec"&&!bt.disabled)return recUse(bt.dataset.rc);
   if(bt.dataset.a==="refine"&&!bt.disabled)return refine(bt.dataset.m,bt.dataset.all?1e9:1);if(bt.dataset.a==="sealfuse"&&!bt.disabled)return sealFuse(!!bt.dataset.all);
   if((bt.dataset.a==="un"||bt.dataset.a==="pass")&&performance.now()-UPT<800)return; /* tras «Subir de nivel» se ignoran 0,8 s «Quitar» y «Pasar a…»: al subir rápido se pasaba la pieza a otro personaje sin querer */
   if(bt.dataset.a==="un")return eqTake(bt.dataset.s);
@@ -245,6 +248,6 @@ function initInv(){setInterval(heroAnim,60);
    var nT=Date.now(),dbl=invLast.id===+bt.dataset.b&&nT-invLast.t<500;invLast={id:+bt.dataset.b,t:nT};
    if(dbl&&np&&canUse(invChar,np)&&!EQM(invChar)[eqSlotFor(EQ[np.t][1],invChar)]){invDel=0;return eqPut(np.u,1)}}
   var br=bt.getBoundingClientRect();invPop=br.top+br.height/2>innerHeight/2?"pt":"pb";
-  invDel=0;invSel=bt.dataset.s?{k:"slot",s:bt.dataset.s}:bt.dataset.b?{k:"bag",id:+bt.dataset.b}:bt.dataset.m?{k:"mat",id:bt.dataset.m}:bt.dataset.i?{k:"it",id:bt.dataset.i}:bt.dataset.sc?{k:"sc",id:bt.dataset.sc}:bt.dataset.gm?{k:"gem",id:+bt.dataset.gm}:null;
+  invDel=0;invSel=bt.dataset.s?{k:"slot",s:bt.dataset.s}:bt.dataset.b?{k:"bag",id:+bt.dataset.b}:bt.dataset.m?{k:"mat",id:bt.dataset.m}:bt.dataset.i?{k:"it",id:bt.dataset.i}:bt.dataset.sc?{k:"sc",id:bt.dataset.sc}:bt.dataset.rc?{k:"rc",id:bt.dataset.rc}:bt.dataset.gm?{k:"gem",id:+bt.dataset.gm}:null;
   renderInv()})});
 }

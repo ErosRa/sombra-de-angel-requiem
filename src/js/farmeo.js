@@ -34,7 +34,9 @@ function chestEvent(){
   if(open){o.remove();return}
   open=1;o.classList.add("open");itDay().c=(itDay().c||0)+1;
   var got={wood:0,ore:0},n=Math.random()<.25?2:1,i,h="";
-  for(i=0;i<n;i++){var j=Math.random()<.5?"wood":"ore";got[j]++;S.scr[j]=(S.scr[j]||0)+1}
+  for(i=0;i<n;i++){
+   if(gemUnl()&&Math.random()<RMP){var rm=recPick();S.rec[rm]=(S.rec[rm]||0)+1;h+='<div class="evr">📜 <b>Receta de '+MG[rm].n+'</b><br><span>Con '+recCost(rm)+' esquirlas da su gema.</span></div>';log("🧰 Cofre: Receta de "+MG[rm].n+".");continue}
+   var j=Math.random()<.5?"wood":"ore";got[j]++;S.scr[j]=(S.scr[j]||0)+1}
   JOBK.forEach(function(j){if(got[j]){h+='<div class="evr">'+SCR[j].ic+' <b>'+SCR[j].n+'</b> ×'+got[j]+'<br><span>'+SCR[j].d+'</span></div>';log("🧰 Cofre: "+SCR[j].n+" ×"+got[j]+".")}});
   o.querySelector(".evtx").textContent="Lo que los caídos dejaron para el camino, ahora es tuyo.";
   var hn=o.querySelector(".evh");hn.insertAdjacentHTML("beforebegin",h);hn.textContent="👆 Toca para seguir · se usan en Farmeo o en la Mochila";
