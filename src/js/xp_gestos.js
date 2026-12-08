@@ -41,7 +41,7 @@ function bleedNode(){var N=TRG[26].N,k=Object.keys(N).filter(function(x){return 
 var HFX=null,HFXR=0;
 function fgOn(){return Array.isArray(S.gq)&&S.gq[0]==="map"&&!!gcur()&&!hdn()} /* solo se fuerza estando en Batalla (2026-12-04, queja del usuario: tras la guía del Farmeo la pantalla quedaba gris y no dejaba probar el farmeo; antes se forzaba en cualquier pestaña) */ /* guía de la barra de etapas, FORZADA (2026-12-04) */
 function lpOn(){return S.tutLp===1&&!INC&&canLoop()} /* tutorial forzado del bucle (activo solo en una etapa libre) */
-function ukOn(){return (S.tutSk!==3&&(S.tutSk===1||(!!gcur()&&gcur()[0]==="sk"&&skPending())))||fgOn()||lpOn()||eqOn()} /* tutorial forzado de desbloquear la primera habilidad de Kuro (2026-12-04) */
+function ukOn(){return (S.tutSk!==3&&(S.tutSk===1||(!!gcur()&&gcur()[0]==="sk"&&skPending())))||fgOn()||lpOn()||eqOn()||arOn()} /* tutorial forzado de desbloquear la primera habilidad de Kuro (2026-12-04) */
 var HFB=false,HFE=[]; /* HFB = hay tutorial forzado en pantalla; HFE = lo único que se puede tocar (2026-12-04: la capa gris ya no bloquea ella, ver el bloqueo de abajo) */
 function hfxUpdate(){
  var els=[],uk=ukOn(),on=(HTUT||HUM||uk)&&!document.querySelector(".ovl");
@@ -108,6 +108,7 @@ function healTick(){
  if(S.tutLp===1&&S.lpR&&S.loop&&!RSEL&&[1,2,3].every(function(n){return S.route.indexOf(n)>-1})){S.tutLp=2;dirty=true;healClear();fHint(null);var tcl=$("tutc");tcl.innerHTML="¡Bucle activado! Las etapas 1, 2 y 3 se repiten solas. Toca «Bucle» para pararlo.";tcl.hidden=false;ST(function(){tcl.hidden=true},4500);log("🔁 ¡Has aprendido el bucle por trayecto!")}
  if(lpOn()&&!HTUT&&!HUM)lpStep();
  if(eqOn()&&!HTUT&&!HUM)eqStep();
+ if(arOn()&&!HTUT&&!HUM)arStep();
  if(ukOn()&&!HTUT&&!HUM){tutPause=true;HUKP=1}else if(HUKP&&!HTUT&&!HUM){HUKP=0;tutPause=false}
  HTT=ST0(healTick,250); /* no se apaga nunca (2026-12-04): las guías forzadas de después (barra de etapas, bucle) también lo necesitan */
  if(HTUT){healStep();return}

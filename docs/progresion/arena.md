@@ -76,6 +76,9 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   y `skOpen` por los del equipo (y anula `save`/`render`), así los clics de esos editores (`skClick`, `auChange`) escriben en el equipo y no en la partida.
 - «📜 Combates»: historial (punto rojo en los no vistos); tocar uno abre su repetición (`arnGet` → `arnPlay`).
 - Listas «🤝 Amigos» y «⚔️ Rivales»: tocar una fila abre la ficha (`arnCard`: equipo, puntos en juego, «⚔️ Atacar»; ✕ y se cierra pulsando fuera).
+- Color del poder del rival (fila y ficha): `arnOdds` juega en el teléfono 5 combates de prueba (tu ataque contra su defensa, `arnSim`, semillas fijas) y
+  cuenta las victorias: 🟢 ≥60 % «Puedes ganarle» (`.arg`), 🟡 ≥30 % «Igualado» (`.ary`), 🔴 «Muy difícil» (`.arr`). Se guarda por rival y equipo (`arnOdC`).
+  La ficha muestra también tu poder de ataque. Tutorial forzado: `docs/tutoriales.md`.
 - Repetición (`arnPlay` en arena_ver.js): ventana con ✕, x2 y «⏭️ Saltar» y, dentro, un MARCO con el juego en modo solo mirar (`index.html?arnrep=1`):
   `init()` ve `ARNREP` y llama a `rpInit()` (arena_rep.js) en vez de arrancar la partida: no guarda, no conecta con la nube, no corre el bucle del combate.
   Lee el combate de `parent.arnRepData` y al acabar llama a `parent.arnRepEnd()` (cartel de victoria/derrota y puntos).
