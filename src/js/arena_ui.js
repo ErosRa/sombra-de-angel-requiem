@@ -1,8 +1,5 @@
 /* ARENA: pantalla (pestaña Social → Arena), ficha de rival y repetición de combates. Lógica y servidor en arena.js. */
-var arnMsg="",arnOp={},arnLd=false,arnHt=0,arnPl=null;
-var ARIC={atk:"⚔️",pocion:"🧪",cura:"💚",plegaria:"✨",dot:"🩸",escudo:"🛡️",hielo:"❄️",prisa:"💨",relampago:"⚡",golpe:"💥",bleed:"🩸",
- venom:"☠️",shadow:"🌑",ult:"🔥",cross:"✝️",quake:"🌋",bless:"🙏",prov:"😤",heal:"💖",rev:"🕊️",nada:"💤"};
-var ARHEAL={cura:1,pocion:1,plegaria:1};
+var arnMsg="",arnOp={},arnLd=false,arnHt=0,arnCs={},arnSk={d:{auto:1},a:{auto:1}};
 function arnNm(id){return CH[id]?CH[id][0]:"?"}
 function arnPetNm(k){return k&&PETS[k]?PETS[k].n:"—"}
 /* defensas nuevas: brillo en la pestaña (se mira cada pocos minutos, desde frPush) */
@@ -16,22 +13,46 @@ function arnLoad(){arnMsg="";arnLd=true;arnUI();var n=3,end=function(){if(--n)re
 function arnProx(){var p=arnRv&&arnRv.prox;if(!p)return"";var m=Math.max(0,Math.ceil((new Date(p).getTime()-Date.now())/60000));
  return' · ⏳ +1 en '+(m>59?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")}
 function arnDot(){var d=S.ar.d;return!d.f||!d.up||arnStale()}
-/* bloque de un equipo (desplegable): personajes, mascota, automático y, en la defensa, «Actualizar» */
-function arnTeam(sd){var on=arnOp[sd],dot=sd==="d"&&arnDot(),ids=arnIds(sd),pk=arnPet(sd);
+/* bloque de un equipo (desplegable): personajes con su cara, mascota, automático de PvP y, en la defensa, «Actualizar» */
+function arnTeam(sd){var on=arnOp[sd],dot=sd==="d"&&arnDot(),ids=arnIds(sd);
  var h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:'+sd+'">'+(sd==="d"?"🛡️ Defensa":"⚔️ Ataque")+(dot?' <span class="rdot"></span>':"")+
-  ' <small class="dim">'+ids.map(arnNm).join(", ")+'</small></h3>';if(!on)return h;
- h+='<div class="stx"><div class="dim">'+(sd==="d"?"Es el equipo que encuentran los rivales.":"Es el equipo con el que atacas.")+
-  ' Hasta 3:</div><div class="arch">';
- Object.keys(S.own).forEach(function(i){if(!CH[i])return;var o=ids.indexOf(+i)>-1;
-  h+='<button class="btn'+(o?" on":"")+'" data-ar="ch:'+sd+':'+i+'">'+(o?"✓ ":"")+arnNm(+i)+' <small>Nv '+(S.own[i].lv||1)+'</small></button>'});
+  '<span class="armini">'+ids.map(function(i){return'<span>'+art(i,"p")+'</span>'}).join("")+'</span></h3>';if(!on)return h;
+ h+='<div class="stx"><div class="dim">'+(sd==="d"?"Lo encuentran los rivales.":"Con él atacas.")+' Toca para elegir (hasta 3):</div><div class="arch">';
+ Object.keys(S.own).forEach(function(i){if(!CH[i])return;var n=ids.indexOf(+i);
+  h+='<button class="arpk'+(n>-1?" on":"")+'" data-ar="ch:'+sd+':'+i+'">'+(n>-1?'<b class="arno">'+(n+1)+'</b>':"")+art(+i,"p")+
+   '<span>'+esc(arnNm(+i))+'</span><small>Nv '+(S.own[i].lv||1)+'</small></button>'});
  h+='</div><label>🐾 Mascota <select data-arsel="pet:'+sd+'"><option value="">'+(petEqd()?"La equipada ("+esc(arnPetNm(petEqd()))+")":"Sin mascota")+'</option>';
  PKEYS.forEach(function(k){var o=S.pets[k];if(o&&petStars(k,o.n)>0)h+='<option value="'+k+'"'+(S.ar[sd].pet===k?" selected":"")+'>'+esc(PETS[k].n)+' '+
   "★".repeat(petStars(k,o.n))+'</option>'});
- h+='</select></label><div class="sumrow"><button class="btn" data-ar="cp:'+sd+'">📋 Copiar el automático de la partida</button>';
- if(sd==="d")h+='<button class="btn'+(dot?" on":"")+'" data-ar="up">⬆️ Actualizar defensa'+(dot?' <span class="rdot"></span>':"")+'</button>';
- h+='</div><div class="dim">'+(sd==="d"?(dot?"🔴 Los rivales aún ven tu defensa antigua: pulsa «Actualizar defensa».":"✓ Los rivales ven esta defensa."):
-  "La foto del ataque se hace sola al atacar.")+' Pelean solos con el automático de este equipo (se cambia en Habilidades y se copia aquí).</div></div>';
- return h}
+ h+='</select></label>'+arnCfgH(sd,ids);
+ if(sd==="d")h+='<div class="sumrow"><button class="btn'+(dot?" on":"")+'" data-ar="up">⬆️ Actualizar defensa'+(dot?' <span class="rdot"></span>':"")+
+  '</button></div>'+
+  '<div class="dim">'+(dot?"🔴 Los rivales aún ven tu defensa antigua.":"✓ Los rivales ven esta defensa.")+'</div>';
+ else h+='<div class="dim">Se usa tal cual al atacar.</div>';
+ return h+'</div>'}
+/* AUTOMÁTICO DE PvP (propio de cada equipo, aparte del de la partida): se usan los mismos editores de Habilidades
+   cambiando un momento S.au, S.aui, S.aum y S.aiw por los del equipo (arnWith) */
+function arnWith(sd,fn){var c=arnCfg(sd),o={au:S.au,aui:S.aui,aum:S.aum,aiw:S.aiw,op:skOpen,sel:skSel,sv:save,rn:render},r;
+ S.au=c.au;S.aui=c.aui;S.aum=c.aum;S.aiw=c.aiw;skOpen=arnSk[sd];save=function(){};render=function(){};
+ try{r=fn()}finally{c.au=S.au||{};c.aui=S.aui||{};c.aum=S.aum||{};c.aiw=S.aiw||{};
+  S.au=o.au;S.aui=o.aui;S.aum=o.aum;S.aiw=o.aiw;skOpen=o.op;skSel=o.sel;save=o.sv;render=o.rn}
+ return r}
+function arnCsel(sd,ids){var i=arnCs[sd];return ids.indexOf(i)>-1?i:ids[0]}
+function arnPot(){var c=auiCfg("potion"),h='<h3 class="skl dsp'+(skOpen.aui?" open":"")+'" data-tg="aui">🧪 Pociones <small class="dim">('+ARPOT+
+  ' por combate)</small></h3>';
+ if(!skOpen.aui)return h;h+='<div class="stx aub">'+iaModes("i","Cura con poción a quien esté en apuros.");if(iaMode("i")==="smart")return h+'</div>';
+ return h+'<div class="aur"><div class="aurh"><span>🧪</span><b>Poción</b><button class="btn'+(c.on?" on":"")+'" data-ai="potion" data-ak="on">'+
+  (c.on?"Sí":"No")+
+  '</button></div>'+(c.on?'<label>Si alguien baja de<select data-aisel="t" data-ai="potion">'+AUID.potion.ts.map(function(v){return'<option value="'+v+'"'+
+  (v===c.t?" selected":"")+'>'+v+' %</option>'}).join("")+'</select></label>':"")+'</div></div>'}
+function arnCfgH(sd,ids){var on=arnOp["c"+sd],id=arnCsel(sd,ids);
+ var h='<h3 class="skl dsp'+(on?" open":"")+'" data-ar="tg:c'+sd+'">🤖 Automático PvP <small class="dim">(solo para la Arena)</small></h3>';if(!on)return h;
+ h+='<div class="stx arcfg" data-sd="'+sd+'"><div class="arch">'+ids.map(function(i){return'<button class="arpk sm'+(i===id?" on":"")+'" data-ar="cs:'+sd+
+  ':'+i+'">'+
+  art(i,"p")+'<span>'+esc(arnNm(i))+'</span></button>'}).join("")+'</div>';
+ h+=arnWith(sd,function(){skSel=id;return autoBlock(id)+arnPot()+aumBlock()}).replace(/<div class="dim">El automático solo funciona[^<]*<\/div>/,"")
+  .replace(/ ?Solo en etapas ya superadas\./g,"");
+ return h+'<div class="sumrow"><button class="btn" data-ar="cp:'+sd+'">📋 Copiar el de la partida</button></div></div>'}
 function arnRow(r){var g=r.gana|0;return'<div class="frr tap" data-ar="rv:'+r.id+'"><span><b>'+esc(r.nick||"?")+'</b> <small class="dim">💪 '+fmt(r.pw|0)+
   '</small></span>'+
  '<span>🏅 '+(r.pts|0)+' <small class="'+(g?"arg":"dim")+'">'+(g?"+"+g:"sin puntos")+'</small></span></div>'}
@@ -79,50 +100,23 @@ function arnGo(r){var w=document.createElement("div");w.className="ovl nospd";w.
  arnAttack(r.id,function(e,d){w.remove();if(e){arnMsg="⚠️ "+esc(e);arnUI();return}
   d.yo=0;d.a_nick=frP&&frP.nick||"Tú";d.d_nick=r.nick;d.pts_a=d.pts?d.pts.pts_a:0;arnPlay(d);arnHt=0;arnHist(function(){arnUI()});arnRivals(function(){
   arnUI()})})}
-/* REPETICIÓN: se dibuja el registro del combate (log) con barras de vida; x2 y Saltar */
-function arnPlay(c){if(!c||!c.log)return;var F=[],sides=[c.a_foto,c.d_foto],yo=c.yo|0,P;
- sides.forEach(function(T,sd){(T&&T.cs||[]).forEach(function(x){F.push({sd:sd,id:x.id,hp:x.s.h,mx:x.s.h})})});
- P=arnPl={c:c,F:F,t:0,i:0,sp:1,end:false,o:document.createElement("div"),iv:0};P.o.className="ovl nospd";
- var col=function(sd){return'<div class="arsd">'+F.map(function(f,i){return f.sd!==sd?"":'<div class="arf" id="arf'+i+'"><span>'+esc(arnNm(f.id))+
-   ' <b class="arv"></b></span><div class="arbar"><i></i></div></div>'}).join("")+'</div>'};
- P.o.innerHTML='<div class="win arrp"><button class="xcl" data-k="x" aria-label="Cerrar">✕</button><h2>'+esc(yo?c.d_nick||"Tú":c.a_nick||"Tú")+
-  ' <small>vs</small> '+
-  esc(yo?c.a_nick||"?":c.d_nick||"?")+'</h2><div class="arvs">'+col(yo)+col(1-yo)+
-  '</div><p class="arlg dim">¡Empieza el combate!</p><div class="sumrow arct" style="justify-content:center">'+
-  '<button class="btn" data-k="sp">x2</button><button class="btn" data-k="sk">⏭️ Saltar</button></div></div>';
- P.o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(e.target===P.o&&P.end)arnStop();return}var k=b.dataset.k;
-  if(k==="x")arnStop();else if(k==="sp"){P.sp=P.sp===1?2:1;b.classList.toggle("on",P.sp===2)}else if(k==="sk"){arnStep(1e9);arnEnd()}});
- document.body.appendChild(P.o);arnBars();
-  if(!arnSame(c))P.o.querySelector(".arlg").textContent="(Repetición aproximada: el combate se hizo con otra versión del juego)";
- P.iv=setInterval(function(){if(!document.body.contains(P.o)){clearInterval(P.iv);return}P.t+=.3*P.sp;arnStep(P.t);if(P.i>=c.log.length)arnEnd()},100)}
-function arnStop(){var P=arnPl;if(!P)return;clearInterval(P.iv);P.o.remove();arnPl=null;if(P.c.yo&&!P.c.visto){arnSeen();arnHt=0;arnGlow()}if(arnVis())arnUI()}
-function arnBars(){var P=arnPl;P.F.forEach(function(f,i){var e=$("arf"+i);if(!e)return;e.querySelector("i").style.width=Math.max(0,
-  Math.round(f.hp/f.mx*100))+"%";
- e.classList.toggle("ko",f.hp<=0)})}
-/* aplica los sucesos del registro hasta el segundo t: [t, quién, tipo, a quién, cantidad, crítico] */
-function arnStep(t){var P=arnPl;if(!P)return;var L=P.c.log,F=P.F,ln="";
- while(P.i<L.length&&L[P.i][0]<=t){var x=L[P.i++],a=F[x[1]],v=F[x[3]],k=x[2],d=x[4]|0;
-  if(k==="rev")F.forEach(function(f){if(a&&f.sd===a.sd&&f.hp<=0)f.hp=f.mx});
-  else if(v&&d){v.hp=ARHEAL[k]?Math.min(v.mx,v.hp+d):Math.max(0,v.hp-d);var e=$("arf"+x[3]);
-   if(e&&t<1e9){var s=e.querySelector(".arv");s.textContent=(ARHEAL[k]?"+":"−")+fmt(d);s.className="arv "+(ARHEAL[k]?"arg":"arr")}}
-  if(a)ln=esc(arnNm(a.id))+" "+(ARIC[k]||"✨")+(v&&x[3]!==x[1]?" → "+esc(arnNm(v.id)):"")+(d?" "+(ARHEAL[k]?"+":"−")+fmt(d):"")+(x[5]?" ¡crítico!":"")}
- if(ln&&t<1e9)P.o.querySelector(".arlg").innerHTML=ln;arnBars()}
-function arnEnd(){var P=arnPl;if(!P||P.end)return;P.end=true;clearInterval(P.iv);var c=P.c,yo=c.yo|0,w=c.res&&c.res.win===yo,p=yo?c.pts_d|0:c.pts_a|0;
- P.o.querySelectorAll(".arv").forEach(function(s){s.textContent=""});
- P.o.querySelector(".arlg").innerHTML='<b class="'+(w?"arg":"arr")+'" style="font-size:22px">'+(w?"🏆 ¡Victoria!":"💀 Derrota")+'</b><br>'+
-  (c.res&&c.res.fin==="tiempo"?"Se acabó el tiempo: gana quien tiene más vida en total.":"Por KO.")+'<br>🏅 '+(p>0?"+":p<0?"−":"±")+Math.abs(p)+' puntos';
- P.o.querySelector(".arct").innerHTML='<button class="btn" data-k="x">Cerrar</button>'}
-function arnClick(e){var b=e.target.closest("[data-ar]");if(!b)return;var a=b.dataset.ar.split(":"),k=a[0],sd=a[1];
+function arnClick(e){var cf=e.target.closest(".arcfg"),q;
+ if(cf&&(q=e.target.closest("[data-tg],button[data-au],button[data-am],button[data-aw],button[data-ai]"))){if(q.disabled)return;var sd0=cf.dataset.sd;
+  arnWith(sd0,function(){skSel=arnCsel(sd0,arnIds(sd0));skClick(e)});dirty=true;save();arnUI();return}
+ var b=e.target.closest("[data-ar]");if(!b)return;var a=b.dataset.ar.split(":"),k=a[0],sd=a[1];
  if(k==="go"){goPanel("save");return}if(k==="fri"){goPanel("fri");return}
  if(k==="re"){arnHt=0;arnLoad();return}
  if(k==="tg"){arnOp[sd]=!arnOp[sd];if(sd==="h"&&arnOp.h&&arnH&&arnH.nuevos){arnSeen();arnGlow()}arnUI();return}
  if(k==="ch"){var t=arnIds(sd).slice(),i=+a[2],j=t.indexOf(i);if(j>-1){if(t.length>1)t.splice(j,1)}else if(t.length<3)t.push(i);else{
   arnMsg="Máximo 3: quita uno antes.";arnUI();return}
   S.ar[sd].t=t;arnMsg="";dirty=true;save();arnUI();return}
- if(k==="cp"){arnCopyCfg(sd);arnMsg="✓ Automático copiado de la partida.";arnUI();return}
+ if(k==="cp"){arnCopyCfg(sd);arnMsg="✓ Automático de la partida copiado al equipo de "+(sd==="d"?"defensa.":"ataque.");arnUI();return}
+ if(k==="cs"){arnCs[sd]=+a[2];arnUI();return}
  if(k==="up"){arnMsg="Subiendo…";arnUI();arnSaveDef(function(er){arnMsg=er?"⚠️ "+esc(er):"✓ Defensa actualizada: los rivales ya la ven.";arnUI()});return}
  if(k==="rv"){arnCard(a.slice(1).join(":"));return}
  if(k==="ver")arnGet(+sd||sd,function(c){if(!c){arnMsg="⚠️ No se pudo cargar el combate.";arnUI();return}
   var h=(arnH&&arnH.l||[]).filter(function(x){return String(x.id)===String(sd)})[0];c.visto=h?h.visto:true;arnPlay(c)})}
-function arnChange(e){var s=e.target.closest("select[data-arsel]");if(!s)return;var sd=s.dataset.arsel.split(":")[1];S.ar[sd].pet=s.value;dirty=true;save();
+function arnChange(e){var cf=e.target.closest(".arcfg");if(cf){var sd0=cf.dataset.sd;arnWith(sd0,function(){skSel=arnCsel(sd0,arnIds(sd0));auChange(e)});
+  dirty=true;save();arnUI();return}
+ var s=e.target.closest("select[data-arsel]");if(!s)return;var sd=s.dataset.arsel.split(":")[1];S.ar[sd].pet=s.value;dirty=true;save();
   arnUI()}

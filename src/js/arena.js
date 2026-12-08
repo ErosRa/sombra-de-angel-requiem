@@ -1,6 +1,6 @@
 /* ARENA (PvP asíncrono, combates automáticos): equipos de defensa y de ataque, cada uno con su FOTO y su propia configuración automática.
    S.ar = {d:{t,pet,c,f}, a:{t,pet,c}}: t = personajes (máx. 3), pet = mascota ("" = la equipada), c = configuración automática
-   {au,aui,aum,aiw} (null = aún no tiene: se copia la de la partida), f = foto guardada (solo la defensa; la de ataque se hace al atacar).
+   {au,aui,aum,aiw} (propia de la Arena; null = todo «Inteligente»), f = foto guardada (solo la defensa; la de ataque se hace al atacar).
    El combate está en arena_sim.js. Nota: docs/progresion/arena.md. */
 var ARPOT=3,ARTMAX=40,ARMIN=30,ARDMG=.25; /* pociones virtuales por bando, límite de turnos (1 turno = 3 s de combate), etapa mínima,
  daño entre jugadores (×, para que no caigan de un golpe; las curas van por % de vida y no cambian) */
@@ -15,7 +15,8 @@ function arnK(){var mgr=Object.keys(MG).filter(function(m){return MG[m].r});
 function arnCopy(o){return o===undefined||o===null?null:JSON.parse(JSON.stringify(o))}
 /* configuración automática de la partida normal (copia) */
 function arnCfgNow(){return{au:arnCopy(S.au)||{},aui:arnCopy(S.aui)||{},aum:arnCopy(S.aum)||{},aiw:arnCopy(S.aiw)||{}}}
-function arnCfg(sd){var x=S.ar[sd];if(!x.c)x.c=arnCfgNow();return x.c}
+/* automático de PvP: propio de cada equipo; empieza en «Inteligente» (no se copia solo de la partida) */
+function arnCfg(sd){var x=S.ar[sd],c=x.c||{};x.c={au:c.au||{},aui:c.aui||{},aum:c.aum||{},aiw:c.aiw||{}};return x.c}
 function arnCopyCfg(sd){S.ar[sd].c=arnCfgNow();dirty=true;save()}
 /* personajes del equipo: los elegidos que sigan siendo tuyos; si no hay ninguno, el equipo de la partida */
 function arnIds(sd){var l=S.ar[sd].t.filter(function(i){return S.own[i]});return l.length?l:team().slice(0,3)}
