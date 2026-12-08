@@ -18,9 +18,10 @@ function rpInit(){var P=parent,c=P.arnRepData;if(!c)return;
  fitArena();window.addEventListener("resize",function(){fitArena();if(ARR.side>-1){var s=ARR.side;ARR.side=-1;rpLay(s)}});
  rpLay(ARR.yo);ARR.groups=rpGroups(c.log);ST(rpNext,700)}
 /* la escena se dibuja siempre a 560 px (como en PC, caben los dos equipos) y se encoge entera al ancho del marco */
-function rpFit(){var aw=$("aw"),ar=$("arena"),W=aw.clientWidth||560,k=W/560;ar.style.width="560px";ar.style.left="0";ar.style.transform="scale("+k+")";
+function rpFit(){var aw=$("aw"),ar=$("arena"),W=aw.clientWidth||560,k=W/560;ar.style.width="560px";ar.style.left="0";
  aw.style.height=Math.round(300*k)+"px";arK=k;if(ARR)ARR.k=k;rpFlip()}
-function rpFlip(){var ar=$("arena");ar.style.scale=ARR&&ARR.flip?"-1 1":"";ar.style.translate=ARR&&ARR.flip?Math.round(560*(ARR.k||1))+"px 0":""}
+/* el giro va en transform: las sacudidas animan "translate" y no deben borrarlo */
+function rpFlip(){var ar=$("arena"),k=ARR&&ARR.k||arK||1;ar.style.transform=ARR&&ARR.flip?"translateX("+560*k+"px) scale("+(-k)+","+k+")":"scale("+k+")"}
 /* el motor del juego mira variables globales: aquí se cambian por las de la repetición */
 function rpHooks(){var oC=C,oMk=mk;
  save=fightSave=fightClear=function(){};log=function(){};critArm=function(){};applyFoeSkill=function(){};foeDown=function(){};camMiss=function(){return false};
