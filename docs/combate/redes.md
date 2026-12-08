@@ -113,3 +113,5 @@ Léelo al tocar el árbol de habilidades, sus nodos, puntos, equipadas o al crea
   Si sigue corto, subir `TRDV` (60 → 252 en total); si sobra, bajarlo.
   Números a ojo.
 - Red de Lyra: el hueco `"3_4"` (antes «Próximamente 2») es ahora `heal` (Luz sanadora, ver `habilidades.md`).
+
+- Nodo de defensa FUERTE (+45, `N.big`): botón con clase `fd` (`pestanas.js`, CSS `.tn2.fd`): más grande, marco naranja de cuadrado redondeado y escudo teñido, para distinguirlo de los pequeños (+4).

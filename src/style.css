@@ -822,3 +822,8 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .evq{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:#0b1470;color:var(--gold);font-size:22px;font-weight:bold;cursor:pointer;margin:6px 0}
 .evq.glow{animation:tglow 1.1s ease-in-out infinite alternate}
 .evi{text-align:left;font-size:16px;color:#cdd6ff;background:rgba(14,22,100,.7);border:1px solid rgba(255,216,107,.5);border-radius:8px;padding:6px 10px;margin:6px 0}.evi ul{margin:0;padding-left:18px}.evi li{margin:4px 0}
+
+/* nodo de defensa FUERTE (+45): más grande, de cuadrado redondeado, escudo naranja y brillo */
+.tn2.fd{width:54px;height:54px;border-radius:12px;border-color:#ff9a3a;border-width:4px;background:radial-gradient(circle,#5a2a08,#2a1204)}
+.tn2.fd .ic{width:36px;height:36px;filter:hue-rotate(150deg) saturate(2.2) brightness(1.15) drop-shadow(0 0 4px #ff9a3a)}
+.tn2.fd.on{box-shadow:0 0 16px #ff9a3acc;background:radial-gradient(circle,#6a3208,#2a1204)}
