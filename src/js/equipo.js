@@ -126,13 +126,18 @@ function upBlock(p,sl){var e=EQ[p.t],mx=RLV[e[3]][1],h='<div class="upb">';
  var c=upCost(p),have=S.mats.piedra_mejora||0,ok=have>=c.s&&S.gil>=c.g;
  return h+'<div>⬆ Subir a <b>Nv '+(p.l+1)+'</b> (máx. '+mx+'): <span style="color:'+(have>=c.s?'inherit':'#e66')+'">'+MAT.piedra_mejora[1]+' '+c.s+' <span class="dim">(tienes '+have+')</span></span> · <span style="color:'+(S.gil>=c.g?'inherit':'#e66')+'">💰 '+fmt(c.g)+' ryo</span></div><div class="dim">Quedaría: '+eqStat(upPiece(p,p.l+1))+'</div><button class="btn'+(S.tutUp===1?' gd':'')+'" data-a="up" data-s="'+sl+'"'+(ok?'':' disabled')+'>Subir de nivel</button>'+upMaxBtn(p,sl)+'</div>'}
 function upMaxLv(p){var mx=RLV[EQ[p.t][3]][1],l=p.l,st=S.mats.piedra_mejora||0,g=S.gil,c;while(l<mx){c={s:stoneL(l),g:Math.round(30*Math.pow(1.127,l))};if(st<c.s||g<c.g)break;st-=c.s;g-=c.g;l++}return l} /* nivel al que llegarías con tus piedras y ryo */
-function upMaxBtn(p,sl){var t=upMaxLv(p);return t>p.l+1?'<button class="btn" data-a="upmax" data-s="'+sl+'">⏫ Subir al máximo: Nv '+t+'</button>':''}
+function upMaxCost(p,t){var l,r={s:0,g:0};for(l=p.l;l<t;l++){r.s+=stoneL(l);r.g+=Math.round(30*Math.pow(1.127,l))}return r}
+var upMaxAsk="";
+function upMaxBtn(p,sl){var t=upMaxLv(p);if(t<=p.l+1)return'';var k=sl+":"+p.l+":"+t,c=upMaxCost(p,t);
+ return upMaxAsk===k?'<div class="dim">Gastarás '+MAT.piedra_mejora[1]+' '+c.s+' · 💰 '+fmt(c.g)+' ryo</div><button class="btn gd" data-a="upmax" data-s="'+sl+'">✔ Confirmar: Nv '+t+'</button>'
+  :'<button class="btn" data-a="upmax" data-s="'+sl+'">⏫ Subir al máximo: Nv '+t+'</button>'}
 var UPT=0,invScK="";
 function eqUp(sl){UPT=performance.now();var m=EQM(invChar),p=m[sl];if(!p)return;var e=EQ[p.t],c=upCost(p);if(p.l>=RLV[e[3]][1]||(S.mats.piedra_mejora||0)<c.s||S.gil<c.g)return;
  S.mats.piedra_mejora-=c.s;S.gil-=c.g;m[sl]=upPiece(p,p.l+1);if(S.tutUp===1)S.tutUp=2;
  dirty=true;initHP();save();log(e[0]+" sube a Nv "+(p.l+1)+" (−"+c.s+" "+MAT.piedra_mejora[0]+", −"+fmt(c.g)+" ryo).");invKey="";renderInv()}
-function eqUpMax(sl){UPT=performance.now();var m=EQM(invChar),p=m[sl];if(!p)return;var e=EQ[p.t],t=upMaxLv(p),l,ps=0,pg=0;if(t<=p.l)return;
- for(l=p.l;l<t;l++){ps+=stoneL(l);pg+=Math.round(30*Math.pow(1.127,l))}
+function eqUpMax(sl){UPT=performance.now();var m=EQM(invChar),p=m[sl];if(!p)return;var e=EQ[p.t],t=upMaxLv(p),c,ps,pg,k=sl+":"+p.l+":"+t;if(t<=p.l)return;
+ if(upMaxAsk!==k){upMaxAsk=k;invKey="";return renderInv()}
+ upMaxAsk="";c=upMaxCost(p,t);ps=c.s;pg=c.g;
  S.mats.piedra_mejora-=ps;S.gil-=pg;m[sl]=upPiece(p,t);if(S.tutUp===1)S.tutUp=2;
  dirty=true;initHP();save();log(e[0]+" sube a Nv "+t+" (−"+ps+" "+MAT.piedra_mejora[0]+", −"+fmt(pg)+" ryo).");invKey="";renderInv()}
 function upShow(){popup('<h2>⬆️ ¡Sube de nivel tu equipo!</h2><p>Las piezas se pueden <b>mejorar</b>. Cada rareza tiene un nivel máximo: blanca 10, verde 20, azul 30, morada 40 y legendaria 50.</p><p>1. Toca la pieza que llevas puesta (en el muñeco).<br>2. Pulsa <b>«Subir de nivel»</b>.</p><ul><li>Cada subida cuesta <b>🌠 piedras de mejora</b> y <b>ryo</b>.</li><li>Las piedras las sueltan <b>todos los monstruos</b>, pero pocas: úsalas con cabeza.</li></ul><p class="dim">Te regalamos unas cuantas piedras para empezar.</p>')}
@@ -200,7 +205,7 @@ var invDollOff=false;
 function renderInv(){
  var pe=$("p-eq");if(!S.own[26]||pe.hidden)return;
  var lkE=!ul("eqp");if(lkE&&invCat==="eq")invCat="mat";pe.classList.toggle("lkeq",lkE);
- if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,S.rec,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,invDollOff,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR,invDelInfo]);if(key===invKey)return;invKey=key;
+ if(!S.own[invChar])invChar=26;var key=JSON.stringify([S.eq,S.eqc,S.bag,S.mats,S.items,S.scr,S.rec,bAct("wood"),bAct("ore"),S.gems,S.gs,invSel,invCat,invTy,CH[26][0],pe.hidden,lkE,invChar,invDollOff,!!S.own[24],!!S.own[25],invDel,invDelOpen,invDelR,invDelInfo,upMaxAsk]);if(key===invKey)return;invKey=key;
  var h;
  if(!pe.hidden){
   var b=eqBonus(invChar),mq=EQM(invChar);h='';
