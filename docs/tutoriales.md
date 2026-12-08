@@ -27,7 +27,7 @@ Las guías van en una cola (`S.gq`): si hay otra pendiente delante (p. ej. Habil
 - Primera mascota → Mascotas (`pet`). GUIADO.
 - Etapa 10 superada → Incursiones (`inc`, `tutIncB`). GUIADO.
 - Orin (primera charla) → NPCs (`orin`). GUIADO. Llegar al Clan → NPCs con Daren (`daren`). GUIADO.
-- Arena (`S.tutAr`, `arOn`/`arStep` en `arena_ui.js`): tras el del Mercado, con la Arena abierta (etapa 30 superada) y con cuenta y apodo. FORZADO: Social → Arena → abrir «Defensa» → «Actualizar defensa» → un rival (el verde si hay) → «Atacar». Sin rivales, sin ataques o sin conexión, se da por hecho.
+- Arena (`S.tutAr`, `arOn`/`arStep` en `arena_ui.js`): tras el del Mercado, con la Arena abierta (etapa 30 superada) y con cuenta y apodo. FORZADO: Batalla → Arena → abrir «Defensa» → «Actualizar defensa» → un rival (el verde si hay) → «Atacar». Sin rivales, sin ataques o sin conexión, se da por hecho.
 - Primera esquirla (`esq`), primera gema → Magias (`gem`), primer Acero del Clan (`acero`), Mercado tras el jefe 30 (`mkt`). GUIADOS.
 - Veneno (`psnTut`): ventana normal la primera vez que envenenan a alguien.
 - Rasgos de los enemigos (`trIntro`, 2026-12-05): la primera vez que sale cada rasgo (Cazador, Coraza de la manada, Chupasangre, Veneno fuerte, Telaraña, Furia) en un combate, ventana corta con su nombre, qué hace y cómo pararlo (`S.trSeen`); y la primera vez con grupo, la pista de «Marcar presa» (`S.trSeen.prey`). NO forzados con capa gris: ventana normal con botón (para el combate hasta pulsarlo), sin repetir desde Más → Tutorial (se relee tocando el icono del rasgo sobre el enemigo). No salen hasta que `S.tutHeal`===2 ni con otra ventana abierta.
