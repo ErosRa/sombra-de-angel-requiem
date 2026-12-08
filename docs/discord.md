@@ -14,6 +14,9 @@ Todos los canales llevan icono delante y separador «┃» (ej. `👋┃bienveni
 - ━━ 🔊 VOZ ━━: 🔊 Sala, 🎲 Juegos.
 - Roles: 🛡️ Moderador (rojo) y ⚔️ Jugador (amarillo); adorno, no hace falta: el público ya escribe en JUEGO y COMUNIDAD.
 
+## Banner
+El banner del servidor exige nivel 2 de mejoras (boosts); el servidor está en nivel 0 y Discord lo ignora. La imagen del menú de inicio (`logo_sombra_requiem.webp`, redimensionada a 960x540) va dentro del mensaje fijado de 👋┃bienvenida. Si el servidor sube de nivel: `PATCH /guilds/ID` con `banner` en base64.
+
 ## Pendiente
 - Elegir moderadores.
 - Al subir versión: publicar sus notas en novedades-versión y avisar en anuncios (ya están 0.5.5 y 0.5.1).
