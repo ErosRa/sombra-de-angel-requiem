@@ -767,28 +767,17 @@ h3.dsp{margin:10px 0 6px}
 .arpk.sm{width:76px;font-size:12px}.arpk small{color:var(--gold)}
 .arno{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1030;font-size:14px;line-height:24px}
 .armini{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
-.arrp{max-width:440px;width:100%}.arstg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 4px;border-radius:10px;
- background:linear-gradient(#0b1250,#1d2a6a 55%,#3a2c18)}.arsd{display:flex;flex-direction:column;gap:6px;align-items:center}
-.arsd.me .arfi:nth-child(2),.arsd.foe .arfi:nth-child(2){margin-left:0}.arsd.me .arfi:nth-child(2){transform:translateX(18px)}.arsd.foe .arfi:nth-child(2){transform:translateX(-18px)}
-.arfi{position:relative;width:110px;text-align:center}.arsp{height:78px;display:flex;align-items:flex-end;justify-content:center}
-.arsp .vp,.arsp .px{height:78px;width:auto;max-width:100px}.arsd.foe .arsp{transform:scaleX(-1)}
-.arnm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arbar{height:8px;border-radius:4px;background:#1a1f50;border:1px solid #3a4ad0;overflow:hidden}.arbar i{display:block;height:100%;background:#4ad16a;transition:width .3s}
-.arsd.foe .arbar i{background:#e0504a}.arlg{min-height:3.2em;margin:8px 0}
-.arfi.ko .arsp{filter:grayscale(1) brightness(.5);transform:rotate(-80deg) translateY(20px);transition:transform .4s,filter .4s}
-.arsd.foe .arfi.ko .arsp{transform:scaleX(-1) rotate(-80deg) translateY(20px)}
-.arsd.me .arfi.lu .arsp{animation:arlu .38s}.arsd.foe .arfi.lu .arsp{animation:arluf .38s}
-@keyframes arlu{50%{transform:translateX(34px) scale(1.08)}}@keyframes arluf{50%{transform:scaleX(-1) translateX(34px) scale(1.08)}}
-.arfi.hit .arsp>*{animation:arhit .38s}@keyframes arhit{0%,100%{transform:none;filter:none}25%{transform:translateX(-6px);filter:brightness(2.2) sepia(1) hue-rotate(-40deg)}
- 75%{transform:translateX(6px)}}
-.arfi.glw .arsp>*{animation:arglw .5s}@keyframes arglw{50%{filter:brightness(1.6) drop-shadow(0 0 8px #6fe58a)}}
-.arfi.cast .arsp>*{animation:arcast .42s}@keyframes arcast{50%{transform:translateY(-8px);filter:brightness(1.4)}}
-.arfl{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-weight:bold;font-size:18px;pointer-events:none;animation:arfl 1s forwards;
- text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap}.arfl.dm{color:#ff8a8a}.arfl.cr{color:#ffd86b;font-size:23px}.arfl.hl{color:#6fe58a}
-.arfl.pop{font-size:26px;top:0}@keyframes arfl{0%{opacity:0;margin-top:8px}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.arrp{max-width:440px;width:100%}.arlg{min-height:3.2em;margin:8px 0}
 #p-arena .stx>div:not(.arch):not(.aum):not(.sumrow){display:block}#p-arena .stx .stx{margin-top:6px}
 .arfc{display:block;position:relative;overflow:hidden;width:64px;height:64px;border-radius:8px;background:#050a40}
 .arfc .vp{position:absolute;left:50%;top:-6%;height:420%;width:auto;max-width:none;margin:0;transform:translateX(-50%)}
 .arpk.sm .arfc{width:44px;height:44px}.armini .arfc{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold)}
 .arfc.f24 .vp{left:72%;top:-8%}.arfc.f25 .vp{left:70%;top:-7%}.arfc.f26 .vp{left:30%;top:-1%}
 .arfc .px{width:100%;height:100%}
+/* Arena: repetición con la pantalla de combate (marco con index.html?arnrep=1) */
+.arpo .arrp{max-width:564px}.arfr{display:block;width:100%;aspect-ratio:560/302;height:auto;border:0;border-radius:8px;background:#000}
+body.arnrep{margin:0;padding:0;background:#000;overflow:hidden}body.arnrep>*:not(#aw){display:none!important}body.arnrep #aw{margin:0;max-width:none}
+body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:none!important}
+.arnop{position:absolute;inset:0;pointer-events:none}.arrm>img{scale:-1 1}
+.arhb{position:absolute;left:50%;top:-12px;width:58px;margin-left:-29px;height:7px;background:#1a1f50;border:1px solid #000;border-radius:4px;display:flex;justify-content:center;z-index:3}
+.arhb i{display:block;height:100%;background:#4ad16a;border-radius:3px}.arhb.rv i{background:#e0504a}.ally.ko .arhb{visibility:hidden}

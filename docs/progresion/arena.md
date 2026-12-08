@@ -1,6 +1,6 @@
 # Progresión: Arena (PvP online, combates automáticos)
 
-Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla), `src/js/arena.js` (equipos, fotos y servidor) `src/js/arena_ui.js` (pantalla) y `src/js/arena_ver.js` (repetición provisional).
+Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código: `src/js/arena_sim.js` (combate sin pantalla), `src/js/arena.js` (equipos, fotos y servidor) `src/js/arena_ui.js` (pantalla), `src/js/arena_ver.js` (ventana de la repetición) y `src/js/arena_rep.js` (repetición con el combate de las etapas).
 
 ## Etapas
 1. HECHA: combate sin pantalla + equipos de defensa/ataque con foto y automático propio. Probado en local (`node tools/arena_prueba.js [nivel] [combates]`).
@@ -74,8 +74,17 @@ Léelo al tocar la Arena. Diseño aprobado por el usuario el 2026-12-07. Código
   y `skOpen` por los del equipo (y anula `save`/`render`), así los clics de esos editores (`skClick`, `auChange`) escriben en el equipo y no en la partida.
 - «📜 Combates»: historial (punto rojo en los no vistos); tocar uno abre su repetición (`arnGet` → `arnPlay`).
 - Listas «🤝 Amigos» y «⚔️ Rivales»: tocar una fila abre la ficha (`arnCard`: equipo, puntos en juego, «⚔️ Atacar»; ✕ y se cierra pulsando fuera).
-- Repetición (`arnPlay`, PROVISIONAL): dibujos de los personajes con animaciones sencillas, x2 y «⏭️ Saltar», y al final victoria/derrota y puntos.
-  El usuario la quiere IGUAL que el combate de las etapas (fondo del Clan, mismas animaciones): ver pendientes.
+- Repetición (`arnPlay` en arena_ver.js): ventana con ✕, x2 y «⏭️ Saltar» y, dentro, un MARCO con el juego en modo solo mirar (`index.html?arnrep=1`):
+  `init()` ve `ARNREP` y llama a `rpInit()` (arena_rep.js) en vez de arrancar la partida: no guarda, no conecta con la nube, no corre el bucle del combate.
+  Lee el combate de `parent.arnRepData` y al acabar llama a `parent.arnRepEnd()` (cartel de victoria/derrota y puntos).
+- Cómo se ve: la pantalla de combate de las etapas con el fondo del Clan y las MISMAS animaciones. El bando que actúa se coloca como «tu equipo» (`#allies`,
+  con `arena()`) y el otro en espejo a la derecha (`#arnop`, clase `.arrm`, imágenes giradas); si actúa el rival, la escena entera se gira
+  (`scale:-1 1` + `translate`, `rpFlip`) y `C()` y `mk()` se corrigen para que posiciones y textos salgan bien. La escena se dibuja a 560 px y se encoge
+  al ancho del marco (`rpFit`), así caben los dos equipos.
+- Cada turno del registro (`rpGroups`: mismo luchador y mismo instante) lanza la función del juego que toca (`rpDo`: `basicAttack`, `useSkill`, `crossCut`,
+  `quakeGo`, `provoke`, `lyraHealBuff`, `revive`, `useItem`, `castMagic`) con el motor «enganchado» (`rpHooks`: `team`, `st`, `TF`, `TE`, `hitFoe`,
+  `healNow`… leen la repetición). Los números que se ven salen del registro (se ajusta el ataque para que el golpe sume lo del servidor) y la vida
+  la pone siempre el registro (`rpApply`). Barras de vida propias (`.arhb`, verdes las tuyas y rojas las del rival). `ARR.lg` = registro de pruebas.
   Se dibuja con el registro del servidor (`log`): cada curación lleva su objetivo, también la plegaria de Lyra (una entrada por aliado).
 - Avisos al defensor: `arnPoll` (cada 3 min, desde `frPush`) mira el historial; si hay defensas nuevas, la pestaña brilla y sale un mensaje en el registro.
   Al abrir «Combates» o ver la repetición, `arena_visto` las marca como vistas.

@@ -34,8 +34,4 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 30. Revisar TODAS las interfaces del juego con las pautas de `docs/interfaz/mejoras_ui.md` (menos texto, iconos, desplegables, ✕ para cerrar), pantalla por pantalla. Ya hechas: Estadísticas y ficha de mascota.
 31. AL FINAL DEL DÍA (2026-12-07, a pedido del usuario): subir `VER` y añadir a `VERNOTES` (`src/textos.js`) los cambios de interfaz de hoy, en lenguaje sencillo: Estadísticas plegables; ficha de mascota con botín en iconos, ✕ y Equipar/Quitar en la lista; mascotas por descubrir plegadas; ✕ en Poder de equipo y ficha de jugador; Taller con texto reducido; Habilidades y Magias plegables; Mochila con bonificación en iconos, muñeco plegable, ✕ fija, Destruir sobrantes plegable y metales nobles en Recolección; desplegables con aspecto de botón.
 32. ARENA online (PvP automático): hecha (4 etapas). Falta: probarla con dos cuentas reales; temporadas y ligas (`docs/progresion/arena.md`).
-  - VER EL COMBATE como en las etapas (pedido del usuario): misma pantalla de combate, fondo del Clan, mismas animaciones, leyendo el registro del servidor
-    (el resultado no se recalcula). Las animaciones de aliados calculan su propio daño (`basicAttack`…): hay que hacer que muestren el del registro.
-    Lado derecho: o personajes rivales en espejo con sus animaciones reales (mucho trabajo) o sus dibujos atacando al estilo de los enemigos
-    (recomendado para empezar). Pendiente de que el usuario elija; recomendado hacerlo en una sesión nueva con Opus. Al hacerlo, quitar `arena_ver.js`.
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.
