@@ -1,5 +1,5 @@
 # Plan de marketing: estrategia (mes 1: 9 dic 2026 – 8 ene 2027)
-Estado: PROPUESTA, pendiente de que el usuario la apruebe. Calendario día a día: `docs/marketing/calendario_mes1.md`.
+Estado: APROBADO por el usuario (2026-12-08). Calendario día a día: `docs/marketing/calendario_mes1.md`.
 Reglas de publicar en Instagram (hashtags, borrar lo subido, URL pública): `docs/redes_sociales.md`.
 
 ## 1. Objetivo del mes
@@ -25,7 +25,7 @@ como contenido ni decir «dibujado a mano». Enseñar el juego terminado.
 
 ## 4. Ritmo recomendado (sostenible)
 - Reel: TODOS los días, corto (7–15 s), con gancho en el primer segundo y texto grande en pantalla.
-- Carrusel: 3 por semana (lunes, miércoles, viernes). Imagen suelta: 1–2 por semana.
+- Carrusel: TODOS los días (decisión del usuario). Si un día no da tiempo, vale una imagen suelta.
 - Historia (story): todos los días; barata de hacer (una captura, una encuesta, el Reel compartido).
 - Hora de publicar: 19:00–21:00 hora de España (pilla la tarde de Latinoamérica).
 - Hashtags: máximo 5. Juegos de 5 para ir rotando:
@@ -49,7 +49,8 @@ Por orden de importancia:
 5. Dentro del juego (encargos de código para Sonnet, solo si el usuario los aprueba):
    - Botón «Síguenos» (Instagram/Discord) en Más → Novedades.
    - Botón «Compartir» tras ganar a un jefe: genera una imagen bonita con el resultado para enviarla.
-   - Evento de Navidad pequeño (un cofre o un objeto con aspecto navideño del 20 dic al 6 ene), si da tiempo.
+   - Evento de Navidad pequeño (cofre u objeto navideño hasta el 6 ene): SOLO si en las semanas 1–2 llegan
+     jugadores nuevos. Se decide el lunes 21 dic mirando los Resultados; si no, no se hace.
 6. Colaboraciones: escribir a 5–10 cuentas pequeñas en español de pixel art o juegos indie (1.000–20.000 seguidores)
    ofreciendo que prueben el juego. Mejor en la semana 3–4, con ya bastantes publicaciones en la cuenta.
 
@@ -83,5 +84,5 @@ Prompt diario (Haiku):
 
 ## 8. Riesgos
 - El conector está en plan de prueba (Trial): si caduca, se publica a mano con los textos del calendario.
-- Producir un Reel al día cuesta fichas: por eso se hacen todos juntos el lunes y son cortos.
+- Producir un Reel y un carrusel al día cuesta fichas: por eso se hacen todos juntos el lunes y son cortos.
 - Que la web falle el día de más visitas: antes de cada publicación fuerte, abrir el juego y comprobarlo.
