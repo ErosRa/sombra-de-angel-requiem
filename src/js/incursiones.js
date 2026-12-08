@@ -66,7 +66,7 @@ function renderInc(){
  if(S.best>=10&&!S.tutInc){S.tutInc=1;dirty=true;guide("inc")}
  if(S.best>=20&&!S.tutInc2&&S.tutInc&&!document.querySelector(".ovl")){S.tutInc2=1;dirty=true;incShow2()}
  var pn=$("p-inc");if(!pn||pn.hidden)return;
- var key=JSON.stringify([S.best,S.inc,S.mats.piedra_mejora||0,!!INC,S.tutIncB,Math.floor(Date.now()/60000)]);if(key===incKey)return;incKey=key;
+ var key=JSON.stringify([S.best,S.inc,S.mats.piedra_mejora||0,!!INC,S.tutIncB,incLeft()]);if(key===incKey)return;incKey=key;
  var h='<h2>🏰 Incursiones</h2><div class="dim">Entradas de hoy: <b style="color:var(--gold)">'+incLeft()+' / '+INC_DAY+'</b> (entre todas) · se renuevan a medianoche · 🌠 Piedras: <b>'+(S.mats.piedra_mejora||0)+'</b></div>';
  var tp=teamPow();
  INCS.forEach(function(c){
