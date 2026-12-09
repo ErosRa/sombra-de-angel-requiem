@@ -71,6 +71,13 @@ function stBlock(ic,name,d,suf,txt){suf=suf||"";
   h+='<div><span class="dot" style="background:'+x[1]+'"></span>'+x[0]+ex+'<b>'+(i===0?"":x[2]<0?"":"+")+fmt(x[2])+suf+'</b></div>'});
  return h+(op?'</div>'+(txt?'<div class="dim" style="margin-top:4px">'+txt+'</div>':""):"")+'</div>';
 }
+function ybBlock(id){ /* barra amarilla: va por tiempo (CMDT), no por velocidad */
+ var n="Barra amarilla",op=stOpen[n],t=CMDT[id]||24,cs=Math.round(ybMax(id)*2),tr=cs-2,sg=(t/2).toFixed(0);
+ var h='<div class="stb"><div class="sth dsc'+(op?" open":"")+'" data-tg="'+n+'"><span>'+ic("ybar")+' '+n+'</span><b>'+sg+' s/casilla</b></div>';
+ if(!op)return h+'</div>';
+ h+='<div class="stl"><div>Casillas<b>'+cs+(tr>0?' <small>(+'+tr+' del árbol)</small>':"")+'</b></div><div>Llenarla entera<b>'+fmt(t/2*cs)+' s</b></div></div>';
+ return h+'<div class="dim" style="margin-top:4px">Se llena con el <b>tiempo</b>, no con la velocidad. Cada personaje tiene su ritmo fijo.'
+  +' La magia «Prisa» la acelera mientras dura.</div></div>'}
 function stSec(n){return '<h3 class="skl dsp'+(stOpen[n]?" open":"")+'" data-tg="'+n+'">'+n+'</h3>'}
 function renderStats(){
  var pn=$("p-stats");if(pn.hidden)return;
@@ -83,6 +90,7 @@ function renderStats(){
  h+=stBlock(ic("atk"),"Ataque",B.a,"",id===25?"Lyra no pega: su <b>curación escala con su ataque</b>. Cada cura recupera <b>"+fmt(B.a.tot*LYK*(1+B.sa.tot/100))+"</b> de vida a cada aliado (ataque × "+LYK.toString().replace(".",",")+" × sanación).":undefined)+stBlock(ic("hp"),"Vida (PV)",B.h);
  h+=stBlock(ic("def"),"Defensa",B.d,"","Quita un <b>"+Math.round(allyRed(id)*100)+" %</b> del daño de un enemigo de la etapa actual (Nv "+fl.lv+"). No frena sangrado ni veneno.");
  h+=stBlock(ic("speed"),"Velocidad",B.v,"","Su barra de turno tarda <b>"+(300/B.v.tot).toFixed(2)+" s</b> en llenarse (100 = 3 s; más es más rápido).");
+ h+=ybBlock(id);
  if(id===25)h+=stBlock(ic("heal")||"💗","Sanación",B.sa,"%","Aumenta un <b>"+Math.round(B.sa.tot)+" %</b> lo que cura (se multiplica con su ataque). Sale de anillos, colgantes, pendientes, guantes y bastones (al azar).");
  if(id===24||id===26)h+=stBlock(ic("crit"),"Prob. de crítico",B.p,"%","Cada ataque normal tiene un <b>"+Math.round(B.p.tot)+" %</b> de que aparezca el aro del crítico. Si lo aciertas, el golpe hace más daño; si lo fallas, nada.");
  if(id===24||id===26)h+=stBlock(ic("critdmg"),"Daño crítico",B.c,"%","Un crítico hace x<b>"+(1+B.c.tot/100).toFixed(2)+"</b> de daño.");
