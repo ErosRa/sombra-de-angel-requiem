@@ -118,6 +118,7 @@ button:focus-visible,.foe:focus-visible{outline:3px solid var(--gold);outline-of
 .px{width:60px;height:60px;image-rendering:pixelated;display:block;margin:0 auto}.slot .px{width:48px;height:48px}.card .e{line-height:1}
 .aw{position:relative;max-width:920px;margin:8px auto;height:300px}
 .arena{position:absolute;left:0;top:0;width:560px;transform-origin:0 0;isolation:isolate;height:300px;border:2px solid var(--edge);border-radius:8px;overflow:hidden;background:linear-gradient(#0b1470 0,#2a3fd0 55%,#1c6a52 55%,#124034 100%)}
+.arena{overflow-anchor:none} /* el navegador no usa la arena para «sujetar» la pantalla: si no, al golpear la página sube sola */
 .allies{position:absolute;left:4px;top:0;bottom:0;width:62%}
 .ally{position:absolute}.ally .px{width:64px;height:64px;filter:drop-shadow(0 4px 0 #0007)}
 .arena .foe{position:absolute;right:24px;bottom:22px;margin:0;line-height:1;--s:10;pointer-events:none}.foe img{max-width:none}

@@ -6,3 +6,5 @@ Todo al final de `style.css`. Otras notas: `tarjetas_flotantes.md`, `menu.md`.
 - CARTA CAÍDA: al caer, `.pc.ko` se pone gris y cambia el dibujo de pie (`.vp`, oculto) por el agachado `KOI` (`img.kox`, 54 px) con la caída animada `koFall` como en la arena (solo al pasar de vivo a caído, vía `c._k` en `updParty`).
 - PEDESTAL Y MARCO en otras pantallas (mismo estilo): retrato de Estadísticas (`.stf`), cartas de Colección e Invocación (`.card` con dibujo; nombre dorado en mayúsculas) y el muñeco de la Mochila (`.doll`, pedestal dorado). Las cartas de mascotas y otras `.card` sin dibujo no cambian.
 - CABECERA (`.top`: título y contadores de ryo/cristales/colección): marco fino dorado con doble borde interior, título pequeño en mayúsculas espaciadas con degradado dorado y línea de adorno debajo, contadores (20 px) en fila debajo.
+
+- La arena lleva `overflow-anchor:none` (`style.css`): si no, el navegador la usa para «sujetar» la pantalla y, al golpear, la página sube sola (se notaba sobre todo en las incursiones).
