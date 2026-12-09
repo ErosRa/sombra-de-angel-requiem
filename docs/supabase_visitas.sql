@@ -22,6 +22,15 @@ $$;
 revoke all on function public.registrar_visita(text) from public;
 grant execute on function public.registrar_visita(text) to anon, authenticated;
 
--- Consultas (solo desde el panel de Supabase):
---   nuevos por día: select primera::date d, count(*) from public.visitas group by 1 order by 1 desc;
---   total: select count(*) from public.visitas;
+-- VISTA PARA VERLA SIN ESCRIBIR SQL: Table Editor > v_visitas (siempre al día; los jugadores no pueden verla).
+create or replace view public.v_visitas as
+select dia, nuevos, activos from (
+  select 0 as o, 'TOTAL'::text as dia, count(*)::int as nuevos, count(*)::int as activos from public.visitas
+  union all
+  select 1 + (current_date - d.dia)::int, to_char(d.dia, 'DD/MM/YYYY'), coalesce(n.c, 0)::int, coalesce(a.c, 0)::int
+  from generate_series(current_date - 29, current_date, interval '1 day') as g(x)
+  cross join lateral (select g.x::date as dia) d
+  left join (select (primera at time zone 'Europe/Madrid')::date as dia, count(*) c from public.visitas group by 1) n on n.dia = d.dia
+  left join (select (ultima at time zone 'Europe/Madrid')::date as dia, count(*) c from public.visitas group by 1) a on a.dia = d.dia
+) t order by o;
+revoke all on public.v_visitas from public, anon, authenticated;
