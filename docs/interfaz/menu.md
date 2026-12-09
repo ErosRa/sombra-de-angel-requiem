@@ -22,6 +22,7 @@ Otras notas: `tutoriales_guiados.md`, `pestanas.md`, `tarjetas_flotantes.md`, `e
 - El Taller no tiene recetas de nivel 5/10 (las da Orin): solo las de nivel 30 de la Selva (`F30`) y las azules+ del Clan; las plantillas `EQ` viejas se conservan para las piezas ya fabricadas.
 - Los avisos emergentes (`POPS`) se pueden volver a ver en Más → Tutorial → «Avisos del juego».
 - Brillo de la pestaña Mochila: brilla con `S.tutEq===1` solo si además hay alguna pieza en la Mochila (o una nueva mejor). En el selector «Equipar a:» de la Mochila los personajes no elegidos NO brillan.
+- Brillo de Incursiones (`incGlow`, en `incursiones.js`): brilla si quedan entradas hoy y aún no has abierto la pestaña en este día (`S.inc.sn` = día visto); al abrirla se apaga hasta el lote de entradas del día siguiente. No brilla dentro de una incursión ni sin entradas.
 - Brillo de Habilidades (y del grupo Personajes): brilla mientras algún personaje tenga puntos y un nodo del árbol que pueda comprar ya (`trAnyCan`, en `habilidades.js`), o Kuro tenga que elegir su primera habilidad (`skPending`). Solo brilla con puntos NUEVOS: `S.skSeen` guarda los puntos libres cuando el jugador abrió Habilidades (`trGlow`); aunque deje puntos sin gastar no vuelve a brillar hasta que gane más (subir de nivel).
 
 ## Pantalla principal

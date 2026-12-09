@@ -59,10 +59,12 @@ function incEnd(won,quit){
 function incShow(){if(!S.tutIncB&&!(S.inc.n>0))S.tutIncB=1;dirty=true;popup('<h2>🏰 ¡Nuevas incursiones!</h2><p>Has derrotado al <b>Lobo alfa</b> y se abre el <b>Cubil de Nika</b>, tu primera incursión.</p><ul><li>Son <b>5 combates seguidos</b>, con <b>grupos de enemigos</b>, y al final te esperan <b>dos jefes</b>.</li><li>Solo <b>2 entradas al día</b> entre todas las incursiones, se renuevan a medianoche.</li><li>Dan <b>🌠 piedras de mejora</b>. Si caes, te quedas con lo ganado.</li><li>La <b>velocidad x2</b> no se puede usar la primera vez: se abre cuando superas la incursión entera.</li><li>Entre combates recuperas poca vida y <b>los caídos no reviven</b>.</li></ul><p class="dim">Al cerrar esta ventana te señalo el botón <b>Normal</b>: púlsalo para hacer tu primera incursión.</p>')}
 function incShow2(){dirty=true;popup('<h2>🐗 ¡Nueva incursión!</h2><p>Has derrotado al <b>Jabalí alfa</b> y se abre el <b>Cubil del Jabalí</b>.</p><ul><li>Es como el Cubil de Nika, pero algo más difícil.</li><li>En vez de piedras da mucho <b>💰 ryo</b>.</li><li>Las 2 entradas diarias se reparten entre todas las incursiones: elige dónde gastarlas.</li></ul>')}
 var incKey="";
+/* brillo de Incursiones: con entradas del día sin ver; al abrir la pestaña se apaga hasta el lote del día siguiente */
+function incGlow(){if(S.best<10||INC||!incLeft())return false;if(!$("p-inc").hidden){S.inc.sn=incDay();dirty=true}return S.inc.sn!==incDay()}
 function renderInc(){
  var inb=$("tinca"),mp=$("map");if(inb)inb.hidden=!INC;if(mp)mp.style.display=INC?"none":"";
  if(INC){powKey="";$("stage").textContent="🏰 "+INC.c.n+" · "+DIFS[INC.dif].n+" · Combate "+(INC.i+1)+" de "+INC.foes.length+" · "+incGain(INC);$("tprev").disabled=$("tnext").disabled=true}
- var t=$("tinc");if(t){t.hidden=S.best<10;t.classList.toggle("lk",false);t.classList.toggle("glow",S.tutIncB===1)}
+ var t=$("tinc");if(t){t.hidden=S.best<10;t.classList.toggle("lk",false);t.classList.toggle("glow",S.tutIncB===1||incGlow())}
  if(S.best>=10&&!S.tutInc){S.tutInc=1;dirty=true;guide("inc")}
  if(S.best>=20&&!S.tutInc2&&S.tutInc&&!document.querySelector(".ovl")){S.tutInc2=1;dirty=true;incShow2()}
  var pn=$("p-inc");if(!pn||pn.hidden)return;
