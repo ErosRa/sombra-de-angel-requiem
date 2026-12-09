@@ -98,6 +98,7 @@ function clInit(){
  try{if(sessionStorage.getItem("ccNube")){sessionStorage.removeItem("ccNube");clMt="✓ Partida actualizada desde la nube.";log("☁ Partida actualizada desde la nube.")}}catch(e){}
  var L=window.supabase;if(!L||!L.createClient){clUI();return}
  try{SB=L.createClient(SBU,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){SB=null;clUI();return}
+ visitaRegistrar();
  /* CONTADOR DE JUGADORES (2026-12-04): canal «online» de Supabase con presencia; cada pestaña abierta es una conexión con clave al azar y SIN datos (no se sabe quién es). Cuenta todos los juegos abiertos, hayan entrado o no con cuenta. Si falla, el contador queda oculto. */
  try{var onK="p"+Math.random().toString(36).slice(2,10),onC=SB.channel("online",{config:{presence:{key:onK}}});
   onC.on("presence",{event:"sync"},function(){var ps=onC.presenceState(),n=Object.keys(ps).length,b=$("onl");frOn={};Object.keys(ps).forEach(function(k){(ps[k]||[]).forEach(function(m){if(m&&m.u)frOn[m.u]=1})});if(frVis())frUI();if(!b)return;$("onln").textContent=n;b.hidden=n<1});

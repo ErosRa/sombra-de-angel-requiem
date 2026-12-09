@@ -52,3 +52,7 @@ Léelo al tocar la nube, el inicio de sesión, la privacidad o el contador de ju
   Ahora «sincronizado» exige además que la huella local (`clH`) o la hora (`clT-clSync.lt<60000`) coincidan con la última subida;
   si no, sale `clAsk` (¿qué partida conservas?).
   La partida perdida no se pudo recuperar desde aquí (la tabla `saves` no guarda versiones).
+- CONTADOR DE VISITAS (anónimo): `src/js/visitas.js` (`visitaRegistrar`, llamada desde `clInit` al crear el cliente de Supabase).
+  Guarda en localStorage `cc-visita` un código al azar y lo manda a la función `registrar_visita` (tabla `visitas`: `id`, `primera`, `ultima`, `veces`).
+  Sin RLS de lectura: solo se consulta desde el panel de Supabase (consultas en `docs/supabase_visitas.sql`). Sin datos personales ni aviso en pantalla.
+  Si se borra el navegador o se cambia de dispositivo, cuenta como visitante nuevo.
