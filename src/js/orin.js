@@ -92,7 +92,7 @@ function rumor(){ /* pista para quien se saltó a Orin en la etapa 5: de vez en 
  var r1=!S.mt&&S.stage>5&&zoneIx(S.stage)===0,r2=S.mt&&orinDone()&&!S.orinAla; /* r2: tiene el encargo del ala y aún no lo has aceptado */
  if(INC||!(r1||r2)||hdn()||Date.now()-rumT<75000||Math.random()>.5)return;
  var a=$("arena");if(!a)return;rumT=Date.now();var t=r2?(zoneIx(S.stage)===0?ORIN_ALA.r1:ORIN_ALA.r2):["Se oyen ruidos más atrás, entre los árboles…","Algo se mueve en la selva, más atrás…","Se escucha un susurro lejano… viene de más atrás."],e=document.createElement("div");
- e.className="rum";e.textContent=t[Math.floor(Math.random()*t.length)];a.appendChild(e);setTimeout(function(){e.remove()},5300)}
+ e.className="rum orn";e.textContent=t[Math.floor(Math.random()*t.length)];a.appendChild(e);setTimeout(function(){e.remove()},6300)} /* dentro de la arena pero ENCIMA de la mascota y el resto (clase .orn) */
 function wandHide(now){clearTimeout(wandT);var w=$("wand"),l=$("wwl"),bb=$("wbb");if(!w)return;if(now){w.remove();if(l)l.remove();if(bb)bb.remove();return}w.classList.add("out");if(bb)bb.classList.add("out");setTimeout(function(){w.remove();if(l)l.remove();if(bb)bb.remove()},520)}
 function wandRoll(){ /* al empezar cada combate: ¿sale Orin? Sale casi al instante (hay quien mata de un golpe) y NO se esconde al ganar/cambiar de etapa: se va solo a los 10 s. Tiempo real, no depende de la velocidad. */
  clearTimeout(wandR);if(INC)return;
