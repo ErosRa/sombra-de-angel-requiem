@@ -44,21 +44,21 @@ function win(){if(vict)return;if(INC)return incWin();evt("win");fightClear();
  var rg=Math.ceil(rew()*SH()),rc=0;S.gil+=rg;rg+=GRG;GRG=0; /* el cartel enseña el ryo de todo el grupo */S.kills++;S.chW=(S.chW||0)+1;
  var nw=pxNow()>pxBest();
  if(val()){dirty=true;if(nw){log("¡Valerius derrotado! Recibes 3 cristales.");S.cry+=3;rc=3}else log("¡Valerius derrotado otra vez! Sin cristales: ya los recibiste.")}else if(boss()){if(nw){rc=2+Math.floor(S.stage/10);S.cry+=rc;log("¡Guardián derrotado! Recibes cristales.")}else log("¡Guardián derrotado otra vez! Sin cristales: ya los recibiste.")}
- if(nw){S.best=S.stage;S.bsub=S.sub}qCount(1);petKill(TE().rw||1,TE().f);
+ if(nw){S.best=S.stage;S.bsub=S.sub}vNew=nw;qCount(1);petKill(TE().rw||1,TE().f);
  var dr=dropItems(nw&&boss());dropFx();giveXp(SH());
  var cpn=nw&&!S.sub&&cpAt(S.stage),dur=cpn?4200:1800;
  vict=Date.now()+dur;vShow(rg,rc,dr,cpn,dur);if(sumPending())ST(sumCheck,dur+300);var go=cpn&&!S.tutCp?function(){S.tutCp=1;S.unl.farm=1;dirty=true;cpTut(function(){guide("farm");guide("map");nextStage()})}:nextStage;var g1=go;if(nw&&S.stage===30&&!S.sub&&!S.finSel)go=function(){S.finSel=1;S.loop=false;S.lpR=0;dirty=true;selvaFin(g1)}; /* primera vez que cae la Bestia: cartel de gracias y paso seguro a la etapa 31 */ victT=ST(go,dur);if(cpn)log("🚩 Punto de control: si caes, reaparecerás en la etapa "+pxTxt(pxNext(pxNow()))+".");
 }
 function nextStage(){
  if(S.stage===29&&!S.cineB){orinCine(function(){S.cineB=1;dirty=true;nextStage()});return} /* primera vez: cinemática de Orin ANTES de saltar a la etapa 30 (la Bestia); `vict` sigue puesto, así que el combate está en pausa */
- vict=0;var free=canLoop(); /* «Repetir etapa» (2026-12-02, pedido del usuario): SOLO si repites la misma etapa (S.loop en etapa libre) todos se curan al máximo y los caídos reviven llenos; al PASAR a la siguiente etapa (también en las ya superadas) la vida se mantiene: +25 % y los caídos al 30 %. Antes: en cualquier etapa libre se curaba todo al pasar a la siguiente. */
- if(rtOn())pxSet(rtNext(pxNow()));else if(!(S.loop&&free)){if(S.stage>=LASTST&&S.sub>=pasoN(LASTST)){S.stage=LASTST;S.sub=pasoN(LASTST);log("🚧 Aquí acaban las etapas por ahora: ¡próximamente habrá más! Repites la etapa "+LASTST+".")}else pxSet(pxNext(pxNow()))} /* trayecto: a la siguiente etapa elegida (tras la última, a la primera); con S.loop la vida se llena igual que en «Repetir etapa» */
+ vict=0;var nv=vNew;vNew=false;var free=canLoop()&&!nv; /* etapa superada por primera vez: avanza siempre, aunque estés repitiendo */ /* «Repetir etapa» (2026-12-02, pedido del usuario): SOLO si repites la misma etapa (S.loop en etapa libre) todos se curan al máximo y los caídos reviven llenos; al PASAR a la siguiente etapa (también en las ya superadas) la vida se mantiene: +25 % y los caídos al 30 %. Antes: en cualquier etapa libre se curaba todo al pasar a la siguiente. */
+ if(rtOn()&&!nv)pxSet(rtNext(pxNow()));else if(!(S.loop&&free)){if(S.stage>=LASTST&&S.sub>=pasoN(LASTST)){S.stage=LASTST;S.sub=pasoN(LASTST);log("🚧 Aquí acaban las etapas por ahora: ¡próximamente habrá más! Repites la etapa "+LASTST+".")}else pxSet(pxNext(pxNow()))} /* trayecto: a la siguiente etapa elegida (tras la última, a la primera); con S.loop la vida se llena igual que en «Repetir etapa» */
  team().forEach(function(id){var m=mhp(id);if(free&&S.loop)AH[id]=m;else if((AH[id]||0)<=0)AH[id]=Math.ceil(m*.3);else AH[id]=Math.min(m,AH[id]+m*.25);delete PSN[id];delete STN[id];delete WEB[id]});
  spawn();render();frontWarn();
  var f=$("foe");if(f&&!$("p-battle").hidden)A(f,[{opacity:0,transform:"translateX(40px) scale(.9)"},{opacity:1,transform:"none"}],450);
 }
 /* Combate en curso guardado aparte (cada ~0,4 s y al cerrar): si recargas la página en un tramo sin superar, se recupera la vida de aliados y enemigo en vez de empezar de cero (antes era una forma de saltarse el punto de control). */
-var FK="crystal-chronicles-fight",fsT=0,fsL=null; /* fsL: lo último escrito ("" = borrado) para no repetir escrituras */
+var vNew=false,FK="crystal-chronicles-fight",fsT=0,fsL=null; /* fsL: lo último escrito ("" = borrado) para no repetir escrituras */
 function fightClear(){fsL="";try{localStorage.removeItem(FK)}catch(e){}}
 function fightSave(force){if(clNoSave){fightClear();return}
  var n=Date.now();if(!force&&n-fsT<400)return;fsT=n;
