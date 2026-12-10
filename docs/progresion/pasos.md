@@ -62,7 +62,7 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
   El enemigo de un paso lleva `s` y `clanK` usa `PASOK`. Nivel y premios (ryo, experiencia, materiales, mascotas, misiones) = los de
   un combate normal de su etapa N (el premio de grupo `GRPR` según el tamaño del grupo del paso).
 - `boss()` es falso en un paso (sin premio de jefe ni cristales; nunca sale Valerius), también en 45·x.
-- Cada paso superado es punto de control silencioso: al caer se vuelve a `pxNext(pxCp())`; se puede repetir, meter en el bucle y dejar en AFK.
+- Cada paso superado es punto de control silencioso: al caer se vuelve a `pxNext(pxCp())`; se puede repetir, meter en el bucle y dejar en AFK. Al superar el primero sale una ventana que lo explica (`pasoTut`, flag `S.tutPs`). El último paso superado sigue contando aunque ya hayas superado etapas posteriores (`pxLastStep`).
   `S.route` guarda POSICIONES (al cargar, las viejas de etapa suelta pasan a `n*100`).
 - `canGo`, `canLoop`, `autoOk`, `frontWarn`, `travel`, `nextStage`, `wipe`, `fightSave/Restore`, `afkCore/afkRoute/afkRate`, `matBulk`, `petKillG`
   y los botones ◀ ▶ trabajan con posiciones. En un paso nuevo (`pxNow()>pxBest()`) las habilidades van a mano.

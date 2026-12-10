@@ -12,6 +12,13 @@ function cpTut(cb,out){
  o.addEventListener("click",function(e){if(out&&e.target===o){o.remove();return}var b=e.target.closest("button");if(!b)return;o.remove();if(cb)cb()});
  document.body.appendChild(o);
 }
+/* Primer paso (.1, .2…) superado: también es punto de control. */
+function pasoTut(cb){
+ var o=document.createElement("div");o.className="ovl";
+ o.innerHTML='<div class="win"><h2>🚩 ¡Otro punto de control!</h2><p>Las etapas con punto (<b>'+pxTxt(pxNow())+'</b>, .1, .2, .3…) también cuentan como <b>punto de control</b> cuando las superas.</p><p>Si tu equipo cae, volverás justo después del último paso superado y podrás repetir los anteriores para farmear.</p><p><button class="btn" data-y="1">¡Entendido!</button></p></div>';
+ o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;o.remove();if(cb)cb()});
+ document.body.appendChild(o);
+}
 /* ===== DESBLOQUEO PROGRESIVO DE MENÚS (2026-11-29) =====
  Los menús bloqueados se ven en gris con 🔒 (clase `lk` en el .tab original, que syncNav copia a los botones de grupo y subpestañas) y al tocarlos sale `lockMsg`. Estado: `S.unl` = {bag,eqp,sk,pet,farm,craft}. Se abren así: bag = primer botín (`dropItems`), eqp = primera pieza (`qClaim` de Orin; abre Equipo y Estadísticas), sk = protagonista Nv 5, pet = primera mascota, farm = primer punto de control (`win`), craft = llegar al Clan (`S.npc`, Daren). `unlMigrate()` abre lo que una partida vieja ya tenía. LKT[pestaña] = [clave, nombre, pista]. */
 var LKT={arena:["arena","Arena","Se abre cuando superes al jefe de la etapa 30: combates automáticos contra los equipos de otros jugadores."],mkt:["mkt","Mercado","Se abre cuando superes al jefe de la etapa 30. Hasta ahí el juego se juega sin mercado (es como el tutorial); después podrás comprar y vender con otros jugadores."],eq:["bag","Mochila","Se abre cuando consigas tu primer botín: los enemigos sueltan materiales y objetos al derrotarlos."],stats:["eqp","Estadísticas","Se abre cuando consigas tu primera pieza de equipo."],sk:["sk","Habilidades","Se abre cuando el protagonista llegue al nivel 5."],pet:["pet","Mascotas","Se abre cuando desbloquees tu primera mascota."],farm:["farm","Farmeo","Se abre cuando superes tu primer punto de control (etapa 5)."],mg:["mg","Magias","Se abre cuando consigas tu primera gema de magia."],craft:["craft","Taller","Se abre cuando llegues al Clan Musaäshi y conozcas a Daren padre."]};

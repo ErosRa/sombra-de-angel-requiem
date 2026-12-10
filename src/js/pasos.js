@@ -47,7 +47,8 @@ function pxBest(){return px(S.best,S.bsub)}
 function pxMax(){return px(LASTST,pasoN(LASTST))}
 function pxNext(p){return pxS(p)<pasoN(pxN(p))?p+1:px(pxN(p)+1,0)}
 function pxPrev(p){return pxS(p)>0?p-1:pxN(p)>1?px(pxN(p)-1,pasoN(pxN(p)-1)):p}
-function pxCp(){return S.bsub>0?pxBest():px(cp(),0)} /* último punto de control: cada paso superado lo es, en silencio */
+function pxLastStep(){for(var n=S.best;n>0;n--){var k=n===S.best?S.bsub:pasoN(n);if(k>0)return px(n,k)}return 0}
+function pxCp(){return Math.max(px(cp(),0),pxLastStep())} /* último punto de control: el último paso (.1, .2…) superado cuenta, aunque ya hayas superado etapas más allá */
 function pxSet(p){S.stage=pxN(p);S.sub=pxS(p)}
 function pxTxt(p){return pxN(p)+(pxS(p)?"·"+pxS(p):"")}
 function pxOk(p){var n=pxN(p),s=pxS(p);return n>=1&&n<=LASTST&&s>=0&&s<=pasoN(n)}
