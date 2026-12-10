@@ -120,7 +120,7 @@ function wandShow(ex){
  wandT=setTimeout(function(){wandHide();if(!S.mt&&S.stage===5)wandR=setTimeout(function(){if(!hdn()&&!S.mt&&!$("wand"))wandShow()},3000+Math.random()*3000)},10000);
 }
 /* TIENDA DE ORIN (2026-11-29): vende materiales de la Selva. Precio = valor de venta × multiplicador por rareza × 1,12^(etapa más lejana−1), parecido a lo que ganarías farmeándolo (los raros, muy caros). No vende materiales del Clan, esquirlas ni objetos. */
-var ORIN_SHOP=["wood","ore","gel_limo","colmillo_lobo","piel_lobo","colmillo_jabali","cuero_jabali","ala_murcielago","escama_serpiente","seda_arana","garra_oso","polvora","ectoplasma","colmillo_alfa","colmillo_jabali_alfa","nucleo_bestia"],ORIN_MULT={0:10,1:12,3:28,4:20},ORLN=0;
+var ORIN_SHOP=["wood","ore","gel_limo","colmillo_lobo","piel_lobo","colmillo_jabali","cuero_jabali","ala_murcielago","escama_serpiente","seda_arana","garra_oso","colmillo_alfa","colmillo_jabali_alfa","nucleo_bestia"],ORIN_MULT={0:10,1:12,3:28,4:20},ORLN=0;
 /* PRECIOS DE LA TIENDA DE ORIN (2026-12-01): `ORP` = valor de cada material ANTES de subir los precios de venta (se conserva para que la tienda de Orin no se encarezca; antes `orinPrice` usaba el precio de venta, que se multiplicó). */
 var ORP={"wood":2, "ore":3, "colmillo_lobo":6, "piel_lobo":5, "colmillo_jabali":7, "cuero_jabali":6, "ala_murcielago":6, "escama_serpiente":8, "seda_arana":8, "garra_oso":10, "gel_limo":5, "polvora":8, "ectoplasma":10, "colmillo_alfa":120, "colmillo_jabali_alfa":120, "nucleo_bestia":250};
 function orinPrice(m){return Math.ceil(ORP[m]*ORIN_MULT[MAT[m][3]]*Math.pow(1.08,Math.max(0,S.best-1)))}

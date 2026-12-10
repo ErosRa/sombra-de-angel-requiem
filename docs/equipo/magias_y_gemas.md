@@ -37,6 +37,7 @@ Léelo al tocar las magias, las gemas, sus recetas o el apartado Magias.
   RECETAS (`src/js/recetas_magia.js`, estado `S.rec[magia]` = cuántas): objeto de un solo uso que da la gema FIJA de esa magia a cambio de esquirlas (`RMC`=25 común, `RMR`=45 rara).
   Se consiguen de momento en el cofre del cambio de zona (`chestEvent`, `farmeo.js`): cada objeto del cofre es una receta con probabilidad `RMP`=0,3 (solo si `gemUnl()`; si no, pergamino); la magia sale al azar con `recPick` (raras `MGRARE`).
   Mochila → Objetos: celda «Receta de X ×N»; la ficha tiene el botón «Usar (N esquirlas)» (`recDetail`, `recUse`), desactivado si faltan esquirlas. Pruebas: «+1 gema y 1 receta de cada magia».
+  Además se canjean por materiales en el taller de Orin (`docs/interfaz/taller_orin.md`).
   Pendiente: decidir si además se dan en misiones o mazmorras.
   Ideas aparcadas por no mencionarlas el usuario: Renacer (revivir) y Tormenta arcana.
 - APARTADO DE GEMAS BLOQUEADO (orden del usuario): en Personajes → Habilidades, el bloque «💠 Gemas de magia» (`gemBlock`) sale en GRIS con 🔒 («Bloqueado: todavía no has conseguido ninguna gema de magia», los 2 huecos vacíos y sin botones) hasta que `gemUnl()` es verdad:
