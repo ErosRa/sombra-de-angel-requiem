@@ -16,7 +16,7 @@ var SFUSE=30;
 function sealFuse(all){var k=Math.floor((S.mats.acero_clan||0)/SFUSE),n=all?k:Math.min(1,k);if(n<1)return;S.mats.acero_clan-=n*SFUSE;S.mats.sello_clan=(S.mats.sello_clan||0)+n;dirty=true;crKey="";invKey="";save();log("📜 Fundes "+n*SFUSE+" de Acero del Clan y obtienes "+n+" Sello"+(n>1?"s":"")+" del Clan.");render()}
 function gemFuse(){ /* FUSIÓN MANUAL (Mochila): GEMN esquirlas → una gema de magia al azar */
  if((S.mats.esquirla||0)<GEMN)return;S.mats.esquirla-=GEMN;
- var ra=Math.random()<MGRARE,ks=Object.keys(MG).filter(function(k){return !!MG[k].r===ra}),m=ks[Math.floor(Math.random()*ks.length)]; /* las raras salen con menos probabilidad (MGRARE) */ S.gems.push({u:++S.gnu,m:m});dirty=true;skKey="";mgKey="";invKey="";save();
+ var ra=Math.random()<MGRARE,ks=Object.keys(MG).filter(function(k){return !MG[k].q&&!!MG[k].r===ra}),m=ks[Math.floor(Math.random()*ks.length)]; /* las raras salen con menos probabilidad (MGRARE) */ S.gems.push({u:++S.gnu,m:m});dirty=true;skKey="";mgKey="";invKey="";save();
  log("💠 Fusionas "+GEMN+" esquirlas y obtienes la gema de "+MG[m].n+".");gemWin(m);gemTutStart();render()}
 /* TUTORIAL DE LA PRIMERA GEMA (S.tutGem: 0 pendiente, 1 guiando, 2 hecho): al fundir la primera, guía a Personajes → Magias, ventana explicada y cartel sobre «Equipar» (tapHint). Solo termina al equipar una gema (gemEquip). */
 var gemSeen=false,gemScr=false;
@@ -83,46 +83,46 @@ function iceFx(){
  for(i=0;i<9;i++)(function(i){ST(function(){var gx=W*.5+Math.random()*W*.5,gy=H*.15+Math.random()*H*.7,gs=10+Math.random()*12;
   fxGo(fxEl("glint",gx,gy,"width:"+gs*1.6+"px;height:"+gs*1.6+"px;background-image:url("+FXI.glint+")"),[{transform:"scale(0) rotate(0)",opacity:0},{transform:"scale(1) rotate(45deg)",opacity:1,offset:.4},{transform:"scale(0) rotate(90deg)",opacity:0}],650)},400+i*90)})(i)}
 function castMagicFx(id,m,done,tg){
- var el=elOf(id);
+ var el=elOf(id),lv=mgLv(id,m);
  if(m==="cura"){ /* CURA (2026-12-04): magia normal (1 segmento); cura MGCURA de la vida máxima al aliado ELEGIDO (como las pociones; si ya no sirve, el vivo con menos vida en proporción; puede ser el propio lanzador) */
-  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*MGCURA*hmul()*lhPot())-AH[ct]);
+  var cl=team().filter(alive).sort(function(a,b){return AH[a]/mhp(a)-AH[b]/mhp(b)}),ct=(tg!==undefined&&alive(tg)&&S.own[tg])?tg:cl.length?cl[0]:id,cg=Math.max(0,Math.min(mhp(ct),AH[ct]+mhp(ct)*FG_CURA[lv]*hmul()*lhPot())-AH[ct]);
   AH[ct]+=cg;log(CH[id][0]+" lanza Cura sobre "+CH[ct][0]+": +"+fmt(cg)+" de vida.");
   var cte=elOf(ct);if(hdn()||!el||!cte){done();return}
   actFx(el,900);var cc=C(el),ctp=C(cte);mk("skill",(ic("cure")||"💚")+" Cura",{x:Math.max(70,cc.x),y:cc.y-85},"#7be0a0",1400);
   ST(function(){mk("dmg g","+"+fmt(cg),{x:ctp.x,y:ctp.y-40},null,900);plusFx(ctp.x,ctp.y-30,26);plusFx(ctp.x-20,ctp.y-10,18);mk("ring","",{x:ctp.x,y:ctp.y+10},"#7be0a0",700);skAura(ctp.x,ctp.y-30,150,170,"#aef5c8",900,.7);A(cte,[{filter:"none"},{filter:"drop-shadow(0 0 12px #7be0a0) brightness(1.4)"},{filter:"none"}],800);render()},450);
   ST(done,1000);return}
  if(m==="reflejos"){
-  team().forEach(function(i){if(alive(i))RFL[i]=RFLN});log(CH[id][0]+" lanza Reflejos: los "+RFLN+" siguientes ataques del enemigo se pueden esquivar.");
+  team().forEach(function(i){if(alive(i))RFL[i]=FG_RFL[lv]});log(CH[id][0]+" lanza Reflejos: los "+FG_RFL[lv]+" siguientes ataques del enemigo se pueden esquivar.");
   if(hdn()||!el){done();return}
   actFx(el,900);var c=C(el);mk("skill",(ic("reflect")||"🔵")+" Reflejos",{x:Math.max(70,c.x),y:c.y-85},"#5aa8ff",1400);
   allyEls().forEach(function(x){var p=C(x);mk("ring","",{x:p.x,y:p.y+10},"#5aa8ff",600);A(x,[{filter:"none"},{filter:"drop-shadow(0 0 12px #5aa8ff) brightness(1.3)"},{filter:"none"}],800)});
   render();ST(done,1000);return}
  if(m==="prisa"){
-  team().forEach(function(i){if(alive(i))HT[i]=HASTE_T});log(CH[id][0]+" lanza Prisa: la barra amarilla carga el doble de rápido durante "+HASTE_T+" s.");
+  team().forEach(function(i){if(alive(i))HT[i]=FG_HAS[lv]});log(CH[id][0]+" lanza Prisa: la barra amarilla carga el doble de rápido durante "+FG_HAS[lv]+" s.");
   if(hdn()||!el){done();return}
   actFx(el,900);var c=C(el);mk("skill","⚡ Prisa",{x:Math.max(70,c.x),y:c.y-85},"#ffd84a",1400);
   allyEls().forEach(function(x){var p=C(x);mk("ring","",{x:p.x,y:p.y+10},"#ffd84a",600);A(x,[{filter:"none"},{filter:"drop-shadow(0 0 12px #ffd84a) brightness(1.35)"},{filter:"none"}],800)});
   render();ST(done,1000);return}
  if(m==="escudo"){
-  team().forEach(function(i){if(alive(i))SHL[i]=SH_T});log(CH[id][0]+" lanza Escudo de luz: el equipo recibe un 30% menos de daño durante "+SH_T+" s.");
+  SHMV=FG_SHM[lv];team().forEach(function(i){if(alive(i))SHL[i]=FG_SHT[lv]});log(CH[id][0]+" lanza Escudo de luz: el equipo recibe un "+Math.round((1-SHMV)*100)+"% menos de daño durante "+FG_SHT[lv]+" s.");
   if(hdn()||!el){done();return}
   actFx(el,900);var c=C(el);mk("skill","🛡️ Escudo de luz",{x:Math.max(70,c.x),y:c.y-85},"#ffe58a",1400);
   allyEls().forEach(function(x){var p=C(x);mk("ring","",{x:p.x,y:p.y+10},"#ffe58a",700);skAura(p.x,p.y-30,150,170,"#fff0a8",900,.7);A(x,[{filter:"none"},{filter:"drop-shadow(0 0 12px #ffe58a) brightness(1.3)"},{filter:"none"}],800)});
   render();ST(done,1000);return}
  if(m==="foco"){
-  team().forEach(function(i){if(alive(i))FOT[i]=FOC_N+(i===id?1:0)});log(CH[id][0]+" lanza Foco: durante "+FOC_N+" turnos de cada personaje, el crítico sale el "+FOC_P+"% de las veces y pega mucho más fuerte.");
+  team().forEach(function(i){if(alive(i))FOT[i]=FG_FOC[lv]+(i===id?1:0)});log(CH[id][0]+" lanza Foco: durante "+FG_FOC[lv]+" turnos de cada personaje, el crítico sale el "+FOC_P+"% de las veces y pega mucho más fuerte.");
   if(hdn()||!el){done();return}
   actFx(el,900);var c2=C(el);mk("skill","🎯 Foco",{x:Math.max(70,c2.x),y:c2.y-85},"#ffd84a",1400);
   allyEls().forEach(function(x){var p=C(x);if(+x.dataset.id===25)return;mk("ring","",{x:p.x,y:p.y+10},"#ffd84a",600);skRing(p.x,p.y+34,1.6,"#ffd84a",700);A(x,[{filter:"none"},{filter:"drop-shadow(0 0 12px #ffd84a) brightness(1.3)"},{filter:"none"}],800)});
   render();ST(done,1000);return}
  if(m==="hielo"){
-  TE().ICE=ICE_T;log(CH[id][0]+" lanza Hielo: el enemigo ataca el doble de lento durante "+ICE_T+" s.");
+  TE().ICE=FG_ICE[lv];log(CH[id][0]+" lanza Hielo: el enemigo ataca el doble de lento durante "+FG_ICE[lv]+" s.");
   if(hdn()||!el){done();return}
   actFx(el,900);var c3=C(el);mk("skill","❄️ Hielo",{x:Math.max(70,c3.x),y:c3.y-85},"#8fd8ff",1400);
   ST(iceFx,380);
   render();ST(done,1300);return}
  if(m==="relampago"){
-  var dm=st(id).atk*bm(id)*RLM;log(CH[id][0]+" lanza Relámpago.");
+  var dm=st(id).atk*bm(id)*FG_RLM[lv];log(CH[id][0]+" lanza Relámpago.");
   if(hdn()||!el){dealFoe(dm);done();return}
   actFx(el,1000);var c4=C(el);mk("skill","🌩️ Relámpago",{x:Math.max(70,c4.x),y:c4.y-85},"#bfe6ff",1400);skAura(c4.x,c4.y-20,140,150,"#9ccfff",700,.7);
   ST(function(){bolt()},520);

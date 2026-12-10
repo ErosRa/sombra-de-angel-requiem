@@ -219,17 +219,18 @@ function craftQBox(q,o){
   (o.st===1?'<div style="margin-top:6px"><b>Objetivo:</b> fabricar la '+e[2]+' '+e[0]+'. Materiales:</div><div class="crm">'+Object.keys(cost).map(function(m){var n=S.mats[m]||0;return '<span class="'+(n>=cost[m]?"ok":"no")+'">'+MAT[m][1]+' '+MAT[m][0]+' '+n+'/'+cost[m]+'</span>'}).join("")+'</div>':"")+
   (o.st===0?'<div class="sumrow"><button class="btn" data-q="acc" data-id="'+q.id+'">Aceptar misión</button></div>':o.st===1?'<div class="sumrow"><button class="btn" data-q="go" data-id="'+q.id+'">Ir al Taller</button></div>':o.st===2?'<div class="sumrow"><button class="btn" data-q="claim" data-id="'+q.id+'">Recoger recompensa</button></div>':'<div class="dim" style="color:#7be07b">✔ Completada · recibiste '+(o.got||"")+'</div>')+'</div>'}
 function updNpc(){
- var k=npcOpen+"|"+npcTab+"|"+(S.npc?1:0)+(S.mt?1:0)+(orinOpen?1:0)+"|"+(S.orinAla||0)+((S.mats.ala_murcielago_alfa||0)>0?1:0)+"|"+Math.floor(orinCdLeft()/60000)+"|"+(npcOpen===0?JSON.stringify(S.mats):"")+"|"+QS.map(function(q){var o=qs(q);return o.st+"."+o.n}).join(",");if(k===npcKey)return;npcKey=k;
+ var k=npcOpen+"|"+npcTab+"|"+(S.npc?1:0)+(S.mt?1:0)+(orinOpen?1:0)+"|"+(S.orinAla||0)+((S.mats.ala_murcielago_alfa||0)>0?1:0)+"|"+(S.fus||0)+((S.mats.gema_olvido||0)>0?1:0)+"|"+Math.floor(orinCdLeft()/60000)+"|"+(npcOpen===0?JSON.stringify(S.mats):"")+"|"+QS.map(function(q){var o=qs(q);return o.st+"."+o.n}).join(",");if(k===npcKey)return;npcKey=k;
  $("npcl").hidden=npcOpen>=0;$("npcv").hidden=npcOpen<0;
  if(npcOpen<0){$("npcl").innerHTML=NPCS.map(function(n,i){
    if(i===1){if(!S.mt)return"";return orinCard()}
    if(!S.npc)return"";
-   var f=QS.some(function(q){return q.npc===i&&qs(q).st<=0||q.npc===i&&qs(q).st===2});return '<div class="up"><div><span class="npcmini">'+n.img()+'</span><b style="color:var(--gold)">'+n.n+'</b> <span class="dim">'+n.r+'</span>'+(f?' <b style="color:#ff8">❗</b>':'')+'</div><button class="btn" data-hab="'+i+'">Hablar</button></div>'}).join("");return}
+   var f=QS.some(function(q){return q.npc===i&&qs(q).st<=0||q.npc===i&&qs(q).st===2})||(i===0&&(S.fus===1||S.fus===2&&(S.mats.gema_olvido||0)>0));return '<div class="up"><div><span class="npcmini">'+n.img()+'</span><b style="color:var(--gold)">'+n.n+'</b> <span class="dim">'+n.r+'</span>'+(f?' <b style="color:#ff8">❗</b>':'')+'</div><button class="btn" data-hab="'+i+'">Hablar</button></div>'}).join("");return}
  var n=NPCS[npcOpen];$("npcshop").hidden=npcTab!=="shop";$("npcquest").hidden=npcTab!=="quest";
  var h="";QS.forEach(function(q){if(q.npc!==npcOpen)return;var o=qs(q);
   if(q.kind==="craft"){h+=craftQBox(q,o);return}
   h+='<div class="qbox"><b style="color:var(--gold)">📜 '+q.n+'</b><div class="dim">'+q.d+'</div><div class="bar"><i style="width:'+(o.n/q.goal*100)+'%;background:var(--hp)"></i></div><div class="dim">Progreso: '+o.n+' / '+q.goal+'</div><div class="dim">Recompensa: '+fmt(q.gil)+' ryo · '+q.cry+' cristales'+(q.it?' · '+itTxt(q.it):'')+' · '+(q.pcs||1)+' piezas de equipo al azar</div>'+
   (o.st===0?'<div class="sumrow"><button class="btn" data-q="acc" data-id="'+q.id+'">Aceptar misión</button></div>':o.st===1?'<div class="sumrow"><button class="btn" data-q="go" data-id="'+q.id+'">Viajar a la Selva</button></div><div class="dim">Se combate en la pestaña Batalla. También puedes usar ◀ ▶ y «Repetir etapa» allí. Con el juego cerrado o en segundo plano también cuenta (a la mitad de velocidad), pero solo en etapas ya superadas.</div>':o.st===2?'<div class="sumrow"><button class="btn" data-q="claim" data-id="'+q.id+'">Recoger recompensa</button></div>':'<div class="dim" style="color:#7be07b">✔ Completada · recibiste '+(o.got||"")+'</div>')+'</div>'});
+ if(npcOpen===0)h+=fusBox();
  $("npcquest").innerHTML=h;
 }
 /* Ficha de Orin en la pestaña NPCs: no se le puede «hablar» desde aquí; hay que encontrarlo en combate. */
@@ -257,6 +258,7 @@ function initNpc(){
   else{npcTab=d;if(d==="shop")shReset("daren");say(d==="shop"?"Mira lo que tengo. ¡Todo a buen precio!":npcQuestLine(QS.filter(function(q){return q.npc===npcOpen})[0]))}
   npcKey="";render()});
  $("npcquest").addEventListener("click",function(e){var b=e.target.closest("button[data-q]");if(!b)return;var q=qById(b.dataset.id)||QS[0],o=qs(q),d=b.dataset.q;
+  if(d==="fusacc"||d==="fusgo"){fusQ(d);npcKey="";render();return}
   if(d==="acc"){o.st=1;o.n=0;log("Misión aceptada: "+q.n+".")}
   else if(d==="claim"){qClaim(q)}
   else if(d==="go"){if(q.kind==="craft"){crCat="arma";crSub="arma";crOpen=q.item;crKey="";document.querySelector('.tab[data-p="craft"]').click();return}S.loop=true;S.lpR=0;travel(px(24,0));document.querySelector('.tab[data-p="battle"]').click();return}

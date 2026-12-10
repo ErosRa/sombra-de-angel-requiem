@@ -24,7 +24,7 @@ function mkSellable(){var a=[];
  if(mkCat==="eq")S.bag.forEach(function(p){a.push({k:"eq",key:p.t,q:1,p:p})});
  else if(mkCat==="mat")MATK.forEach(function(m){if((S.mats[m]||0)>0)a.push({k:"mat",key:m,q:S.mats[m]})});
  else if(mkCat==="it")Object.keys(ITEMS).forEach(function(m){if((S.items[m]||0)>0)a.push({k:"item",key:m,q:S.items[m]})});
- else S.gems.forEach(function(g){if(gemOwner(g.u)===null)a.push({k:"gem",key:g.m,q:1,g:g})});
+ else S.gems.forEach(function(g){if(gemOwner(g.u)===null&&!g.l)a.push({k:"gem",key:g.m,q:1,g:g})});
  return a}
 function mkPay(l){return l.kind==="eq"||l.kind==="gem"?l.payload:null}
 function mkDet(k,key,pl){var d="";

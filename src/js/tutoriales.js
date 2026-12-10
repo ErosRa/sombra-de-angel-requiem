@@ -40,6 +40,7 @@ function lockMsg(p){
  o.addEventListener("click",function(e){if(e.target.closest("button")||e.target===o)o.remove()});document.body.appendChild(o)}
 function unlCheck(){
  var u=S.unl;if(!u)return;
+ fusTick();
  if(S.tutSk===1&&$("p-sk").hidden)guide("sk");if(S.tutGem===1&&$("p-mg").hidden)guide("gem"); /* si se va sin equipar la gema, se vuelve a iluminar el camino */
  if(!u.sk&&S.own[26]&&(S.own[26].lv||1)>=5){u.sk=1;dirty=true}
  if(!u.mg&&gemUnl()){u.mg=1;dirty=true}
@@ -59,7 +60,7 @@ function popup(html,go,out,x){ /* ventana de aviso con botón «Entendido» y, s
  o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){if(x&&e.target===o)o.remove();return}o.remove();if(b.dataset.y==="1"&&go)goPanel(go)});document.body.appendChild(o)}
 /* ===== TUTORIALES GUIADOS (2026-11-29, idea del usuario) =====
  En vez de abrir la ventana del tutorial de golpe, se ILUMINA el menú donde se explica y sale «👆 Toca aquí»: el tutorial aparece al entrar. `guide(clave)` pone la guía en la cola `S.gq` (se guarda); la primera de la cola es la activa: `syncNav` marca con `gd` el botón del grupo (y de la subpestaña) que lleva a su pestaña y `tapHint` coloca el cartel flotante; al entrar en esa pestaña (`gdone`, en el clic de #tabs) se muestra el tutorial (GD[clave][1]) y la guía se retira. Para añadir una: entrada en GD + función `xShow` + llamar a `guide("x")` donde antes salía la ventana. */
-var GD={inc:["inc",function(){incShow()}],bag:["eq",function(){bagShow()}],eqp:["eq",function(){eqShow()}],sk:["sk",function(){if(!S.tutSk){S.tutSk=1;dirty=true;skShow()}}],skc:["battle",function(){}],pet:["pet",function(){petShow()}],farm:["farm",function(){farmShow()}],sum:["sum",function(){sumShow()}],orin:["npc",function(){orinShow()}],daren:["npc",function(){darenShow()}],gem:["mg",function(){if(!gemSeen)gemShow()}],acero:["eq",function(){aceroShow()}],mkt:["mkt",function(){mktShow()}],esq:["npc",function(){esqShow()}],arena:["arena",function(){}],map:["map",function(){}]}; /* map = guía de la barra de etapas (no es una pestaña): se completa al viajar tocando una etapa */
+var GD={inc:["inc",function(){incShow()}],bag:["eq",function(){bagShow()}],eqp:["eq",function(){eqShow()}],sk:["sk",function(){if(!S.tutSk){S.tutSk=1;dirty=true;skShow()}}],skc:["battle",function(){}],pet:["pet",function(){petShow()}],farm:["farm",function(){farmShow()}],sum:["sum",function(){sumShow()}],orin:["npc",function(){orinShow()}],daren:["npc",function(){darenShow()}],gem:["mg",function(){if(!gemSeen)gemShow()}],acero:["eq",function(){aceroShow()}],mkt:["mkt",function(){mktShow()}],esq:["npc",function(){esqShow()}],fus:["npc",function(){fusShow()}],fusg:["mg",function(){}],arena:["arena",function(){}],map:["map",function(){}]}; /* map = guía de la barra de etapas (no es una pestaña): se completa al viajar tocando una etapa */
 function guide(k){if(!GD[k])return;if(!Array.isArray(S.gq))S.gq=[];if(S.gq.indexOf(k)<0){S.gq.push(k);dirty=true}}
 function gcur(){if(!Array.isArray(S.gq))return null;while(S.gq.length&&!GD[S.gq[0]])S.gq.shift();return S.gq.length?GD[S.gq[0]]:null}
 function gdone(p){var g=gcur();if(g&&g[0]===p){S.gq.shift();if(p==="map"&&!S.tutLp)S.tutLp=1;dirty=true;ST0(g[1],300)}} /* al viajar tocando el mapa (fin de la guía `map`) se arma el tutorial forzado del bucle (`S.tutLp` 1) */
@@ -78,8 +79,16 @@ function tapHint(){
   if(!h){h=document.createElement("div");h.id="taphint";h.className="taphint";document.body.appendChild(h)}
   var rg=ge.getBoundingClientRect(),up=rg.top>40,off=rg.bottom<0||rg.top>window.innerHeight;
   h.hidden=off;h.textContent=up?"👇 Equípala aquí":"👆 Equípala aquí";h.style.left=Math.min(rg.left+rg.width/2,window.innerWidth-90)+"px";h.style.top=(up?rg.top-34:rg.bottom+6)+"px";return}
+ /* tutorial de la fusión: se señala «Fusionar» y luego el botón de la tarjeta */
+ var fb=S.tutFus===1&&!$("p-mg").hidden&&(S.gq||[]).indexOf("fusg")<0?($("fzo")?document.querySelector("#fzo .fzgo"):document.querySelector("#mgbody button[data-fz]")):null;
+ if(fb){
+  if(document.querySelector(".ovl:not(#fzo)")){if(h)h.hidden=true;return}
+  fb.classList.add("gd");
+  if(!h){h=document.createElement("div");h.id="taphint";h.className="taphint";document.body.appendChild(h)}
+  var rf=fb.getBoundingClientRect(),uf=rf.top>40;h.hidden=false;h.textContent=uf?"👇 Fusiona aquí":"👆 Fusiona aquí";h.style.left=Math.min(rf.left+rf.width/2,window.innerWidth-90)+"px";h.style.top=(uf?rf.top-34:rf.bottom+6)+"px";return}
  /* primera esquirla: dentro de NPCs se señala «Hablar» y después «Charlar» (sin guía de menú pendiente) */
  var eb=S.tutEsq===1&&!$("p-npc").hidden&&(S.gq||[]).indexOf("esq")<0?(npcOpen<0?document.querySelector("#npcl button[data-hab]"):document.querySelector('#npcmenu button[data-n="talk"]')):null;
+ if(!eb&&S.fus===1&&S.fusG&&!$("p-npc").hidden&&(S.gq||[]).indexOf("fus")<0)eb=npcOpen<0?document.querySelector("#npcl button[data-hab]"):npcTab!=="quest"?document.querySelector('#npcmenu button[data-n="quest"]'):null; /* misión de Daren de la fusión */
  if(eb){
   if(document.querySelector(".ovl")){if(h)h.hidden=true;return}
   eb.classList.add("gd");

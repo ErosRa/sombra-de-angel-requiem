@@ -324,3 +324,10 @@ var ORIN_ALA={n:"Un ala para el Errante",
  npc:"Aquí me tienes, viajero. ¿Qué necesitas?",
  r1:["Un silbido entre los árboles… Orin anda cerca y tiene un encargo para ti.","Entre la maleza se oye un «Tss…». Orin te espera, de paso por la selva."],
  r2:["Recuerdas el encargo de Orin. Búscalo en la selva: se deja ver de vez en cuando.","Orin tenía algo que pedirte. Vuelve a la selva y espera a que se deje ver."]};
+/* FUSIÓN DE GEMAS: misión de Daren padre (S.fus 0 nada, 1 ofrecida, 2 aceptada, 3 entregada) y tutorial (S.tutFus 0/1/2). Detalle: docs/equipo/fusion_gemas.md */
+var FUS_Q={n:"El secreto de las gemas",
+ o:"Veo que ya tienes dos gemas iguales… Hay un secreto para fundirlas en una más fuerte. Regálame una <b>Gema del olvido</b> y te lo enseño.",
+ w:"Una <b>Gema del olvido</b> se fabrica con su receta y 25 esquirlas. La receta a veces aparece en los cofres de evento, y Orin también cambia una.",
+ ok:"¡La Gema del olvido! Qué recuerdos… Escucha: dos gemas iguales se pueden fusionar en una <b>Plus</b>, y dos Plus en una <b>Plus Plus</b>. Pero ojo: <b>puede salir mal y romperse</b>. Esta vez te lo garantizo yo. Prueba con tus dos gemas iguales.",
+ rw:"Fusión de gemas y 1 Esencia de fusión.",
+ tip:"Fusiona dos gemas iguales en Personajes → Magias."};

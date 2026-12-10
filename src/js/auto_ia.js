@@ -1,6 +1,6 @@
 /* IA DEL AUTOMÁTICO «Inteligente»: decide con sentido según peligro, jefe, vida del enemigo y barra. Objetos y magias: S.aiw={i,m}="smart"|"mine" (por defecto "smart"). */
 function iaMode(k){var m=S.aiw&&S.aiw[k];return m==="mine"?"mine":"smart"}
-function iaHit(i){return eAtk()*(1-allyRed(i))*(SHL[i]>0?SHM:1)*(i===25&&PROV>0?PRRED:1)} /* golpe normal esperado contra el aliado i */
+function iaHit(i){return eAtk()*(1-allyRed(i))*(SHL[i]>0?SHMV:1)*(i===25&&PROV>0?PRRED:1)} /* golpe normal esperado contra el aliado i */
 function iaDanger(i){return alive(i)&&(AH[i]<=iaHit(i)*1.8||AH[i]/mhp(i)<.3)}
 function iaFoe(){var f=curFoe();return{boss:!!(f.b||f.v),hpr:TE().hp/eMax()}}
 function iaCanCura(id){return magics(id).indexOf("cura")>-1&&(YB[id]||0)>=mgBar("cura")}

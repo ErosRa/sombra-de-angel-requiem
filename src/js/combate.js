@@ -136,7 +136,7 @@ function hitFoe(d,kind,col,par,main){
  if(TE().hp<=0&&!vict)foeDown();render();
 }
 function dealAlly(id,d,hid){
- if(!alive(id))return;if(SHL[id]>0)d=d*SHM;if(id===25&&PVA)d*=PRRED;AH[id]=Math.max(0,AH[id]-d);
+ if(!alive(id))return;if(SHL[id]>0)d=d*SHMV;if(id===25&&PVA)d*=PRRED;AH[id]=Math.max(0,AH[id]-d);
  var el=elOf(id);
  if(!hid&&el){hurtAlly(el);var p=C(el);mk("dmg r","-"+fmt(d),{x:p.x,y:p.y-40},null,800)}
  if(AH[id]<=0){if(id===25){PROV=0;PVA=false;LYH=0}delete CQ[id];delete PSN[id];delete STN[id];delete WEB[id];log(CH[id][0]+" ha caído.");if(!team().some(alive))wipe()}

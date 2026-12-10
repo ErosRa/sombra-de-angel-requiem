@@ -47,3 +47,4 @@ Léelo al tocar las magias, las gemas, sus recetas o el apartado Magias.
   Clase `.glk` en `style.css`.
 - Las gemas de magia se equipan ahora en Personajes → **Magias** (pestaña propia).
   Ver `docs/interfaz/pestanas.md`.
+- FUSIÓN DE GEMAS (Plus y Plus Plus) y Gema del olvido: `docs/equipo/fusion_gemas.md`.

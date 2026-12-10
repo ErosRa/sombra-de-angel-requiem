@@ -32,6 +32,7 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  cinta_recluta:["Cinta de recluta","🎗️",24,0,"La sueltan los reclutas."],tela_camuflaje:["Tela de camuflaje","🥋",32,1,"La sueltan los shinobi musaäshi."],eslabon_cadena:["Eslabón de cadena","⛓️",32,1,"Lo sueltan los guerreros de la kusarigama."],
  piedra_mejora:["Piedra de Ascensión","🌠",0,2,"Piedra de mejora: se utiliza para mejorar el equipo. La sueltan todos los monstruos, pero en poca cantidad."],
  esquirla:["Esquirla arcana","🔷",0,2,"Fragmento de energía cristalizada."],
+ esencia_fusion:["Esencia de fusión","✨",0,3,"Sube un 10 % la probabilidad de éxito al fusionar gemas (hasta 2 por intento)."],gema_olvido:["Gema del olvido","🌀",0,3,"Objeto de misión: Daren padre la quiere."],
  plata:["Plata","🥈",40,2,"Metal noble. A veces sale al minar (Farmeo). Se refina con Mineral."],oro_m:["Oro","🥇",150,3,"Metal noble. A veces sale al minar con nivel de oficio 5+. Se refina con Plata."],platino:["Platino","🏅",600,4,"Metal legendario. A veces sale al minar con nivel de oficio 10+. Se refina con Oro."],
  roble:["Roble","🌳",36,2,"Madera noble. A veces sale al talar (Farmeo). Se refina con Madera."],ebano:["Ébano","🌑",130,3,"Madera noble. A veces sale al talar con nivel de oficio 5+. Se refina con Roble."],cerezo:["Cerezo sagrado","🌸",520,4,"Madera legendaria. A veces sale al talar con nivel de oficio 10+. Se refina con Ébano."],
  escama_serpiente_alfa:["Escama de la Serpiente alfa","🐲",500,3,"Muy rara. Solo la suelta la Serpiente alfa."],

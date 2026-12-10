@@ -193,12 +193,12 @@ function gemUnl(){return S.gems.length>0||S.tutGem>=1}
 function gemBlock(id){
  if(!gemUnl())return '<h3 class="skl">💠 Gemas de magia 🔒</h3><div class="stx glk"><div class="dim">Bloqueado: todavía no has conseguido ninguna gema de magia.</div><div class="gslots gblk"><button class="gslot" disabled><span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b></button><button class="gslot" disabled><span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b></button></div></div>';
  var a=(S.gs[id]||[0,0]).slice(0,2),h='<h3 class="skl">💠 Gemas de magia</h3><div class="stx"><div class="dsp'+(skOpen.mguso?" open":"")+'" data-tg="mguso">ℹ️ Cómo funcionan las gemas</div>'+(skOpen.mguso?'<div class="dim">Cada gema da una magia que sale en el menú de combate (✨ Magia) de este personaje. Tiene 2 huecos. Para conseguir gemas, funde '+GEMN+' esquirlas arcanas en la Mochila.</div>':"")+'<div class="gslots gblk">';
- [0,1].forEach(function(i){var g=gemByU(a[i]);h+='<button class="gslot'+(g?" on":"")+'" data-gs="'+i+'">'+(g?'<span class="gic">'+MG[g.m].ic+'</span><b>'+MG[g.m].n+'</b><small>Toca para quitar</small>':'<span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b>')+'</button>'});
+ [0,1].forEach(function(i){var g=gemByU(a[i]);h+='<button class="gslot'+(g?" on":"")+'" data-gs="'+i+'">'+(g?'<span class="gic">'+MG[g.m].ic+'</span><b>'+gName(g)+'</b><small>Toca para quitar</small>':'<span class="gic">'+ic("gem_empty")+'</span><b>Hueco vacío</b>')+'</button>'});
  h+='</div><div class="gblk" style="margin-top:8px"><b>Gemas disponibles</b></div>';
  var free=S.gems.filter(function(g){return gemOwner(g.u)===null}),used=S.gems.filter(function(g){var o=gemOwner(g.u);return o!==null&&o!==id});
- h+=free.length?free.map(function(g){var go=skOpen["g"+g.u];return '<div class="gem"><span class="dsc'+(go?" open":"")+'" data-tg="g'+g.u+'" style="flex:1">'+MG[g.m].ic+' <b>Gema de '+MG[g.m].n+'</b>'+(go?'<small class="dim">'+MG[g.m].d+'</small>':"")+'</span><button class="btn" data-ge="'+g.u+'">Equipar</button></div>'}).join(""):'<div class="dim">No tienes gemas libres.</div>';
- if(used.length)h+='<div class="dim" style="margin-top:4px">'+used.map(function(g){return MG[g.m].ic+' '+MG[g.m].n+' (en '+esc(CH[gemOwner(g.u)][0])+')'}).join(" · ")+'</div>';
- h+='<div class="dim gblk" style="margin-top:6px">🔷 Esquirlas arcanas: <b>'+(S.mats.esquirla||0)+' / '+GEMN+'</b> (se funden en la Mochila)</div></div>';
+ h+=free.length?free.map(function(g){var go=skOpen["g"+g.u];return '<div class="gem"><span class="dsc'+(go?" open":"")+'" data-tg="g'+g.u+'" style="flex:1">'+MG[g.m].ic+' <b>Gema de '+gName(g)+'</b>'+(go?'<small class="dim">'+MG[g.m].d+(gLv(g)?' Nivel '+FG_TAG[gLv(g)]+': '+fgFx(g.m,gLv(g))+'.':'')+'</small>':"")+'</span><button class="btn" data-ge="'+g.u+'">Equipar</button></div>'}).join(""):'<div class="dim">No tienes gemas libres.</div>';
+ if(used.length)h+='<div class="dim" style="margin-top:4px">'+used.map(function(g){return MG[g.m].ic+' '+gName(g)+' (en '+esc(CH[gemOwner(g.u)][0])+')'}).join(" · ")+'</div>';
+ h+=fgBlock();h+='<div class="dim gblk" style="margin-top:6px">🔷 Esquirlas arcanas: <b>'+(S.mats.esquirla||0)+' / '+GEMN+'</b> (se funden en la Mochila)</div></div>';
  return h}
 function renderSk(){
  if($("p-sk").hidden)return;
@@ -221,7 +221,7 @@ function renderMg(){
  $("mgbody").innerHTML=h+gemBlock(id)}
 function tgClick(e){var t=e.target.closest("[data-tg]");if(!t)return false;var n=t.dataset.tg;skOpen[n]=!skOpen[n];skKey="";mgKey="";render();return true}
 function mgClick(e){if(tgClick(e))return;
- var gb=e.target.closest("button[data-gs]"),ge=e.target.closest("button[data-ge]");if(gb){gemUnequip(mgSel,+gb.dataset.gs);return}if(ge){gemEquip(mgSel,+ge.dataset.ge);return}
+ var gb=e.target.closest("button[data-gs]"),ge=e.target.closest("button[data-ge]"),fz=e.target.closest("button[data-fz]");if(fz){fzOpen(fz.dataset.fz);return}if(gb){gemUnequip(mgSel,+gb.dataset.gs);return}if(ge){gemEquip(mgSel,+ge.dataset.ge);return}
  var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;var ids=skIds(),i=ids.indexOf(mgSel);
  if(b.dataset.a==="prev")mgSel=ids[(i+ids.length-1)%ids.length];else if(b.dataset.a==="next")mgSel=ids[(i+1)%ids.length];
  mgKey="";render()}
