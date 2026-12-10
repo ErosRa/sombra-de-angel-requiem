@@ -828,3 +828,6 @@ body.arnrep #foe,body.arnrep .foe,body.arnrep .petb,body.arnrep .tutc{display:no
 .tn2.fd{width:54px;height:54px;border-radius:12px;border-color:#ff9a3a;border-width:4px;background:radial-gradient(circle,#5a2a08,#2a1204)}
 .tn2.fd .ic{width:36px;height:36px;filter:hue-rotate(150deg) saturate(2.2) brightness(1.15) drop-shadow(0 0 4px #ff9a3a)}
 .tn2.fd.on{box-shadow:0 0 16px #ff9a3acc;background:radial-gradient(circle,#6a3208,#2a1204)}
+
+.ond{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:#4cff7a;box-shadow:0 0 6px #4cff7a;animation:onp 2s infinite}@keyframes onp{50%{opacity:.35}}
+#onl{cursor:pointer}#onl small{font-size:11px;margin-left:3px;opacity:.8}

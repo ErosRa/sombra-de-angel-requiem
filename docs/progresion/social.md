@@ -88,3 +88,4 @@ El usuario creará el servidor vacío y avisará; hasta entonces NO hacer nada. 
 - Vigilar: informe `v_informe` (Claude propone a quién bloquear, el usuario decide) y el contador 👥 (tope ~200 conexiones del plan gratuito de Supabase; si se supera, plan de pago). Google está en producción y `market_keys` al día (hasta que haya objetos, piezas o magias nuevas).
 - Aparcado por el usuario: compartir un objeto en el chat tocándolo (la tarjeta del chat ya existe); ver habilidades y magias del amigo (añadirlas a `frSnap`, «Perfil de amigos»).
 
+CONTADOR EN LÍNEA (`src/js/enlinea.js`): 🟢 + icono + número + «en línea». El número = relleno (`enB`, entre `EN_MIN`=8 y `EN_MAX`=12, sube o baja 1 cada 20–60 s) + juegos abiertos de verdad (presencia de `nube.js`). Al tocarlo sale «Jugadores en línea»; si la cuenta está en `staff`, añade «Reales» y «Relleno». Para quitar el relleno: `EN_MIN` y `EN_MAX` a 0.
