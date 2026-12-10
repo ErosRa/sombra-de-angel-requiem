@@ -43,7 +43,7 @@ function shDo(id,k){
 function shGold(){return '<span class="shgd">🪙 <b class="shgil">'+fmt(S.gil)+'</b></span>'}
 function shTop(id){
  if(id!=="orin")return'<div class="shtop">'+shGold()+'</div>';
- var say=SHST.orin.tab==="r"?"Mis recetas piden mucho… pero lo que sobra, aquí sirve.":SHST.orin.tab==="e"?"Cada material vale sus puntos. 10 puntos, una esquirla.":SHST.orin.tab==="s"?"Te compro lo que te sobre… si me alcanza el ryo. No soy rico, viajero.":"Materiales de la selva, al precio que se merecen. Los raros… son raros.";
+ var say=SHST.orin.tab==="r"?"Mis recetas piden mucho… pero lo que sobra, aquí sirve.":SHST.orin.tab==="e"?"Cada material vale sus puntos. 5 puntos, una piedra.":SHST.orin.tab==="s"?"Te compro lo que te sobre… si me alcanza el ryo. No soy rico, viajero.":"Materiales de la selva, al precio que se merecen. Los raros… son raros.";
  return'<div class="shtop"><button class="shb2" data-w="back" aria-label="Volver">◀</button><div class="shface">'+orinBusto()+'</div><div class="shsay">'+say+'</div>'+shGold()+
   '<button class="xcl shx2" data-w="x" aria-label="Cerrar">✕</button></div>'}
 function shChips(id){
@@ -55,8 +55,8 @@ function shChips(id){
 function shHead(id){
  var s=SHST[id];
  return shTop(id)+'<div class="stabs"><button class="'+(s.tab==="b"?"on":"")+'" data-sha="b">🛒 Comprar</button><button class="'+(s.tab==="s"?"on":"")+
-  '" data-sha="s">💰 Vender</button>'+(id==="orin"&&toUnl()?'<button class="'+(s.tab==="r"?"on":"")+'" data-sha="r">📜 Recetas</button><button class="'+(s.tab==="e"?"on":"")+
-  '" data-sha="e">🔷 Esquirlas</button>':"")+'</div>'+(s.tab==="r"?"":'<div class="shs">🔍<input type="search" value="'+esc(s.q)+'" placeholder="Buscar…" autocomplete="off" aria-label="Buscar">'+
+  '" data-sha="s">💰 Vender</button>'+(id==="orin"?(toUnl()?'<button class="'+(s.tab==="r"?"on":"")+'" data-sha="r">📜 Recetas</button>':"")+(toUnlP()?'<button class="'+(s.tab==="e"?"on":"")+
+  '" data-sha="e">🌠 Piedras</button>':""):"")+'</div>'+(s.tab==="r"?"":'<div class="shs">🔍<input type="search" value="'+esc(s.q)+'" placeholder="Buscar…" autocomplete="off" aria-label="Buscar">'+
   '<button class="shx" data-sha="clr" aria-label="Borrar búsqueda">✕</button></div>'+shChips(id))}
 function shCell(id,k){
  var s=SHST[id],i=shInfo(id,k),off=shMax(id,k)<1;
@@ -81,9 +81,10 @@ function shDet(id){
 function shBody(id){
  var s=SHST[id],l=shList(id),h="";
  if(s.sel&&shKeys(id).indexOf(s.sel)<0)s.sel="";
- if(s.tab==="r")return(s.msg?'<div class="shm">'+s.msg+'</div>':"")+toBody();
+ if(s.tab==="r")return(s.msg?'<div class="shm">'+s.msg+'</div>':"")+toBody(0);
  if(s.tab==="s")h+=merHead(id);
  if(s.msg)h+='<div class="shm">'+s.msg+'</div>';
+ if(s.tab==="e")h+=toBody(1);
  h+=l.length?'<div class="shgrid">'+l.map(function(k){return shCell(id,k)}).join("")+'</div>':
   '<div class="dim shem">'+(s.q||s.cat?"Nada con ese filtro.":s.tab==="s"?"No tienes materiales que vender.":"Nada a la venta.")+'</div>';
  return h+shDet(id)}

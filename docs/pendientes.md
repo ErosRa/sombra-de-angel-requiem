@@ -36,5 +36,5 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 32. ARENA online (PvP automático): hecha (4 etapas). Falta: probarla con dos cuentas reales; temporadas y ligas (`docs/progresion/arena.md`).
 33. DESLIZAR DENTRO DE UNA INCURSIÓN EN MARCHA: el usuario notó que se «clava» (aún sin confirmar; lo probará con más incursiones). Pistas: `.pc{touch-action:none}` bloquea deslizar la página con el dedo sobre las tarjetas (arreglo: `pan-y` + conservar pulsación larga de `partyDown`), o la niebla roja de `.hz` (3 capas animadas con `background-position`; pasar a `transform`). Preguntarle dónde tiene el dedo cuando pasa.
 34. PASOS (etapas intermedias del Clan): HECHOS y calibrados (`docs/progresion/pasos.md`). Falta medirlos con jugadores simulados completos (`PY.run`: que el tiempo hasta el jefe no cambie) y probarlos con equipo real.
-35. TALLER DE ORIN: hecho (`docs/interfaz/taller_orin.md`). Falta medir los drops de Escama, Seda y Garra y ajustar cantidades; decidir si las esquirlas por puntos necesitan límite diario.
+35. TALLER DE ORIN: hecho (`docs/interfaz/taller_orin.md`). Falta medir los drops de Escama, Seda y Garra y ajustar cantidades; decidir si las piedras por puntos necesitan límite diario.
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.
