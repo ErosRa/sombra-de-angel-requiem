@@ -29,10 +29,10 @@ como contenido ni decir «dibujado a mano». Enseñar el juego terminado.
 - Historia (story): todos los días; barata de hacer (una captura, una encuesta, el Reel compartido).
 - Hora de publicar: 19:00–21:00 hora de España (pilla la tarde de Latinoamérica).
 - Hashtags: máximo 5. Juegos de 5 para ir rotando:
-  - A (combate): #pixelart #indiegame #rpg #juegoindie #gamedev
+  - A (combate): #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
   - B (lore): #fantasiaoscura #pixelart #rpg #juegoindie #lore
-  - C (idle): #idlegame #juegosgratis #rpg #pixelart #indiedev
-  - D (diario): #indiedev #gamedev #devlog #pixelart #juegoindie
+  - C (idle): #idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
+  - D (diario): #indiedev #devlog #pixelart #juegoindie #juegoindieespañol
 - Cada texto acaba con una llamada: «Juega gratis: enlace en la bio» o una pregunta para que comenten.
 
 ## 5. Más allá de Instagram (en general)

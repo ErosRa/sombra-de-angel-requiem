@@ -31,23 +31,23 @@ Portada de los Reels: elegir un fotograma del combate (el primero de `jue10_reel
 **Jue 10 · C** (`jue10_c_1..5`) — «Cómo se juega en 5 pasos: elige héroes, pelea, consigue botín, mejora y repite. ¿Con qué héroe empezarías? Juega gratis: enlace en la bio»
 #idlegame #juegosgratis #rpg #pixelart #indiedev
 **Vie 11 · R** (`vie11_reel.mp4`) — «Toca justo cuando el aro dorado se cierra y… ¡golpe crítico! 💥 ¿Lo clavarías a la primera? Juega gratis: enlace en la bio»
-#pixelart #indiegame #rpg #juegoindie #gamedev
+#pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Vie 11 · C** (`vie11_c_1..5`) — «5 cosas que puedes hacer: combate, Clan, taller, mascotas y Arena. ¿Cuál te llama más? Juega gratis: enlace en la bio»
-#idlegame #juegosgratis #rpg #pixelart #indiedev
+#idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
 **Sáb 12 · R** (`sab12_reel.mp4`) — «Hay un sitio donde la selva se queda en silencio… y aparece ella. 🐉 ¿Te atreverías? Juega gratis: enlace en la bio»
-#pixelart #indiegame #rpg #juegoindie #gamedev
+#pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Sáb 12 · C** (`sab12_c_1..5`) — «Las habilidades de cada héroe: Kuro, Lyra y Valerius. ¿Con quién empiezas? Juega gratis: enlace en la bio»
-#pixelart #indiegame #rpg #juegoindie #gamedev
+#pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Dom 13 · R** (`dom13_reel.mp4`) — «Todo empezó como un juego de infancia. De ahí salió una novela, y ahora es un juego que puedes abrir en el móvil. Gracias por estar aquí. Juega gratis: enlace en la bio»
-#indiedev #gamedev #devlog #pixelart #juegoindie
+#indiedev #devlog #pixelart #juegoindie #juegoindieespañol
 **Dom 13 · C** (`dom13_c_1..5`) — «Yuga: un mundo de fantasía oscura con tres clanes: musaäshi, demonios y Dega. ¿De cuál serías? Cuéntanoslo 👇»
 #fantasiaoscura #pixelart #rpg #juegoindie #lore
 **Lun 14 · R** (`lun14_reel.mp4`) — «A veces, en mitad del camino, asoma un cofre de alguien que nunca volvió… ¿lo abres? 🧰 Juega gratis: enlace en la bio»
-#idlegame #juegosgratis #rpg #pixelart #indiedev
+#idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
 **Lun 14 · C** (`lun14_c_1..5`) — «El botín: piezas con rareza y nivel, taller para fabricarlas y sets legendarios. ¿Cuál sería tu pieza favorita? Juega gratis: enlace en la bio»
-#idlegame #juegosgratis #rpg #pixelart #indiedev
+#idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
 **Mar 15 · R** (`mar15_reel.mp4`) — «Relámpago: un rayo que ignora la defensa del enemigo. ⚡ ¿Qué magia llevarías tú? Juega gratis: enlace en la bio»
-#pixelart #indiegame #rpg #juegoindie #gamedev
+#pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Mar 15 · C** (`mar15_c_1..4`) — «Las magias se equipan con gemas, 2 por héroe: Relámpago, Cura, Escudo de luz, Hielo, Foco… ¿Cuál es tu favorita? 👇»
 #fantasiaoscura #pixelart #rpg #juegoindie #lore
 
