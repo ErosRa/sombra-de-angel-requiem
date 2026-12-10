@@ -7,8 +7,8 @@ function gemByU(u){return S.gems.filter(function(g){return g.u===u})[0]}
 function gemOwner(u){for(var k in S.gs){if((S.gs[k]||[]).indexOf(u)>-1)return+k}return null}
 function gemsOf(id){return((S.gs&&S.gs[id])||[]).map(gemByU).filter(Boolean)}
 function magics(id){var o={},l=[];gemsOf(id).forEach(function(g){if(!o[g.m]){o[g.m]=1;l.push(g.m)}});return l}
-/* FUNDIR ACERO → SELLO (2026-12-01, idea del usuario): SFUSE (50) Acero del Clan = 1 Sello del Clan, sin depender del jefe. Botón en la Mochila (ficha del acero: fundir 1 o todo lo posible) y en el Taller (receta abierta a la que le falta sello). */
-var SFUSE=50;
+/* FUNDIR ACERO → SELLO (2026-12-01, idea del usuario): SFUSE (30) Acero del Clan = 1 Sello del Clan, sin depender del jefe. Botón en la Mochila (ficha del acero: fundir 1 o todo lo posible) y en el Taller (receta abierta a la que le falta sello). */
+var SFUSE=30;
 function sealFuse(all){var k=Math.floor((S.mats.acero_clan||0)/SFUSE),n=all?k:Math.min(1,k);if(n<1)return;S.mats.acero_clan-=n*SFUSE;S.mats.sello_clan=(S.mats.sello_clan||0)+n;dirty=true;crKey="";invKey="";save();log("📜 Fundes "+n*SFUSE+" de Acero del Clan y obtienes "+n+" Sello"+(n>1?"s":"")+" del Clan.");render()}
 function gemFuse(){ /* FUSIÓN MANUAL (Mochila): GEMN esquirlas → una gema de magia al azar */
  if((S.mats.esquirla||0)<GEMN)return;S.mats.esquirla-=GEMN;

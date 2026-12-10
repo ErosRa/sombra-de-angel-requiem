@@ -29,13 +29,13 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   Probabilidad del jefe puesta igual a la del normal (25 %) por sencillez; si se quiere más, cambiarla ahí.
   Valerius (`f.v`) no suelta materiales.
   Simulador al día (`comprobar.js` OK).
-- FUNDIR ACERO → SELLO (idea del usuario): `SFUSE`=50 Acero del Clan = 1 Sello del Clan (`sealFuse(all)`).
+- FUNDIR ACERO → SELLO (idea del usuario): `SFUSE`=30 Acero del Clan = 1 Sello del Clan (`sealFuse(all)`).
   MOTIVO: las piezas moradas (Épicas: Katana del alfa, Colgante de cristal, Peto y Yelmo del Jabalí alfa; 1 sello cada una) y el Rompecráneos (legendario, 3 sellos) piden Sello, que solo soltaba el jefe de la etapa 40 (15 %);
   el jugador no podía vencerlo con equipo azul (el acero solo da piezas azules), así que no había forma de mejorar.
-  El acero cae de los enemigos normales del Clan al 25 % (`ZD`), o sea ≈200 combates por sello (4 enemigos de cada 1 sueltan acero, 50÷0,25).
-  Botones: Mochila → ficha del Acero del Clan («Fundir 50 → 1 Sello del Clan» y «Fundir todo» si hay ≥100) y Taller → receta abierta a la que le falta sello («Fundir 50 acero → 1 sello»).
+  El acero cae de los enemigos normales del Clan al 25 % (`ZD`), o sea ≈200 combates por sello (4 enemigos de cada 1 sueltan acero, 30÷0,25 ≈ 120 combates).
+  Botones: Mochila → ficha del Acero del Clan («Fundir 30 → 1 Sello del Clan» y «Fundir todo» si hay ≥60) y Taller → receta abierta a la que le falta sello («Fundir 30 acero → 1 sello»).
   La caída del jefe (15 %) se mantiene.
-  Pendiente: calibrar los 50 según cuánto tarde un combate (tiempo por sello = 200 × segundos por combate: 6 s → 20 min, 10 s → 33 min, 15 s → 50 min).
+  Pendiente: calibrar los 30 según cuánto tarde un combate (tiempo por sello = 120 × segundos por combate: 6 s → 12 min, 10 s → 20 min, 15 s → 30 min).
 - VENTA DE MATERIALES Y DINERO DEL COMERCIANTE (pedido del usuario): se vende en CUALQUIER tienda con vendedor: la de Daren (NPCs → Daren → Tienda → pestaña «Vender») y la de Orin (su ventana → Tienda → pestaña «Vender» → «💰 Vender»).
   La interfaz de compra y venta es la de `docs/interfaz/tienda.md` (`tienda.js`); la venta usa `sellList`, `sellMax` y `sellMat(id,q,mer)`.
   MECÁNICA DEL DINERO MÁXIMO (idea del usuario, vista en otros juegos): cada comerciante (`MER`) solo puede pagarte hasta `max` ryo (Daren 20.000, Orin 10.000) y lo que paga se descuenta;

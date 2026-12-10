@@ -37,7 +37,7 @@ var MAT={wood:["Madera","🪵",20,0,"Se consigue talando con el protagonista (Fa
  escama_serpiente_alfa:["Escama de la Serpiente alfa","🐲",500,3,"Muy rara. Solo la suelta la Serpiente alfa."],
  colmillo_alfa:["Colmillo del Lobo alfa","🌙",500,3,"Muy raro. Solo lo suelta el Lobo alfa."],colmillo_jabali_alfa:["Colmillo del Jabalí alfa","🐗",500,3,"Muy raro. Solo lo suelta el Jabalí alfa."],ala_murcielago_alfa:["Ala de murciélago alfa","🦇",500,3,"Muy rara. Solo la suelta el Murciélago alfa."],nucleo_bestia:["Núcleo de la Bestia","💠",1200,4,"Rarísimo. Solo lo suelta la Bestia invocada."],
  escama_dragon:["Joya del Carnicero","💎",600,3,"Épica. La suelta el Carnicero de Lunín."],
- acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 50 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 50 de Acero del Clan."]},
+ acero_clan:["Acero del Clan","🔩",60,1,"Lo sueltan los enemigos del Clan Musaäshi (a partir de la etapa 31). Con 30 se funde un Sello del Clan."],sello_clan:["Sello del Clan","📜",2400,3,"Raro. Lo sueltan los jefes del Clan Musaäshi. También se funde con 30 de Acero del Clan."]},
  MATK=Object.keys(MAT),
  /* Drops por enemigo (clave = k de foeOf): [material, probabilidad por victoria]. n = normales, b = jefes. */
  MD={n:{0:[["gel_limo",.3]],1:[["ala_murcielago",.3]],2:[["colmillo_lobo",.3],["piel_lobo",.25]],5:[["colmillo_lobo",.3],["piel_lobo",.25]],11:[["polvora",.3],["ectoplasma",.25]],6:[["colmillo_jabali",.3],["cuero_jabali",.25]],7:[["escama_serpiente",.3]],8:[["seda_arana",.3]],9:[["garra_oso",.25]],10:[["cinta_recluta",.3]],3:[["tela_camuflaje",.3]],4:[["eslabon_cadena",.3]]},

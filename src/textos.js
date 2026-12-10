@@ -210,7 +210,7 @@ var VERNOTES=[
  "Menú de farmeo con fondos nuevos de bosque y mina.",
  {"h":"🎁 Cofre y farmeo"},
  "Al volver atrás entre zonas puede salir un cofre con pergaminos de farmeo (x2 durante 30 min). Cada victoria desde el último cruce sube un 2 % la probabilidad (máximo 50 %) y hay un tope de 3 cofres al día.",
- "Fundir 50 Acero del Clan en 1 Sello del Clan; tutorial guiado la primera vez que consigues Acero del Clan.",
+ "Fundir 30 Acero del Clan en 1 Sello del Clan; tutorial guiado la primera vez que consigues Acero del Clan.",
  {"h":"🦇 Etapa 35"},
  "Murciélago alfa: nuevo jefe con ataque propio (chupasangre), punto de control y mascota.",
  {"h":"💰 Comercio y oro"},
