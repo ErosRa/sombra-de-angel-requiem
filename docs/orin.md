@@ -41,4 +41,4 @@ Campo `it` de cada misión de `QS` (orin.js): `{objeto:cantidad}`; `qClaim` los 
 - Sin aceptar, `rumor()` saca un aviso discreto arriba (en la Selva y en el Clan) para que lo busque.
 - Hasta entregarla, la tienda de Orin solo tiene Comprar y Vender; las pestañas Recetas y Piedras (`taller_orin.js`) son la recompensa.
 - Al entregarla (`S.orinAla===2`): `wandRoll` ya no lo hace salir de paso y su ficha de la pestaña NPCs (`orinCard`) tiene 🛍️ Tienda y 💬 Hablar, que abren su ventana con `wandTalk(0,true,"shop"|"talk")`.
-- Los avisos de `rumor()` (el del principio y el del ala) llevan la clase `.rum.orn`: dentro de la arena pero por encima de la mascota, con texto en varias líneas y 6 s.
+- Los avisos de `rumor()` (el del principio y el del ala) llevan la clase `.rum.orn`: dentro de la arena pero por encima de la mascota, con texto en varias líneas y 11 s.
