@@ -33,3 +33,12 @@ Campo `it` de cada misión de `QS` (orin.js): `{objeto:cantidad}`; `qClaim` los 
 - 5: 6 Ultra poción, 2 Panacea, 2 Elixir, 3 Pluma de fénix. 6: 10 Poción, 8 Ultra poción, 3 Panacea, 3 Elixir, 3 Pluma de fénix.
 - Partidas antiguas: `orinMigraIt()` (desde `load()` si el guardado no tiene `S.orin4`) suma los objetos de todas las misiones ya cobradas (st 3) y avisa con `RFMSG`. En `fresh()` `orin4` vale 1.
 - FIN DE LA SELVA (pedido del usuario): la primera vez que cae la Bestia (etapa 30, `S.finSel`) sale un cartel de gracias (`selvaFin`, `src/js/fin_selva.js`, texto `FIN_SELVA` en `src/textos.js`) y al pulsar «Continuar» se apaga «Repetir etapa»/bucle y pasa SIEMPRE a la 31 (antes, con el bucle puesto, repetía la Bestia). En la 31 salen solos la guía y el brillo de Daren (`S.npc`, `guide("daren")`).
+
+## MISIÓN DEL ALA Y TIENDA EN LA PESTAÑA NPCs (2026-12-10, pedido del usuario)
+- Estado `S.orinAla`: 0 sin aceptar, 1 aceptada, 2 entregada. Textos en `ORIN_ALA` (`src/textos.js`).
+- Sale al acabar las 6 misiones (`orinDone()`), SOLO en las visitas «de paso» de la Selva (`wandBiz` con `ex` devuelve `a`: `o` ofrece, `w` falta el ala, `d` entregar).
+  Pide 1 Ala de murciélago alfa (la suelta el Murciélago alfa, etapa 35 del Clan): hay que ir, volver a la Selva y esperar la visita.
+- Sin aceptar, `rumor()` saca un aviso discreto arriba (en la Selva y en el Clan) para que lo busque.
+- Hasta entregarla, la tienda de Orin solo tiene Comprar y Vender; las pestañas Recetas y Piedras (`taller_orin.js`) son la recompensa.
+- Al entregarla (`S.orinAla===2`): `wandRoll` ya no lo hace salir de paso y su ficha de la pestaña NPCs (`orinCard`) tiene 🛍️ Tienda y 💬 Hablar, que abren su ventana con `wandTalk(0,true,"shop"|"talk")`.
+

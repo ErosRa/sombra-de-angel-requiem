@@ -81,21 +81,23 @@ function orinDone(){return qs(qById("err6")).st===3}
 function wandBiz(st,ex){ /* ¿qué puede hacer Orin en la etapa st? d = misión que entregar, o = misión que dar, s = tienda especial. ex = visita «de paso» (cualquier etapa de la Selva): entrega CUALQUIER misión ya cumplida, y da la siguiente solo si ya has llegado a su etapa (S.best>=at) */
  var d,o,sh;
  if(ex){d=QS.filter(function(q){return q.npc===1&&qs(q).st===2})[0];
-  o=QS.filter(function(q){return q.npc===1&&q.at<=S.best&&qs(q).st===0&&(!q.req||qs(qById(q.req)).st===3||(d&&q.req===d.id))})[0];return{d:d,o:o,s:false}}
+  o=QS.filter(function(q){return q.npc===1&&q.at<=S.best&&qs(q).st===0&&(!q.req||qs(qById(q.req)).st===3||(d&&q.req===d.id))})[0];
+  return{d:d,o:o,s:false,a:d||o||!orinDone()?"":S.orinAla===0?"o":S.orinAla===1?((S.mats.ala_murcielago_alfa||0)>0?"d":"w"):""}}
  d=QS.filter(function(q){return q.npc===1&&q.dv===st&&qs(q).st===2})[0];
  o=QS.filter(function(q){return q.npc===1&&q.at===st&&qs(q).st===0&&(!q.req||qs(qById(q.req)).st===3||(d&&q.req===d.id))})[0];
  return(d||o)?{d:d,o:o,s:false}:null}
 function orinCdLeft(){return Math.max(0,ORIN_CD-(Date.now()-(S.orinT||0)))}
 var rumT=0;
 function rumor(){ /* pista para quien se saltó a Orin en la etapa 5: de vez en cuando, un mensaje discreto en la selva */
- if(INC||S.mt||S.stage<=5||zoneIx(S.stage)!==0||hdn()||Date.now()-rumT<75000||Math.random()>.5)return;
- var a=$("arena");if(!a)return;rumT=Date.now();var t=["Se oyen ruidos más atrás, entre los árboles…","Algo se mueve en la selva, más atrás…","Se escucha un susurro lejano… viene de más atrás."],e=document.createElement("div");
+ var r1=!S.mt&&S.stage>5&&zoneIx(S.stage)===0,r2=S.mt&&orinDone()&&!S.orinAla; /* r2: tiene el encargo del ala y aún no lo has aceptado */
+ if(INC||!(r1||r2)||hdn()||Date.now()-rumT<75000||Math.random()>.5)return;
+ var a=$("arena");if(!a)return;rumT=Date.now();var t=r2?(zoneIx(S.stage)===0?ORIN_ALA.r1:ORIN_ALA.r2):["Se oyen ruidos más atrás, entre los árboles…","Algo se mueve en la selva, más atrás…","Se escucha un susurro lejano… viene de más atrás."],e=document.createElement("div");
  e.className="rum";e.textContent=t[Math.floor(Math.random()*t.length)];a.appendChild(e);setTimeout(function(){e.remove()},5300)}
 function wandHide(now){clearTimeout(wandT);var w=$("wand"),l=$("wwl"),bb=$("wbb");if(!w)return;if(now){w.remove();if(l)l.remove();if(bb)bb.remove();return}w.classList.add("out");if(bb)bb.classList.add("out");setTimeout(function(){w.remove();if(l)l.remove();if(bb)bb.remove()},520)}
 function wandRoll(){ /* al empezar cada combate: ¿sale Orin? Sale casi al instante (hay quien mata de un golpe) y NO se esconde al ganar/cambiar de etapa: se va solo a los 10 s. Tiempo real, no depende de la velocidad. */
  clearTimeout(wandR);if(INC)return;
  var p=!S.mt?(S.stage===5?1:0):(wandBiz(S.stage)?(APP[S.stage]||0):0),ex=false;
- if(!p&&S.mt&&zoneIx(S.stage)===0&&!orinCdLeft()){p=ORIN_PX;ex=true} /* visita de paso */
+ if(!p&&S.mt&&zoneIx(S.stage)===0&&S.orinAla!==2&&!orinCdLeft()){p=ORIN_PX;ex=true} /* visita de paso */
  if(p&&Math.random()<p)wandR=setTimeout(function(){if(!hdn()&&!$("wand"))wandShow(ex)},500+Math.random()*900)
 }
 /* Orin se esconde detrás del MURO DE RUINAS del fondo de la Selva (zone_selva.jpg, a la izquierda). Truco: encima de él se pone `orin_muro_izq.webp`, un trozo del PROPIO fondo (región x 0-620, y 230-650 de la imagen de 1375×768) en el que solo se ven los píxeles de «primer plano» (muro, raíces, piedras, hierba, tronco; se distinguen del cielo y los árboles lejanos, que son más morados) y el resto es transparente. Como es el mismo dibujo en la misma posición, no se nota, y Orin se ve por los huecos del cielo y queda tapado por lo demás. La posición se calcula igual que el fondo de la arena (cover, centrado abajo). Si se cambia el fondo de la Selva, rehacer `orin_muro.webp` (script: umbral b−g ≥ 21 = cielo, quitar islas pequeñas) y la posición (`ex`,`fy`). */
@@ -125,7 +127,8 @@ var ORIN_SHOP=["wood","ore","gel_limo","colmillo_lobo","piel_lobo","colmillo_jab
 var ORP={"wood":2, "ore":3, "colmillo_lobo":6, "piel_lobo":5, "colmillo_jabali":7, "cuero_jabali":6, "ala_murcielago":6, "escama_serpiente":8, "seda_arana":8, "garra_oso":10, "gel_limo":5, "polvora":8, "ectoplasma":10, "colmillo_alfa":120, "colmillo_jabali_alfa":120, "nucleo_bestia":250};
 function orinPrice(m){return Math.ceil(ORP[m]*ORIN_MULT[MAT[m][3]]*Math.pow(1.08,Math.max(0,S.best-1)))}
 function orinTalkLine(){var L=(S.orinWho?["(Orin se ajusta la capucha, nervioso.) Lo que te conté de mis cuernos… ni una palabra a nadie, ¿eh?","Gracias por guardar mi secreto, viajero. No todos lo habrían hecho.","A veces echo de menos el clan. Pero la selva no pregunta de dónde vienes."]:[]).concat([S.npc?"¿Objetos como pociones? Ya diste con Daren, ¿no? Buen tipo, aunque cobra caro por las plumas de fénix.":"¿Buscas objetos, como pociones y esas cosas? Yo no vendo de eso. Pero sé de un comerciante que los vende más adelante… Si no recuerdo mal, se llama Daren o algo así. Lo encontrarás cuando llegues más lejos.","Yo solo vendo materiales de la selva. Los comunes son baratos; los raros, como el colmillo del lobo alfa, cuestan una fortuna. Cuesta mucho conseguirlos, ¿sabes?","Si prefieres farmearlos tú mismo, repite etapas ya superadas. Cada enemigo suelta lo suyo.","Los árboles hablan, viajero. Dicen que vas por buen camino."]);return L[ORLN++%L.length]}
-function wandTalk(st,ex){
+function wandTalkLine(o){o.dataset.mode="talk";if(orinDone()&&!S.orinWho&&!o.dataset.sp){o.dataset.sp="1";o.dataset.line="Has cumplido hasta el último de mis encargos… Pocos llegan tan lejos, viajero. (Orin te observa en silencio unos instantes.)"}else o.dataset.line=orinTalkLine()}
+function wandTalk(st,ex,npc){
  var first=!S.mt,o=document.createElement("div");tutPause=true;FRZ=true;spdUpd(); /* el combate se congela del todo (barras, golpes y efectos a medias) mientras dura su ventana */ o.className="ovl nospd";o.dataset.st=st;if(ex)o.dataset.ex="1";S.orinT=Date.now();dirty=true;
  if(first){S.mt=1;S.npcSeen=0;dirty=true;o.dataset.fm="1";log("Has conocido a Orin, el Errante. Búscalo en la pestaña NPCs: allí verás en qué etapas puede aparecer.")}
  o.addEventListener("input",shInput);o.addEventListener("change",shInput);o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.w;
@@ -133,7 +136,9 @@ function wandTalk(st,ex){
   if(a==="x"){o.remove();tutPause=false;FRZ=false;spdUpd();if(o.dataset.fm)guide("orin");render();return}
   var z=wandBiz(st,!!o.dataset.ex);
   if(a==="shop"){o.dataset.mode="shop";o.dataset.msg="";shReset("orin")}
-  else if(a==="talk"){o.dataset.mode="talk";if(orinDone()&&!S.orinWho&&!o.dataset.sp){o.dataset.sp="1";o.dataset.line="Has cumplido hasta el último de mis encargos… Pocos llegan tan lejos, viajero. (Orin te observa en silencio unos instantes.)"}else o.dataset.line=orinTalkLine()}
+  else if(a==="talk")wandTalkLine(o)
+  else if(z&&z.a==="o"&&a==="alaA"){S.orinAla=1;dirty=true;log("Misión aceptada: "+ORIN_ALA.n+".");o.dataset.msg=ORIN_ALA.ac}
+  else if(z&&z.a==="d"&&a==="alaD"){S.mats.ala_murcielago_alfa--;S.orinAla=2;invKey="";crKey="";dirty=true;save();log("📜 «"+ORIN_ALA.n+"» completada. "+ORIN_ALA.rw);o.dataset.msg=ORIN_ALA.d}
   else if(a==="who"){o.dataset.mode="who"}
   else if(a==="secret"){S.orinWho=1;dirty=true;o.dataset.mode="talk";o.dataset.line="…Gracias. De verdad. Que quede entre tú y yo. (Orin se recoloca la capucha y mira a los lados.)"}
   else if(a==="buy"){var m=b.dataset.m,q=+b.dataset.q,c=orinPrice(m)*q;if(S.gil>=c){S.gil-=c;S.mats[m]=(S.mats[m]||0)+q;dirty=true;invKey="";crKey="";save();o.dataset.msg="Compras "+q+" × "+MAT[m][0]+" por "+fmt(c)+" ryo."}else o.dataset.msg="No tienes ryo suficiente."}
@@ -141,6 +146,7 @@ function wandTalk(st,ex){
   else if(z&&z.o&&a==="acc"){var r=qs(z.o);r.st=1;r.n=0;log("Misión aceptada: "+z.o.n+".");o.dataset.msg="Hecho. Nos veremos más adelante, en otra etapa: entonces me cuentas cómo te ha ido."}
   else if(z&&z.d&&a==="claim"){qClaim(z.d);o.dataset.msg="Recibes: "+qs(z.d).got+"."}
   wandView(o)});
+ if(npc){o.dataset.npc="1";if(npc==="shop"){o.dataset.mode="shop";shReset("orin")}else wandTalkLine(o)} /* abierto desde la pestaña NPCs */
  document.body.appendChild(o);wandView(o,first);render();
 }
 /* CINEMÁTICA DE ORIN ANTES DE LA BESTIA (2026-11-30, pedida por el usuario): la primera vez que se va a pasar a la etapa 30, ventana con el busto de Orin que avisa de la Bestia invocada; «Siguiente»/«Aceptar» y empieza el combate. Estados en S.cineB: 0 = no vista, 1 = vista (falta el rugido largo), 2 = todo visto (en los siguientes combates solo un rugido corto). */
@@ -177,11 +183,13 @@ function wandView(o,first){
  if(o.dataset.mode==="talk"){
   o.innerHTML='<div class="win"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>Orin · El Errante</b><div>'+o.dataset.line+'</div></div></div><div class="sumrow"><button class="btn" data-w="talk">💬 Otra cosa</button>'+(orinDone()&&!S.orinWho?'<button class="btn glow" data-w="who">❓ ¿Quién eres en realidad?</button>':'')+'<button class="btn" data-w="back">◀ Volver</button><button class="btn" data-w="x">Hasta luego</button></div></div>';return}
  if(first)t="Tss… Qué ojo tienes, viajero: pocos me ven entre los árboles. Me llaman Orin, el Errante. Tengo equipo de sobra para quien me haga algún favor. Si quieres encontrarme, estaré más adelante: aparezco en ciertas etapas, y no siempre. En la pestaña NPCs verás dónde.";
- else t=(msg?msg+" ":"")+(z?(z.d?"Lo lograste. Toma lo prometido.":z.o?"Tengo un encargo para ti.":"Ando de paso por la selva. ¿Te interesa algo de lo que llevo?"):(msg?"":"Por ahora no tengo nada más para ti."));
+ else t=(msg?msg+" ":"")+(z?(z.d?"Lo lograste. Toma lo prometido.":z.o?"Tengo un encargo para ti.":z.a==="o"?ORIN_ALA.o:z.a==="w"?ORIN_ALA.w:z.a==="d"?"¡Traes el ala! Dámela, viajero.":o.dataset.npc?ORIN_ALA.npc:"Ando de paso por la selva. ¿Te interesa algo de lo que llevo?"):(msg?"":"Por ahora no tengo nada más para ti."));
  if(z&&z.d)b='<div class="qbox"><b style="color:var(--gold)">📜 '+z.d.n+'</b><div class="dim">¡Completada!</div></div><div class="sumrow"><button class="btn" data-w="claim">Recoger recompensa</button><button class="btn" data-w="x">Luego</button></div>';
  else if(z&&z.o)b='<div class="qbox"><b style="color:var(--gold)">📜 '+z.o.n+'</b><div class="dim">'+z.o.d+'</div>'+(z.o.ms?'<div class="dim">⚠ '+msTxt(z.o)+'</div>':'')+'<div class="dim">Recompensa: '+fmt(z.o.gil)+' ryo'+(z.o.cry?' · '+z.o.cry+' cristales':'')+' · '+z.o.pcs+' piezas de equipo (nivel '+QT[z.o.tier][0]+')</div></div><div class="sumrow"><button class="btn" data-w="acc">Aceptar encargo</button><button class="btn" data-w="x">Luego</button></div>';
+ else if(z&&z.a==="o")b='<div class="qbox"><b style="color:var(--gold)">📜 '+ORIN_ALA.n+'</b><div class="dim">'+ORIN_ALA.q+'</div><div class="dim">Recompensa: '+ORIN_ALA.rw+'</div></div><div class="sumrow"><button class="btn" data-w="alaA">Aceptar encargo</button><button class="btn" data-w="x">Luego</button></div>';
+ else if(z&&z.a==="d")b='<div class="qbox"><b style="color:var(--gold)">📜 '+ORIN_ALA.n+'</b><div class="dim">Tienes el ala del Murciélago alfa.</div></div><div class="sumrow"><button class="btn" data-w="alaD">Entregar el ala</button><button class="btn" data-w="x">Luego</button></div>';
  else b='<div class="sumrow"><button class="btn" data-w="x">Hasta luego</button></div>';
- if(!(z&&(z.d||z.o)))b='<div class="sumrow"><button class="btn" data-w="shop">🛍️ Tienda</button><button class="btn'+gl+'" data-w="talk">💬 Hablar</button><button class="btn" data-w="x">Hasta luego</button></div>';
+ if(!(z&&(z.d||z.o||z.a==="o"||z.a==="d")))b='<div class="sumrow"><button class="btn" data-w="shop">🛍️ Tienda</button><button class="btn'+gl+'" data-w="talk">💬 Hablar</button><button class="btn" data-w="x">Hasta luego</button></div>';
  else b+='<div class="sumrow"><button class="btn" data-w="shop">🛍️ Tienda</button><button class="btn'+gl+'" data-w="talk">💬 Hablar</button></div>';
  o.innerHTML='<div class="win"><div class="npcbox"><div class="npcface">'+orinBusto()+'</div><div class="npcsay"><b>Orin · El Errante</b><div>'+t+'</div></div></div>'+b+'</div>';
 }
@@ -211,7 +219,7 @@ function craftQBox(q,o){
   (o.st===1?'<div style="margin-top:6px"><b>Objetivo:</b> fabricar la '+e[2]+' '+e[0]+'. Materiales:</div><div class="crm">'+Object.keys(cost).map(function(m){var n=S.mats[m]||0;return '<span class="'+(n>=cost[m]?"ok":"no")+'">'+MAT[m][1]+' '+MAT[m][0]+' '+n+'/'+cost[m]+'</span>'}).join("")+'</div>':"")+
   (o.st===0?'<div class="sumrow"><button class="btn" data-q="acc" data-id="'+q.id+'">Aceptar misión</button></div>':o.st===1?'<div class="sumrow"><button class="btn" data-q="go" data-id="'+q.id+'">Ir al Taller</button></div>':o.st===2?'<div class="sumrow"><button class="btn" data-q="claim" data-id="'+q.id+'">Recoger recompensa</button></div>':'<div class="dim" style="color:#7be07b">✔ Completada · recibiste '+(o.got||"")+'</div>')+'</div>'}
 function updNpc(){
- var k=npcOpen+"|"+npcTab+"|"+(S.npc?1:0)+(S.mt?1:0)+(orinOpen?1:0)+"|"+Math.floor(orinCdLeft()/60000)+"|"+(npcOpen===0?JSON.stringify(S.mats):"")+"|"+QS.map(function(q){var o=qs(q);return o.st+"."+o.n}).join(",");if(k===npcKey)return;npcKey=k;
+ var k=npcOpen+"|"+npcTab+"|"+(S.npc?1:0)+(S.mt?1:0)+(orinOpen?1:0)+"|"+(S.orinAla||0)+((S.mats.ala_murcielago_alfa||0)>0?1:0)+"|"+Math.floor(orinCdLeft()/60000)+"|"+(npcOpen===0?JSON.stringify(S.mats):"")+"|"+QS.map(function(q){var o=qs(q);return o.st+"."+o.n}).join(",");if(k===npcKey)return;npcKey=k;
  $("npcl").hidden=npcOpen>=0;$("npcv").hidden=npcOpen<0;
  if(npcOpen<0){$("npcl").innerHTML=NPCS.map(function(n,i){
    if(i===1){if(!S.mt)return"";return orinCard()}
@@ -235,13 +243,14 @@ function orinCard(){
  var act=QS.filter(function(q){return q.npc===1&&qs(q).st===1})[0],hint=act?'<div class="dim" style="margin-top:6px">Cuando termines «'+act.n+'» ('+qs(act).n+' / '+act.goal+'), búscalo en la etapa '+act.dv+' para entregarla. '+msTxt(act)+'</div>':'';
  var ql=QS.filter(function(q){return q.npc===1}).map(function(q){var o=qs(q);
   return !qOpen(q)?'<div class="dim">🔒 ???</div>':o.st===3?'<div style="color:#7be07b">✔ '+q.n+' <span class="dim">· '+(o.got||"")+'</span></div>':o.st===2?'<div><b style="color:#ff8">❗ '+q.n+'</b> · ¡completada! Entrégasela a Orin en la etapa '+q.dv+'.</div>':o.st===1?'<div>📜 '+q.n+' <span class="dim">· '+o.n+' / '+q.goal+' · desde la etapa '+q.ms+'</span></div>':'<div><b style="color:#ff8">❗ '+q.n+'</b> <span class="dim">· sin aceptar</span></div>'}).join("");
- var pend=QS.some(function(q){return q.npc===1&&qs(q).st===2});
- return '<div class="up"><div><span class="npcmini">'+n.img()+'</span><b style="color:var(--gold)">'+n.n+'</b> <span class="dim">'+n.r+'</span>'+(pend?' <b style="color:#ff8">❗</b>':'')+'</div><button class="btn" data-orin="1">'+(orinOpen?'▴ Ocultar':'▾ Ver info')+'</button></div>'+
-  (orinOpen?'<div class="qbox" style="margin:0 0 8px"><div class="dim">Da misiones, reparte equipo hasta nivel 30 y <b>vende materiales de la Selva</b> (los raros, muy caros) cada vez que lo encuentres. No se le habla desde aquí: búscalo <b>en combate</b>, asoma por un lateral («Tss…»; tócalo). Cada etapa de su recorrido sirve una vez y solo sale si tiene algo que darte o recoger. Además, <b>de vez en cuando se deja ver de paso</b> por cualquier etapa de la Selva (como mucho una vez cada 2 horas, también con el juego cerrado): entonces puedes comprarle y entregarle misiones ya cumplidas, y te da la siguiente solo si ya has llegado a su etapa.</div><div class="dim" style="margin-top:4px">'+(orinCdLeft()?"⏳ Próxima visita de paso posible en "+afkHours(orinCdLeft()/1000)+".":"✨ Ya puede dejarse ver de paso: entra en un combate de la Selva.")+'</div>'+
-  '<div style="margin-top:6px"><b>Dónde encontrarlo</b> <span class="dim">(en estas etapas sale seguro si tiene algo para ti)</span></div><div style="margin-top:4px">'+rows+'</div>'+hint+'<div style="margin-top:8px"><b>Misiones</b></div>'+ql+'</div>':'');
+ var pend=QS.some(function(q){return q.npc===1&&qs(q).st===2})||(orinDone()&&(!S.orinAla||S.orinAla===1&&(S.mats.ala_murcielago_alfa||0)>0)),al=S.orinAla===2,
+  alq=!orinDone()?'<div class="dim">🔒 ???</div>':al?'<div style="color:#7be07b">✔ '+ORIN_ALA.n+' <span class="dim">· ya puedes intercambiar desde aquí</span></div>':S.orinAla===1?'<div>📜 '+ORIN_ALA.n+' <span class="dim">· Ala de murciélago alfa '+Math.min(1,S.mats.ala_murcielago_alfa||0)+' / 1 · entrégasela cuando se deje ver de paso en la selva</span></div>':'<div><b style="color:#ff8">❗ '+ORIN_ALA.n+'</b> <span class="dim">· sin aceptar: búscalo en la selva, cuando se deje ver de paso</span></div>';
+ return '<div class="up"><div><span class="npcmini">'+n.img()+'</span><b style="color:var(--gold)">'+n.n+'</b> <span class="dim">'+n.r+'</span>'+(pend?' <b style="color:#ff8">❗</b>':'')+'</div>'+(al?'<button class="btn" data-orin2="shop">🛍️ Tienda</button><button class="btn" data-orin2="talk">💬 Hablar</button>':'')+'<button class="btn" data-orin="1">'+(orinOpen?'▴ Ocultar':'▾ Ver info')+'</button></div>'+
+  (orinOpen?'<div class="qbox" style="margin:0 0 8px"><div class="dim">Da misiones, reparte equipo hasta nivel 30 y <b>vende materiales de la Selva</b> (los raros, muy caros) cada vez que lo encuentres. No se le habla desde aquí: búscalo <b>en combate</b>, asoma por un lateral («Tss…»; tócalo). Cada etapa de su recorrido sirve una vez y solo sale si tiene algo que darte o recoger. Además, <b>de vez en cuando se deja ver de paso</b> por cualquier etapa de la Selva (como mucho una vez cada 2 horas, también con el juego cerrado): entonces puedes comprarle y entregarle misiones ya cumplidas, y te da la siguiente solo si ya has llegado a su etapa.</div><div class="dim" style="margin-top:4px">'+(al?"Ya no se deja ver de paso: ábrelo desde aquí.":orinCdLeft()?"⏳ Próxima visita de paso posible en "+afkHours(orinCdLeft()/1000)+".":"✨ Ya puede dejarse ver de paso: entra en un combate de la Selva.")+'</div>'+
+  '<div style="margin-top:6px"><b>Dónde encontrarlo</b> <span class="dim">(en estas etapas sale seguro si tiene algo para ti)</span></div><div style="margin-top:4px">'+rows+'</div>'+hint+'<div style="margin-top:8px"><b>Misiones</b></div>'+ql+alq+'</div>':'');
 }
 function initNpc(){
- $("npcl").addEventListener("click",function(e){if(e.target.closest("button[data-orin]")){orinOpen=!orinOpen;npcKey="";render();return}var b=e.target.closest("button[data-hab]");if(!b)return;npcOpen=+b.dataset.hab;npcTab="";var n=NPCS[npcOpen];$("npcface").innerHTML=n.img();bob($("npcface").firstChild,1400);$("npcname").textContent=n.n+" · "+n.r;say(n.hi);npcKey="";render()});
+ $("npcl").addEventListener("click",function(e){var o2=e.target.closest("button[data-orin2]");if(o2){wandTalk(0,true,o2.dataset.orin2);return}if(e.target.closest("button[data-orin]")){orinOpen=!orinOpen;npcKey="";render();return}var b=e.target.closest("button[data-hab]");if(!b)return;npcOpen=+b.dataset.hab;npcTab="";var n=NPCS[npcOpen];$("npcface").innerHTML=n.img();bob($("npcface").firstChild,1400);$("npcname").textContent=n.n+" · "+n.r;say(n.hi);npcKey="";render()});
  $("npcmenu").addEventListener("click",function(e){var b=e.target.closest("button[data-n]");if(!b)return;var d=b.dataset.n;
   if(d==="exit"){say("¡Hasta luego!");npcOpen=-1;npcTab=""}
   else if(d==="talk"){npcTab="";say(darenLine());if(S.tutEsq===1){S.tutEsq=2;dirty=true}}

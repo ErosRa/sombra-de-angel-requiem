@@ -313,3 +313,14 @@ var FIN_SELVA={t:"¡Has vencido a la Bestia invocada!",p:["Gracias por jugar y h
 
 /* Explicación del cofre (se abre con el «?» de la pantalla del cofre; farmeo.js). */
 var CHEST_INFO="<ul><li>Solo puede salir al <b>cruzar de zona</b> (Selva ↔ Clan) viajando tú: ◀ ▶ o el mapa.</li><li>Cada <b>victoria</b> suma un <b>2 %</b> de suerte (máximo 50 %). También cuentan el AFK y la velocidad x2.</li><li>Si cruzas y no sale, <b>no pierdes la suerte</b>: se queda guardada hasta que salga un cofre.</li><li>Entre un intento y otro pasan <b>2 min 30 s</b>.</li><li>Máximo <b>3 cofres al día</b>.</li><li>Premio: pergaminos del Leñador o del Minero y, a veces, recetas de magia.</li></ul>";
+/* MISIÓN DEL ALA DE ORIN (S.orinAla: 0 sin aceptar, 1 aceptada, 2 entregada). Detalle: docs/orin.md */
+var ORIN_ALA={n:"Un ala para el Errante",
+ q:"Derrota al Murciélago alfa (jefe de la etapa 35, en el Clan) y consigue su ala. Luego vuelve a la selva y entrégasela a Orin cuando se deje ver de paso.",
+ rw:"Orin se instala en la pestaña NPCs: tienda, recetas de magia y piedras de Ascensión.",
+ o:"Tss… Has llegado hasta el final de mis encargos. Me queda un último favor. En el Clan vive un Murciélago alfa (etapa 35). Tráeme una de sus alas y me instalaré donde puedas encontrarme siempre: te cambiaré materiales por recetas de magia y por piedras de Ascensión. Cuando la tengas, vuelve a la selva y espera a que me deje ver de paso: no sé cuándo será.",
+ ac:"Hecho. Cuando tengas el ala, vuelve a la selva y espera a que me deje ver de paso.",
+ w:"Aún no tienes el ala del Murciélago alfa. Lo encontrarás en el Clan, hacia la etapa 35. Cuando la tengas, vuelve a la selva.",
+ d:"¡Esa es el ala! Perfecto… Desde ahora me tienes en la pestaña NPCs: allí podrás cambiarme materiales por recetas de magia y piedras de Ascensión cuando quieras. Ya no hará falta que me busques entre los árboles.",
+ npc:"Aquí me tienes, viajero. ¿Qué necesitas?",
+ r1:["Un silbido entre los árboles… Orin anda cerca y tiene un encargo para ti.","Entre la maleza se oye un «Tss…». Orin te espera, de paso por la selva."],
+ r2:["Recuerdas el encargo de Orin. Búscalo en la selva: se deja ver de vez en cuando.","Orin tenía algo que pedirte. Vuelve a la selva y espera a que se deje ver."]};

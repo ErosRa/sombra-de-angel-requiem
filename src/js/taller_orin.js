@@ -12,8 +12,9 @@ var TO_R=[
 var TO_RATE=5,TO_P={gel_limo:1,piel_lobo:1,colmillo_lobo:1,colmillo_jabali:1,cuero_jabali:1,ala_murcielago:1,cinta_recluta:1,
  escama_serpiente:2,seda_arana:2,garra_oso:2,tela_camuflaje:2,eslabon_cadena:2,polvora:2,ectoplasma:2,
  colmillo_alfa:30,colmillo_jabali_alfa:30,ala_murcielago_alfa:30,escama_dragon:30,nucleo_bestia:60};
-function toUnl(){return gemUnl()||(S.mats.esquirla||0)>0}
-function toUnlP(){return!!S.unl.eqp}
+/* las dos pestañas son la recompensa de la misión del ala de Orin (S.orinAla===2) */
+function toUnl(){return S.orinAla===2&&(gemUnl()||(S.mats.esquirla||0)>0)}
+function toUnlP(){return S.orinAla===2&&!!S.unl.eqp}
 function toPts(k){return TO_P[k]||0}
 function toKeys(){return Object.keys(TO_P).filter(function(k){return MAT[k]&&(S.mats[k]||0)>0}).sort(function(a,b){return MATK.indexOf(a)-MATK.indexOf(b)})}
 function toShards(k,q){return Math.floor(q*toPts(k)/TO_RATE)}
