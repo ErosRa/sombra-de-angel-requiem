@@ -10,6 +10,7 @@ Orden de los tutoriales y receta para uno forzado: `docs/tutoriales.md`. Otras n
 - Siguen siendo ventanas normales (sin menú): punto de control y veneno.
 
 ## Guías
+- OJO: la clase `gd` solo brilla en los selectores de `style.css` (`.tab`, `.crsub`, `.gem .btn`, `.skc .btn`, `#npcl .btn`, `#npcmenu .btn`, `#fzo .btn`); si un tutorial señala otro botón, añadir su selector ahí.
 - bag (primer botín → Mochila) · eqp (primera pieza de Orin → Mochila) · sk (Nv 5 → Habilidades) · pet (primera mascota → Mascotas) · farm (tras el tutorial del punto de control → Farmeo) · sum (invocar) · orin (al cerrar su primera charla → NPCs) · daren (al llegar al Clan → NPCs).
 - `map` (no es pestaña): tras el tutorial de Farmeo se resalta la BARRA DE ETAPAS (`#map`, clase `gdm`, etapa 1 con `gdc`) con cartel ancho (se puede desplazar; toca la etapa 1). Se completa al viajar tocando una etapa (`gdone("map")`). Si estás en otra pestaña se ilumina Batalla.
 - `gem` (primera gema fundida; `S.tutGem` 0/1/2): ilumina Personajes → Magias, sale la ventana y un cartel «Equípala aquí» sobre «Equipar»; termina solo al equipar una gema (si te vas, se vuelve a iluminar el camino sin repetir la ventana).
