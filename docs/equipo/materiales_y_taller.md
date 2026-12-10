@@ -35,6 +35,7 @@ Léelo al tocar materiales, drops, recetas, venta, límites diarios o destruir e
   El acero cae de los enemigos normales del Clan al 25 % (`ZD`), o sea ≈200 combates por sello (4 enemigos de cada 1 sueltan acero, 30÷0,25 ≈ 120 combates).
   Botones: Mochila → ficha del Acero del Clan («Fundir 30 → 1 Sello del Clan» y «Fundir todo» si hay ≥60) y Taller → receta abierta a la que le falta sello («Fundir 30 acero → 1 sello»).
   La caída del jefe (15 %) se mantiene.
+  Compensación: las partidas guardadas antes de este cambio reciben 60 Acero del Clan una sola vez (`compAcero` en `load()`, `src/js/estado.js`; las partidas nuevas ya lo llevan a 1).
   Pendiente: calibrar los 30 según cuánto tarde un combate (tiempo por sello = 120 × segundos por combate: 6 s → 12 min, 10 s → 20 min, 15 s → 30 min).
 - VENTA DE MATERIALES Y DINERO DEL COMERCIANTE (pedido del usuario): se vende en CUALQUIER tienda con vendedor: la de Daren (NPCs → Daren → Tienda → pestaña «Vender») y la de Orin (su ventana → Tienda → pestaña «Vender» → «💰 Vender»).
   La interfaz de compra y venta es la de `docs/interfaz/tienda.md` (`tienda.js`); la venta usa `sellList`, `sellMax` y `sellMat(id,q,mer)`.
