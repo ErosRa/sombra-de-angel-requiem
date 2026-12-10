@@ -15,6 +15,10 @@ function fusTick(){
  if(!S.fus&&fgDup()){S.fus=1;dirty=true}
  if(S.fus===1&&S.npc&&!S.fusG){S.fusG=1;dirty=true;guide("fus")}}
 function fusShow(){popup('<div class="npcface" style="margin:0 auto 8px">'+npcImg()+'</div><h2>🔗 ¡Dos gemas iguales!</h2><p><b>Daren padre</b> tiene un encargo para ti.</p><p>Pulsa <b>«Hablar»</b> y luego <b>📜 Misión</b>.</p>')}
+/* Frase de Daren al abrir la pestaña Misión (sale arriba, mientras habla) */
+function fusLine(){
+ var n=S.mats.gema_olvido||0;
+ return S.fus===1?FUS_Q.l1:S.fus===2?(n?FUS_Q.l3:FUS_Q.l2):FUS_Q.l4}
 /* Misión de Daren (pestaña NPCs → Daren → Misión) */
 function fusBox(){
  var s=S.fus,h,n=S.mats.gema_olvido||0;if(!s)return"";

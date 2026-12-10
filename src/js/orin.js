@@ -212,7 +212,7 @@ function darenLine(){
  var L=(S.gnu>0||(S.mats.esquirla||0)>0)?["¡Esas esquirlas! Cuando reúnas bastantes, fúndelas en la Mochila y saldrá una gema de magia. Equípala en Magias (Personajes → Magias) y tendrás magia en combate.","Los viejos del clan decían que la magia pide paciencia… y mucho mineral."]:["Hmm… Dicen que del mineral nace una energía…","Quizás, si lo picas lo suficiente…","…y con la suficiente maestría, claro…","(Daren padre se queda pensando, mirando el mineral que llevas.)"];
  return L[DLN++%L.length]}
 function say(t){clearInterval(sayT);var e=$("npcsay"),i=0;e.textContent="";sayT=setInterval(function(){i++;e.textContent=t.slice(0,i);if(i>=t.length)clearInterval(sayT)},25)}
-function npcQuestLine(q){var o=qs(q);if(q.kind==="craft")return o.st===0?"Tengo un encargo que te enseñará a forjar. ¿Te interesa?":o.st===1?"¿Ya has forjado la katana? Mira en el Taller lo que te falta.":o.st===2?"¡Mira qué buena pieza! Toma tu recompensa.":"Ya sabes forjar. Por ahora no tengo más encargos.";return o.st===0?"Tengo un encargo para ti. ¿Te interesa?":o.st===1?"¿Cómo va el encargo? Aún te faltan "+(q.goal-o.n)+".":o.st===2?"¡Lo lograste! Toma tu recompensa.":"Gracias por tu ayuda. Por ahora no tengo más encargos."}
+function npcQuestLine(q){var o=qs(q);if(q.npc===0&&S.fus)return fusLine();if(q.kind==="craft")return o.st===0?"Tengo un encargo que te enseñará a forjar. ¿Te interesa?":o.st===1?"¿Ya has forjado la katana? Mira en el Taller lo que te falta.":o.st===2?"¡Mira qué buena pieza! Toma tu recompensa.":"Ya sabes forjar. Por ahora no tengo más encargos.";return o.st===0?"Tengo un encargo para ti. ¿Te interesa?":o.st===1?"¿Cómo va el encargo? Aún te faltan "+(q.goal-o.n)+".":o.st===2?"¡Lo lograste! Toma tu recompensa.":"Gracias por tu ayuda. Por ahora no tengo más encargos."}
 function craftQBox(q,o){
  var rc=RCP.filter(function(x){return x[0]===q.item})[0],cost=rc?rc[1]:{},e=EQ[q.item];
  return '<div class="qbox"><b style="color:var(--gold)">📜 '+q.n+'</b><div class="dim qtut">'+q.d+'</div><div class="dim">Recompensa: '+fmt(q.gil)+' ryo · '+q.cry+' cristales · 1 pieza forjada de nivel 32 (anillo o pendientes)</div>'+
@@ -258,7 +258,7 @@ function initNpc(){
   else{npcTab=d;if(d==="shop")shReset("daren");say(d==="shop"?"Mira lo que tengo. ¡Todo a buen precio!":npcQuestLine(QS.filter(function(q){return q.npc===npcOpen})[0]))}
   npcKey="";render()});
  $("npcquest").addEventListener("click",function(e){var b=e.target.closest("button[data-q]");if(!b)return;var q=qById(b.dataset.id)||QS[0],o=qs(q),d=b.dataset.q;
-  if(d==="fusacc"||d==="fusgo"){fusQ(d);npcKey="";render();return}
+  if(d==="fusacc"||d==="fusgo"){fusQ(d);say(fusLine());npcKey="";render();return}
   if(d==="acc"){o.st=1;o.n=0;log("Misión aceptada: "+q.n+".")}
   else if(d==="claim"){qClaim(q)}
   else if(d==="go"){if(q.kind==="craft"){crCat="arma";crSub="arma";crOpen=q.item;crKey="";document.querySelector('.tab[data-p="craft"]').click();return}S.loop=true;S.lpR=0;travel(px(24,0));document.querySelector('.tab[data-p="battle"]').click();return}

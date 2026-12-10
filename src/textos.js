@@ -331,3 +331,8 @@ var FUS_Q={n:"El secreto de las gemas",
  ok:"¡La Gema del olvido! Qué recuerdos… Escucha: dos gemas iguales se pueden fusionar en una <b>Plus</b>, y dos Plus en una <b>Plus Plus</b>. Pero ojo: <b>puede salir mal y romperse</b>. Esta vez te lo garantizo yo. Prueba con tus dos gemas iguales.",
  rw:"Fusión de gemas y 1 Esencia de fusión.",
  tip:"Fusiona dos gemas iguales en Personajes → Magias."};
+FUS_Q.l1="Veo que ya tienes dos gemas iguales… Tengo un secreto para fundirlas en una más fuerte. Si te interesa, acepta mi encargo.";
+FUS_Q.l2="Tráeme una Gema del olvido. Se fabrica con su receta y 25 esquirlas. La receta a veces aparece en los cofres de evento, y Orin el Errante también cambia una, si le demuestras que eres de fiar.";
+FUS_Q.l3="¡Esa es la Gema del olvido! Entrégamela y te cuento el secreto.";
+FUS_Q.l4="Ya sabes fusionar gemas. Por ahora no tengo más encargos.";
+
