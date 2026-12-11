@@ -33,7 +33,6 @@ Los números están en `src/js/` (el simulador los lee de ahí). Aquí, el motiv
 - Números de grupo (`src/js/` línea de `GRPK`): `GRPH`=[1,.6,.45] (vida), `GRPA`=[1,.72,.55] (ataque), `GRPR`=[1,1.25,1.5] (premio), `GRPD`=[1,.6,.5] (materiales).
 - `HUNT1`=.5: el Cazador SOLO va a por el aliado con menos vida el 50 % de las veces (en grupo, 100 %).
 - `GRPK`={28:.95, 29:.8}: vida y daño de cada enemigo de las etapas 28-29 (eran muros). Valores interpolados, no medidos tal cual.
-- AFK con grupos: extras `AFK_BAT`=1,15, `AFK_JAB`=1,1, `AFK_OSO`=1,15, `AFK_VEN`=1,1 (a ojo; ver `docs/progresion/afk.md`).
 - Probado y NO aplicado (más suave): pareja .5/.6 y trío .37/.45 → tramos 84/77/67 %; pareja .55/.65 y trío .4/.5 → 82/74/61 %.
 
 ## Otros cambios de reglas vigentes

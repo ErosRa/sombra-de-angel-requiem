@@ -52,10 +52,10 @@ Código en `src/js/`, junto a `autoT`/`foeList`.
 - `autoT()`: 1.º la presa, 2.º Murciélago vivo (rasgo Chupasangre), 3.º Jabalí vivo (Coraza), 4.º el de menos vida (empate: el primero).
 - PROVOCAR CON VARIOS: `enemyTurn(ei)` ya gastaba 1 de `PROV` por turno de CUALQUIER enemigo;
   ahora además se comprobó (9 ataques de 3 enemigos → todos a Lyra) y manda sobre Cazador.
-- HECHO el 2026-12-05 (fase E): AFK/sin conexión con grupos (`grpEq`, ver `docs/progresion/afk.md`) y simulador con grupos y rasgos (ver `docs/equilibrio/simulador.md`);
+- HECHO el 2026-12-05 (fase E): AFK/sin conexión con grupos (ver `docs/progresion/afk.md`) y simulador con grupos y rasgos (ver `docs/equilibrio/simulador.md`);
   `comprobar.js` dice OK.
   PENDIENTE: recalibrar `recPow` (ver `docs/equilibrio/pendiente_equilibrio.md`).
-- `GRPK={28:.95,29:.8}`: multiplicador extra de vida y daño de cada enemigo de las etapas 28 y 29, aplicado en `foeList` (junto a `gh`/`ga`) y en `grpEq` (AFK);
+- `GRPK={28:.95,29:.8}`: multiplicador extra de vida y daño de cada enemigo de las etapas 28 y 29, aplicado en `foeList` (junto a `gh`/`ga`);
   copia en `tools/equilibrio/core.js`.
   Ver `docs/equilibrio/resultados.md`.
 - MUERTE DE ENEMIGOS (pedido del usuario): `foeDeath(el,hide)` en `src/js/` (usado por `foeDown`) pone una copia del dibujo encima que se pone blanca, tiembla y se deshace hacia arriba (760 ms).
@@ -84,7 +84,7 @@ Fases (todas hechas y en `main`):
 - B) `EL` guarda `f` (descriptor); `TI` = objetivo; el [0] ataca (#foe) y los extras salen en #foe1/#foe2 (`foeSlots`, `drawX`, escala `gsc()`, mini barra `.ehm`, marca ▼ en el objetivo). Habilidades de un objetivo (protagonista y Valerius, no Lyra): paso 5 del menú de comandos o tocar al enemigo (`CQ[id].et`, `pickEnemy`). Al caer uno pasa al final y el siguiente vivo ataca (`foeDown`). Prueba: botón «Enemigos extra» de Pruebas (`DEVG`).
 - C) Cada enemigo tiene su barra de turno (`e.tg`, velocidad `eTimeE`) y ataca con su dibujo (`enemyTurn(ei)`); veneno/sangrado se aplican en SU turno; el hielo se deshiela en todos. Recompensas: `foeLoot` da `1/n` del ryo y la exp de la etapa y tira su botín (probabilidades ×`SH()`); el cartel de victoria suma el ryo del grupo (`GRG`). Provocar de Lyra vale para todo el grupo. Un grupo a medias al recargar reaparece entero (`gp` en `fightSave`).
 - D) Grupos y rasgos de Selva y Clan (arriba y `rasgos.md`): `GRPS`/`grpOf`, `GRPH`/`GRPA`, premios `GRPR`/`GRPD`, barras escalonadas, presa.
-- E) AFK/sin conexión y simulador con grupos (`grpEq`; `comprobar.js` OK; resultados en `docs/equilibrio/resultados.md`). Falta recalibrar `recPow` con `recal.js`.
+- E) AFK/sin conexión y simulador con grupos (`comprobar.js` OK; resultados en `docs/equilibrio/resultados.md`). Falta recalibrar `recPow` con `recal.js`.
 
 Riesgos a vigilar al tocar el combate: `eHP/eMax()` se lee en ~30 sitios; estados fantasma entre enemigos si se olvida reiniciar uno; `busy/gen` globales con 3 turnos de enemigo (hay que serializar); Provocar (`PVA`) con varios enemigos; el tutorial de la Bestia usa `#foe`.
 

@@ -17,7 +17,7 @@ Léelo al tocar el AFK, el resumen al volver o el AFK con grupos.
   NO cuenta: críticos, esquivas, objetos, rasgos especiales de enemigos ni ataques de jefe, ni las reglas propias de habilidades («Mis ajustes» de habilidades: usa el Inteligente).
   Resultado: `w` = combates ganados / 16 (0 si no gana ninguno de los 4 primeros) y `t` = (segundos medios por victoria + 2) ÷ `AFK_SLOW`. Victorias = floor(ausencia ÷ t × w).
   El simulador (`afkfn.js`) usa `fight` de `core.js` con las mismas reglas (sin críticos ni objetos).
-  Grupos: los enemigos van en el mini-combate uno a uno (`grpEq` y las constantes `AFK_BAT`… ya no se usan: sin quitar todavía, ver `docs/pendientes.md`).
+  Grupos: los enemigos van en el mini-combate uno a uno (sin rasgos especiales).
   Premio por victoria: ryo y experiencia ×`GRPR[n-1]` (`grpR(n)`; `afkCore` y `afkRoute`; la experiencia entra en `giveXp(k*grpR)`);
   `matBulk`: tira el botín de CADA enemigo del grupo (su tipo, con duplicados) con probabilidad ×`GRPD` y las piezas sueltas (`pzBulk`) ×`GRPR`;
   mascotas (`petKillG`): una victoria por cada enemigo de su tipo (2 murciélagos = 2).

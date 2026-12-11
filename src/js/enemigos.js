@@ -16,16 +16,6 @@ var GRPK={28:.95,29:.8},HUNT1=.5,GRPH=[1,.6,.45],GRPA=[1,.72,.55],GRPR=[1,1.25,1
 /* Un integrante de un grupo: `k`>=100 es el JEFE k-100; el resto, un enemigo normal (también en una etapa de jefe: sin ser jefe y con el nivel de la etapa). */
 function grpFoe(f,k,gh,ga){return k>=100?Object.assign({},f,{k:k-100,name:FN_B[k-100],gh:gh,ga:ga}):Object.assign({},f,{b:false,k:k,name:FN_N[k],lv:Math.min(FLVMAX,lvOfStage(f.n)),gh:gh,ga:ga})}
 function grpOf(n,s){var l=GRPS[n],f;if(s>0)return pasoGrpL(n,s);if(n>30&&CLG[n])return CLG[n].slice();if(l)return l.slice().sort(function(a,b){return(b===6)-(a===6)});if(n>30&&CLN[n]&&CLN[n].length>1){f=foeOf(n);if(!f.b&&!f.v)return CLN[n].slice()}return[]}
-/* AFK Y SIN CONEXIÓN CON GRUPOS (2026-12-05, fase E; copia en tools/equilibrio/afkfn.js): `grpEq(n)` (PURA) = «enemigo equivalente» del grupo de la etapa n frente a `foeOf(n)`: `h` = multiplicador de vida (suma de la vida de todos) y `a` = multiplicador de daño. El daño que recibe el equipo mientras mata el grupo es la suma, para cada enemigo i (en el orden en que se mata: Murciélago, Jabalí, resto), de su daño × la vida acumulada hasta que cae (la fórmula «vida×daño×n(n+1)/2» para enemigos iguales); `a` = esa suma / vida total, con el daño de cada uno ajustado por su velocidad frente a la del enemigo base de la etapa. Rasgos como extras simples (constantes con nombre, solo en grupos): Murciélago presente → vida ×AFK_BAT (se cura); Jabalí con compañeros → vida ×AFK_JAB (Coraza: los demás reciben 30 % menos mientras vive, aprox.); Oso → daño ×AFK_OSO (Furia); Serpiente o Araña → daño ×AFK_VEN (veneno fuerte / telaraña). Los demás rasgos (Cazador) no cuentan en AFK. */
-var AFK_BAT=1.15,AFK_JAB=1.1,AFK_OSO=1.15,AFK_VEN=1.1,AFK_DIV=1.5,AFK_CMP=1.1; /* División: vida ×AFK_DIV por cada limo del grupo; Compañerismo: daño ×AFK_CMP */
-function grpEq(n,s){var g=grpOf(n,s),m=g.length,hh,aa,vb,cum=0,sum=0,h,a,o;var f0=foeOf(n,s);if(m<2)return{h:!f0.b&&!f0.v&&TRAIT[f0.k]==="div"?AFK_DIV:1,a:1};hh=GRPH[m-1];aa=GRPA[m-1];vb=foeVelOf(foeOf(n,s));
- o=g.map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var p=function(k){return TRAIT[k]==="chupa"?2:TRAIT[k]==="coraza"?1:0};return p(y.k)-p(x.k)||x.i-y.i});
- o.forEach(function(e){cum+=hh;sum+=aa*foeVelOf(e.k>=100?{b:true,k:e.k-100}:{k:e.k})/vb*cum});
- h=m*hh;a=sum/h;h*=GRPK[n]||1;a*=GRPK[n]||1;
- if(g.some(function(k){return TRAIT[k]==="chupa"}))h*=AFK_BAT;if(g.some(function(k){return TRAIT[k]==="coraza"}))h*=AFK_JAB;
- h*=1+(AFK_DIV-1)*g.filter(function(k){return TRAIT[k]==="div"}).length/m;if(g.some(function(k){return TRAIT[k]==="compa"}))a*=AFK_CMP;
- if(g.some(function(k){return TRAIT[k]==="furia"}))a*=AFK_OSO;if(g.some(function(k){return TRAIT[k]==="veneno"||TRAIT[k]==="tela"}))a*=AFK_VEN;
- return{h:h,a:a}}
 function grpR(n,s){var m=grpOf(n,s).length;return m?GRPR[m-1]:1} /* premio de ryo/experiencia por victoria de la etapa n (×GRPR si hay grupo); AFK */
 function foeList(){if(INC)return INC.l.slice();var f=foeOf(S.stage,S.sub),g=grpOf(S.stage,S.sub),n=g.length,L=g.length?g.map(function(k){return grpFoe(f,k,GRPH[n-1]*(GRPK[S.stage]||1),GRPA[n-1]*(GRPK[S.stage]||1))}):[f];return L.concat(DEVG.map(function(q){return foeOf(q)}))}
 function eMaxE(e){return eMaxOf(grpOn()&&e.f?e.f:curFoe())}

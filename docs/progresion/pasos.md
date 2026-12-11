@@ -58,7 +58,7 @@ Si más adelante hay enemigos nuevos (con su mascota), se pueden poner en los pa
 - Posición = `n*100+s` (s=0 la etapa, s≥1 el paso n·s): se ordena como un número (`px`, `pxN`, `pxS`, `pxNext`, `pxPrev`, `pxTxt`).
   `S.stage`/`S.best` siguen siendo etapas; `S.sub` = paso actual (0 = etapa entera), `S.bsub` = pasos superados tras `S.best`.
   `pxNow()` y `pxBest()` son la posición actual y la mejor; `pxCp()` el último punto de control (el último paso superado, o `cp()`).
-- `foeOf(n,s)`, `grpOf(n,s)`, `grpEq(n,s)`, `grpR(n,s)`, `recPow(n,s)`: con `s>0` devuelven el enemigo, grupo y poder del paso.
+- `foeOf(n,s)`, `grpOf(n,s)`, `grpR(n,s)`, `recPow(n,s)`: con `s>0` devuelven el enemigo, grupo y poder del paso.
   El enemigo de un paso lleva `s` y `clanK` usa `PASOK`. Nivel y premios (ryo, experiencia, materiales, mascotas, misiones) = los de
   un combate normal de su etapa N (el premio de grupo `GRPR` según el tamaño del grupo del paso).
 - `boss()` es falso en un paso (sin premio de jefe ni cristales; nunca sale Valerius), también en 45·x.
