@@ -9,8 +9,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Mié 9 | — | Reel y carrusel ya hechos por el usuario (fuera del plan). Ese día: LOTE SEMANA 1 |
 | ✅ Jue 10 | R (C) | «Juego gratis, sin instalar»: del inicio al primer combate en 10 s |
 | ✅ Jue 10 | C (C) | Cómo se juega en 5 láminas: elegir héroes, pelear, botín, mejorar, repetir |
-| Vie 11 | R (A) | Golpe crítico a cámara lenta + sacudida |
-| Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
+| ✅ Vie 11 | R (A) | Golpe crítico a cámara lenta + sacudida |
+| ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
 | Sáb 12 | R (A) | Jefe: la Bestia aparece (sin enseñar cómo acaba) |
 | Sáb 12 | C (A) | Las habilidades de cada héroe: una por lámina con su efecto |
 | Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal) |
