@@ -12,13 +12,12 @@ Léelo al tocar el AFK, el resumen al volver o el AFK con grupos.
   Suma gil, `S.kills`, progreso de misiones (`qCount(k)`), victorias de mascotas (`petKill`), experiencia (`giveXp`) y materiales (`matBulk`);
   al volver sale la ventana «Mientras estabas fuera».
   (Esta nota decía antes `S.stage<=S.best`: era un error de la nota; el código usa `cp()`, igual que la regla de puntos de control.)
-- AFK Y SIN CONEXIÓN CON GRUPOS (fase E de los grupos; cambiado porque desde la fase D hay etapas de la Selva y del Clan con 2-3 enemigos):
-  `grpEq(n)` (función pura junto a `grpOf`; copia en `tools/equilibrio/core.js` y `afkfn.js`) da el «enemigo equivalente» `{h,a}` = multiplicador de vida y de daño frente a `foeOf(n)`;
-  `afkRate` los aplica (`eMaxOf(f)*q.h` y `eAtkOf(f)*q.a`).
-  Vida `h` = suma de la vida de todos (n×`GRPH`); daño `a` = Σ daño_i × vida acumulada hasta que cae i ÷ vida total (la fórmula vida×daño×n(n+1)/2 para enemigos iguales),
-  matando en el orden del objetivo automático (Murciélago, Jabalí, resto) y con el daño de cada uno × su velocidad frente a la del enemigo base de la etapa (ampliación mía: el lobo es un 25 % más rápido que el jabalí).
-  Extras de rasgos como constantes (solo en grupos): `AFK_BAT`=1,15 (Murciélago: vida ×, se cura), `AFK_JAB`=1,1 (Jabalí con compañeros: vida ×, Coraza), `AFK_OSO`=1,15 (Oso: daño ×, Furia), `AFK_VEN`=1,1 (Serpiente o Araña: daño ×), `AFK_DIV`=1,5 (Limo: vida × por cada limo, también solo), `AFK_CMP`=1,1 (Reclutas: daño ×).
-  Cazador no cuenta.
+- CÁLCULO DE VICTORIAS (`afkRate` en `src/js/afk_sim.js`): MINI-COMBATE automático sin dibujos, `AFK_N`=16 combates con el equipo real (`st`, `eqSk`, magias de `gemsOf` con su nivel `mgLv`).
+  Copia reducida de `fight` de `tools/equilibrio/core.js`: turnos con barra, habilidades (Kuro, Valerius, Lyra con Curación, Revivir, Provocar, Bendición), magias (modo Inteligente `iaMagic` o «Mis ajustes» `S.aum`), enemigos del grupo (`grpOf`/`grpFoe`).
+  NO cuenta: críticos, esquivas, objetos, rasgos especiales de enemigos ni ataques de jefe, ni las reglas propias de habilidades («Mis ajustes» de habilidades: usa el Inteligente).
+  Resultado: `w` = combates ganados / 16 (0 si no gana ninguno de los 4 primeros) y `t` = (segundos medios por victoria + 2) ÷ `AFK_SLOW`. Victorias = floor(ausencia ÷ t × w).
+  El simulador (`afkfn.js`) usa `fight` de `core.js` con las mismas reglas (sin críticos ni objetos).
+  Grupos: los enemigos van en el mini-combate uno a uno (`grpEq` y las constantes `AFK_BAT`… ya no se usan: sin quitar todavía, ver `docs/pendientes.md`).
   Premio por victoria: ryo y experiencia ×`GRPR[n-1]` (`grpR(n)`; `afkCore` y `afkRoute`; la experiencia entra en `giveXp(k*grpR)`);
   `matBulk`: tira el botín de CADA enemigo del grupo (su tipo, con duplicados) con probabilidad ×`GRPD` y las piezas sueltas (`pzBulk`) ×`GRPR`;
   mascotas (`petKillG`): una victoria por cada enemigo de su tipo (2 murciélagos = 2).

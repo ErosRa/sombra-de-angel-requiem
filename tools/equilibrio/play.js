@@ -20,7 +20,7 @@ function offline(G,away){
  R.farmFor(G,away);
  var tm=R.fightTeam(G);
  if(G.stage<=R.cp(G)&&tm.length){var f=C.foeStats(G.stage),a=0;tm.forEach(function(id){a+=C.st(G,id).atk});
-  var k;if(P.afkReal){var e=EST(R.gOf(G,tm),G.stage),wp=Math.max(0,Math.min(1,(e.surv-.6)/.6));k=Math.floor(Math.min(away,8*3600)/((e.T*1.35+3)/P.AFK_SLOW)*wp)}else k=Math.floor(Math.min(away,8*3600)/(f.max/(a*3/2.6)+2.5)*P.AFK_SLOW);
+  var k;if(P.afkReal){var e=EST(Object.assign(R.gOf(G,tm),{mg:G.mg}),G.stage),wp=Math.max(0,Math.min(1,(e.surv-.6)/.6));k=Math.floor(Math.min(away,8*3600)/((e.T+2)/P.AFK_SLOW)*wp)}else k=Math.floor(Math.min(away,8*3600)/(f.max/(a*3/2.6)+2.5)*P.AFK_SLOW);
   if(k>0){var gl=C.grpOf(G.stage),gm=gl.length||1,gR=C.grpR(G.stage),gd=gm>1?C.GR.GRPD[gm-1]:1,fk=function(kk){return kk>=100?Object.assign({},f,{k:kk-100}):Object.assign({},f,{b:false,k:kk})}; // AFK con grupos (2026-12-05): premio ×GRPR, mascotas y materiales de CADA enemigo del grupo
   var og=k*P.rew(G.stage,false)*gR;G.gil+=og;R.ac(G,"gilAfk",og);G.kills+=k;R.qCount(G,G.stage,k);(gl.length?gl:[f.k]).forEach(function(kk){R.petKill(G,fk(kk),k,1);R.matDrops(fk(kk)).forEach(function(d){R.addMat(G,d[0],R.binom(k,d[1]*gd))})});R.giveXp(G,f,k*gR,tm);R.pzDrop(G,f,k,gR);G.afkK=(G.afkK||0)+k}}
  G.clock+=away}
@@ -36,7 +36,7 @@ function sessionEnd(G,night){
  var hasComp=G.team.some(function(i){return i!==26});
  var nd=R.oreNeed(G),wantGem=G.gems.length<6;
  G.farm.job=null;
- if(G.fp&&!G.inStretch&&G.fp.n<=R.cp(G)){var tmf=R.fightTeam(G),e0=EST(R.gOf(G,tmf),G.fp.n);if(e0.surv>=1.2)G.stage=G.fp.n} // AFK en la etapa que da el material que le falta
+ if(G.fp&&!G.inStretch&&G.fp.n<=R.cp(G)){var tmf=R.fightTeam(G),e0=EST(Object.assign(R.gOf(G,tmf),{mg:G.mg}),G.fp.n);if(e0.surv>=1.2)G.stage=G.fp.n} // AFK en la etapa que da el material que le falta
  if(PL.mineDay&&(hasComp&&!night||R.cp(G)===0)&&(nd.ore>0||nd.wood>0||wantGem))G.farm.job=nd.wood>0&&nd.wood>=nd.ore?'wood':'ore'}
 function stageRec(G,n){return G.stageInfo[n]||(G.stageInfo[n]={n:n,first:G.clock,firstA:G.active,lv0:G.own[26].lv,tries:0,wipes:0,mc:null})}
 function act(G,end){

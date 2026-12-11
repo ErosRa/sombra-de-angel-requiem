@@ -1,13 +1,6 @@
 // Ausencia (AFK) y sin conexión. Parte de lo que antes era game.js; se carga como script normal (ámbito global), ver docs/ahorro_fichas.md.
 var AFK_SLOW=.5;
-/* AFK (equilibrio 2026-11-29, copia en tools/equilibrio/afkfn.js): estima la duración REAL de un combate (turnos, animaciones y defensa del enemigo; el ×1,35 +3 s lo ajusta al combate de verdad) y la divide por AFK_SLOW (= la mitad de rápido que jugando).
- w = 0..1 = si tu equipo aguanta: vida del equipo frente al daño que recibe mientras mata al enemigo (con la cura de la sanadora). Por debajo de 0,6 no hay victorias; desde 1,2, todas. Antes contaba victorias contra jefes que de verdad se ganaban el 4 % de las veces. */
-function afkRate(){var f=foeOf(S.stage,S.sub),q=grpEq(S.stage,S.sub),tm=team(),dps=0,hp=0,heal=0,red=0,fd=foeDefAt(f,f.lv);
- tm.forEach(function(id){var s=st(id),turn=300/s.vel;hp+=s.hp;red+=dred(s.def,f.lv)/tm.length;
-  if(s.heal){var tot=0;tm.forEach(function(j){tot+=s.atk*LYK*(1+s.sa/100)});heal+=tot*hmul()/(turn+2.35)}
-  else dps+=s.atk*3*(1-dred(fd,S.own[id].lv||1))/(turn+(id===26?1.33:.76))+(id===24?s.atk*ULTM/CMDT[24]:0)});
- var T=eMaxOf(f)*q.h/Math.max(1e-9,dps)+4,ed=eAtkOf(f)*q.a*3*(1-red)/(300/foeVelOf(f)+.56),sv=ed<=heal?99:hp/((ed-heal)*(T-4));
- return{t:(T*1.35+3)/AFK_SLOW,w:Math.max(0,Math.min(1,(sv-.6)/.6))}}
+/* El cálculo de victorias por hora (`afkRate`) está en afk_sim.js: mini-combate automático con el equipo, habilidades y magias reales. */
 /* Resumen al volver del AFK: foto del estado antes y después; si cambió algo sale una ventana con ryo, victorias, experiencia, materiales, misiones… */
 function afkSnap(){var o={pets:JSON.parse(JSON.stringify(S.pets||{})),bag:S.bag.length,gil:S.gil,kills:S.kills,cry:S.cry,mats:JSON.parse(JSON.stringify(S.mats)),lv:{},xp:{},fm:{},q:{},qn:{},items:JSON.parse(JSON.stringify(S.items))};
  Object.keys(S.own).forEach(function(id){o.lv[id]=S.own[id].lv||1;o.xp[id]=S.own[id].xp||0});

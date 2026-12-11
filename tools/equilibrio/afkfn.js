@@ -1,11 +1,7 @@
-// (2026-12-05) con grupos: `C.grpEq(n)` = enemigo equivalente (vida ×h, daño ×a), copia de `grpEq` de src/js/.
-// Propuesta de cálculo AFK "realista": tiempo de combate estimado con animaciones y defensa; 0 victorias si el equipo no aguanta.
-var C=require('./core.js'),P=C.P;
-var ANIM={26:1.33,24:.76,25:0};
-function afkEst(g,n){var f=C.foeStats(n),q=C.grpEq(n),dps=0,hp=0,heal=0,red=0,tm=g.team;
- tm.forEach(function(id){var s=C.st(g,id),turn=300/s.vel;hp+=s.hp;red+=C.dred(s.def,f.lv)/tm.length;
-  if(id===25)heal+=s.hp*0+(function(){var tot=0;tm.forEach(function(j){tot+=s.atk*P.LYK*(1+(s.sa||0)/100)});return tot})()*(1+((g.petB&&g.petB.r)||0))/(turn+2.35);
-  else{var u=id===24?(s.atk*P.ULTM)/(P.CMDT[24]):0;dps+=(s.atk*3*(1-C.dred(f.def,g.own[id].lv)))/(turn+ANIM[id])+u}});
- var T=f.max*q.h/dps, edps=f.hit*q.a*(1-red)/(300/f.vel+.56), surv=(hp)/Math.max(1e-9,(edps-heal)*T);
- return{T:T+4,surv:edps<=heal?99:surv}}
+// AFK del juego (src/js/afk_sim.js): mini-combate automático. Aquí se usa `fight` de core.js (sin críticos ni esquivas ni objetos, con habilidades y magias del equipo).
+// Devuelve T = segundos por victoria y surv = 0,6 + 0,6 × (combates ganados), para que los usos antiguos (surv ≥ 1,2 = gana siempre) sigan valiendo.
+var C=require('./core.js');
+function afkEst(g,n,N){N=N||16;var w=0,t=0,i,r;
+ for(i=0;i<N;i++){r=C.fight(JSON.parse(JSON.stringify(g)),n,{pc:0,pd:0,items:{},magic:g.mg||null,spd:1});if(r.win){w++;t+=r.t}if(i===3&&!w)break}
+ return{T:w?t/w:1,surv:.6+.6*w/N}}
 module.exports=afkEst;
