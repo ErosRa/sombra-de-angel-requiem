@@ -3,6 +3,7 @@ var FG_CURA=[.45,.6,.8],FG_SHM=[.7,.6,.5],FG_SHT=[20,25,30],FG_RLM=[6,8,11],FG_I
 var FG_P=.5,FG_ESS=.1,FG_ESSN=2,OLV_P=.25,SHMV=.7,FG_TAG=["","+","++"],fzK="",fzE=0;
 MG.olvido={n:"Gema del olvido",ic:"🌀",q:1,d:"Una gema sin magia, de otro tiempo. Daren padre la quiere."};
 function gLv(g){return g&&g.l|0}
+function gRar(g){return MG[g.m].r?3:1} /* rareza de la gema: común = verde, rara = morada */
 function gName(g){return MG[g.m].n+(gLv(g)?" "+FG_TAG[gLv(g)]:"")}
 function mgLv(id,m){var l=0;if(typeof ARR!=="undefined"&&ARR)return 0;gemsOf(id).forEach(function(g){if(g.m===m&&gLv(g)>l)l=gLv(g)});return l}
 function fgFx(m,l){

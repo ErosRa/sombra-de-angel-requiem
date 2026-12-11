@@ -105,9 +105,10 @@ function shUpd(id){
 function shClick(e){
  var el=e.target.closest("[data-sh]"),t=e.target.closest("[data-sha]"),id,s,a,mx;
  if(!el||!t)return 0;id=el.dataset.sh;s=SHST[id];a=t.dataset.sha;
- if(a==="b"||a==="s"||a==="r"||a==="e"){s.tab=a;s.cat="";s.sel="";s.qty=1;s.msg=""}
+ if(a==="b"||a==="s"||a==="r"||a==="e"){s.tab=a;s.cat="";s.sel="";s.qty=1;s.msg="";s.inf=0}
  else if(a.slice(0,2)==="t:")s.msg=toDo(a.slice(2));
  else if(a==="clr")s.q="";
+ else if(a==="inf")s.inf=!s.inf;
  else if(a.slice(0,2)==="c:")s.cat=a.slice(2);
  else if(a.slice(0,2)==="i:"){s.sel=s.sel===a.slice(2)?"":a.slice(2);s.qty=1;s.msg=""}
  else if(a.slice(0,2)==="q:"){mx=Math.max(1,shMax(id,s.sel));s.qty=a==="q:max"?mx:Math.max(1,Math.min(mx,shQty(id,s.sel)+(+a.slice(2))))}

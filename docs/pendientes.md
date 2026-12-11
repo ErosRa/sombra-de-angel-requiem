@@ -39,4 +39,7 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 35. TALLER DE ORIN: hecho (`docs/interfaz/taller_orin.md`). Falta medir los drops de Escama, Seda y Garra y ajustar cantidades; decidir si las piedras por puntos necesitan límite diario.
 36. ARENA CON GEMAS PLUS: que en la Arena (PvP) cuenten los niveles de las magias (Plus y Plus Plus). Hoy usa las magias sin nivel (`mgLv` da 0 en repeticiones). Implica el servidor (`arena-combat`, `arena_sim.js`, `docs/progresion/arena.md`) y el simulador. Ver `docs/equipo/fusion_gemas.md`.
 37. MERCADO CON GEMAS PLUS: que se puedan vender las gemas Plus y Plus Plus, con el precio que ponga cada jugador (lo que le costó conseguirla). Hoy no se pueden vender porque el anuncio solo guarda la magia, no el nivel (`g.l`). Hay que guardar el nivel en el anuncio (servidor `docs/supabase_mercado.sql`, `mercado.js`) y que al comprar llegue con su nivel. Ver `docs/progresion/social.md`.
+38. ORIN JUGABLE: proponer que, tras la misión del ala de murciélago y otras misiones, se quite la máscara/capucha y se pueda jugar con él (pendiente de proponérselo al usuario).
+39. REROLL DE SUBESTATS DEL EQUIPO: diseñar cómo se vuelven a tirar las subestadísticas de una pieza (pendiente de proponérselo al usuario).
+40. SALTAR INCURSIONES: ya superada una por primera vez, completarla al instante gastando un «pergamino de salto» (falta decidir de dónde salen y cuánto cuestan).
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.

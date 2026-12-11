@@ -6,7 +6,7 @@ Léelo al tocar la mochila, la tarjeta de pieza, el selector de personaje o el b
   Arriba, el muñeco en el centro (`HE.idle`, 4 fotogramas `hero_idle_*.png`, animados en `heroAnim`) con los 10 huecos alrededor (`SLOTS`: casco, peto, piernas, botas, guantes, anillo1, anillo2, colgante, pendientes, arma; clases `.sl-<hueco>` en `style.css`),
   la línea `#invb` (bonificación del equipo y ataque/PV totales) y el cuadro de datos `invDetail()` (`#eqd`).
   Debajo, `bagHtml()` (`#bgq`) con apartados `invCat`: ⚔️ Equipo (piezas SIN equipar, filtro por hueco `invTy`; se equipan con «Equipar», `eqPut`; bloqueado hasta `ul("eqp")`),
-  🧱 Materiales (por tipo `MGRP`: Recolección / Mejora / De enemigos / De jefes; Acero y Sello del Clan van en «De enemigos», sin apartado propio), 🧪 Objetos y 💠 Gemas.
+  🧱 Materiales (por tipo `MGRP`: Recolección / Mejora / Misión (Gema del olvido) / De enemigos / De jefes; Acero y Sello del Clan van en «De enemigos», sin apartado propio), 🧪 Objetos y 💠 Gemas.
   Todo lo pinta `renderInv()`.
   Al añadir un material de jefe o de una zona nueva, apuntarlo en `MGRP`.
   `S.eq` (hueco→pieza) y `S.bag` (LISTA de piezas guardadas).
