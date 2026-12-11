@@ -29,5 +29,5 @@ Lee CLAUDE.md y docs/progresion/clan_31_60.md (capítulo 6, enemigo «Oscuro del
 Lee CLAUDE.md, docs/equilibrio/dificultad.md y docs/equilibrio/simulador.md. Haz la FASE F7 del Clan:
 completa CLK/CLKB/BHPN hasta la 60 (faltan 45, 51-60) y calibra con calib.js (~80 % normales y ~60 % jefes con el poder
 recomendado). Enséñame los números antes de aplicarlos. comprobar.js OK, notas al día, marca F7 como HECHO, borra este bloque
-y el pendiente 25 de docs/pendientes.md (renumera).
+y apunta en docs/pendientes.md lo que falte.
 ```

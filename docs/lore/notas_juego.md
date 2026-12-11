@@ -16,7 +16,7 @@ Escritas el 2026-11-30 al volcar el libro. Lo que el juego YA usa viene de `docs
 - **Jefes con historia**: Zarco (demonio azul con perla en el pecho; se transforma en bestia alada), el Comandante de Interior, Rinuk, Erik (lanza de dos puntas, se vuelve viejo al usar poder oscuro), Nel, León, el Lobo/Van (brazo izquierdo oscuro, tiempo detenido).
 - **Objetos**: Rompecráneos (espada gigante inútil salvo para Kai), espada dorada (cambia de forma), cuerno de Demon, espada Fuego, kusarigama de Nel, shoto, lanza de dos puntas, bastón de madera oscura de la Selva, berbere.
 - **Misiones de viaje** (pendiente 4 de `docs/pendientes.md`): emboscada de musaäshi creyendo que eres demonio; sombras en un pasillo que piden contraseña; portal oscuro que muestra un miedo; cazar un jabalí gigante; aldea Lunín con un asesino disfrazado.
-- **Habilidades de nivel 10+ (pendiente 10, árbol de habilidades)**: inspiración para Kai: «Provocar al rival» (baja la guardia del enemigo), «carga con Rompecráneos» (onda expansiva en el suelo), «sombras». Valerius/Lyra: no hay base en el libro.
+- **Habilidades de nivel 10+ (pendiente 9, árbol de habilidades)**: inspiración para Kai: «Provocar al rival» (baja la guardia del enemigo), «carga con Rompecráneos» (onda expansiva en el suelo), «sombras». Valerius/Lyra: no hay base en el libro.
 - **Mascotas** (ya hechas): lobo = Nika y los lobos del Lobo; caballos sombríos; el «dragón con lanza en la cola»; jabalí de la anécdota.
 - **Nombres** válidos para NPCs sin repetir los del libro: usar nombres cortos del estilo (Riko, Riku, Elfo, Zane, Pir-Kas, Rinus, Kaettas, Líridas, Eoloa).
 

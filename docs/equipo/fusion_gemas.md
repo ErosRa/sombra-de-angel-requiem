@@ -15,4 +15,4 @@ Archivos: `src/js/fusion_gemas.js` (tablas y lógica), textos en `FUS_Q` (`src/t
 - Al entregarla (`fusQ`): ventana de Daren que avisa del riesgo, +1 Esencia y tutorial (`S.tutFus` 0/1/2; guía `fusg`: se ilumina Personajes → Magias y `tapHint` señala «Fusionar» y luego el botón de la tarjeta). Esa primera fusión sale SIEMPRE bien (100 %) y la tarjeta lo dice. `fusUnequip` deja libres las dos gemas del tutorial.
 - La frase que dice Daren arriba al abrir la pestaña Misión cambia con `S.fus` (`fusLine`, textos `FUS_Q.l1`-`l4`): la 2 explica dónde conseguir la Gema del olvido. «Ya sabes forjar» solo sale si no hay misión de fusión.
 - Pruebas: botón «🔗 Fusión: +3 Cura, esencias y Gema del olvido».
-- Pendiente (`docs/pendientes.md` 29 y 30): niveles de magia en la Arena y venta de gemas Plus en el Mercado.
+- Pendiente (`docs/pendientes.md` 26 y 27): niveles de magia en la Arena y venta de gemas Plus en el Mercado.
