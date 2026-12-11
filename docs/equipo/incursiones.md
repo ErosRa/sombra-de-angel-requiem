@@ -29,6 +29,7 @@ Léelo al tocar las incursiones (Cubil de Nika y futuras).
     se abre cuando la superas entera una vez (`S.inc.done[id]`, o `S.inc.u[id]>0` en partidas anteriores) y entonces vale en todas sus dificultades;
     `fastOk()` decide (en etapas normales sigue siendo `canLoop()`);
     en una incursión bloqueada el interruptor sale 🔒 pero NO se borra la preferencia `S.fast` del jugador.
+    SALTAR (orden del usuario, 2026-12-11): botón «⏩ Saltar» (`incSkip`, `incSkipOk`) bajo cada cubil si ya la superaste (`incDone`), la dificultad está abierta y `teamPow()` >= `recPow(c.eq[d])`. Gasta 1 entrada, da el premio entero (piedras, ryo, colmillo con su probabilidad) y abre la siguiente dificultad. Sin pergaminos de momento.
     FONDO (provisional; rehecho el): en una incursión toda la arena queda en tono rojo y con bruma POR ENCIMA de personajes y enemigo, sobre el fondo de la Selva (`zone_selva.jpg`).
     Capas (final de style.css, clase `.arena.incd`; nunca en `.fx`): `::before` = bruma por detrás;
     `.hzt` = tinte rojo en `multiply` + viñeta; `.hzm` y `.hzn` = jirones y bruma baja por delante, moviéndose en sentidos contrarios (`.hz*` son divs entre `#foe` y `#fx`, con `z-index:9`, el máximo de los aliados).

@@ -26,6 +26,14 @@ function incStart(id,d){
  INC={id:id,c:c,dif:d,foes:incFoes(c,d),st:0,g:0,fang:0,zone:c.zone};incSet(INC,0);
  team().forEach(function(i){AH[i]=mhp(i);delete PSN[i];delete STN[i];delete WEB[i];delete CQ[i]});BF={};HT={};SHL={};FOT={};TE().ICE=0;
  dirty=true;save();goPanel("battle");spawn();log("Entras en «"+c.n+"» ("+DIFS[d].n+"). Combate 1 de "+INC.foes.length+".");render()}
+function incDone(id){return!!((S.inc.done&&S.inc.done[id])||(S.inc.u[id]||0)>0)}
+function incSkipOk(c,d){return incDone(c.id)&&d<=(S.inc.u[c.id]||0)&&!INC&&incLeft()>0&&teamPow()>=recPow(c.eq[d])}
+function incSkip(id,d){ /* completa sola una incursión ya superada si tu poder iguala o supera el recomendado; gasta 1 entrada */
+ var c=INCS.filter(function(x){return x.id===id})[0],r,fang=0;if(!c||!incSkipOk(c,d))return;
+ r=incStats(c,d);S.inc.n++;S.inc.mx=Math.max(S.inc.mx||0,Date.now());S.mats.piedra_mejora=(S.mats.piedra_mejora||0)+r.st;S.gil+=r.g;
+ if(Math.random()<DIFS[d].fang){S.mats[c.fang]=(S.mats[c.fang]||0)+1;fang=1}
+ S.inc.u[id]=Math.max(S.inc.u[id]||0,Math.min(DIFS.length-1,d+1));S.kills++;dirty=true;invKey="";save();incKey="";render();
+ popup('<h2>⏩ Incursión saltada</h2><p><b>'+c.n+'</b> · '+DIFS[d].n+'</p><ul>'+(r.st?'<li>🌠 Piedras de mejora: <b>'+r.st+'</b></li>':'')+'<li>💰 Ryo: <b>'+fmt(r.g)+'</b></li>'+(fang?'<li>'+MAT[c.fang][1]+' '+MAT[c.fang][0]+': <b>1</b></li>':'')+'</ul><p class="dim">Entradas que te quedan hoy: '+incLeft()+' de '+INC_DAY+'.</p>')}
 function incBanner(t,sub,rows,cls,ms){
  if($("p-battle").hidden)return;vHide();
  var d=document.createElement("div");d.id="vict";d.className="vict"+(cls?" "+cls:"");
@@ -58,7 +66,7 @@ function incEnd(won,quit){
  popup('<h2>'+(won?"🏆 ¡Incursión superada!":quit?"🚪 Has abandonado la incursión":"💀 Incursión terminada")+'</h2><p><b>'+I.c.n+'</b> · '+DIFS[I.dif].n+'</p><ul>'+(I.st?'<li>🌠 Piedras de mejora: <b>'+I.st+'</b></li>':'')+'<li>💰 Ryo: <b>'+fmt(I.g)+'</b></li>'+(I.fang?'<li>'+MAT[I.c.fang][1]+' '+MAT[I.c.fang][0]+': <b>'+I.fang+'</b></li>':'')+'</ul>'+(won&&I.dif<DIFS.length-1&&(S.inc.u[I.id]||0)===I.dif+1?'<p class="dim">¡Has desbloqueado la dificultad <b>'+DIFS[I.dif+1].n+'</b>!</p>':'')+'<p class="dim">Entradas que te quedan hoy: '+incLeft()+' de '+INC_DAY+'.</p>')}
 function incShow(){if(!S.tutIncB&&!(S.inc.n>0))S.tutIncB=1;dirty=true;popup('<h2>🏰 ¡Nuevas incursiones!</h2><p>Has derrotado al <b>Lobo alfa</b> y se abre el <b>Cubil de Nika</b>, tu primera incursión.</p><ul><li>Son <b>5 combates seguidos</b>, con <b>grupos de enemigos</b>, y al final te esperan <b>dos jefes</b>.</li><li>Solo <b>2 entradas al día</b> entre todas las incursiones, se renuevan a medianoche.</li><li>Dan <b>🌠 piedras de mejora</b>. Si caes, te quedas con lo ganado.</li><li>La <b>velocidad x2</b> no se puede usar la primera vez: se abre cuando superas la incursión entera.</li><li>Entre combates recuperas poca vida y <b>los caídos no reviven</b>.</li></ul><p class="dim">Al cerrar esta ventana te señalo el botón <b>Normal</b>: púlsalo para hacer tu primera incursión.</p>')}
 function incShow2(){dirty=true;popup('<h2>🐗 ¡Nueva incursión!</h2><p>Has derrotado al <b>Jabalí alfa</b> y se abre el <b>Cubil del Jabalí</b>.</p><ul><li>Es como el Cubil de Nika, pero algo más difícil.</li><li>En vez de piedras da mucho <b>💰 ryo</b>.</li><li>Las 2 entradas diarias se reparten entre todas las incursiones: elige dónde gastarlas.</li></ul>')}
-var incKey="";
+var incKey="";function tpKey(){return Math.floor(teamPow())}
 /* brillo de Incursiones: con entradas del día sin ver; al abrir la pestaña se apaga hasta el lote del día siguiente */
 function incGlow(){if(S.best<10||INC||!incLeft())return false;if(!$("p-inc").hidden){S.inc.sn=incDay();dirty=true}return S.inc.sn!==incDay()}
 function renderInc(){
@@ -68,13 +76,13 @@ function renderInc(){
  if(S.best>=10&&!S.tutInc){S.tutInc=1;dirty=true;guide("inc")}
  if(S.best>=20&&!S.tutInc2&&S.tutInc&&!document.querySelector(".ovl")){S.tutInc2=1;dirty=true;incShow2()}
  var pn=$("p-inc");if(!pn||pn.hidden)return;
- var key=JSON.stringify([S.best,S.inc,S.mats.piedra_mejora||0,!!INC,S.tutIncB,incLeft()]);if(key===incKey)return;incKey=key;
+ var key=JSON.stringify([S.best,S.inc,tpKey(),S.mats.piedra_mejora||0,!!INC,S.tutIncB,incLeft()]);if(key===incKey)return;incKey=key;
  var h='<h2>🏰 Incursiones</h2><div class="dim">Entradas de hoy: <b style="color:var(--gold)">'+incLeft()+' / '+INC_DAY+'</b> (entre todas) · se renuevan a medianoche · 🌠 Piedras: <b>'+(S.mats.piedra_mejora||0)+'</b></div>';
  var tp=teamPow();
  INCS.forEach(function(c){
   if(S.best<c.req)return;
   h+='<div class="up"><div><div style="color:var(--gold)">'+c.ic+' '+c.n+'</div><div class="dim">'+c.d+' 5 combates seguidos.</div></div><div class="sumrow">'+DIFS.map(function(D,d){
    var ok=d<=(S.inc.u[c.id]||0),r=incStats(c,d),rp=recPow(c.eq[d]);
-   return '<button class="btn'+(d===0&&c.id==="lobo"&&S.tutIncB===1?" gd":"")+'" data-inc="'+c.id+'" data-d="'+d+'"'+(ok&&!INC&&incLeft()?"":" disabled")+'>'+(ok?"":"🔒 ")+D.n+' · '+(r.st?'🌠 '+r.st:'💰 '+fmt(r.g))+'<br><small style="color:'+powCol(tp,rp)+'">💪 '+fmt(rp)+'</small></button>'}).join("")+'</div></div>'});
+   return '<button class="btn'+(d===0&&c.id==="lobo"&&S.tutIncB===1?" gd":"")+'" data-inc="'+c.id+'" data-d="'+d+'"'+(ok&&!INC&&incLeft()?"":" disabled")+'>'+(ok?"":"🔒 ")+D.n+' · '+(r.st?'🌠 '+r.st:'💰 '+fmt(r.g))+'<br><small style="color:'+powCol(tp,rp)+'">💪 '+fmt(rp)+'</small></button>'}).join("")+'</div>'+(INCS.length&&DIFS.some(function(D,d){return incSkipOk(c,d)})?'<div class="sumrow">'+DIFS.map(function(D,d){return incSkipOk(c,d)?'<button class="btn" data-isk="'+c.id+'" data-d="'+d+'">⏩ Saltar '+D.n+'</button>':""}).join("")+'</div>':"")+'</div>'});
  h+='<div class="dim" style="margin-top:8px">💪 = poder recomendado de cada dificultad (verde: te sobra; amarillo: justo; rojo: te falta). Tu equipo: <b style="color:var(--gold)">'+fmt(tp)+'</b>.</div>';
  pn.innerHTML=h}
