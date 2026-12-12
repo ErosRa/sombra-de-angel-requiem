@@ -86,3 +86,21 @@ Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta d
    La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.
 5. `recortes.py`: recortes de ~30 s del vertical para Instagram (subtítulos de Whisper corregidos, frase gancho 2,5 s, «enlace en la bio», cierre de 2 s).
 Fuentes: Cinzel y VT323 de `tools/redes/fuentes/`, convertidas a .ttf con fontTools. El MP4 no se guarda en git.
+
+## Orden rápido del vídeo (podcast 01: ~1 h de máquina)
+1. Audio de Muse → `tr.py` + `align_w.py` + `spk.py` + `turns.py` (quién habla y cuándo). Avisar al usuario de lo que Muse inventó y quitar lo que él diga.
+2. Servidor del juego en marcha (`python3 -m http.server 8080 -d src`; comprobarlo con `curl`: si se cae, `clips.js` se queda colgado sin avisar).
+3. `clips.js … todos` (~25 min) y REVISAR cada clip con una hoja de fotogramas (`ffmpeg … fps=4,crop=…,tile=6x4` con la hora encima).
+4. `CUES` de `build.py`: un clip por cosa nombrada. Montar `h` y `v` a la vez (~15 min). Revisar fotogramas sueltos de los momentos clave.
+5. Pasar al usuario los minutos exactos para que revise; luego `recortes.py` (~5 min los 7) y revisar sus subtítulos impresos.
+
+## Errores que no repetir (y su arreglo)
+- MAGIA QUE NO SALE: si el héroe no lleva esa gema, el juego cambia la orden por un ataque normal y no se ve nada. Arreglo: `cola()` de `clips.js` se la añade durante la grabación. Comprobar SIEMPRE en la hoja que la magia se ve.
+- MAGIA A DESTIEMPO: el clip se repite desde el principio y la magia salía a los 3 s. Arreglo: medir en la hoja el segundo exacto y ponerlo en `CLIPSS` (que salga ~1 s después de decirla).
+- CARTELES QUE TAPAN: el regalo de compensación y los tutoriales («Entendido», «Continuar») tapaban los clips. `clips.js` los cierra solo (al cargar y cada 0,25 s).
+- ENCUADRE: no enseñar la cabecera (título, ryo, etapas); en combate, de la arena a las cartas para ver cómo se eligen habilidad y magia.
+- DIBUJOS PEQUEÑOS: recortar el borde vacío del sprite (`getbbox`) antes de agrandarlo (Erik salía diminuto).
+- CLIP QUE NO SIRVE: si no se ve lo que se nombra (el Lobo alfa, o el equipo gana al instante en etapas bajas), usar el dibujo. Arena, ranking y mercado necesitan cuenta: cartel de texto.
+- LOCUTORES: la pose de tiritar (manta) SOLO mientras escucha, nunca al hablar; boca casi siempre a medias, la muy abierta rara vez; sincronía con Whisper, nunca repartiendo el tiempo a ojo.
+- VISTA PREVIA ENGAÑOSA: `ffmpeg -ss T -i vídeo` (salto rápido) a veces enseña un fotograma sin los locutores; para comprobar, `-i vídeo -ss T`.
+- RECORTES: tiempos sacados de las frases del guion (`R0` en `recortes.py`), no a ojo, y sin que se cuele media frase de antes o de después. Whisper escribe mal nombres (Drackan, Kaikías, musaäshi, Erik, Ivar, Habenqui…): añadirlos a `TX`. El subtítulo dice lo que dice la voz, aunque sea «descripción».
