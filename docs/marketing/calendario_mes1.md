@@ -34,7 +34,12 @@ Portada de los Reels: elegir un fotograma del combate (el primero de `jue10_reel
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Vie 11 · C** (`vie11_c_1..5`) — «5 cosas que puedes hacer: combate, Clan, taller, mascotas y Arena. ¿Cuál te llama más? Juega gratis: enlace en la bio»
 #idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
-**Sáb 12 · R** (`sab12_reel.mp4`) — «Hay un sitio donde la selva se queda en silencio… y aparece ella. 🐉 ¿Te atreverías? Juega gratis: enlace en la bio»
+**Sáb 12 · R podcast completo** (`sab12_podcast.mp4`, 9 min) — «🎙️ Podcast 01: Kai y Demon, junto al fuego, te cuentan Sombra de Ángel: Réquiem. Combates por turnos, magias, jefes, Orin… y un demonio que siempre tiene frío. Juego gratis: enlace en la bio»
+#rpg #pixelart #juegosgratis #podcast #fantasiaoscura
+**Sáb 12 · R recorte** (`sab12_presentacion.mp4`) — «Demon lleva cuatro mantas… y sigue teniendo frío. 🥶 Así empieza el primer podcast de Sombra de Ángel. Podcast completo en el perfil · Juega gratis: enlace en la bio»
+#rpg #pixelart #juegosgratis #juegoindie #lore
+Los dos también a historias. YouTube (lo sube el usuario, vídeo horizontal): «Kai y Demon presentan Sombra de Ángel: Réquiem | Podcast 01», mismo texto + web del juego y Discord.
+**Sáb 12 · R → Dom 20** (`sab12_reel.mp4`) — «Hay un sitio donde la selva se queda en silencio… y aparece ella. 🐉 ¿Te atreverías? Juega gratis: enlace en la bio»
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Sáb 12 · C → Dom 20** (`sab12_c_1..5`) — «Las habilidades de cada héroe: Kuro, Lyra y Valerius. ¿Con quién empiezas? Juega gratis: enlace en la bio»
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
