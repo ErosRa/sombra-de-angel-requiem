@@ -1,12 +1,13 @@
-import json, subprocess, random, sys
+import json, subprocess, random, sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 LOC = "/home/user/sombra-de-angel-requiem/docs/marketing/podcasts/locutores/"
 AUD = "/tmp/claude-0/s/357613134307/scratchpad/vid/audio_cortado.mp3"
-BASE = "podcast_01_kai_y_demon_youtube.mp4"
-OUT = "podcast_01_kai_y_demon_videollamada.mp4"
-W, H, FPS = 1920, 1080, 25
+LAY = os.environ.get("LAYOUT", "h")
+BASE = "base_%s.mp4" % LAY
+OUT = "podcast_01_kai_y_demon_%s.mp4" % ("horizontal" if LAY == "h" else "vertical")
+W, H, FPS = ((1920, 1080) if LAY == "h" else (1080, 1920)) + (25,)
 PRE, TAIL = 5.0, 6.0
 GOLD = (232, 196, 110)
 FC = ImageFont.truetype("cinzel-latin-700-normal.ttf", 44)
@@ -17,9 +18,14 @@ CROP = {"kai": (130, 40, 990, 1047), "demon": (186, 0, 1046, 1007)}
 POSES = {"kai": ["ref", "medio", "abierta", "parpadeo", "risa", "protesta"],
          "demon": ["ref", "medio", "abierta", "parpadeo", "picaro", "tirita"]}
 NAME = {"kai": "KAI", "demon": "DEMON"}
-BIG, PIP = (820, 960), (250, 293)
-BIGPOS = {"kai": (110, 60), "demon": (990, 60)}
-PIPPOS = {"kai": (1120, 40), "demon": (1395, 40)}
+if LAY == "h":
+    BIG, PIP = (820, 960), (250, 293)
+    BIGPOS = {"kai": (110, 60), "demon": (990, 60)}
+    PIPPOS = {"kai": (1120, 40), "demon": (1395, 40)}
+else:
+    BIG, PIP = (720, 843), (440, 515)
+    BIGPOS = {"kai": (180, 70), "demon": (180, 975)}
+    PIPPOS = {"kai": (80, 60), "demon": (560, 60)}
 
 
 def load(who, pose, size, label):
@@ -41,11 +47,15 @@ for who in POSES:
 
 
 def call_bg():
-    im = Image.open("/home/user/sombra-de-angel-requiem/src/assets/img/zone_00.jpg").convert("RGB").resize((W, H))
+    im = Image.open("/home/user/sombra-de-angel-requiem/src/assets/img/zone_00.jpg").convert("RGB")
+    sc = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1))
+    im = im.crop(((im.width - W) // 2, 0, (im.width - W) // 2 + W, H))
     im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(20))).enhance(0.3)
     d = ImageDraw.Draw(im)
-    d.ellipse((W // 2 - 300, 1036, W // 2 - 286, 1050), fill=(220, 40, 40))
-    d.text((W // 2 - 276, 1043), "EN DIRECTO · Sombra de Ángel: Réquiem", font=FV, fill=(230, 230, 240), anchor="lm")
+    y = H - 37
+    d.ellipse((W // 2 - 300, y - 7, W // 2 - 286, y + 7), fill=(220, 40, 40))
+    d.text((W // 2 - 276, y), "EN DIRECTO · Sombra de Ángel: Réquiem", font=FV, fill=(230, 230, 240), anchor="lm")
     return np.asarray(im).copy()
 
 
@@ -64,14 +74,14 @@ def frame_wait(k):
 WAITF = [frame_wait(k) for k in range(24)]
 
 L = json.load(open("lines.json"))
-cues = json.load(open("ts.json"))
 fe = np.load("feat.npy")
 rms = fe[:, 0]
 T = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", AUD]))
 TEND = L[-1][1]
 
 orin = next(l[0] for l in L if l[3].startswith("Y buscad a Orin"))
-CALL = [(0, cues[1]), (cues[16], cues[18]), (orin, T + 0.5)]
+st = lambda f: next(l[0] for l in L if l[3].startswith(f))
+CALL = [(0, st("Sombra de Ángel: Réquiem es un RPG")), (st("Bueno, Demon, ahora te toca"), st("Y en el juego todo esto aparece")), (orin, T + 0.5)]
 
 KAI_PROT = ("¡No hagas spoilers", "¡No es verdad", "Oye.", "¡Eso no hacía falta", "¡Esa frase es mía", "¡Que esa frase", "¡Solo tienes frío")
 DEM_PIC = ("Kai falla la mitad", "La mitad, Kai", "Un espía malísimo", "Espera y verás")
@@ -186,7 +196,8 @@ def main():
                             "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", OUT], stdin=subprocess.PIPE)
     lastbase = None
-    final = np.asarray(Image.open("seg/28.png").convert("RGB"))
+    segs = sorted(f for f in os.listdir("seg_" + LAY) if f.endswith(".png"))
+    final = np.asarray(Image.open("seg_%s/%s" % (LAY, segs[-1])).convert("RGB"))
     total = int((PRE + T + TAIL) * FPS)
     for fi in range(total):
         t = fi / FPS - PRE
