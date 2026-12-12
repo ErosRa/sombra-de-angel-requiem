@@ -68,3 +68,12 @@ Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer co
 ## Al entregar
 - Lista corta de los datos que no se pudieron comprobar.
 - En cada podcast nuevo, cambiar el enfoque (otro tema, otros locutores o las novedades) y no repetir chistes.
+
+## Montar el vídeo (herramientas en `tools/podcast/`)
+Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta de trabajo): cambiarlas arriba de cada uno.
+1. `feat.py`: volumen por fotograma del audio (`feat.npy`). `align.py`: reparte las frases del guion sobre las pausas del audio (`lines.json`: quién habla y cuándo).
+   La transcripción automática (Whisper) no funciona aquí: el modelo se descarga de una web bloqueada.
+2. `build.py`: vídeo base 1920x1080 con un tramo por tema (`CUES`: frase del guion → imagen o clip de `src/redes/`, fondo y título).
+3. `call.py`: videollamada encima. Tono de llamada de 5 s, recuadros grandes en la intro, en las charlas y en el final, y pequeños arriba a la derecha durante el juego.
+   La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.
+Fuentes: Cinzel y VT323 de `tools/redes/fuentes/`, convertidas a .ttf con fontTools. El MP4 no se guarda en git.
