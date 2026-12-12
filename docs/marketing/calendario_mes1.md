@@ -11,7 +11,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Jue 10 | C (C) | Cómo se juega en 5 láminas: elegir héroes, pelear, botín, mejorar, repetir |
 | ✅ Vie 11 | R (A) | Golpe crítico a cámara lenta + sacudida |
 | ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
-| Sáb 12 | R (A) | Jefe: la Bestia aparece (sin enseñar cómo acaba) |
+| Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
+| Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Sáb 12 | C (A) | Las habilidades de cada héroe: una por lámina con su efecto |
 | Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal) |
 | Dom 13 | C (B) | Portada del mundo: Yuga y sus clanes en una imagen |
@@ -69,8 +70,7 @@ Notas del lote (honestidad con el juego):
 | Vie 18 | C (A) | Enemigos de la selva: ficha de cada uno con su ataque |
 | Sáb 19 | R (A) | Antes y después: héroe sin equipo vs. con el set legendario |
 | Sáb 19 | C (C) | El set legendario de cada héroe, pieza a pieza |
-| Dom 20 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
-| Dom 20 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
+| Dom 20 | R (A) | Jefe: la Bestia aparece (sin enseñar cómo acaba) (`sab12_reel.mp4`, movido del sáb 12 por el podcast) |
 | Dom 20 | C (B) | Un personaje con una pregunta: «¿Qué harías tú si…?» |
 | Lun 21 | — | LOTE SEMANA 3 + métricas semana 2 |
 | Lun 21 | R (C) | Mascotas: cada enemigo se puede tener de mascota |
@@ -125,7 +125,7 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Vie 8 | R (D) | Gracias por el primer mes |
 
 ## Ideas de reserva (para un día que falle algo o para el mes 2)
-- Reels movidos por los recortes del podcast (pasan al mes 2): frase del libro sobre la «sombra de ángel» + jefe · novedades de la versión (ese día, en historia) · el jefe más difícil del Clan «¿Lo pasarías?» · 3 contra 3, el combate más vistoso · «Propósito de año nuevo» (meme) · Lore: quién es Demon / Drackan · el Reel que mejor funcionó, en otra versión.
+- Reels movidos por los recortes del podcast (pasan al mes 2): frase del libro sobre la «sombra de ángel» + jefe · novedades de la versión (dom 20; puede ir en historia) · el jefe más difícil del Clan «¿Lo pasarías?» · 3 contra 3, el combate más vistoso · «Propósito de año nuevo» (meme) · Lore: quién es Demon / Drackan · el Reel que mejor funcionó, en otra versión.
 - Podcast semanal (desde enero): el domingo, podcast completo (Reel vertical + YouTube) y un recorte; entre semana 1-2 recortes en lugar de Reels. Recortes de ~30 s: son los que recomienda Instagram.
 - R (A): «Jefe en x2» — 10 s de combate con el x2 contra un jefe (sin decir que el grupo pelea solo).
 - C (B): Quién es quién: los héroes (Kuro, Lyra, Valerius…) en una lámina cada uno.

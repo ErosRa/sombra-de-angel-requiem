@@ -83,5 +83,6 @@ Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta d
    Para lanzar una magia que el héroe no lleva, `clips.js` se la añade solo durante la grabación.
 3. `build.py`: vídeo base con un tramo por tema (`CUES`: frase del guion → clip del juego, imagen o reel de `src/redes/`, fondo y título). `LAYOUT=h` (1920x1080, YouTube) o `LAYOUT=v` (1080x1920, Instagram).
 4. `call.py` (mismo `LAYOUT`): videollamada encima. Tono de llamada de 5 s, recuadros grandes en la intro, en las charlas y en el final; durante el juego, pequeños arriba (a la derecha en horizontal, los dos arriba en vertical).
+5. `recortes.py`: recortes de ~30 s del vertical para Instagram (subtítulos de Whisper corregidos, frase gancho 2,5 s, «enlace en la bio», cierre de 2 s).
    La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.
 Fuentes: Cinzel y VT323 de `tools/redes/fuentes/`, convertidas a .ttf con fontTools. El MP4 no se guarda en git.
