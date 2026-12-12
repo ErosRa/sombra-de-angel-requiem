@@ -10,6 +10,8 @@ Podcasts hechos: `01_kai_y_demon.txt`. Antes de escribir uno nuevo, mirar los an
 - Voces ya fijadas: KAI = voz JOVEN, enérgica, impulsiva. DEMON = voz SUSURRANTE, grave, pausada (así la describe el libro), irónico.
 - La voz de un personaje nuevo se apunta aquí cuando el usuario la apruebe.
 - Personajes del juego que no están en el libro (Lyra la celestial, Valerius, Kuro): no inventarles un pasado.
+- IMAGEN DE LOS LOCUTORES EN EL VÍDEO: estilo ilustración pintada, como sus dibujos originales (NO pixel art: excepción a la regla de Gemini, decisión del usuario). Referencias en `podcasts/locutores/` (`kai_ref.webp`, `demon_ref.webp`).
+  Para que hablen se pide a Gemini EDITAR la referencia cambiando solo la boca y los ojos (mismo encuadre y fondo), una imagen por pose: boca cerrada, medio abierta, abierta y parpadeo, más gestos (risa, protesta, tiritar…). En el vídeo la boca se abre con el volumen del audio.
 
 ## Formato
 - 5-10 min = 900-1.400 palabras de diálogo (contar con `wc -w`).
