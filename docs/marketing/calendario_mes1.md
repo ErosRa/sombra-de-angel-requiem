@@ -13,7 +13,6 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
 | Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
 | Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
-| Sáb 12 | C (A) | Las habilidades de cada héroe: una por lámina con su efecto |
 | Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal) |
 | Dom 13 | C (B) | Portada del mundo: Yuga y sus clanes en una imagen |
 | Lun 14 | — | LOTE SEMANA 2 + métricas semana 1 |
@@ -37,7 +36,7 @@ Portada de los Reels: elegir un fotograma del combate (el primero de `jue10_reel
 #idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
 **Sáb 12 · R** (`sab12_reel.mp4`) — «Hay un sitio donde la selva se queda en silencio… y aparece ella. 🐉 ¿Te atreverías? Juega gratis: enlace en la bio»
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
-**Sáb 12 · C** (`sab12_c_1..5`) — «Las habilidades de cada héroe: Kuro, Lyra y Valerius. ¿Con quién empiezas? Juega gratis: enlace en la bio»
+**Sáb 12 · C → Dom 20** (`sab12_c_1..5`) — «Las habilidades de cada héroe: Kuro, Lyra y Valerius. ¿Con quién empiezas? Juega gratis: enlace en la bio»
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Dom 13 · R** (`dom13_reel.mp4`) — «Todo empezó como un juego de infancia. De ahí salió una novela, y ahora es un juego que puedes abrir en el móvil. Gracias por estar aquí. Juega gratis: enlace en la bio»
 #indiedev #devlog #pixelart #juegoindie #juegoindieespañol
@@ -71,7 +70,7 @@ Notas del lote (honestidad con el juego):
 | Sáb 19 | R (A) | Antes y después: héroe sin equipo vs. con el set legendario |
 | Sáb 19 | C (C) | El set legendario de cada héroe, pieza a pieza |
 | Dom 20 | R (A) | Jefe: la Bestia aparece (sin enseñar cómo acaba) (`sab12_reel.mp4`, movido del sáb 12 por el podcast) |
-| Dom 20 | C (B) | Un personaje con una pregunta: «¿Qué harías tú si…?» |
+| Dom 20 | C (A) | Las habilidades de cada héroe: una por lámina con su efecto (`sab12_c_1..5`, movido del sáb 12: ese día solo el podcast) |
 | Lun 21 | — | LOTE SEMANA 3 + métricas semana 2 |
 | Lun 21 | R (C) | Mascotas: cada enemigo se puede tener de mascota |
 | Lun 21 | C (C) | Mascotas: las más raras y su pasiva |
@@ -125,6 +124,7 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Vie 8 | R (D) | Gracias por el primer mes |
 
 ## Ideas de reserva (para un día que falle algo o para el mes 2)
+- C (B) movido por el podcast: un personaje con una pregunta, «¿Qué harías tú si…?».
 - Reels movidos por los recortes del podcast (pasan al mes 2): frase del libro sobre la «sombra de ángel» + jefe · novedades de la versión (dom 20; puede ir en historia) · el jefe más difícil del Clan «¿Lo pasarías?» · 3 contra 3, el combate más vistoso · «Propósito de año nuevo» (meme) · Lore: quién es Demon / Drackan · el Reel que mejor funcionó, en otra versión.
 - Podcast semanal (desde enero): el domingo, podcast completo (Reel vertical + YouTube) y un recorte; entre semana 1-2 recortes en lugar de Reels. Recortes de ~30 s: son los que recomienda Instagram.
 - R (A): «Jefe en x2» — 10 s de combate con el x2 contra un jefe (sin decir que el grupo pelea solo).
