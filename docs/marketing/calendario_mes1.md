@@ -11,8 +11,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Jue 10 | C (C) | Cómo se juega en 5 láminas: elegir héroes, pelear, botín, mejorar, repetir |
 | ✅ Vie 11 | R (A) | Golpe crítico a cámara lenta + sacudida |
 | ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
-| Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
-| Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
+| ✅ Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
+| ✅ Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal) |
 | Dom 13 | C (B) | Portada del mundo: Yuga y sus clanes en una imagen |
 | Lun 14 | — | LOTE SEMANA 2 + métricas semana 1 |
