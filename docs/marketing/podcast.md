@@ -46,6 +46,7 @@ Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer co
 ## Reglas del contenido
 - El juego es lo principal (lo que vendemos); el lore entra mezclado como gancho, no en bloque.
 - Decir que es GRATIS, en navegador y móvil, sin instalar.
+- El LIBRO también se puede leer GRATIS: está publicado en el Instagram personal del autor y estará en los enlaces del Instagram del juego (@sombradeangel.requiem). Invitar a leerlo («el libro, gratis, en los enlaces de nuestro Instagram»), sin leer URL en voz alta.
 - PROHIBIDO decir que el equipo «pelea solo» o que «el juego juega por ti».
 - Kuro es el protagonista del juego (el jugador le pone nombre); Kai NO es Kuro.
 - No afirmar ni insinuar que Lyra del juego sea la del libro, ni que Valerius sea Van. No decir en qué momento del libro pasa el juego.
