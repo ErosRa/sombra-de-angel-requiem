@@ -61,7 +61,7 @@ Notas del lote (honestidad con el juego):
 ## Semana 2 (16–22 dic): «El mundo de Yuga»
 | Día | Publicación | Idea |
 |---|---|---|
-| Mié 16 | R (B) | Frase corta del libro sobre la «sombra de ángel» + jefe en pantalla |
+| Mié 16 | R (B) | Recorte 3 del podcast: «Un espía malísimo» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Mié 16 | C (B) | Los clanes: musaäshi, demonios, Dega y las sombras (un clan por lámina) |
 | Jue 17 | R (A) | «Pon a prueba tu equipo»: Arena PvP automática |
 | Jue 17 | C (A) | La Arena explicada: cómo funciona y el ranking |
@@ -69,7 +69,8 @@ Notas del lote (honestidad con el juego):
 | Vie 18 | C (A) | Enemigos de la selva: ficha de cada uno con su ataque |
 | Sáb 19 | R (A) | Antes y después: héroe sin equipo vs. con el set legendario |
 | Sáb 19 | C (C) | El set legendario de cada héroe, pieza a pieza |
-| Dom 20 | R (D) | Novedades de la versión (lo nuevo, en 3 frases) |
+| Dom 20 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
+| Dom 20 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Dom 20 | C (B) | Un personaje con una pregunta: «¿Qué harías tú si…?» |
 | Lun 21 | — | LOTE SEMANA 3 + métricas semana 2 |
 | Lun 21 | R (C) | Mascotas: cada enemigo se puede tener de mascota |
@@ -81,13 +82,13 @@ Historias: encuesta de la próxima novedad, «¿mago o guerrero?», cuenta atrá
 ## Semana 3 (23–29 dic): «Navidad en Yuga»
 | Día | Publicación | Idea |
 |---|---|---|
-| Mié 23 | R (A) | El jefe más difícil del Clan, con texto «¿Lo pasarías?» |
+| Mié 23 | R (A) | Recorte 5 del podcast: «Erik y la cicatriz» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Mié 23 | C (C) | Guía rápida para empezar bien (5 consejos) |
 | Jue 24 | I (B) | Felicitación de Nochebuena en pixel art con los héroes |
 | Jue 24 | C (B) | Los héroes celebrando: una lámina por héroe |
 | Vie 25 | R (C) | «Regalo»: abrir cofres (o el evento de Navidad, si se hizo) |
 | Vie 25 | C (C) | 5 trucos para sacar más botín |
-| Sáb 26 | R (A) | Grupo de 3 contra 3 enemigos: el combate más vistoso |
+| Sáb 26 | R (A) | Recorte 2 del podcast: «Hielo o Relámpago» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Sáb 26 | C (A) | Los jefes: Valerius y la Bestia, ficha de cada uno |
 | Dom 27 | R (D) | Lo que he aprendido haciendo un juego (tono personal) |
 | Dom 27 | C (D) | Lo que he aprendido: 5 lecciones en láminas |
@@ -105,11 +106,11 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Mié 30 | C (A) | Las mejores capturas del mes |
 | Jue 31 | I (B) | Despedida del año con los héroes |
 | Jue 31 | C (B) | El año en Yuga: resumen en láminas |
-| Vie 1 | R (C) | «Propósito de año nuevo: subir de nivel» (meme corto) |
+| Vie 1 | R (C) | Recorte 1 del podcast: «Kai falla la mitad» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Vie 1 | C (C) | Resultado del reto de la etapa 30 (con permiso de quien salga) |
 | Sáb 2 | R (A) | La Arena: el mejor combate de la semana |
 | Sáb 2 | C (A) | Top 5 de la Arena de la semana |
-| Dom 3 | R (B) | Lore: quién es Demon / Drackan (sin destripes grandes) |
+| Dom 3 | R (B) | Recorte 4 del podcast: «La Bestia y Orin» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Dom 3 | C (B) | Demon / Drackan: ficha del personaje |
 | Lun 4 | — | Métricas del mes + borrador del plan del mes 2 |
 | Lun 4 | R (C) | Mascota más rara: cómo conseguirla |
@@ -118,12 +119,14 @@ Historias: preguntas de los seguidores, capturas del reto, «felices fiestas».
 | Mar 5 | R (B) | Un personaje del libro, en movimiento |
 | Mié 6 | R (C) | Reyes: «tu regalo es un juego gratis» + enlace |
 | Mié 6 | C (C) | «Tu regalo de Reyes»: qué ofrece el juego, gratis |
-| Jue 7 | R (A) | El Reel que mejor funcionó, en otra versión |
+| Jue 7 | R (A) | Recorte 7 del podcast: «Despedida» (podcast 01, vertical; texto «Podcast completo en el perfil») |
 | Jue 7 | C (A) | Los mejores comentarios de la comunidad (con permiso) |
 | Vie 8 | C (D) | Gracias: cifras del primer mes y lo próximo |
 | Vie 8 | R (D) | Gracias por el primer mes |
 
 ## Ideas de reserva (para un día que falle algo o para el mes 2)
+- Reels movidos por los recortes del podcast (pasan al mes 2): frase del libro sobre la «sombra de ángel» + jefe · novedades de la versión (ese día, en historia) · el jefe más difícil del Clan «¿Lo pasarías?» · 3 contra 3, el combate más vistoso · «Propósito de año nuevo» (meme) · Lore: quién es Demon / Drackan · el Reel que mejor funcionó, en otra versión.
+- Podcast semanal (desde enero): el domingo, podcast completo (Reel vertical + YouTube) y un recorte; entre semana 1-2 recortes en lugar de Reels. Recortes de ~30 s: son los que recomienda Instagram.
 - R (A): «Jefe en x2» — 10 s de combate con el x2 contra un jefe (sin decir que el grupo pelea solo).
 - C (B): Quién es quién: los héroes (Kuro, Lyra, Valerius…) en una lámina cada uno.
 

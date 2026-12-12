@@ -69,6 +69,10 @@ Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer co
 - Lista corta de los datos que no se pudieron comprobar.
 - En cada podcast nuevo, cambiar el enfoque (otro tema, otros locutores o las novedades) y no repetir chistes.
 
+## Publicar
+Podcast completo: Reel vertical en Instagram (admite hasta 20 min, pero Instagram no lo recomienda: lo ven sobre todo los seguidores), horizontal en YouTube y aviso en Discord.
+Además, recortes de ~30 s del vertical (esos sí los recomienda Instagram), en lugar de Reels del calendario, no además. Plan del 01: `calendario_mes1.md`.
+
 ## Montar el vídeo (herramientas en `tools/podcast/`)
 Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta de trabajo): cambiarlas arriba de cada uno.
 1. `feat.py`: volumen por fotograma del audio (`feat.npy`). `align.py`: reparte las frases del guion sobre las pausas del audio (`lines.json`: quién habla y cuándo).
