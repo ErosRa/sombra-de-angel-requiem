@@ -32,4 +32,5 @@ Solo lo que FALTA. Números SEGUIDOS, sin saltos: al borrar uno (hecho o desecha
 28. ORIN JUGABLE: proponer que, tras la misión del ala de murciélago y otras misiones, se quite la máscara/capucha y se pueda jugar con él (pendiente de proponérselo al usuario).
 29. REROLL DE SUBESTATS DEL EQUIPO: diseñar cómo se vuelven a tirar las subestadísticas de una pieza (pendiente de proponérselo al usuario).
 30. SIGUIENTE JUEGO (idea del usuario, 2026-12-11; aún sin fecha): que lo aprendido aquí sirva para el próximo. Cuando llegue el momento, preparar un «kit» aparte del juego: reglas de trabajo, recetas de arte (recortar, animaciones, prompts de Gemini), pautas de interfaz y de ahorro de fichas, y el simulador de equilibrio como plantilla; quizá como skills. Proponer antes.
+31. PODCAST SEMANAL (idea del usuario, 2026-12-12): uno corto cada semana (3-4 min, ~500-650 palabras), cada uno sobre un tema o una novedad y con locutores que vayan cambiando. Receta en `docs/marketing/podcast.md`. Mañana: decidir si se retoca el podcast 01 y hacer sus recortes de 30 s.
 Ideas más pequeñas en cada `docs/*.md` (buscar «PENDIENTE»). Reglas de mantenimiento: `CLAUDE.md`.
