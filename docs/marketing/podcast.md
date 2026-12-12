@@ -1,7 +1,8 @@
 # Podcast del juego: receta
 
 Léelo ANTES de escribir cualquier podcast. El primero, con Kai y Demon, se hizo y aprobó el 2026-12-12.
-El guion NO se sube al repo (spoilers del libro): se guarda en la carpeta temporal como `.txt` y se manda al usuario como archivo. Él lo convierte en audio con Muse.
+Los borradores van a la carpeta temporal y se mandan al usuario como `.txt`. Él lo convierte en audio con Muse. El guion FINAL aprobado se guarda en `docs/marketing/podcasts/` (`NN_locutores.txt`) y los borradores se borran.
+Podcasts hechos: `01_kai_y_demon.txt`. Antes de escribir uno nuevo, mirar los anteriores para no repetir chistes.
 
 ## Locutores (cambian según el podcast)
 - No siempre serán Kai y Demon: cualquier personaje del lore o del juego puede presentar (Mar, León, Van, Dim, Orin, Daren padre, Lyra, Valerius, Kuro…). Si el usuario no lo dice, proponer la pareja que mejor encaje con el tema.
