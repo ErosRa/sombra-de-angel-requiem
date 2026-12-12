@@ -25,7 +25,7 @@ Si la tarea es de la izquierda, ABRIR primero lo de la derecha (entero si es cor
 Decirle al usuario, en una línea, qué notas se han abierto.
 
 ## Notas (`docs/`, leer SOLO la que toque)
-`redes_sociales.md` (Instagram: reglas de publicar, SUBIR TAMBIÉN A HISTORIAS y borrar lo subido) · `marketing/` (estrategia y calendario del mes) · `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
+`redes_sociales.md` (Instagram: reglas de publicar, SUBIR TAMBIÉN A HISTORIAS y borrar lo subido) · `marketing/` (estrategia, calendario del mes y `podcast.md`: receta de podcasts, LEER antes) · `orin.md` · `tutoriales.md` (orden de tutoriales + RECETA de tutorial forzado) · `pendientes.md` · `lore/indice.md` (solo tareas de historia; repo público: solo resúmenes) · `lore.md` · `facciones.md` · `mercado.md` · `reglas.md` · `ahorro_fichas.md`.
 Carpetas con un archivo por tema (leer SOLO el que toque):
 - `combate/`: `turnos` (barras, menú, x2, derrota) · `habilidades` (+ automático) · `redes` (árbol de cada personaje) · `efectos` (gestos, hielo, aro crítico) · `grupos` (varios enemigos) · `rasgos` · `jefes` (Valerius, Bestia).
 - `arte/`: `enemigos_base` (receta de enemigo) · `enemigos_selva` · `enemigos_clan` · `jefes` (Bestia, alfas) · `personajes` · `animaciones` (receta de efectos) · `recortar` · `probar_en_navegador` · `iconos` (+ pendientes) · `logo`.
