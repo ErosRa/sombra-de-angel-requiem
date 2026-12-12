@@ -13,7 +13,8 @@ async function grabar(nombre,etapa,accion,dur,o){o=o||{};const g=await abrir({vi
  if(o.pre)await o.pre(p);await esp(p,o.espera||1500);const ini=g.seg();await accion(p);await esp(p,dur*1000);
  await g.ctx.close();const w=await p.video().path();mp4(w,path.join(OUT,nombre+'.mp4'),{ss:ini,t:dur+(o.extra||0)});await g.b.close();console.log('OK',nombre)}
 /* lanza una magia o habilidad con la barra amarilla llena */
-const cola=(id,q)=>p=>p.evaluate(([id,q])=>{YB[id]=3;if(q.t==='skill'&&q.s==='kuro')q.s=kuroSk()[0];CQ[id]=q;render()},[id,q]);
+const cola=(id,q)=>p=>p.evaluate(([id,q])=>{YB[id]=3;if(q.t==='magic'){const m0=magics;magics=i=>{const l=m0(i);return i===id&&l.indexOf(q.m)<0?l.concat(q.m):l}}
+ if(q.t==='skill'&&q.s==='kuro')q.s=kuroSk()[0];CQ[id]=q;render()},[id,q]);
 const C={
  menu:()=>grabar('menu',45,async p=>{await esp(p,600);await p.evaluate(()=>openCmd(26));await esp(p,1800);await p.click('#cmd [data-a=magic]');
   await esp(p,1500);await p.click('#cmd [data-m=relampago]');await esp(p,900);const e=await p.$('[data-a=et]');if(e)await e.click()},9),

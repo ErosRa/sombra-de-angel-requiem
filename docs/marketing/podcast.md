@@ -75,6 +75,8 @@ Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta d
    Mejor: `tr.py` transcribe con Whisper (faster-whisper, modelo small; en la nube con `HF_HUB_DISABLE_XET=1` y huggingface permitido en el entorno), `align_w.py` casa el guion palabra a palabra, `spk.py` distingue las voces (98 % de acierto) y `turns.py` corta trozos y saca quién habla y cuándo.
 2. `clips.js`: graba con Playwright clips del juego (cada magia y habilidad lanzándose, jefes, Orin, menús de taller, farmeo, mascotas…). Uno o todos: `node tools/podcast/clips.js <carpeta> hielo,valerius|todos`.
    Que lo que se ve case con lo que se dice: si hablan del Hielo, sale el Hielo lanzándose; un tema largo se parte en varios clips (`CUES` con segundos de retraso).
+   Encuadre de combate: de la arena a las cartas, sin título ni etapas (`CROP`); los menús, la parte de arriba (`CROPMENU`). Si la magia sale tarde en el clip, empezar el clip más adelante (`CLIPSS`) para que salga justo al decirla.
+   Para lanzar una magia que el héroe no lleva, `clips.js` se la añade solo durante la grabación.
 3. `build.py`: vídeo base con un tramo por tema (`CUES`: frase del guion → clip del juego, imagen o reel de `src/redes/`, fondo y título). `LAYOUT=h` (1920x1080, YouTube) o `LAYOUT=v` (1080x1920, Instagram).
 4. `call.py` (mismo `LAYOUT`): videollamada encima. Tono de llamada de 5 s, recuadros grandes en la intro, en las charlas y en el final; durante el juego, pequeños arriba (a la derecha en horizontal, los dos arriba en vertical).
    La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.

@@ -20,9 +20,14 @@ FF = ImageFont.truetype(V + "vt323-latin-400-normal.ttf", 38)
 
 # panel de imagen/clip: (x, y, ancho, alto) y recorte del clip del móvil (1080x1920)
 if LAY == "h":
-    PANEL, CROP, REEL = (180, 60, 768, 960), (0, 150, 1080, 1500), (310, 60)
+    PANEL, REEL = (180, 60, 768, 960), (310, 60)
 else:
-    PANEL, CROP, REEL = (90, 640, 900, 900), (0, 130, 1080, 1210), (270, 640)
+    PANEL, REEL = (180, 640, 720, 900), (270, 640)
+# combate: de la arena a las cartas (sin título ni etapas); menús: la parte de arriba
+CROP = (40, 590, 1040, 1840)
+CROPMENU = (0, 150, 1080, 1500)
+MENUS = ("arbol", "magias", "mascotas", "taller", "farmeo", "mochila", "cofre")
+CLIPSS = {"hielo": 2.4}  # segundo del clip donde empieza (para que la magia salga al decirla)
 
 # (frase de inicio, tipo, recurso, fondo, título, subtítulo[, segundos tras el inicio de la frase])
 CUES = [
@@ -59,7 +64,8 @@ CUES = [
  ("Y luego está Daren padre", "sprite", "daren_busto.png", "zone_clan", "Daren padre", "Forja tu primera katana"),
  ("¡El Clan Musaäshi!", "clip", "clan", "zone_clan", "El Clan Musaäshi", "Desde la etapa 31\nEl reto de verdad"),
  ("¡El Clan Musaäshi!", "clip", "carnicero", "zone_clan", "El Carnicero\nde Lunín", "Jefe del Clan", 8.5),
- ("Y Erik. El hijo de Ivar.", "clip", "erik", "zone_clan", "Erik", "Hijo de Ivar\nLanza de dos puntas"),
+ ("Y Erik. El hijo de Ivar.", "sprite", "erik_i0.png", "zone_clan", "Erik", "Hijo de Ivar"),
+ ("Erik… Erik tiene motivos", "clip", "erik", "zone_clan", "Erik", "Lanza de dos puntas"),
  ("Hablemos de los demás jugadores", "card", None, "zone_clan", "Juega con otros", "Arena · Ranking · Amigos\nChat · Mercado\nPremios cada lunes"),
  ("y ojo con el equipo de defensa", "card", None, "zone_clan", "Equipo de defensa", "Otros te retan\naunque no estés"),
  ("y ojo con el equipo de defensa", "card", None, "zone_00", "Mientras duermes", "Tu equipo sigue\nganando premios", 9.5),
@@ -121,6 +127,7 @@ def frame(kind, res, bgn, title, sub):
         d.rectangle((x1 - 4, y - 4, x1 + m.width + 4, y + m.height + 4), outline=GOLD, width=4)
     elif kind == "sprite":
         m = Image.open(IMG + res).convert("RGBA")
+        m = m.crop(m.getbbox())
         k = min(w * .8 / m.width, h * .8 / m.height)
         m = m.resize((int(m.width * k), int(m.height * k)), Image.NEAREST)
         im.paste(m, (x + (w - m.width) // 2, y + (h - m.height) // 2), m)
@@ -183,9 +190,10 @@ def main():
             fc = "[1:v]fps=25,scale=540:960,crop=540:%d:0:0[r];[0:v][r]overlay=%d:%d,format=yuv420p" % (rh, REEL[0], REEL[1])
             cmd = base + ["-stream_loop", "-1", "-i", RED + res, "-filter_complex", fc]
         elif kind == "clip":
-            cx0, cy0, cx1, cy1 = CROP
+            cx0, cy0, cx1, cy1 = CROPMENU if res in MENUS else CROP
             fc = "[1:v]fps=25,crop=%d:%d:%d:%d,scale=%d:%d[r];[0:v][r]overlay=%d:%d,format=yuv420p" % (cx1 - cx0, cy1 - cy0, cx0, cy0, w, h, x, y)
-            cmd = base + ["-stream_loop", "-1", "-i", CLIP + res + ".mp4", "-filter_complex", fc]
+            ss = ["-ss", str(CLIPSS[res])] if res in CLIPSS else []
+            cmd = base + ["-stream_loop", "-1"] + ss + ["-i", CLIP + res + ".mp4", "-filter_complex", fc]
         else:
             z = "zoompan=z='min(1+0.0004*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=%dx%d:fps=25,format=yuv420p" % (W, H)
             cmd = base + ["-vf", z]
