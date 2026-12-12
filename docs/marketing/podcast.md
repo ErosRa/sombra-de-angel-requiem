@@ -1,35 +1,65 @@
-# Podcast del juego: receta (Kai y Demon)
+# Podcast del juego: receta
 
-Léelo ANTES de escribir cualquier podcast. Primer podcast hecho y aprobado el 2026-12-12.
+Léelo ANTES de escribir cualquier podcast. El primero, con Kai y Demon, se hizo y aprobó el 2026-12-12.
 El guion NO se sube al repo (spoilers del libro): se guarda en la carpeta temporal como `.txt` y se manda al usuario como archivo. Él lo convierte en audio con Muse.
+
+## Locutores (cambian según el podcast)
+- No siempre serán Kai y Demon: cualquier personaje del lore o del juego puede presentar (Mar, León, Van, Dim, Orin, Daren padre, Lyra, Valerius, Kuro…). Si el usuario no lo dice, proponer la pareja que mejor encaje con el tema.
+- La voz y la forma de hablar de cada uno se sacan de SU ficha (`docs/lore/personajes/`; Orin en `docs/orin.md`; los del juego en `docs/lore/notas_juego.md` y `docs/arte/personajes.md`), leída entera.
+- Voces ya fijadas: KAI = voz JOVEN, enérgica, impulsiva. DEMON = voz SUSURRANTE, grave, pausada (así la describe el libro), irónico.
+- La voz de un personaje nuevo se apunta aquí cuando el usuario la apruebe.
+- Personajes del juego que no están en el libro (Lyra la celestial, Valerius, Kuro): no inventarles un pasado.
 
 ## Formato
 - 5-10 min = 900-1.400 palabras de diálogo (contar con `wc -w`).
-- `.txt` limpio para Muse: sin asteriscos ni almohadillas; cada línea empieza por «KAI:» o «DEMON:»; pocas acotaciones de sonido entre corchetes.
-- Cabecera con dirección de voces: KAI voz JOVEN, enérgica, impulsiva; DEMON voz SUSURRANTE, grave, pausada (así la describe el libro), irónico.
+- `.txt` limpio para Muse: sin asteriscos ni almohadillas. Cada línea empieza por el NOMBRE del personaje en mayúsculas y dos puntos («KAI:», «MAR:»…). Pocas acotaciones de sonido, entre corchetes.
+- Cabecera con la dirección de voz de cada locutor.
 - Al final, «DESCRIPCIÓN (no se lee en voz alta)»: enlace del juego y del Discord (`docs/discord.md`). Las URL no se leen en voz alta.
 
-## Qué leer (solo lo necesario, con Grep y trozos)
-1. Marketing: `estrategia.md` y `docs/redes_sociales.md`.
-2. Lo que hay HOY, comprobado en código: héroes jugables `grep -n "^CH\[" src/js/datos.js`; primeras entradas de `VERNOTES` (`src/textos.js`).
-3. Sistemas: `docs/interfaz/menu.md`, `combate/` (turnos, efectos, habilidades, redes, rasgos, jefes), `progresion/` (zonas_y_mapa, clan_31_60 mirando qué está «HECHO», afk, farmeo, mascotas, arena, ranking, social, nube), `equipo/` (incursiones, materiales_y_taller, sets_y_legendarias, magias_y_gemas, por_personaje), `docs/mercado.md`, `docs/orin.md`.
-4. Lo que aún NO existe: `docs/facciones.md` y `docs/pendientes.md` (decirlo como «está en camino»).
-5. Lore: `lore/indice.md`, `resumen_general.md`, `notas_juego.md`, fichas `kaikias.md` y `demon_drackan.md` enteras, `glosario.md`; capítulo de `lore/historia/` solo si hace falta.
+## Qué leer: contexto COMPLETO y AL DÍA (en este orden)
+Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer con Grep y trozos, pero sin saltarse ningún punto.
+1. ACTUALIDAD (lo primero, para no contar nada viejo):
+   - `git fetch origin main` y trabajar sobre `origin/main`.
+   - `git log --oneline -40 origin/main` (lo hecho en los últimos días).
+   - TODAS las entradas de `VERNOTES` de las últimas 2-3 semanas (`src/textos.js`), no solo la primera.
+2. COMPROBAR EN EL CÓDIGO lo que se diga con números o listas:
+   - héroes jugables: `grep -n "^CH\[" src/js/datos.js`
+   - zonas: `ZN`
+   - enemigos y jefes: `SELVA`, `CLN`/`CLJ` en `src/js/clan_etapas.js`
+   - magias: `docs/equipo/magias_y_gemas.md`
+   Si una nota y el código chocan, manda el código.
+3. MARKETING: `estrategia.md`, `calendario_mes1.md` (qué se está anunciando estos días), `docs/redes_sociales.md`.
+4. EL JUEGO, sistema por sistema (las notas enteras si son cortas):
+   - `docs/interfaz/menu.md` (todas las pantallas)
+   - `combate/`: turnos, efectos, habilidades, redes, rasgos, grupos, jefes
+   - `progresion/`: zonas_y_mapa, clan_31_60 (mirar qué está «HECHO»), pasos, afk, farmeo, invocacion, mascotas, niveles, arena, ranking, social, nube
+   - `equipo/`: incursiones, materiales_y_taller, sets_y_legendarias, magias_y_gemas, por_personaje
+   - `docs/mercado.md`, `docs/orin.md`, `docs/tutoriales.md`
+5. LO QUE AÚN NO EXISTE: `docs/facciones.md` y `docs/pendientes.md`. Decirlo como «está en camino», nunca como hecho.
+6. EL LORE:
+   - `lore/indice.md`, `resumen_general.md`, `cronologia.md`, `notas_juego.md` (qué coincide con el juego y qué NO está decidido), `glosario.md`
+   - las fichas ENTERAS de los locutores y de los personajes que se nombren
+   - el lugar o pueblo que salga (`lore/lugares/`, `lore/pueblos/`)
+   - el capítulo de `lore/historia/` de cualquier escena que se vaya a contar
+7. Antes de escribir, hacer una lista para mí de «qué hay hoy en el juego» y «qué lore toca», y comprobar que no falta ningún sistema del punto 4.
 
 ## Reglas del contenido
 - El juego es lo principal (lo que vendemos); el lore entra mezclado como gancho, no en bloque.
 - Decir que es GRATIS, en navegador y móvil, sin instalar.
-- PROHIBIDO decir que el equipo «pelea solo» / «el juego juega por ti».
+- PROHIBIDO decir que el equipo «pelea solo» o que «el juego juega por ti».
 - Kuro es el protagonista del juego (el jugador le pone nombre); Kai NO es Kuro.
-- No afirmar ni insinuar que Lyra del juego sea la del libro ni que Valerius sea Van; no decir en qué momento del libro pasa el juego.
-- No revelar secretos del juego (de dónde salen las esquirlas). Final del libro: insinuarlo, no contarlo.
+- No afirmar ni insinuar que Lyra del juego sea la del libro, ni que Valerius sea Van. No decir en qué momento del libro pasa el juego.
+- No revelar secretos del juego (de dónde salen las esquirlas). El final del libro se insinúa, no se cuenta.
 - Solo resúmenes y citas cortas del libro.
 
 ## Tono y humor (lo que funcionó)
-- Piques cariñosos: Kai joven e impaciente, Demon rey que lo ha visto todo.
-- Detalles reales de las fichas: Demon MUY friolero (mantas, chimenea), bebe berbere, cuerno roto por León; Kai espía con tatuaje falso, cicatriz en X de Erik, lema «Vive como un shinobi», muletilla «espera y verás» (Demon se la roba).
+- Piques cariñosos entre los locutores: uno joven e impaciente, otro que lo ha visto todo.
+- Usar detalles reales de las fichas:
+  - Demon es MUY friolero (mantas, chimenea), bebe berbere y tiene el cuerno roto por León.
+  - Kai fue espía con un tatuaje falso, lleva la cicatriz en X de Erik, su lema es «Vive como un shinobi» y su muletilla «espera y verás» (Demon se la roba).
 - Ganchos de «ve a jugarlo»: buscar a Orin tras el muro de la Selva, la Arena con premios los lunes, el Discord.
 - Estructura: gancho → qué es → el juego por dentro (lo más largo, con anécdotas) → lore entrelazado → lo que viene → llamada a jugar.
 
 ## Al entregar
-Lista corta de datos que no se pudieron comprobar. Para el siguiente podcast, cambiar el enfoque (otro tema o novedades) sin repetir chistes.
+- Lista corta de los datos que no se pudieron comprobar.
+- En cada podcast nuevo, cambiar el enfoque (otro tema, otros locutores o las novedades) y no repetir chistes.
