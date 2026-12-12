@@ -7,6 +7,7 @@ V = "/tmp/claude-0/s/357613134307/scratchpad/vid/"
 SRC = V + "podcast_01_kai_y_demon_vertical.mp4"
 IMG = "/home/user/sombra-de-angel-requiem/src/assets/img/"
 W, H, FPS, PRE = 1080, 1920, 25, 5.0
+SUBY = 1745  # subtítulos: franja oscura de abajo, sin tapar la imagen
 CUTS = [(256.85, 264.95), (453.75, 464.45)]  # trozos quitados del audio original
 GOLD = (232, 196, 110)
 FB = ImageFont.truetype(V + "cinzel-latin-700-normal.ttf", 62)
@@ -105,7 +106,8 @@ def end_card():
 def bar(f):
     im = Image.fromarray(f)
     d = ImageDraw.Draw(im)
-    d.rectangle((0, H - 80, W, H), fill=(10, 8, 20))
+    d.rectangle((0, SUBY - 75, W, H), fill=(10, 8, 20))
+    d.line((0, SUBY - 75, W, SUBY - 75), fill=GOLD, width=3)
     d.text((W // 2, H - 40), "Juega gratis · enlace en la bio", font=FS, fill=(220, 210, 240), anchor="mm")
     return im
 
@@ -132,7 +134,7 @@ def make(name, t0, t1, hook):
         d = ImageDraw.Draw(im)
         s = next((c[2] for c in subs if c[0] - 0.05 <= t < c[1] + 0.15), None)
         if s:
-            outline(d, (W // 2, 1250), s, FB, (255, 255, 255))
+            outline(d, (W // 2, SUBY), s, FB, GOLD, sw=4)
         if k < 2.6 * FPS:
             d.rounded_rectangle((90, 790, 990, 1130), radius=24, fill=(12, 10, 24), outline=GOLD, width=5)
             outline(d, (W // 2, 960), hook, FH, GOLD, sw=3)

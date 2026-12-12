@@ -84,7 +84,7 @@ Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta d
 3. `build.py`: vídeo base con un tramo por tema (`CUES`: frase del guion → clip del juego, imagen o reel de `src/redes/`, fondo y título). `LAYOUT=h` (1920x1080, YouTube) o `LAYOUT=v` (1080x1920, Instagram).
 4. `call.py` (mismo `LAYOUT`): videollamada encima. Tono de llamada de 5 s, recuadros grandes en la intro, en las charlas y en el final; durante el juego, pequeños arriba (a la derecha en horizontal, los dos arriba en vertical).
    La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.
-5. `recortes.py`: recortes de ~30 s del vertical para Instagram (subtítulos de Whisper corregidos, frase gancho 2,5 s, «enlace en la bio», cierre de 2 s).
+5. `recortes.py`: recortes de ~30 s del vertical para Instagram (subtítulos de Whisper corregidos, DORADOS en la franja oscura de abajo; frase gancho 2,5 s, «enlace en la bio», cierre de 2 s).
 Fuentes: Cinzel y VT323 de `tools/redes/fuentes/`, convertidas a .ttf con fontTools. El MP4 no se guarda en git.
 
 ## Orden rápido del vídeo (podcast 01: ~1 h de máquina)
@@ -104,3 +104,5 @@ Fuentes: Cinzel y VT323 de `tools/redes/fuentes/`, convertidas a .ttf con fontTo
 - LOCUTORES: la pose de tiritar (manta) SOLO mientras escucha, nunca al hablar; boca casi siempre a medias, la muy abierta rara vez; sincronía con Whisper, nunca repartiendo el tiempo a ojo.
 - VISTA PREVIA ENGAÑOSA: `ffmpeg -ss T -i vídeo` (salto rápido) a veces enseña un fotograma sin los locutores; para comprobar, `-i vídeo -ss T`.
 - RECORTES: tiempos sacados de las frases del guion (`R0` en `recortes.py`), no a ojo, y sin que se cuele media frase de antes o de después. Whisper escribe mal nombres (Drackan, Kaikías, musaäshi, Erik, Ivar, Habenqui…): añadirlos a `TX`. El subtítulo dice lo que dice la voz, aunque sea «descripción».
+- SUBTÍTULOS: blancos en el centro no se leían y tapaban la imagen. Van dorados (como el logo), con borde negro, en una franja oscura abajo que no tapa el título ni el clip.
+- BORRAR LO VIEJO: al rehacer un vídeo o recorte, borrar la versión anterior y las vistas previas de la carpeta de trabajo; solo quedan los vídeos buenos.
