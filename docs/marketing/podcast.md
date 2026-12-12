@@ -1,7 +1,7 @@
 # Podcast del juego: receta
 
 Léelo ANTES de escribir cualquier podcast. El primero, con Kai y Demon, se hizo y aprobó el 2026-12-12.
-Los borradores van a la carpeta temporal y se mandan al usuario como `.txt`. Él lo convierte en audio con Muse. El guion FINAL aprobado se guarda en `docs/marketing/podcasts/` (`NN_locutores.txt`) y los borradores se borran.
+Los borradores van a la carpeta temporal y se mandan al usuario como `.txt`. Él lo convierte en audio con Muse. Pedirle a Muse que lea el guion TAL CUAL, sin inventar nada (en el podcast 01 añadió 2 minutos con frases falsas). Al recibir el audio, transcribirlo (`tools/podcast/tr.py`) y avisar de cualquier trozo que no esté en el guion. El guion FINAL aprobado se guarda en `docs/marketing/podcasts/` (`NN_locutores.txt`) y los borradores se borran.
 Podcasts hechos: `01_kai_y_demon.txt`. Antes de escribir uno nuevo, mirar los anteriores para no repetir chistes.
 
 ## Locutores (cambian según el podcast)
@@ -51,7 +51,7 @@ Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer co
 - El juego es lo principal (lo que vendemos); el lore entra mezclado como gancho, no en bloque.
 - Decir que es GRATIS, en navegador y móvil, sin instalar.
 - El LIBRO también se puede leer GRATIS: está publicado en el Instagram personal del autor y estará en los enlaces del Instagram del juego (@sombradeangel.requiem). Invitar a leerlo («el libro, gratis, en los enlaces de nuestro Instagram»), sin leer URL en voz alta.
-- PROHIBIDO decir que el equipo «pelea solo» o que «el juego juega por ti».
+- PROHIBIDO dar a entender que el juego es solo AFK o que se juega solo mientras juegas. Sí vale decir que hay modo AFK y que el equipo sigue luchando mientras duermes.
 - Kuro es el protagonista del juego (el jugador le pone nombre); Kai NO es Kuro.
 - No afirmar ni insinuar que Lyra del juego sea la del libro, ni que Valerius sea Van. No decir en qué momento del libro pasa el juego.
 - No revelar secretos del juego (de dónde salen las esquirlas). El final del libro se insinúa, no se cuenta.
@@ -72,7 +72,7 @@ Objetivo: saber todo lo que el juego tiene HOY y todo el lore que toque. Leer co
 ## Montar el vídeo (herramientas en `tools/podcast/`)
 Hecho con el podcast 01. Los scripts tienen rutas fijas (audio, guion, carpeta de trabajo): cambiarlas arriba de cada uno.
 1. `feat.py`: volumen por fotograma del audio (`feat.npy`). `align.py`: reparte las frases del guion sobre las pausas del audio (`lines.json`: quién habla y cuándo).
-   La transcripción automática (Whisper) no funciona aquí: el modelo se descarga de una web bloqueada.
+   Mejor: `tr.py` transcribe con Whisper (faster-whisper, modelo small; en la nube con `HF_HUB_DISABLE_XET=1` y huggingface permitido en el entorno), `align_w.py` casa el guion palabra a palabra, `spk.py` distingue las voces (98 % de acierto) y `turns.py` corta trozos y saca quién habla y cuándo.
 2. `build.py`: vídeo base 1920x1080 con un tramo por tema (`CUES`: frase del guion → imagen o clip de `src/redes/`, fondo y título).
 3. `call.py`: videollamada encima. Tono de llamada de 5 s, recuadros grandes en la intro, en las charlas y en el final, y pequeños arriba a la derecha durante el juego.
    La boca sigue el volumen del audio y hay parpadeos al azar. Los gestos (risa, protesta, pícaro, tiritar) van ligados a frases concretas del guion.

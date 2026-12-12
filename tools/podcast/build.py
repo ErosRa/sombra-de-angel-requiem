@@ -4,7 +4,7 @@ from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageEnhance, ImageCho
 R = "/home/user/sombra-de-angel-requiem"
 IMG = R + "/src/assets/img/"
 RED = R + "/src/redes/"
-AUD = "/root/.claude/uploads/8610ed8f-9b84-589c-ba58-689da2f1468a/d08bd45c-sombra-de-angel-requiem-2026-12-12.mp3"
+AUD = "/tmp/claude-0/s/357613134307/scratchpad/vid/audio_cortado.mp3"
 SCRIPT = "/tmp/claude-0/s/357613134307/scratchpad/podcast_kai_y_demon_final.txt"
 W, H = 1920, 1080
 GOLD = (232, 196, 110)

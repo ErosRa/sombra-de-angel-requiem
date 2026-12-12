@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 LOC = "/home/user/sombra-de-angel-requiem/docs/marketing/podcasts/locutores/"
-AUD = "/root/.claude/uploads/8610ed8f-9b84-589c-ba58-689da2f1468a/d08bd45c-sombra-de-angel-requiem-2026-12-12.mp3"
+AUD = "/tmp/claude-0/s/357613134307/scratchpad/vid/audio_cortado.mp3"
 BASE = "podcast_01_kai_y_demon_youtube.mp4"
 OUT = "podcast_01_kai_y_demon_videollamada.mp4"
 W, H, FPS = 1920, 1080, 25
@@ -75,15 +75,52 @@ CALL = [(0, cues[1]), (cues[16], cues[18]), (orin, T + 0.5)]
 
 KAI_PROT = ("¡No hagas spoilers", "¡No es verdad", "Oye.", "¡Eso no hacía falta", "¡Esa frase es mía", "¡Que esa frase", "¡Solo tienes frío")
 DEM_PIC = ("Kai falla la mitad", "La mitad, Kai", "Un espía malísimo", "Espera y verás")
-DEM_TIR = ("Acércate al fuego", "Cuatro. Y aun así", "Y traed una manta")
+KAI_TIR = ("Demon, estamos dentro", "¡Solo tienes frío")  # Demon escucha tiritando
+KAI_RISA = ("Dos hermanos", "Un espía malísimo")  # Kai escucha riéndose
 
 
 def line_at(t):
+    last = None
     for i, l in enumerate(L):
         if l[0] <= t < l[1]:
-            return i, l
-    return None, None
+            return l, True
+        if l[0] <= t:
+            last = l
+    return last, False
 
+
+def mouths():
+    """boca de cada fotograma: ref / medio / abierta, con cambios suaves"""
+    n = len(rms)
+    sm = rms.copy()
+    sm[1:-1] = (rms[:-2] + rms[1:-1] + rms[2:]) / 3
+    m = ["ref"] * n
+    for l in L:
+        a, b = int(l[0] * FPS), min(int(l[1] * FPS) + 1, n)
+        if b <= a:
+            continue
+        seg = sm[a:b]
+        lo = max(0.025, float(sorted(seg)[len(seg) // 4]) * 0.9)
+        hi = float(sorted(seg)[int(len(seg) * 0.93)])
+        grito = "¡" in l[3]
+        for k in range(a, b):
+            if sm[k] < lo:
+                m[k] = "ref"
+            elif grito and sm[k] >= hi and sm[k] > 0.12:
+                m[k] = "abierta"
+            else:
+                m[k] = "medio"
+    # cada boca dura al menos 3 fotogramas
+    out, cur, held = [], "ref", 9
+    for v in m:
+        if v != cur and held >= 3:
+            cur, held = v, 0
+        held += 1
+        out.append(cur)
+    return out
+
+
+MOUTH = mouths()
 
 random.seed(7)
 BLINK = {}
@@ -98,32 +135,26 @@ for who in POSES:
 
 def poses(t, fi):
     """devuelve (pose_kai, pose_demon, quien_habla)"""
-    i, l = line_at(t)
-    pk, pd = "ref", "ref"
-    sp = None
+    l, talking = line_at(t)
+    pk, pd, sp = "ref", "ref", None
     if l:
         sp = "kai" if l[2] == "KAI" else "demon"
         txt = l[3]
         fr = int(t * FPS)
-        r = rms[fr] if fr < len(rms) else 0
-        r = max(r, rms[fr - 1] if 0 < fr <= len(rms) else 0)
-        mouth = "ref" if r < 0.035 else ("medio" if r < 0.09 else "abierta")
+        mouth = MOUTH[fr] if (talking and fr < len(MOUTH)) else "ref"
         if sp == "kai":
-            pk = "protesta" if txt.startswith(KAI_PROT) else mouth
+            pk = "protesta" if (talking and txt.startswith(KAI_PROT[:-1])) else mouth
             if txt.startswith(KAI_PROT):
                 pd = "picaro"
-            if txt.startswith("Bueno, alguno se me escapa") and t < l[0] + 1.5:
-                pk = mouth
-        else:
-            if txt.startswith(DEM_TIR):
+            if txt.startswith(KAI_TIR):
                 pd = "tirita"
-            elif txt.startswith(DEM_PIC):
-                pd = "picaro" if r < 0.035 else mouth
-            else:
-                pd = mouth
-            if txt.startswith("Dos hermanos") or txt.startswith("Un espía malísimo"):
+        else:
+            pd = mouth
+            if txt.startswith(DEM_PIC) and mouth == "ref":
+                pd = "picaro"
+            if txt.startswith(KAI_RISA):
                 pk = "risa"
-    if t > TEND - 0.2:
+    if t > TEND + 0.3:
         pk, pd, sp = "risa", "picaro", None
     if pk == "ref" and fi in BLINK["kai"]:
         pk = "parpadeo"
@@ -170,7 +201,7 @@ def main():
             if t < -0.6:
                 paste(f, WAITF[fi % 24], BIGPOS["demon"], False, True)
             else:
-                paste(f, IMG[("demon", "tirita", "big")], BIGPOS["demon"], False, True)
+                paste(f, IMG[("demon", "ref", "big")], BIGPOS["demon"], False, True)
         elif t >= T:
             f = final
         elif in_call(t):

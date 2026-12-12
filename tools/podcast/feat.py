@@ -1,5 +1,5 @@
 import numpy as np, re, json
-x=np.fromfile("pcm.raw",dtype=np.int16).astype(np.float32)/32768
+x=np.fromfile("pcm_cut.raw",dtype=np.int16).astype(np.float32)/32768
 sr=16000; hop=640; n=len(x)//hop
 F=x[:n*hop].reshape(n,hop)
 rms=np.sqrt((F**2).mean(1))
