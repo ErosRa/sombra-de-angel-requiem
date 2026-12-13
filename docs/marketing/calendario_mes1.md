@@ -13,8 +13,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
 | ✅ Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
 | ✅ Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
-| Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal; letra arriba, clips del juego abajo, logo al final) |
-| Dom 13 | C (B) | «Cada enemigo, una mascota»: Lobo, Jabalí, Murciélago, Serpiente, Araña y Oso con su ventaja (8 láminas) |
+| ✅ Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal; letra arriba, clips del juego abajo, logo al final) |
+| ✅ Dom 13 | C (B) | «Cada enemigo, una mascota»: Lobo, Jabalí, Murciélago, Serpiente, Araña y Oso con su ventaja (8 láminas) |
 | Lun 14 | — | LOTE SEMANA 2 + métricas semana 1 |
 | Lun 14 | R (C) | Abrir un cofre legendario |
 | Lun 14 | C (C) | El botín: piezas, rarezas y sets legendarios |
