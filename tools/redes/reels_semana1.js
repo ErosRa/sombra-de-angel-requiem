@@ -33,18 +33,6 @@ const R={
   await p.mouse.click(120,780);await esp(p,500);await p.mouse.click(270,755);await esp(p,600);await p.mouse.click(270,590);await esp(p,400);await p.mouse.click(400,420);
   await esp(p,4500);await rotulo(p,'Un rayo que ignora la defensa',{pos:'bot',ms:3500});await esp(p,3600);
   await fin(o,'mar15_reel.mp4',{ss:ini+0.2,t:12,musica:1})},
- async dom13(){const {chromium}=require('playwright'),{FUENTES}=require('./lib.js');
-  const logo='data:image/webp;base64,'+fs.readFileSync(path.join(__dirname,'../../src/assets/img/logo_sombra_requiem.webp')).toString('base64');
-  const T=['Todo empezó como un\njuego de infancia.','De aquel juego nació\nuna novela:\nSombra de ángel.','Y ahora esa historia es\nun juego que puedes abrir\nen el móvil.',null];
-  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
-  for(let i=0;i<4;i++){const h=T[i]?'<div class="t">'+T[i].replace(/\n/g,'<br>')+'</div>':'<img src="'+logo+'"><div class="t s">Gratis · en el navegador<br>Enlace en la bio</div>';
-   await p.setContent('<style>'+FUENTES+'body{margin:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 30%,#1b2a9a 0,#050826 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Cinzel,serif}'
-    +'.t{color:#f4f2ff;font:700 74px/1.3 Cinzel,serif;text-align:center;text-shadow:0 4px 0 #000a;padding:0 80px}.s{color:#ffd86b;font-size:58px;margin-top:60px}img{width:960px}</style>'+h);
-   await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(TMP,'tj'+i+'.png')})}
-  await b.close();const a=['-y'];for(let i=0;i<4;i++)a.push('-loop','1','-t',i===3?'4':'3','-i',path.join(TMP,'tj'+i+'.png'));
-  a.push('-ss','10.6','-i',path.join(__dirname,'../../src/assets/audio/titulo_requiem.mp3'),'-filter_complex',
-   [0,1,2,3].map(i=>'['+i+':v]fps=30,format=yuv420p,fade=t=in:st=0:d=0.5,fade=t=out:st='+(i===3?3.4:2.5)+':d=0.5[v'+i+']').join(';')+';[v0][v1][v2][v3]concat=n=4:v=1[v]',
-   '-map','[v]','-map','4:a','-c:a','aac','-af','volume=0.6,afade=t=out:st=12:d=1','-shortest','-c:v','libx264','-crf','18',path.join(OUT,'dom13_reel.mp4'));
-  execFileSync('ffmpeg',a,{stdio:'ignore'});console.log('OK dom13_reel.mp4')}
+ async dom13(){await require('./reel_dom13.js')()}
 };
 (async()=>{const k=process.argv[2]||'todos';for(const n of (k==='todos'?Object.keys(R):[k]))await R[n]()})();

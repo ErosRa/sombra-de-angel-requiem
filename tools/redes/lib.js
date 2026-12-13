@@ -8,7 +8,7 @@ const FUENTES=`@font-face{font-family:Cinzel;font-weight:700;src:url(data:font/w
 async function abrir(o){o=o||{};const t0=Date.now();const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:540,height:960},
   deviceScaleFactor:o.dsf||1,recordVideo:o.video?{dir:o.video,size:{width:540,height:960}}:undefined}),p=await ctx.newPage();
  const src=require('../archivos_juego.js').partes().map(x=>x.texto).join('\n');
- const save=Object.assign({hero:'Kuro',stage:1,best:1,cineB:2,trSeen:{prey:1,caza:1,coraza:1,chupa:1,veneno:1,tela:1,furia:1,div:1,compa:1,cam:1}},o.save||{});
+ const save=Object.assign({hero:'Kuro',stage:1,best:1,cineB:2,compAcero:1,trSeen:{prey:1,caza:1,coraza:1,chupa:1,veneno:1,tela:1,furia:1,div:1,compa:1,cam:1}},o.save||{});
  (src.match(/S\.tut[A-Za-z]*/g)||[]).forEach(k=>{if(save[k.slice(2)]===undefined)save[k.slice(2)]=2});
  p.on('pageerror',e=>console.log('ERROR',e.message));
  await p.addInitScript(T=>{if(!localStorage.getItem('crystal-chronicles'))localStorage.setItem('crystal-chronicles',JSON.stringify(T))},save);

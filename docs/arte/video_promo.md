@@ -12,5 +12,6 @@ Vídeos con clips del juego o locutores: seguir también «Errores que no repeti
 ## Redes: Reels y carruseles automáticos (`tools/redes/`)
 - `lib.js`: abre el juego a 540x960 con partida de prueba fuerte (3 héroes máximos, set legendario, habilidades y gemas) y graba vídeo; `rotulo()` pone texto en el vídeo; `mp4()` convierte a 1080x1920 sin suavizar.
 - `reels_semana1.js <dia>`: un Reel por día (golpe crítico con cámara lenta, Bestia, cofre, Relámpago, tarjetas de «Así empezó»). Salida en `src/redes/`.
+- `reel_dom13.js`: Reel con letra arriba, clip real del juego grabado abajo (marco dorado) y logo al final. El logo (`logo_sombra_requiem.webp`) es RGB con fondo negro: se le quita el negro (alfa por luminosidad) antes de ponerlo. `lib.js` marca `compAcero:1` para que no salga el cartel de regalo sobre los clips. `carrusel_mascotas.js`: carrusel de mascotas de la selva.
 - `capturas_semana1.js` + `carruseles_semana1.js` + `carrusel.js` (plantilla 1080x1350, fuentes en `fuentes/`): capturas recortadas del juego → láminas JPEG. Las fuentes Cinzel y VT323 vienen de `@fontsource` (npm).
 - Servidor necesario: `python3 -m http.server 8080 -d src`. Los scripts de `tools/promo/` que citaba esta nota no están en el repo.

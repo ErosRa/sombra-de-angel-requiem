@@ -13,8 +13,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Vie 11 | C (C) | 5 cosas que puedes hacer: combate, Clan, taller, mascotas, Arena |
 | ✅ Sáb 12 | R (D) | PODCAST 01 COMPLETO (Kai y Demon): Reel vertical en Instagram (lo ven sobre todo los seguidores) + horizontal en YouTube + aviso en Discord |
 | ✅ Sáb 12 | R (D) | Recorte 6 del podcast: «Presentación» (podcast 01, vertical; texto «Podcast completo en el perfil») |
-| Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal) |
-| Dom 13 | C (B) | Portada del mundo: Yuga y sus clanes en una imagen |
+| Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal; letra arriba, clips del juego abajo, logo al final) |
+| Dom 13 | C (B) | «Cada enemigo, una mascota»: Lobo, Jabalí, Murciélago, Serpiente, Araña y Oso con su ventaja (8 láminas) |
 | Lun 14 | — | LOTE SEMANA 2 + métricas semana 1 |
 | Lun 14 | R (C) | Abrir un cofre legendario |
 | Lun 14 | C (C) | El botín: piezas, rarezas y sets legendarios |
@@ -45,8 +45,8 @@ Los dos también a historias. YouTube (lo sube el usuario, vídeo horizontal): �
 #pixelart #indiegame #rpgporturnos #juegoindie #gamedev
 **Dom 13 · R** (`dom13_reel.mp4`) — «Todo empezó como un juego de infancia. De ahí salió una novela, y ahora es un juego que puedes abrir en el móvil. Gracias por estar aquí. Juega gratis: enlace en la bio»
 #indiedev #devlog #pixelart #juegoindie #juegoindieespañol
-**Dom 13 · C** (`dom13_c_1..5`) — «Yuga: un mundo de fantasía oscura con tres clanes: musaäshi, demonios y Dega. ¿De cuál serías? Cuéntanoslo 👇»
-#fantasiaoscura #pixelart #rpg #juegoindie #lore
+**Dom 13 · C** (`dom13_c_1..8`) — «Cada enemigo de la selva puede ser tu mascota, y cada uno te da una ventaja distinta. ¿Cuál te llevarías? Cuéntanoslo 👇»
+#pixelart #rpg #juegoindie #juegosgratis #idlegame #mascotas #fantasiaoscura #indiedev #juegomovil #juegosdeestrategia
 **Lun 14 · R** (`lun14_reel.mp4`) — «A veces, en mitad del camino, asoma un cofre de alguien que nunca volvió… ¿lo abres? 🧰 Juega gratis: enlace en la bio»
 #idlegame #juegosgratis #rpgporturnos #pixelart #indiedev
 **Lun 14 · C** (`lun14_c_1..5`) — «El botín: piezas con rareza y nivel, taller para fabricarlas y sets legendarios. ¿Cuál sería tu pieza favorita? Juega gratis: enlace en la bio»
