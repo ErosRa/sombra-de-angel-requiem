@@ -16,8 +16,8 @@ El texto completo de cada publicación lo escribe el «lote del lunes» debajo d
 | ✅ Dom 13 | R (D) | «Así empezó esto»: el juego nace de un libro (tono personal; letra arriba, clips del juego abajo, logo al final) |
 | ✅ Dom 13 | C (B) | «Cada enemigo, una mascota»: Lobo, Jabalí, Murciélago, Serpiente, Araña y Oso con su ventaja (8 láminas) |
 | Lun 14 | — | LOTE SEMANA 2 + métricas semana 1 |
-| Lun 14 | R (C) | Abrir un cofre legendario |
-| Lun 14 | C (C) | El botín: piezas, rarezas y sets legendarios |
+| ✅ Lun 14 | R (C) | Abrir un cofre legendario |
+| ✅ Lun 14 | C (C) | El botín: piezas, rarezas y sets legendarios |
 | Mar 15 | R (A) | Combo de magia: Relámpago sobre un grupo de enemigos |
 | Mar 15 | C (B) | Las magias: Relámpago y compañía, qué hace cada una |
 Historias todos los días: encuesta «¿Qué héroe eliges?», captura del día, compartir el Reel.
