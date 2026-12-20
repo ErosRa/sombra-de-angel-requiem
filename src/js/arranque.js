@@ -3,7 +3,8 @@
 Object.keys(EN).forEach(function(n){[].concat(EN[n].i,EN[n].a).forEach(function(u){new Image().src=u})});
 (function(){var i=new Image();i.src=DAREN.b})();
 [ORIN.w,ORIN.b,ORIN.m].forEach(function(u){var i=new Image();i.src=u});
-["pointerdown","mousedown","click"].forEach(function(t){document.addEventListener(t,function(e){if(!HFB||!e.isTrusted||!e.target||!e.target.closest)return; /* clics hechos por el propio juego (menú → pestaña) pasan */if(document.querySelector(".ovl")||e.target.closest("#splash"))return;for(var i=0;i<HFE.length;i++)if(HFE[i]&&HFE[i].contains(e.target))return;e.stopPropagation();if(t==="click"&&e.cancelable)e.preventDefault()},true)});
+["pointerdown","mousedown","click"].forEach(function(t){document.addEventListener(t,function(e){if(!HFB||!e.isTrusted||!e.target||!e.target.closest)return; /* clics hechos por el propio juego (menú → pestaña) pasan */if(document.querySelector(".ovl")||e.target.closest("#splash"))return;var pt=e.clientX!=null&&document.elementFromPoint(e.clientX,e.clientY); /* con ratón el mapa captura el puntero y el clic llega al mapa, no a la etapa */
+for(var i=0;i<HFE.length;i++)if(HFE[i]&&(HFE[i].contains(e.target)||pt&&HFE[i].contains(pt)))return;e.stopPropagation();if(t==="click"&&e.cancelable)e.preventDefault()},true)});
 document.addEventListener("click",function(e){if(!HUM)return;var b=e.target.closest&&e.target.closest("#gtabs button,#subtabs button");if(!b)return;if(b.dataset.g===sumGroup()||b.dataset.p==="sum")return;e.stopPropagation();e.preventDefault()},true);
 FW.imgs=FW.f.concat(FW.m).map(function(u){var i=new Image();i.src=u;return i});
 try{var z0=parseFloat(localStorage.getItem("cc-trz"));if(z0>=TRZMIN&&z0<=TRZMAX)trZ=z0}catch(e){}
